@@ -1,86 +1,72 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0d1b33">
 <title>الخطة الشجرية التفاعلية | VetCommitto</title>
 <link rel="icon" href="logo.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 <style>
 :root{
   --navy:#0d1b33;
-  --navy-2:#173563;
-  --ink:#132033;
-  --slate:#5b6a82;
-  --gold:#c99a3e;
-  --gold-hi:#f2d89b;
-  --paper:#f5f7fb;
+  --navy-2:#1e3f70;
+  --gold:#d1aa5c;
+  --gold-hi:#f3d896;
+  --ink:#132036;
+  --slate:#606d85;
+  --paper:#f4f7fb;
   --dot:rgba(13,27,51,.11);
   --card:#ffffff;
-  --card-2:#f0f4fa;
-  --line:#dde3ee;
-  --nav:rgba(255,255,255,.94);
-  --shadow:0 10px 28px rgba(13,27,51,.11);
+  --card-2:#f8fafd;
+  --border:#dde3ee;
+  --nav:rgba(255,255,255,.92);
+  --shadow:0 10px 30px rgba(13,27,51,.11);
 
+  --line:#94a3b8;
+  --line-co:#b2c2d9;
+  --pre-col:#f59e0b;
+  --next-col:#10b981;
   --done-bg:#ecfdf5;
   --done-bd:#10b981;
   --done-ink:#065f46;
+  --avail-bd:#d1aa5c;
 
-  --avail-bg:#ffffff;
-  --avail-bd:#1e40af;
-  --avail-glow:rgba(30,64,175,.16);
-
-  --lock-bg:#f8fafc;
-  --lock-bd:#cbd5e1;
-  --lock-ink:#64748b;
-
-  --edge:#8a99b2;
-  --edge-co:#a5b4cc;
-  --edge-up:#f59e0b;
-  --edge-down:#10b981;
+  --y1-acc:#1e3a8a;
+  --y2-acc:#5b21b6;
+  --y3-acc:#0f766e;
+  --y4-acc:#b45309;
 }
 [data-theme="dark"]{
-  --navy:#e8eef7;
-  --navy-2:#8eb3e8;
-  --ink:#e8eef7;
+  --navy:#e7edf6;
+  --navy-2:#8eb2e0;
+  --ink:#e7edf6;
   --slate:#94a3b8;
-  --gold:#d9b05b;
-  --gold-hi:#f6e1ad;
-  --paper:#09111f;
-  --dot:rgba(255,255,255,.08);
-  --card:#132036;
-  --card-2:#0e182a;
-  --line:#24344d;
-  --nav:rgba(11,20,36,.94);
-  --shadow:0 12px 32px rgba(0,0,0,.45);
+  --paper:#091120;
+  --dot:rgba(255,255,255,.09);
+  --card:#121e33;
+  --card-2:#0d1729;
+  --border:#263650;
+  --nav:rgba(12,21,38,.92);
+  --shadow:0 14px 36px rgba(0,0,0,.44);
 
+  --line:#526582;
+  --line-co:#3c4f6d;
   --done-bg:rgba(16,185,129,.16);
-  --done-bd:#10b981;
+  --done-bd:#34d399;
   --done-ink:#6ee7b7;
-
-  --avail-bg:#162540;
-  --avail-bd:#d9b05b;
-  --avail-glow:rgba(217,176,91,.22);
-
-  --lock-bg:#0f192b;
-  --lock-bd:#27364f;
-  --lock-ink:#7c8da6;
-
-  --edge:#4d6180;
-  --edge-co:#3c4f6b;
 }
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;padding:0;overflow:hidden}
 body{
-  background:var(--paper);
-  color:var(--ink);
+  display:flex;flex-direction:column;
+  background:var(--paper);color:var(--ink);
   font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;
-  display:flex;
-  flex-direction:column;
+  -webkit-font-smoothing:antialiased;
 }
 button,input{font:inherit}
 button{cursor:pointer}
@@ -89,472 +75,413 @@ a{color:inherit;text-decoration:none}
 
 /* ===== الهيدر العلوي ===== */
 .topbar{
-  flex:none;
-  height:58px;
-  background:var(--nav);
-  border-bottom:1px solid var(--line);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 14px;
-  gap:10px;
+  flex:none;height:58px;background:var(--nav);border-bottom:1px solid var(--border);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  display:flex;align-items:center;justify-content:space-between;padding:0 14px;gap:10px;
   z-index:40;
 }
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand img{
-  width:36px;height:36px;border-radius:50%;object-fit:cover;
-  border:2px solid var(--gold);background:#0d1b33;flex:none;
-}
-.brand-txt b{display:block;font-size:13.5px;color:var(--navy);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand-txt small{display:block;font-size:10px;color:var(--slate)}
+.brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#0d1b33;flex:none}
+.brand b{display:block;font-size:13.5px;color:var(--navy);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;font-size:10px;color:var(--slate)}
 
 .top-actions{display:flex;align-items:center;gap:6px;flex:none}
-.view-switch{
-  display:inline-grid;
-  grid-template-columns:1fr 1fr;
-  padding:3px;
-  border-radius:11px;
-  background:var(--card-2);
-  border:1px solid var(--line);
+.view-seg{
+  display:inline-flex;padding:3px;border-radius:11px;background:var(--card-2);
+  border:1px solid var(--border);gap:2px;
 }
-.view-switch button{
-  border:0;background:transparent;color:var(--slate);
-  padding:5px 10px;border-radius:8px;font-size:11.5px;font-weight:700;
-  display:inline-flex;align-items:center;gap:5px;transition:.2s;
+.view-seg button{
+  height:30px;padding:0 11px;border:0;border-radius:8px;background:transparent;
+  color:var(--slate);font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:5px;transition:.2s;
 }
-.view-switch button.on{
-  background:#0d1b33;color:var(--gold-hi);
-  box-shadow:0 3px 10px rgba(13,27,51,.2);
-}
-[data-theme="dark"] .view-switch button.on{background:var(--gold);color:#09111f}
+.view-seg button.on{background:#0d1b33;color:#fff}
+[data-theme="dark"] .view-seg button.on{background:var(--gold);color:#091120}
 
 .ib{
-  height:35px;min-width:35px;padding:0 10px;border-radius:10px;
-  border:1px solid var(--line);background:var(--card);color:var(--navy);
-  display:inline-flex;align-items:center;justify-content:center;gap:5px;
-  font-size:12px;font-weight:700;transition:.15s;
+  width:36px;height:36px;border-radius:11px;border:1px solid var(--border);
+  background:var(--card);color:var(--navy);display:grid;place-items:center;transition:.2s;
 }
-.ib:hover{border-color:var(--gold)}
+.ib:hover{border-color:var(--gold);color:var(--gold)}
 
-/* ===== شريط التحكم والاحصائيات ===== */
+/* ===== شريط الأدوات والتقدم ===== */
 .toolbar{
-  flex:none;
-  background:var(--nav);
-  border-bottom:1px solid var(--line);
-  padding:9px 14px;
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px 12px;
-  z-index:35;
+  flex:none;background:var(--nav);border-bottom:1px solid var(--border);
+  padding:8px 14px;z-index:35;display:flex;flex-direction:column;gap:8px;
 }
-.tb-left,.tb-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-
-.major-tabs{
-  display:inline-flex;gap:4px;padding:3px;border-radius:11px;
-  background:var(--card-2);border:1px solid var(--line);
+.tb-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  max-width:1320px;width:100%;margin:0 auto;
 }
+.major-tabs{display:inline-flex;gap:5px;background:var(--card-2);padding:3px;border-radius:12px;border:1px solid var(--border)}
 .major-btn{
-  border:0;background:transparent;color:var(--slate);
-  padding:5px 11px;border-radius:8px;font-size:12px;font-weight:700;transition:.2s;
+  border:0;background:transparent;color:var(--slate);padding:6px 12px;border-radius:9px;
+  font-size:12px;font-weight:700;transition:.2s;white-space:nowrap;
 }
-.major-btn.on{background:#0d1b33;color:#fff}
-[data-theme="dark"] .major-btn.on{background:#234378;color:#fff}
+.major-btn.active{background:#0d1b33;color:var(--gold-hi);box-shadow:0 3px 10px rgba(13,27,51,.18)}
+[data-theme="dark"] .major-btn.active{background:var(--gold);color:#091120}
 
-/* شريط التقدم */
-.prog-box{
-  display:inline-flex;align-items:center;gap:9px;
-  padding:5px 12px;border-radius:11px;
-  background:var(--card);border:1px solid var(--line);
-  font-size:11.5px;font-weight:700;color:var(--navy);
+.prog-pill{
+  display:flex;align-items:center;gap:10px;padding:5px 12px;border-radius:12px;
+  background:var(--card);border:1px solid var(--border);font-size:11.5px;font-weight:700;
 }
-.prog-bar{
-  width:68px;height:7px;border-radius:999px;background:var(--card-2);overflow:hidden;
+.prog-bar-wrap{width:78px;height:7px;border-radius:999px;background:var(--border);overflow:hidden}
+.prog-bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),#10b981);border-radius:999px;transition:width .35s ease}
+.prog-num{font-family:Manrope,sans-serif;direction:ltr;color:var(--navy)}
+.avail-badge{
+  padding:2px 8px;border-radius:999px;background:rgba(209,170,92,.18);
+  color:#9c701f;font-size:11px;font-weight:700;white-space:nowrap;
 }
-.prog-bar i{
-  display:block;height:100%;width:0%;border-radius:999px;
-  background:linear-gradient(90deg,#10b981,var(--gold));
-  transition:width .4s ease;
-}
-.prog-num{font-family:Manrope,sans-serif;direction:ltr;font-weight:800;color:var(--gold)}
-.avail-chip{
-  padding:3px 9px;border-radius:999px;
-  background:rgba(30,64,175,.11);color:#1e40af;font-size:11px;font-weight:700;
-  border:1px solid rgba(30,64,175,.22);
-}
-[data-theme="dark"] .avail-chip{background:rgba(217,176,91,.16);color:var(--gold-hi);border-color:rgba(217,176,91,.35)}
+[data-theme="dark"] .avail-badge{color:var(--gold-hi)}
 
-/* البحث */
-.sb{position:relative;width:215px}
-.sb input{
-  width:100%;height:34px;border:1px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:10px;padding:0 32px 0 10px;font-size:12px;
-}
-.sb input:focus{outline:2px solid var(--gold);outline-offset:1px}
-.sb-ico{position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);color:var(--slate);pointer-events:none;display:grid;place-items:center}
-.sres{
-  position:absolute;top:40px;inset-inline:0;min-width:250px;
-  background:var(--card);border:1px solid var(--line);border-radius:13px;
-  box-shadow:0 16px 38px rgba(13,27,51,.22);max-height:52vh;overflow:auto;
-  list-style:none;margin:0;padding:4px;z-index:60;
-}
-.sres li button{
-  width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
-  border:0;background:transparent;color:var(--ink);padding:8px 9px;border-radius:9px;
-  text-align:start;font-size:12px;
-}
-.sres li button:hover{background:var(--card-2)}
-.sres .sc{font:700 10.5px Manrope,sans-serif;color:var(--gold);white-space:nowrap}
-.sres .st{font-size:10px;padding:2px 6px;border-radius:6px;font-weight:700}
-.sres .st.done{background:var(--done-bg);color:var(--done-ink)}
-.sres .st.avail{background:rgba(30,64,175,.12);color:#1e40af}
-.sres .st.lock{background:var(--card-2);color:var(--slate)}
-
-/* زر وضع الشطب السريع + الفلاتر */
 .check-mode-btn{
-  height:34px;padding:0 12px;border-radius:10px;
-  border:1.5px solid var(--line);background:var(--card);color:var(--navy);
-  font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;transition:.2s;
+  height:34px;padding:0 12px;border-radius:11px;border:1.5px solid var(--border);
+  background:var(--card);color:var(--navy);font-size:12px;font-weight:700;
+  display:inline-flex;align-items:center;gap:6px;transition:.2s;white-space:nowrap;
 }
 .check-mode-btn.on{
-  background:linear-gradient(135deg,#059669,#10b981);
-  border-color:#059669;color:#fff;
-  box-shadow:0 6px 18px rgba(16,185,129,.32);
+  background:#10b981;color:#fff;border-color:#10b981;
+  box-shadow:0 6px 16px rgba(16,185,129,.28);
 }
 
-.filter-pills{display:inline-flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tb-second{
+  display:flex;align-items:center;gap:8px;max-width:1320px;width:100%;margin:0 auto;
+}
+.sb{position:relative;flex:1;min-width:170px;max-width:340px}
+.sb input{
+  width:100%;height:34px;border:1px solid var(--border);border-radius:10px;
+  background:var(--card);color:var(--ink);padding:0 32px 0 10px;font-size:12.5px;
+}
+.sb input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.sb-ico{position:absolute;inset-inline-start:9px;top:50%;transform:translateY(-50%);color:var(--slate);pointer-events:none;display:grid;place-items:center}
+.search-res{
+  position:absolute;top:39px;inset-inline:0;background:var(--card);border:1px solid var(--border);
+  border-radius:13px;box-shadow:0 18px 42px rgba(0,0,0,.22);max-height:46vh;overflow:auto;
+  list-style:none;margin:0;padding:4px;z-index:80;
+}
+.search-res li button{
+  width:100%;border:0;background:transparent;color:var(--ink);padding:7px 9px;border-radius:9px;
+  display:flex;align-items:center;gap:8px;text-align:start;font-size:12px;
+}
+.search-res li button:hover{background:var(--card-2)}
+.sr-code{
+  padding:2px 6px;border-radius:6px;background:#0d1b33;color:var(--gold-hi);
+  font-size:10px;font-weight:700;white-space:nowrap;
+}
+.sr-st{margin-inline-start:auto;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px}
+.sr-st.done{background:var(--done-bg);color:var(--done-ink)}
+.sr-st.avail{background:rgba(209,170,92,.2);color:#9c701f}
+.sr-st.locked{background:var(--card-2);color:var(--slate)}
+
+.filter-pills{display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
 .filter-pills::-webkit-scrollbar{display:none}
 .fp{
-  flex:none;height:30px;padding:0 10px;border-radius:999px;
-  border:1px solid var(--line);background:var(--card);color:var(--slate);
-  font-size:11px;font-weight:700;transition:.15s;
+  flex:none;height:31px;padding:0 11px;border-radius:999px;border:1px solid var(--border);
+  background:var(--card);color:var(--slate);font-size:11.5px;font-weight:700;
+  display:inline-flex;align-items:center;gap:5px;transition:.15s;
 }
-.fp.on{background:#0d1b33;color:var(--gold-hi);border-color:var(--gold)}
+.fp.on{background:#0d1b33;color:#fff;border-color:var(--gold)}
+[data-theme="dark"] .fp.on{background:var(--gold);color:#091120}
+.fp small{font-family:Manrope,sans-serif;opacity:.7;font-size:10.5px}
+.fp-danger{color:#dc2626;border-color:rgba(220,38,38,.25);background:rgba(220,38,38,.06)}
+.fp-danger:hover{background:#dc2626;color:#fff}
 
-/* ===== مساحة الشجرة التفاعلية (Miro Dot Grid) ===== */
-.stage-wrap{
-  flex:1;
-  position:relative;
-  overflow:hidden;
+/* ===== منطقة عرض الشجرة (Pan & Pinch-to-Zoom) ===== */
+#viewport{
+  flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab;
+  direction:ltr;
   background-color:var(--paper);
   background-image:radial-gradient(var(--dot) 1.35px, transparent 1.35px);
   background-size:24px 24px;
-  cursor:grab;
-  touch-action:none;
-  user-select:none;
 }
-.stage-wrap.grabbing{cursor:grabbing}
+#viewport:active{cursor:grabbing}
+#world{
+  position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform;
+}
 
-.viewport{
-  position:absolute;
-  top:0;left:0;
-  transform-origin:0 0;
-  will-change:transform;
-}
-.viewport.anim{transition:transform .42s cubic-bezier(.22,.85,.28,1)}
-
-#svg-lines{
-  position:absolute;top:0;left:0;width:100%;height:100%;
-  pointer-events:none;z-index:2;overflow:visible;
-}
-.edge-path{
-  fill:none;
-  stroke:var(--edge);
-  stroke-width:1.75;
-  opacity:.72;
-  transition:stroke .25s,stroke-width .25s,opacity .25s;
-}
-.edge-path.co{stroke:var(--edge-co);stroke-dasharray:5 4}
-.edge-path.dim{opacity:.09!important}
-.edge-path.up{
-  stroke:var(--edge-up)!important;
-  stroke-width:3.2!important;
-  opacity:1!important;
-  stroke-dasharray:8 5;
-  animation:flowDash 1.1s linear infinite;
-}
-.edge-path.down{
-  stroke:var(--edge-down)!important;
-  stroke-width:3.2!important;
-  opacity:1!important;
-  stroke-dasharray:8 5;
-  animation:flowDash 1.1s linear infinite;
-}
-@keyframes flowDash{from{stroke-dashoffset:26}to{stroke-dashoffset:0}}
-
-/* أشرطة السنوات العرضية النظيفة */
+/* أشرطة السنوات الأفقية */
 .year-band{
-  position:absolute;
-  left:24px;right:24px;
-  border-radius:20px;
-  border:1px dashed var(--line);
-  pointer-events:none;
-  z-index:1;
+  position:absolute;left:24px;border-radius:22px;
+  border:1px dashed var(--border);pointer-events:none;
 }
-.year-tag{
-  position:absolute;top:12px;
-  padding:5px 14px;border-radius:999px;
-  background:var(--card);border:1.5px solid var(--gold);
-  color:var(--navy);font-size:13px;font-weight:800;
-  box-shadow:0 4px 12px rgba(13,27,51,.08);
-  display:inline-flex;align-items:center;gap:8px;
-}
-.year-tag.right{right:18px}
-.year-tag.left{left:18px}
-.year-tag small{font:700 11px Manrope,sans-serif;color:var(--gold);direction:ltr}
+.year-band.yb-1{background:rgba(30,58,138,.045)}
+.year-band.yb-2{background:rgba(91,33,182,.045)}
+.year-band.yb-3{background:rgba(15,118,110,.045)}
+.year-band.yb-4{background:rgba(180,83,9,.045)}
+[data-theme="dark"] .year-band.yb-1{background:rgba(59,130,246,.07)}
+[data-theme="dark"] .year-band.yb-2{background:rgba(139,92,246,.07)}
+[data-theme="dark"] .year-band.yb-3{background:rgba(20,184,166,.07)}
+[data-theme="dark"] .year-band.yb-4{background:rgba(245,158,11,.07)}
 
-/* كروت المواد */
-.course-node{
-  position:absolute;
-  width:152px;
-  min-height:68px;
-  padding:9px 10px 8px;
-  border-radius:14px;
-  background:var(--avail-bg);
-  border:2px solid var(--avail-bd);
-  color:var(--ink);
-  box-shadow:0 5px 14px rgba(13,27,51,.09);
-  cursor:pointer;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  z-index:5;
-  transition:transform .2s cubic-bezier(.22,.85,.28,1),box-shadow .2s,opacity .22s,border-color .2s,background .2s;
+.year-tag{
+  position:absolute;top:12px;right:16px;direction:rtl;pointer-events:auto;
+  display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:999px;
+  background:var(--card);border:1px solid var(--border);box-shadow:0 4px 14px rgba(13,27,51,.07);
+  font-size:13px;font-weight:800;color:var(--navy);
 }
-.course-node:hover{
-  transform:translateY(-3px) scale(1.04);
-  box-shadow:0 12px 24px rgba(13,27,51,.18);
-  z-index:25;
+.year-tag i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.yb-1 .year-tag i{background:var(--y1-acc)}
+.yb-2 .year-tag i{background:var(--y2-acc)}
+.yb-3 .year-tag i{background:var(--y3-acc)}
+.yb-4 .year-tag i{background:var(--y4-acc)}
+.year-tag small{font:700 11px Manrope,sans-serif;color:var(--slate);direction:ltr}
+.year-quick-btn{
+  border:1px solid var(--border);background:var(--card-2);color:var(--navy);
+  padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;transition:.15s;
 }
-.c-top{
-  width:100%;display:flex;align-items:center;justify-content:space-between;gap:4px;
-  margin-bottom:3px;
+.year-quick-btn:hover{background:#10b981;color:#fff;border-color:#10b981}
+
+/* خطوط الـ SVG والتدفق المتحرك */
+#svg-lines{position:absolute;top:0;left:0;pointer-events:none;overflow:visible;z-index:2}
+.edge{
+  fill:none;stroke:var(--line);stroke-width:1.7;
+  transition:opacity .25s, stroke .25s, stroke-width .25s;
 }
+.edge.co{stroke:var(--line-co);stroke-dasharray:5 5}
+.edge.dim{opacity:.1!important}
+.edge.hi-pre{
+  stroke:var(--pre-col)!important;stroke-width:3.2!important;opacity:1!important;
+  stroke-dasharray:8 5;animation:flowEdge 1.1s linear infinite;
+}
+.edge.hi-next{
+  stroke:var(--next-col)!important;stroke-width:3.2!important;opacity:1!important;
+  stroke-dasharray:8 5;animation:flowEdge 1.1s linear infinite;
+}
+@keyframes flowEdge{to{stroke-dashoffset:-26}}
+
+/* بطاقات المواد (Miro / VetCommitto Glass Cards) */
+#nodes-layer{position:absolute;top:0;left:0;z-index:5}
+.c-node{
+  position:absolute;width:156px;height:68px;direction:rtl;
+  border-radius:14px;padding:7px 10px;
+  background:var(--card);color:var(--ink);
+  border:1.5px solid var(--border);
+  border-top:3.5px solid var(--y1-acc);
+  box-shadow:0 5px 16px rgba(13,27,51,.08);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  cursor:pointer;user-select:none;
+  transition:transform .2s cubic-bezier(.22,.85,.28,1), box-shadow .2s, opacity .25s, border-color .2s, background .2s;
+}
+.c-node.y1{border-top-color:var(--y1-acc)}
+.c-node.y2{border-top-color:var(--y2-acc)}
+.c-node.y3{border-top-color:var(--y3-acc)}
+.c-node.y4{border-top-color:var(--y4-acc)}
+
+.c-node:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 26px rgba(13,27,51,.16);z-index:20}
 .c-code{
   font-size:10px;font-weight:700;color:var(--slate);
-  background:var(--card-2);padding:1px 6px;border-radius:6px;
+  margin-bottom:2px;line-height:1.1;
 }
-.c-badge{
-  width:18px;height:18px;border-radius:50%;display:grid;place-items:center;
-  font-size:10px;font-weight:800;flex:none;
+.c-name{
+  font-size:12px;font-weight:700;line-height:1.28;color:var(--navy);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
-.c-name{font-size:12px;font-weight:700;line-height:1.3;color:var(--navy)}
 
-/* حالات المادة الثلاث */
-.course-node.st-avail{
-  background:var(--avail-bg);
+/* شارة الحالة على زاوية الكرت */
+.c-status{
+  position:absolute;top:-8px;left:-8px;width:22px;height:22px;border-radius:50%;
+  display:grid;place-items:center;font-size:11px;font-weight:800;
+  border:2px solid var(--card);box-shadow:0 3px 8px rgba(0,0,0,.15);
+  transition:.2s;
+}
+
+/* الحالات الثلاث: منجزة / متاحة للتسجيل / مغلقة */
+.c-node.st-done{
+  background:var(--done-bg);border-color:var(--done-bd);border-top-color:var(--done-bd);
+}
+.c-node.st-done .c-name{color:var(--done-ink)}
+.c-node.st-done .c-status{background:#10b981;color:#fff}
+
+.c-node.st-avail{
   border-color:var(--avail-bd);
-  box-shadow:0 6px 16px var(--avail-glow);
+  box-shadow:0 6px 18px rgba(209,170,92,.22);
 }
-.course-node.st-avail .c-badge{background:rgba(30,64,175,.14);color:#1e40af}
-[data-theme="dark"] .course-node.st-avail .c-badge{background:rgba(217,176,91,.2);color:var(--gold-hi)}
+.c-node.st-avail .c-status{background:var(--gold);color:#0d1b33}
 
-.course-node.st-done{
-  background:var(--done-bg);
-  border-color:var(--done-bd);
-  box-shadow:0 6px 16px rgba(16,185,129,.18);
-}
-.course-node.st-done .c-name{color:var(--done-ink)}
-.course-node.st-done .c-code{background:rgba(16,185,129,.16);color:var(--done-ink)}
-.course-node.st-done .c-badge{background:#10b981;color:#fff}
+.c-node.st-locked{opacity:.78}
+.c-node.st-locked .c-status{background:var(--border);color:var(--slate)}
 
-.course-node.st-lock{
-  background:var(--lock-bg);
-  border-color:var(--lock-bd);
-  box-shadow:none;
+/* حالات التحديد والمسار بالاتجاهين */
+.c-node.dim{opacity:.16!important;filter:grayscale(85%)}
+.c-node.hi-pre{
+  opacity:1!important;filter:none!important;
+  border-color:var(--pre-col)!important;
+  box-shadow:0 0 0 3.5px rgba(245,158,11,.28), 0 10px 24px rgba(0,0,0,.16)!important;
+  z-index:25;
 }
-.course-node.st-lock .c-name{color:var(--lock-ink)}
-.course-node.st-lock .c-badge{background:var(--card-2);color:var(--slate)}
-
-/* حالات التمييز التفاعلي للمسار */
-.course-node.dim{opacity:.17;filter:grayscale(.65)}
-.course-node.hl-up{
-  opacity:1;border-color:var(--edge-up)!important;
-  box-shadow:0 0 0 4px rgba(245,158,11,.28),0 10px 22px rgba(0,0,0,.15)!important;
-  z-index:28;
+.c-node.hi-next{
+  opacity:1!important;filter:none!important;
+  border-color:var(--next-col)!important;
+  box-shadow:0 0 0 3.5px rgba(16,185,129,.28), 0 10px 24px rgba(0,0,0,.16)!important;
+  z-index:25;
 }
-.course-node.hl-down{
-  opacity:1;border-color:var(--edge-down)!important;
-  box-shadow:0 0 0 4px rgba(16,185,129,.26),0 10px 22px rgba(0,0,0,.15)!important;
-  z-index:28;
-}
-.course-node.active{
-  opacity:1;transform:scale(1.09) translateY(-3px)!important;
-  border-color:var(--gold)!important;
-  box-shadow:0 0 0 4px rgba(201,154,62,.42),0 14px 30px rgba(13,27,51,.28)!important;
+.c-node.active{
+  opacity:1!important;filter:none!important;
+  transform:scale(1.09) translateY(-3px);
+  border:2px solid var(--gold)!important;
+  box-shadow:0 0 0 5px rgba(209,170,92,.36), 0 16px 34px rgba(13,27,51,.28)!important;
   z-index:35;
 }
-.course-node.pop{animation:popNode .34s ease}
-@keyframes popNode{0%{transform:scale(1)}45%{transform:scale(1.13)}100%{transform:scale(1)}}
 
-/* ===== دليل الألوان وأدوات الزوم العائمة ===== */
-.legend-float{
-  position:fixed;bottom:16px;right:16px;z-index:30;
-  background:var(--nav);border:1px solid var(--line);border-radius:14px;
-  padding:8px 13px;box-shadow:var(--shadow);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
-  font-size:11px;font-weight:700;color:var(--slate);
-}
-.lg-i{display:inline-flex;align-items:center;gap:5px}
-.lg-dot{width:9px;height:9px;border-radius:50%}
-.lg-ln{width:18px;height:2.5px;border-radius:2px}
-.lg-ln.dash{background:transparent!important;border-bottom:2.5px dashed var(--edge-co)}
-
+/* أزرار التحكم بالزوم ومفتاح الألوان العائم */
 .zoom-stack{
-  position:fixed;bottom:16px;left:16px;z-index:30;
+  position:fixed;left:14px;bottom:22px;z-index:30;
   display:flex;flex-direction:column;gap:6px;
 }
-.zbtn{
-  width:42px;height:42px;border-radius:12px;
-  border:1px solid var(--line);background:var(--nav);color:var(--navy);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  box-shadow:var(--shadow);display:grid;place-items:center;font-weight:800;font-size:16px;
-  transition:.15s;
+.z-btn{
+  width:40px;height:40px;border-radius:12px;border:1px solid var(--border);
+  background:var(--nav);color:var(--navy);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  display:grid;place-items:center;box-shadow:var(--shadow);transition:.15s;
 }
-.zbtn:hover{border-color:var(--gold);background:#0d1b33;color:var(--gold-hi)}
-.zbtn.danger{background:#fee2e2;border-color:#fca5a5;color:#dc2626}
+.z-btn:hover{border-color:var(--gold);color:var(--gold)}
+.z-btn.clear-sel{background:#fee2e2;color:#dc2626;border-color:#fca5a5}
 
-/* ===== بطاقة تفاصيل المادة السفلية (غير حاجبة للشجرة) ===== */
-.detail-sheet{
-  position:fixed;
-  bottom:16px;right:16px;
-  width:min(410px,calc(100vw - 84px));
-  max-height:56vh;
-  overflow-y:auto;
-  background:var(--card);
-  border:1.5px solid var(--gold);
-  border-radius:20px;
-  padding:15px 16px;
-  box-shadow:0 22px 55px rgba(13,27,51,.3);
-  z-index:45;
-  animation:sheetUp .22s ease;
+.mini-legend{
+  position:fixed;right:14px;bottom:22px;z-index:25;
+  display:flex;align-items:center;gap:12px;padding:7px 14px;border-radius:999px;
+  background:var(--nav);border:1px solid var(--border);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:var(--shadow);font-size:11px;font-weight:700;color:var(--slate);
 }
-@keyframes sheetUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-.ds-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.ds-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
-.ds-code{
+.ml-i{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.ml-line{width:18px;height:2.5px;border-radius:2px;background:var(--line)}
+.ml-line.co{background:transparent;border-bottom:2.5px dashed var(--line-co)}
+.ml-dot{width:8px;height:8px;border-radius:50%}
+
+/* ===== البطاقة السفلية غير الحاجبة (Floating Bottom Sheet) ===== */
+.course-sheet{
+  position:fixed;left:50%;bottom:14px;transform:translateX(-50%) translateY(120%);
+  width:min(680px, calc(100vw - 24px));max-height:46vh;
+  background:var(--card);border:1.5px solid var(--gold);border-radius:20px;
+  box-shadow:0 22px 58px rgba(13,27,51,.3);
+  z-index:45;display:flex;flex-direction:column;overflow:hidden;
+  transition:transform .28s cubic-bezier(.22,.85,.28,1);
+}
+.course-sheet.open{transform:translateX(-50%) translateY(0)}
+.cs-head{
+  padding:13px 16px 10px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.cs-title-wrap{min-width:0;flex:1}
+.cs-badges{display:flex;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap}
+.cs-code{
   padding:2px 8px;border-radius:7px;background:#0d1b33;color:var(--gold-hi);
   font-size:11px;font-weight:700;
 }
-.ds-pill{padding:2px 8px;border-radius:7px;font-size:10.5px;font-weight:700}
-.ds-pill.done{background:var(--done-bg);color:var(--done-ink)}
-.ds-pill.avail{background:rgba(30,64,175,.12);color:#1e40af}
-.ds-pill.lock{background:var(--card-2);color:var(--slate)}
-.ds-head h3{margin:0;font-size:16px;color:var(--navy);line-height:1.35}
-.ds-close{
-  width:30px;height:30px;border-radius:9px;border:1px solid var(--line);
-  background:var(--card-2);color:var(--navy);display:grid;place-items:center;font-size:16px;flex:none;
-}
+.cs-year{padding:2px 8px;border-radius:7px;background:var(--card-2);border:1px solid var(--border);font-size:10.5px;font-weight:700;color:var(--slate)}
+.cs-st{padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:700}
+.cs-st.done{background:var(--done-bg);color:var(--done-ink)}
+.cs-st.avail{background:rgba(209,170,92,.22);color:#9c701f}
+.cs-st.locked{background:var(--card-2);color:var(--slate)}
+[data-theme="dark"] .cs-st.avail{color:var(--gold-hi)}
 
-.ds-actions{display:flex;gap:7px;margin-top:11px}
-.ds-toggle{
-  flex:1;padding:9px 12px;border-radius:11px;border:0;
+.cs-head h3{margin:0;font-size:16px;color:var(--navy);line-height:1.3}
+.cs-actions{display:flex;align-items:center;gap:6px;flex:none}
+.cs-done-btn{
+  height:36px;padding:0 14px;border-radius:11px;border:0;
   background:#0d1b33;color:#fff;font-size:12.5px;font-weight:700;
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.2s;
+  display:inline-flex;align-items:center;gap:6px;transition:.2s;
 }
-.ds-toggle.is-done{background:#10b981;color:#fff}
-.ds-subbtn{
-  padding:9px 11px;border-radius:11px;border:1px solid var(--line);
-  background:var(--card-2);color:var(--navy);font-size:11.5px;font-weight:700;
+.cs-done-btn:hover{filter:brightness(1.1)}
+.cs-done-btn.is-done{background:#10b981;color:#fff}
+.cs-close{
+  width:34px;height:34px;border-radius:10px;border:1px solid var(--border);
+  background:var(--card-2);color:var(--navy);display:grid;place-items:center;font-size:18px;
 }
-.ds-subbtn:hover{border-color:var(--gold)}
 
-.ds-sec{margin-top:11px;padding-top:10px;border-top:1px solid var(--line)}
-.ds-sec h4{
-  margin:0 0 7px;font-size:11.5px;color:var(--slate);font-weight:700;
+.cs-body{
+  padding:12px 16px 14px;overflow-y:auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.cs-col{
+  background:var(--card-2);border:1px solid var(--border);border-radius:14px;padding:10px 12px;
+}
+.cs-col-h{
   display:flex;align-items:center;justify-content:space-between;
+  font-size:11.5px;font-weight:800;margin-bottom:8px;
 }
-.ds-chips{display:flex;flex-wrap:wrap;gap:6px}
-.c-chip{
-  display:inline-flex;align-items:center;gap:5px;
-  padding:5px 9px;border-radius:9px;border:1px solid var(--line);
-  background:var(--card-2);color:var(--ink);font-size:11.5px;font-weight:600;transition:.15s;
+.cs-col-h.pre{color:#d97706}
+.cs-col-h.next{color:#059669}
+[data-theme="dark"] .cs-col-h.pre{color:#fbbf24}
+[data-theme="dark"] .cs-col-h.next{color:#34d399}
+.cs-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cs-chip{
+  display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:9px;
+  background:var(--card);border:1px solid var(--border);color:var(--navy);
+  font-size:11.5px;font-weight:600;transition:.15s;text-align:start;
 }
-.c-chip:hover{border-color:var(--gold);transform:translateY(-1px)}
-.c-chip.ok{border-color:rgba(16,185,129,.45);background:var(--done-bg);color:var(--done-ink)}
-.c-chip.miss{border-color:rgba(245,158,11,.45)}
-.c-chip small{font-size:9.5px;opacity:.78;padding:1px 5px;border-radius:5px;background:rgba(0,0,0,.06)}
+.cs-chip:hover{border-color:var(--gold);transform:translateY(-1px)}
+.cs-chip .ch-dot{width:7px;height:7px;border-radius:50%;flex:none}
+.cs-chip .ch-dot.ok{background:#10b981}
+.cs-chip .ch-dot.no{background:#ef4444}
+.cs-chip .ch-dot.co{background:#f59e0b}
+.cs-chip small{font-size:10px;color:var(--slate)}
+.cs-empty{font-size:11.5px;color:var(--slate)}
 
-/* ===== عرض القائمة السنوية السريع (مثالي للموبايل) ===== */
-.list-wrap{
-  flex:1;
-  overflow-y:auto;
-  padding:14px 14px 48px;
+/* ===== عرض القائمة السنوية (ممتاز للموبايل والشطب السريع) ===== */
+#listView{
+  flex:1;overflow-y:auto;padding:16px 14px 90px;
 }
-.list-inner{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
-.yr-block{
-  background:var(--card);border:1px solid var(--line);border-radius:18px;
-  overflow:hidden;box-shadow:0 6px 20px rgba(13,27,51,.05);
+.lv-wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.lv-year{
+  background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;
+  box-shadow:0 6px 20px rgba(13,27,51,.06);
 }
-.yr-head{
-  padding:12px 16px;background:var(--card-2);border-bottom:1px solid var(--line);
+.lv-yhead{
+  padding:12px 16px;background:var(--card-2);border-bottom:1px solid var(--border);
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
 }
-.yr-head-l{display:flex;align-items:center;gap:10px}
-.yr-head h2{margin:0;font-size:15px;color:var(--navy)}
-.yr-cnt{
-  font:700 11.5px Manrope,sans-serif;direction:ltr;
-  padding:3px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--gold);
+.lv-yhead-r{display:flex;align-items:center;gap:9px}
+.lv-yhead-r i{width:10px;height:10px;border-radius:50%}
+.lv-yhead-r b{font-size:14.5px;color:var(--navy)}
+.lv-yhead-r span{font:700 11.5px Manrope,sans-serif;color:var(--slate);direction:ltr}
+.lv-yall{
+  padding:5px 11px;border-radius:999px;border:1px solid var(--border);
+  background:var(--card);color:var(--navy);font-size:11.5px;font-weight:700;transition:.15s;
 }
-.yr-all-btn{
-  padding:5px 11px;border-radius:9px;border:1px solid var(--line);
-  background:var(--card);color:var(--navy);font-size:11.5px;font-weight:700;
-}
-.yr-all-btn:hover{border-color:var(--gold);background:#0d1b33;color:var(--gold-hi)}
+.lv-yall:hover{background:#10b981;color:#fff;border-color:#10b981}
 
-.sem-group{padding:10px 14px 14px;border-bottom:1px dashed var(--line)}
-.sem-group:last-child{border-bottom:0}
-.sem-title{font-size:11.5px;font-weight:700;color:var(--slate);margin-bottom:8px}
-.sem-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:8px}
-.l-item{
-  display:flex;align-items:center;gap:10px;
-  padding:9px 11px;border-radius:13px;
-  border:1.5px solid var(--line);background:var(--card);transition:.15s;
+.lv-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;padding:12px;
 }
-.l-item.st-done{background:var(--done-bg);border-color:var(--done-bd)}
-.l-item.st-avail{border-color:var(--avail-bd)}
-.l-item.st-lock{opacity:.76}
-.l-chk{
-  width:24px;height:24px;border-radius:8px;border:2px solid var(--line);
-  background:var(--card-2);color:transparent;display:grid;place-items:center;
-  flex:none;font-size:13px;font-weight:800;transition:.15s;
+.lv-card{
+  display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;
+  border:1.5px solid var(--border);background:var(--card-2);transition:.15s;
 }
-.l-item.st-done .l-chk{background:#10b981;border-color:#10b981;color:#fff}
-.l-info{min-width:0;flex:1;cursor:pointer}
-.l-info b{display:block;font-size:12.5px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.l-info small{display:block;font-size:10.5px;color:var(--slate);margin-top:1px}
-.l-jump{
-  width:30px;height:30px;border-radius:9px;border:1px solid var(--line);
-  background:var(--card-2);color:var(--navy);display:grid;place-items:center;flex:none;
+.lv-card.st-done{background:var(--done-bg);border-color:var(--done-bd)}
+.lv-card.st-avail{border-color:var(--gold)}
+.lv-chk{
+  width:26px;height:26px;border-radius:8px;border:2px solid var(--border);
+  background:var(--card);color:#fff;display:grid;place-items:center;flex:none;transition:.15s;
 }
-.l-jump:hover{border-color:var(--gold);color:var(--gold)}
+.lv-card.st-done .lv-chk{background:#10b981;border-color:#10b981}
+.lv-info{min-width:0;flex:1;cursor:pointer}
+.lv-info b{display:block;font-size:13px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv-info small{display:block;font-size:11px;color:var(--slate);margin-top:2px}
+.lv-go{
+  width:30px;height:30px;border-radius:9px;border:1px solid var(--border);
+  background:var(--card);color:var(--navy);display:grid;place-items:center;flex:none;
+}
+.lv-go:hover{border-color:var(--gold);color:var(--gold)}
 
-/* التوست */
+/* إشعار التوست */
 .toast{
-  position:fixed;top:120px;left:50%;transform:translateX(-50%);z-index:80;
+  position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:90;
   background:#0d1b33;color:#fff;border:1px solid rgba(209,170,92,.55);
-  padding:8px 16px;border-radius:12px;font-size:12px;font-weight:600;
-  box-shadow:0 12px 30px rgba(0,0,0,.3);pointer-events:none;white-space:nowrap;
+  padding:8px 16px;border-radius:12px;font-size:12.5px;font-weight:600;
+  box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center;
 }
 
-@media(max-width:740px){
-  .topbar{padding:0 10px;height:54px}
-  .brand-txt small{display:none}
-  .toolbar{padding:8px 10px;gap:6px}
-  .sb{width:100%;order:3}
-  .tb-left,.tb-right{width:100%;justify-content:space-between}
-  .legend-float{display:none}
-  .detail-sheet{
-    right:10px;left:10px;bottom:10px;width:auto;max-height:50vh;
-  }
+@media(max-width:720px){
+  .brand small{display:none}
+  .toolbar{padding:7px 10px;gap:6px}
+  .major-btn{padding:5px 10px;font-size:11.5px}
+  .prog-bar-wrap{width:52px}
+  .mini-legend{display:none}
+  .cs-body{grid-template-columns:1fr;gap:8px}
+  .course-sheet{max-height:54vh;bottom:10px}
   .zoom-stack{bottom:16px;left:10px}
-  .zoom-stack.lifted{bottom:calc(52vh + 10px)}
+  .z-btn{width:38px;height:38px}
 }
 </style>
 </head>
@@ -563,945 +490,1043 @@ a{color:inherit;text-decoration:none}
 <header class="topbar">
   <a href="index.html" class="brand">
     <img src="logo.jpeg" alt="شعار VetCommitto" onerror="this.style.display='none'">
-    <div class="brand-txt">
+    <span>
       <b>الخطة الشجرية التفاعلية</b>
-      <small>تتبع موادك ومتطلباتك · VetCommitto</small>
-    </div>
+      <small>لجنة الطب والجراحة البيطرية · VetCommitto</small>
+    </span>
   </a>
   <div class="top-actions">
-    <div class="view-switch" role="tablist" aria-label="طريقة العرض">
-      <button type="button" id="vTreeBtn" class="on">الشجرة</button>
-      <button type="button" id="vListBtn">القائمة</button>
+    <div class="view-seg" role="tablist" aria-label="طريقة العرض">
+      <button type="button" id="vTreeBtn" class="on"><i data-lucide="git-fork" width="14"></i><span>الشجرة</span></button>
+      <button type="button" id="vListBtn"><i data-lucide="list-checks" width="14"></i><span>القائمة</span></button>
     </div>
-    <button type="button" class="ib" id="themeBtn" aria-label="تبديل المظهر" title="الوضع الليلي / النهاري">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-    </button>
-    <a href="index.html" class="ib" title="العودة للمنصة">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-    </a>
+    <button type="button" class="ib" id="themeBtn" title="تبديل المظهر"><i data-lucide="moon" width="17"></i></button>
+    <a class="ib" href="index.html" title="العودة للمنصة"><i data-lucide="arrow-left" width="17"></i></a>
   </div>
 </header>
 
 <section class="toolbar">
-  <div class="tb-left">
-    <div class="major-tabs" id="majorTabs">
-      <button type="button" class="major-btn on" data-major="vet">الطب البيطري (2024)</button>
+  <div class="tb-row">
+    <div class="major-tabs">
+      <button type="button" class="major-btn active" data-major="vet">الطب البيطري (2024)</button>
       <button type="button" class="major-btn" data-major="nursing">التمريض البيطري (2026)</button>
     </div>
-    <div class="prog-box" title="نسبة إنجازك في الخطة">
-      <span>الإنجاز</span>
-      <div class="prog-bar"><i id="progFill"></i></div>
-      <span class="prog-num" id="progTxt">0/51</span>
-      <span class="avail-chip" id="availTxt">متاح: 0</span>
+
+    <div class="prog-pill" id="progPill">
+      <span class="prog-num" id="progText">0 / 0</span>
+      <div class="prog-bar-wrap"><div class="prog-bar-fill" id="progFill"></div></div>
+      <span class="avail-badge" id="availText">متاح: 0</span>
     </div>
+
+    <button type="button" class="check-mode-btn" id="checkModeBtn" title="فعّله لشطب المواد المنجزة بضغطة وحدة">
+      <i data-lucide="check-square" width="15"></i>
+      <span>شطب المواد</span>
+    </button>
   </div>
 
-  <div class="tb-right">
-    <button type="button" class="check-mode-btn" id="checkModeBtn" title="اضغط على أي مادة مباشرة لشطبها كمنجزة">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-      <span id="checkModeLbl">شطب سريع</span>
-    </button>
-
-    <div class="filter-pills" id="filterBar">
-      <button type="button" class="fp on" data-f="all">الكل</button>
-      <button type="button" class="fp" data-f="avail">المتاحة الآن</button>
-      <button type="button" class="fp" data-f="done">المنجزة ✓</button>
-      <button type="button" class="fp" data-f="lock">المغلقة</button>
-    </div>
-
+  <div class="tb-second">
     <div class="sb">
-      <span class="sb-ico">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      </span>
-      <input id="searchInput" type="search" placeholder="ابحث بالاسم أو الرمز (351، أدوية)..." autocomplete="off">
-      <ul class="sres hid" id="searchRes"></ul>
+      <span class="sb-ico"><i data-lucide="search" width="14"></i></span>
+      <input type="search" id="searchInput" placeholder="ابحث بالاسم أو الرمز (مثلاً: 351، أدوية)..." autocomplete="off">
+      <ul class="search-res hid" id="searchRes"></ul>
+    </div>
+    <div class="filter-pills" id="filterPills">
+      <button type="button" class="fp on" data-f="all">الكل <small id="cntAll">0</small></button>
+      <button type="button" class="fp" data-f="avail">متاح للتسجيل <small id="cntAvail">0</small></button>
+      <button type="button" class="fp" data-f="done">منجزة ✓ <small id="cntDone">0</small></button>
+      <button type="button" class="fp" data-f="locked">مغلقة <small id="cntLocked">0</small></button>
+      <button type="button" class="fp fp-danger hid" id="resetDoneBtn" title="مسح جميع المواد المشطوبة">تصفير الشطب</button>
     </div>
   </div>
 </section>
 
-<!-- 1) عرض الشجرة التفاعلي -->
-<main class="stage-wrap" id="stageWrap">
-  <div class="viewport" id="viewport">
-    <div id="bandsLayer"></div>
+<!-- عرض الشجرة التفاعلي -->
+<main id="viewport" aria-label="لوحة الخطة الشجرية">
+  <div id="world">
+    <div id="bands-layer"></div>
     <svg id="svg-lines"></svg>
-    <div id="nodesLayer"></div>
-  </div>
-
-  <div class="legend-float" id="legendBox">
-    <span class="lg-i"><i class="lg-dot" style="background:#10b981"></i>منجزة</span>
-    <span class="lg-i"><i class="lg-dot" style="background:#1e40af"></i>متاحة للتسجيل</span>
-    <span class="lg-i"><i class="lg-dot" style="background:#94a3b8"></i>مغلقة</span>
-    <span class="lg-i"><i class="lg-ln" style="background:#f59e0b"></i>متطلباتها</span>
-    <span class="lg-i"><i class="lg-ln" style="background:#10b981"></i>تفتح لك</span>
-    <span class="lg-i"><i class="lg-ln dash"></i>متزامن</span>
-  </div>
-
-  <div class="zoom-stack" id="zoomStack">
-    <button type="button" class="zbtn danger hid" id="clearSelBtn" title="إلغاء التحديد">✕</button>
-    <button type="button" class="zbtn" id="zIn" title="تكبير">+</button>
-    <button type="button" class="zbtn" id="zFit" title="ملاءمة الشاشة">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-    </button>
-    <button type="button" class="zbtn" id="zOut" title="تصغير">−</button>
+    <div id="nodes-layer"></div>
   </div>
 </main>
 
-<!-- 2) عرض القائمة السنوية السريع -->
-<section class="list-wrap hid" id="listWrap">
-  <div class="list-inner" id="listInner"></div>
-</section>
+<!-- عرض القائمة السنوية -->
+<main id="listView" class="hid" aria-label="قائمة المواد حسب السنوات">
+  <div class="lv-wrap" id="listWrap"></div>
+</main>
 
-<!-- بطاقة تفاصيل المادة غير الحاجبة -->
-<aside class="detail-sheet hid" id="detailSheet" aria-live="polite"></aside>
+<!-- أدوات الزوم -->
+<div class="zoom-stack" id="zoomStack">
+  <button type="button" class="z-btn clear-sel hid" id="clearSelBtn" title="إلغاء تحديد المسار"><i data-lucide="x" width="18"></i></button>
+  <button type="button" class="z-btn" id="zInBtn" title="تكبير"><i data-lucide="plus" width="18"></i></button>
+  <button type="button" class="z-btn" id="zFitBtn" title="ملاءمة الشاشة"><i data-lucide="maximize-2" width="17"></i></button>
+  <button type="button" class="z-btn" id="zOutBtn" title="تصغير"><i data-lucide="minus" width="18"></i></button>
+</div>
+
+<!-- مفتاح الألوان العائم -->
+<div class="mini-legend" id="miniLegend">
+  <span class="ml-i"><span class="ml-line"></span>سابق</span>
+  <span class="ml-i"><span class="ml-line co"></span>متزامن</span>
+  <span class="ml-i"><span class="ml-dot" style="background:#f59e0b"></span>متطلبات المادة</span>
+  <span class="ml-i"><span class="ml-dot" style="background:#10b981"></span>تفتح لك</span>
+</div>
+
+<!-- البطاقة السفلية غير الحاجبة -->
+<section class="course-sheet" id="courseSheet" aria-live="polite">
+  <div class="cs-head">
+    <div class="cs-title-wrap">
+      <div class="cs-badges">
+        <span class="cs-code" id="csCode"></span>
+        <span class="cs-year" id="csYear"></span>
+        <span class="cs-st" id="csStatus"></span>
+      </div>
+      <h3 id="csTitle"></h3>
+    </div>
+    <div class="cs-actions">
+      <button type="button" class="cs-done-btn" id="csDoneBtn"></button>
+      <button type="button" class="cs-close" id="csCloseBtn" aria-label="إغلاق">×</button>
+    </div>
+  </div>
+  <div class="cs-body">
+    <div class="cs-col">
+      <div class="cs-col-h pre"><span>المتطلبات (قبلها / معها)</span><span id="csPreCnt"></span></div>
+      <div class="cs-chips" id="csPreList"></div>
+    </div>
+    <div class="cs-col">
+      <div class="cs-col-h next"><span>تفتح لك المواد التالية</span><span id="csNextCnt"></span></div>
+      <div class="cs-chips" id="csNextList"></div>
+    </div>
+  </div>
+</section>
 
 <div class="toast hid" id="toast" role="status"></div>
 
 <script>
 (function () {
-  var PLANS = {"vet": {"title": "دكتور في الطب البيطري (2024)", "width": 2080, "height": 1510, "bands": [{"year": 1, "label": "السنة الأولى", "top": 24, "height": 292, "color": "rgba(13,27,51,0.035)"}, {"year": 2, "label": "السنة الثانية", "top": 336, "height": 290, "color": "rgba(30,63,112,0.045)"}, {"year": 3, "label": "السنة الثالثة", "top": 646, "height": 825, "color": "rgba(209,170,92,0.055)"}], "courses": [{"id": "v109", "code": "ع أ 109 ف", "name": "الفيزياء الطبية", "year": 1, "sem": "الفصل الأول", "pre": [], "co": [], "x": 120, "y": 70}, {"id": "v108", "code": "ع أ 108 ك", "name": "الكيمياء العضوية", "year": 1, "sem": "الفصل الأول", "pre": [], "co": [], "x": 320, "y": 70}, {"id": "v107", "code": "ع أ 107 تح", "name": "بيولوجيا عملي", "year": 1, "sem": "الفصل الأول", "pre": [], "co": ["v103"], "x": 640, "y": 70}, {"id": "v103", "code": "ع أ 103 تح", "name": "بيولوجيا عامة", "year": 1, "sem": "الفصل الأول", "pre": [], "co": [], "x": 860, "y": 70}, {"id": "v262", "code": "ع أ 262 ك", "name": "كيمياء حيوية", "year": 1, "sem": "الفصل الثاني", "pre": ["v108"], "co": [], "x": 120, "y": 205}, {"id": "v122", "code": "122 طب", "name": "مختبر الأنسجة العام", "year": 1, "sem": "الفصل الثاني", "pre": ["v114"], "co": [], "x": 310, "y": 205}, {"id": "v114", "code": "114 طب", "name": "علم الأنسجة العام", "year": 1, "sem": "الفصل الثاني", "pre": ["v103"], "co": ["v112"], "x": 500, "y": 205}, {"id": "v112", "code": "112 طب", "name": "تشريح بيطري 1", "year": 1, "sem": "الفصل الثاني", "pre": ["v103"], "co": [], "x": 690, "y": 205}, {"id": "v116", "code": "116 طب", "name": "مختبر تشريح 1", "year": 1, "sem": "الفصل الثاني", "pre": [], "co": ["v112"], "x": 880, "y": 205}, {"id": "v118", "code": "118 طب", "name": "الأمن البيولوجي", "year": 1, "sem": "الفصل الثاني", "pre": ["v107"], "co": [], "x": 1070, "y": 205}, {"id": "v101", "code": "101 طب", "name": "حقوق الحيوان", "year": 1, "sem": "الفصل الثاني", "pre": [], "co": ["v103"], "x": 1260, "y": 205}, {"id": "v103l", "code": "103 طب", "name": "مختبر حقوق الحيوان", "year": 1, "sem": "الفصل الثاني", "pre": [], "co": ["v101"], "x": 1450, "y": 205}, {"id": "v102", "code": "102 طب", "name": "تحسين السلالات", "year": 1, "sem": "الفصل الثاني", "pre": ["v101"], "co": [], "x": 1640, "y": 205}, {"id": "v104", "code": "104 طب", "name": "الوراثة الجزيئية", "year": 1, "sem": "الفصل الثاني", "pre": ["v103"], "co": [], "x": 1830, "y": 205}, {"id": "v227", "code": "227 طب", "name": "مختبر الأمصال", "year": 2, "sem": "الفصل الأول", "pre": [], "co": ["v225"], "x": 120, "y": 380}, {"id": "v225", "code": "225 طب", "name": "المناعة البيطرية", "year": 2, "sem": "الفصل الأول", "pre": ["v104", "v262"], "co": [], "x": 310, "y": 380}, {"id": "v219", "code": "219 طب", "name": "مختبر الأنسجة الجهازي", "year": 2, "sem": "الفصل الأول", "pre": ["v215"], "co": [], "x": 500, "y": 380}, {"id": "v215", "code": "215 طب", "name": "الأنسجة الجهازي", "year": 2, "sem": "الفصل الأول", "pre": ["v114", "v122"], "co": [], "x": 690, "y": 380}, {"id": "v213", "code": "213 طب", "name": "تشريح بيطري 2", "year": 2, "sem": "الفصل الأول", "pre": ["v112"], "co": [], "x": 880, "y": 380}, {"id": "v217", "code": "217 طب", "name": "مختبر تشريح 2", "year": 2, "sem": "الفصل الأول", "pre": ["v116"], "co": ["v213"], "x": 1070, "y": 380}, {"id": "v231", "code": "231 طب", "name": "مقدمة البكتيريا", "year": 2, "sem": "الفصل الأول", "pre": ["v103"], "co": [], "x": 1340, "y": 380}, {"id": "v233", "code": "233 طب", "name": "الحشرات البيطرية", "year": 2, "sem": "الفصل الأول", "pre": ["v103"], "co": [], "x": 1640, "y": 380}, {"id": "v236", "code": "236 طب", "name": "الفيروسات البيطرية", "year": 2, "sem": "الفصل الثاني", "pre": ["v225"], "co": [], "x": 310, "y": 515}, {"id": "v216", "code": "216 طب", "name": "علم الأجنة", "year": 2, "sem": "الفصل الثاني", "pre": ["v215"], "co": [], "x": 690, "y": 515}, {"id": "v242", "code": "242 طب", "name": "مختبر البكتيريا", "year": 2, "sem": "الفصل الثاني", "pre": ["v231"], "co": ["v232"], "x": 1150, "y": 515}, {"id": "v232", "code": "232 طب", "name": "الجراثيم الجهازي", "year": 2, "sem": "الفصل الثاني", "pre": ["v231"], "co": [], "x": 1340, "y": 515}, {"id": "v238", "code": "238 طب", "name": "مختبر الطفيليات", "year": 2, "sem": "الفصل الثاني", "pre": ["v233"], "co": ["v234"], "x": 1550, "y": 515}, {"id": "v234", "code": "234 طب", "name": "الطفيليات البيطرية", "year": 2, "sem": "الفصل الثاني", "pre": ["v233"], "co": [], "x": 1740, "y": 515}, {"id": "v337", "code": "337 طب", "name": "مختبر الفيروسات", "year": 3, "sem": "الفصل الأول", "pre": ["v236"], "co": [], "x": 310, "y": 690}, {"id": "v255", "code": "255 طب", "name": "الفسيولوجيا 1", "year": 3, "sem": "الفصل الأول", "pre": ["v114", "v122"], "co": [], "x": 690, "y": 690}, {"id": "v361", "code": "361 طب", "name": "صحة الألبان", "year": 3, "sem": "الفصل الأول", "pre": ["v242"], "co": [], "x": 1150, "y": 690}, {"id": "v365", "code": "365 طب", "name": "مختبر صحة الألبان", "year": 3, "sem": "الفصل الأول", "pre": [], "co": ["v361"], "x": 1340, "y": 690}, {"id": "v363", "code": "363 طب", "name": "إدارة الدواجن", "year": 3, "sem": "الفصل الأول", "pre": ["v101"], "co": [], "x": 1640, "y": 690}, {"id": "v330", "code": "330 طب", "name": "مختبر العلوم التطبيقية", "year": 3, "sem": "الفصل الثاني", "pre": ["v227", "v337", "v242", "v238"], "co": [], "x": 310, "y": 825}, {"id": "v258", "code": "258 طب", "name": "مختبر الفسيولوجيا", "year": 3, "sem": "الفصل الثاني", "pre": [], "co": ["v256"], "x": 500, "y": 825}, {"id": "v256", "code": "256 طب", "name": "الفسيولوجيا 2", "year": 3, "sem": "الفصل الثاني", "pre": ["v255"], "co": [], "x": 690, "y": 825}, {"id": "v321", "code": "321 طب", "name": "تغذية الحيوان", "year": 3, "sem": "الفصل الثاني", "pre": ["v256", "v262"], "co": [], "x": 120, "y": 960}, {"id": "v351", "code": "351 طب", "name": "علم الأمراض العام", "year": 3, "sem": "الفصل الثاني", "pre": ["v215", "v256"], "co": [], "x": 790, "y": 960}, {"id": "v353", "code": "353 طب", "name": "مختبر الأمراض العام", "year": 3, "sem": "الفصل الثاني", "pre": [], "co": ["v351"], "x": 980, "y": 960}, {"id": "v341", "code": "341 طب", "name": "علم الأدوية العام", "year": 3, "sem": "الفصل الثاني", "pre": ["v256", "v232", "v234"], "co": [], "x": 1450, "y": 960}, {"id": "v357", "code": "357 طب", "name": "مختبر أمراض الدم", "year": 3, "sem": "المستوى المتقدم", "pre": [], "co": ["v355"], "x": 380, "y": 1095}, {"id": "v355", "code": "355 طب", "name": "أمراض الدم", "year": 3, "sem": "المستوى المتقدم", "pre": ["v114", "v215", "v225", "v234", "v256", "v122", "v219", "v242"], "co": ["v351"], "x": 570, "y": 1095}, {"id": "v352", "code": "352 طب", "name": "الأمراض الجهازي", "year": 3, "sem": "المستوى المتقدم", "pre": ["v351"], "co": [], "x": 790, "y": 1095}, {"id": "v354", "code": "354 طب", "name": "مختبر الأمراض الجهازي", "year": 3, "sem": "المستوى المتقدم", "pre": [], "co": ["v352"], "x": 980, "y": 1095}, {"id": "v362", "code": "362 طب", "name": "صحة اللحوم", "year": 3, "sem": "المستوى المتقدم", "pre": [], "co": ["v352", "v354"], "x": 1170, "y": 1095}, {"id": "c364", "code": "364 طب", "name": "مختبر صحة اللحوم", "year": 3, "sem": "المستوى المتقدم", "pre": [], "co": ["v362"], "x": 1360, "y": 1095}, {"id": "v342", "code": "342 طب", "name": "الأدوية الجهازي", "year": 3, "sem": "المستوى المتقدم", "pre": ["v341"], "co": [], "x": 1560, "y": 1095}, {"id": "v376", "code": "376 طب", "name": "الأمراض المعدية", "year": 3, "sem": "تمهيدي سريري", "pre": ["v351", "v341"], "co": [], "x": 790, "y": 1230}, {"id": "v372", "code": "372 طب", "name": "الطب الباطني العام", "year": 3, "sem": "تمهيدي سريري", "pre": ["v351", "v341"], "co": ["v374"], "x": 1020, "y": 1230}, {"id": "v374", "code": "374 طب", "name": "تاريخ الحالة", "year": 3, "sem": "تمهيدي سريري", "pre": [], "co": ["v372"], "x": 1220, "y": 1230}, {"id": "v300", "code": "300 طب", "name": "التطبيق السريري", "year": 3, "sem": "تمهيدي سريري", "pre": ["v342", "v352", "v372"], "co": [], "x": 1150, "y": 1365}]}, "nursing": {"title": "التمريض والرعاية البيطرية (2026)", "width": 2580, "height": 1700, "bands": [{"year": 1, "label": "السنة الأولى", "top": 24, "height": 425, "color": "rgba(13,27,51,0.035)"}, {"year": 2, "label": "السنة الثانية", "top": 468, "height": 430, "color": "rgba(30,63,112,0.045)"}, {"year": 3, "label": "السنة الثالثة", "top": 918, "height": 432, "color": "rgba(209,170,92,0.055)"}, {"year": 4, "label": "السنة الرابعة", "top": 1368, "height": 295, "color": "rgba(16,185,129,0.05)"}], "courses": [{"id": "n101", "code": "ع ك 101", "name": "كيمياء عامة (1)", "year": 1, "sem": "الفصل الأول", "pre": [], "co": [], "x": 120, "y": 70}, {"id": "n103", "code": "ع تح 103", "name": "بيولوجيا عامة", "year": 1, "sem": "الفصل الأول", "pre": [], "co": [], "x": 420, "y": 70}, {"id": "n107", "code": "ع تح 107", "name": "بيولوجيا عامة عملي", "year": 1, "sem": "الفصل الأول", "pre": [], "co": ["n103"], "x": 620, "y": 70}, {"id": "n103v", "code": "ت ر ب 103", "name": "رعاية الحيوان والتمريض", "year": 1, "sem": "الفصل الأول", "pre": [], "co": [], "x": 1000, "y": 70}, {"id": "n101v", "code": "ت ر ب 101", "name": "المصطلحات البيطرية", "year": 1, "sem": "الفصل الأول", "pre": [], "co": ["n103v"], "x": 1200, "y": 70}, {"id": "n105", "code": "ت ر ب 105", "name": "رعاية الحيوان (عملي)", "year": 1, "sem": "الفصل الأول", "pre": [], "co": ["n103v"], "x": 1400, "y": 70}, {"id": "n107v", "code": "ت ر ب 107", "name": "صحة الحيوان ورفاهيته", "year": 1, "sem": "الفصل الأول", "pre": [], "co": ["n105"], "x": 1620, "y": 70}, {"id": "n109", "code": "ت ر ب 109", "name": "سلوك الحيوان", "year": 1, "sem": "الفصل الأول", "pre": [], "co": ["n107v"], "x": 1840, "y": 70}, {"id": "n111", "code": "ت ر ب 111", "name": "سلوك الحيوان (عملي)", "year": 1, "sem": "الفصل الأول", "pre": [], "co": ["n109"], "x": 2060, "y": 70}, {"id": "n102", "code": "ت ر ب 102", "name": "كيمياء حيوية", "year": 1, "sem": "الفصل الثاني", "pre": ["n101"], "co": [], "x": 120, "y": 205}, {"id": "n104", "code": "ت ر ب 104", "name": "علم التشريح المقارن", "year": 1, "sem": "الفصل الثاني", "pre": ["n103"], "co": [], "x": 320, "y": 205}, {"id": "n106", "code": "ت ر ب 106", "name": "علم التشريح (عملي)", "year": 1, "sem": "الفصل الثاني", "pre": [], "co": ["n104"], "x": 520, "y": 205}, {"id": "n108", "code": "ت ر ب 108", "name": "علم وظائف الأعضاء", "year": 1, "sem": "الفصل الثاني", "pre": ["n103"], "co": ["n106"], "x": 720, "y": 205}, {"id": "n110", "code": "ت ر ب 110", "name": "وظائف الأعضاء (عملي)", "year": 1, "sem": "الفصل الثاني", "pre": [], "co": ["n108"], "x": 920, "y": 205}, {"id": "n116", "code": "ت ر ب 116", "name": "التقنيات التطبيقية للتربية", "year": 1, "sem": "الفصل الثاني", "pre": ["n103"], "co": [], "x": 1140, "y": 205}, {"id": "n112", "code": "ت ر ب 112", "name": "مبادئ الإحصاء وطرق البحث", "year": 1, "sem": "الفصل الثاني", "pre": [], "co": [], "x": 1820, "y": 205}, {"id": "n114", "code": "ت ر ب 114", "name": "مبادئ الإحصاء (عملي)", "year": 1, "sem": "الفصل الثاني", "pre": [], "co": ["n112"], "x": 2020, "y": 205}, {"id": "n202", "code": "ت ر ب 202", "name": "أساسيات الفحص السريري", "year": 1, "sem": "الفصل الصيفي", "pre": ["n103v"], "co": [], "x": 1000, "y": 340}, {"id": "n204", "code": "ت ر ب 204", "name": "الفحص السريري (عملي)", "year": 1, "sem": "الفصل الصيفي", "pre": [], "co": ["n202"], "x": 1200, "y": 340}, {"id": "n201", "code": "ت ر ب 201", "name": "الصحة والأمن الحيوي", "year": 2, "sem": "الفصل الأول", "pre": ["n103"], "co": [], "x": 120, "y": 515}, {"id": "n203", "code": "ت ر ب 203", "name": "مقدمة الأحياء الدقيقة", "year": 2, "sem": "الفصل الأول", "pre": ["n103"], "co": [], "x": 320, "y": 515}, {"id": "n205", "code": "ت ر ب 205", "name": "الأحياء الدقيقة (عملي)", "year": 2, "sem": "الفصل الأول", "pre": [], "co": ["n203"], "x": 520, "y": 515}, {"id": "n213", "code": "ت ر ب 213", "name": "مقدمة علم الأنسجة", "year": 2, "sem": "الفصل الأول", "pre": ["n106", "n110"], "co": [], "x": 720, "y": 515}, {"id": "n215", "code": "ت ر ب 215", "name": "علم الأنسجة (عملي)", "year": 2, "sem": "الفصل الأول", "pre": [], "co": ["n213"], "x": 920, "y": 515}, {"id": "n207", "code": "ت ر ب 207", "name": "مقدمة علم الأدوية", "year": 2, "sem": "الفصل الأول", "pre": ["n108"], "co": [], "x": 1120, "y": 515}, {"id": "n209", "code": "ت ر ب 209", "name": "علم الأدوية (عملي)", "year": 2, "sem": "الفصل الأول", "pre": [], "co": ["n207"], "x": 1320, "y": 515}, {"id": "n217", "code": "ت ر ب 217", "name": "تقنيات التصوير", "year": 2, "sem": "الفصل الأول", "pre": ["n104", "n202"], "co": [], "x": 1520, "y": 515}, {"id": "n219", "code": "ت ر ب 219", "name": "إدارة السجلات والاستقبال", "year": 2, "sem": "الفصل الأول", "pre": ["n202"], "co": [], "x": 1720, "y": 515}, {"id": "n221", "code": "ت ر ب 221", "name": "إدارة السجلات (عملي)", "year": 2, "sem": "الفصل الأول", "pre": [], "co": ["n219"], "x": 1920, "y": 515}, {"id": "n211", "code": "ت ر ب 211", "name": "مهارات التمريض العامة", "year": 2, "sem": "الفصل الأول", "pre": ["n105", "n204"], "co": [], "x": 2120, "y": 515}, {"id": "n206", "code": "ت ر ب 206", "name": "تغذية الحيوان", "year": 2, "sem": "الفصل الثاني", "pre": ["n108"], "co": [], "x": 120, "y": 655}, {"id": "n208", "code": "ت ر ب 208", "name": "تقنيات المختبر", "year": 2, "sem": "الفصل الثاني", "pre": ["n205"], "co": [], "x": 450, "y": 655}, {"id": "n212", "code": "ت ر ب 212", "name": "الإدارة التمريضية", "year": 2, "sem": "الفصل الثاني", "pre": ["n103v"], "co": [], "x": 720, "y": 655}, {"id": "n301", "code": "ت ر ب 301", "name": "مقدمة في الصحة الواحدة", "year": 2, "sem": "الفصل الثاني", "pre": [], "co": [], "x": 920, "y": 655}, {"id": "n216", "code": "ت ر ب 216", "name": "تربية حيوانات المختبر", "year": 2, "sem": "الفصل الثاني", "pre": ["n105", "n109"], "co": [], "x": 1620, "y": 655}, {"id": "n218", "code": "ت ر ب 218", "name": "حيوانات المختبر (عملي)", "year": 2, "sem": "الفصل الثاني", "pre": [], "co": ["n216"], "x": 1820, "y": 655}, {"id": "n210", "code": "ت ر ب 210", "name": "ميداني (1) صغيرة", "year": 2, "sem": "الفصل الثاني", "pre": ["n202"], "co": [], "x": 2120, "y": 655}, {"id": "n214", "code": "ت ر ب 214", "name": "ميداني (2) كبيرة", "year": 2, "sem": "الفصل الصيفي", "pre": ["n210"], "co": [], "x": 2120, "y": 790}, {"id": "n311", "code": "ت ر ب 311", "name": "المناعة والأمراض المعدية", "year": 3, "sem": "الفصل الأول", "pre": ["n203"], "co": [], "x": 320, "y": 965}, {"id": "n313", "code": "ت ر ب 313", "name": "المناعة (عملي)", "year": 3, "sem": "الفصل الأول", "pre": [], "co": ["n311"], "x": 520, "y": 965}, {"id": "n303", "code": "ت ر ب 303", "name": "التخدير والمراقبة", "year": 3, "sem": "الفصل الأول", "pre": ["n207", "n202"], "co": [], "x": 1120, "y": 965}, {"id": "n305", "code": "ت ر ب 305", "name": "التخدير (عملي)", "year": 3, "sem": "الفصل الأول", "pre": [], "co": ["n303"], "x": 1320, "y": 965}, {"id": "n307", "code": "ت ر ب 307", "name": "رعاية الطيور والأسماك", "year": 3, "sem": "الفصل الأول", "pre": ["n107v", "n103v"], "co": [], "x": 1540, "y": 965}, {"id": "n309", "code": "ت ر ب 309", "name": "رعاية الطيور (عملي)", "year": 3, "sem": "الفصل الأول", "pre": [], "co": ["n307"], "x": 1740, "y": 965}, {"id": "n315", "code": "ت ر ب 315", "name": "السلوك التطبيقي", "year": 3, "sem": "الفصل الأول", "pre": ["n103v", "n107v", "n109"], "co": [], "x": 1940, "y": 965}, {"id": "n317", "code": "ت ر ب 317", "name": "السلوك التطبيقي (عملي)", "year": 3, "sem": "الفصل الأول", "pre": [], "co": ["n315"], "x": 2140, "y": 965}, {"id": "n319", "code": "ت ر ب 319", "name": "التشريح المرضي والعينات", "year": 3, "sem": "الفصل الأول", "pre": ["n211"], "co": [], "x": 2340, "y": 965}, {"id": "n310", "code": "ت ر ب 310", "name": "التشريعات وأخلاقيات المهنة", "year": 3, "sem": "الفصل الثاني", "pre": ["n301"], "co": [], "x": 920, "y": 1105}, {"id": "n302", "code": "ت ر ب 302", "name": "تمريض العمليات الجراحية", "year": 3, "sem": "الفصل الثاني", "pre": ["n211"], "co": [], "x": 1360, "y": 1105}, {"id": "n304", "code": "ت ر ب 304", "name": "تمريض العمليات (عملي)", "year": 3, "sem": "الفصل الثاني", "pre": [], "co": ["n302"], "x": 1560, "y": 1105}, {"id": "n312", "code": "ت ر ب 312", "name": "إدارة اللوازم والمعدات", "year": 3, "sem": "الفصل الثاني", "pre": ["n211"], "co": [], "x": 1820, "y": 1105}, {"id": "n306", "code": "ت ر ب 306", "name": "إدارة المزارع الذكية", "year": 3, "sem": "الفصل الثاني", "pre": ["n214"], "co": [], "x": 2120, "y": 1105}, {"id": "n308", "code": "ت ر ب 308", "name": "المزارع الذكية (عملي)", "year": 3, "sem": "الفصل الثاني", "pre": [], "co": ["n306"], "x": 2320, "y": 1105}, {"id": "n314", "code": "ت ر ب 314", "name": "التدريب الميداني المتقدم", "year": 3, "sem": "الفصل الصيفي", "pre": ["n214"], "co": [], "x": 2120, "y": 1240}, {"id": "n403", "code": "ت ر ب 403", "name": "تقنيات التطعيم والصحة", "year": 4, "sem": "الفصل الأول", "pre": ["n311"], "co": [], "x": 320, "y": 1415}, {"id": "n401", "code": "ت ر ب 401", "name": "سريري 1 تمريض كبيرة", "year": 4, "sem": "الفصل الأول", "pre": ["n314"], "co": [], "x": 2120, "y": 1415}, {"id": "n406", "code": "ت ر ب 406", "name": "سلامة الغذاء", "year": 4, "sem": "الفصل الثاني", "pre": ["n301"], "co": [], "x": 720, "y": 1555}, {"id": "n408", "code": "ت ر ب 408", "name": "سلامة الغذاء (عملي)", "year": 4, "sem": "الفصل الثاني", "pre": [], "co": ["n406"], "x": 920, "y": 1555}, {"id": "n404", "code": "ت ر ب 404", "name": "مشروع التخرج", "year": 4, "sem": "الفصل الثاني", "pre": ["n401"], "co": [], "x": 1880, "y": 1555}, {"id": "n402", "code": "ت ر ب 402", "name": "سريري 2 تمريض صغيرة", "year": 4, "sem": "الفصل الثاني", "pre": ["n401"], "co": [], "x": 2120, "y": 1555}]}};
-  var CARD_W = 152, CARD_H = 68;
-
-  var state = {
-    major: "vet",
-    view: "tree",     // tree | list
-    filter: "all",    // all | avail | done | lock
-    checkMode: false,
-    selectedId: null,
-    doneMap: { vet: new Set(), nursing: new Set() }
+  var PLANS = {
+    vet: {
+      key: "vet",
+      title: "دكتور في الطب البيطري (2024)",
+      storageKey: "vet_plan_done_vet_v1",
+      width: 1860,
+      height: 1520,
+      bands: [
+        { year: 1, label: "السنة الأولى", top: 34, height: 274 },
+        { year: 2, label: "السنة الثانية", top: 334, height: 284 },
+        { year: 3, label: "السنة الثالثة", top: 644, height: 836 }
+      ],
+      courses: [{"id": "v109", "code": "ع أ 109 ف", "name": "الفيزياء الطبية", "year": 1, "pre": [], "co": [], "x": 80, "y": 75}, {"id": "v108", "code": "ع أ 108 ك", "name": "الكيمياء العضوية", "year": 1, "pre": [], "co": [], "x": 270, "y": 75}, {"id": "v107", "code": "ع أ 107 تح", "name": "بيولوجيا عملي", "year": 1, "pre": [], "co": ["v103"], "x": 680, "y": 75}, {"id": "v103", "code": "ع أ 103 تح", "name": "بيولوجيا عامة", "year": 1, "pre": [], "co": [], "x": 920, "y": 75}, {"id": "v101", "code": "101 طب", "name": "حقوق الحيوان", "year": 1, "pre": [], "co": ["v103"], "x": 1220, "y": 75}, {"id": "v103l", "code": "103 طب", "name": "مختبر حقوق الحيوان", "year": 1, "pre": [], "co": ["v101"], "x": 1420, "y": 75}, {"id": "v262", "code": "ع أ 262 ك", "name": "كيمياء حيوية", "year": 1, "pre": ["v108"], "co": [], "x": 220, "y": 210}, {"id": "v122", "code": "122 طب", "name": "مختبر الأنسجة العام", "year": 1, "pre": ["v114"], "co": [], "x": 410, "y": 210}, {"id": "v114", "code": "114 طب", "name": "علم الأنسجة العام", "year": 1, "pre": ["v103"], "co": ["v112"], "x": 600, "y": 210}, {"id": "v112", "code": "112 طب", "name": "تشريح بيطري 1", "year": 1, "pre": ["v103"], "co": [], "x": 790, "y": 210}, {"id": "v116", "code": "116 طب", "name": "مختبر تشريح 1", "year": 1, "pre": [], "co": ["v112"], "x": 980, "y": 210}, {"id": "v118", "code": "118 طب", "name": "الأمن البيولوجي", "year": 1, "pre": ["v107"], "co": [], "x": 1170, "y": 210}, {"id": "v102", "code": "102 طب", "name": "تحسين السلالات", "year": 1, "pre": ["v101"], "co": [], "x": 1360, "y": 210}, {"id": "v104", "code": "104 طب", "name": "الوراثة الجزيئية", "year": 1, "pre": ["v103"], "co": [], "x": 1550, "y": 210}, {"id": "v227", "code": "227 طب", "name": "مختبر الأمصال", "year": 2, "pre": [], "co": ["v225"], "x": 80, "y": 380}, {"id": "v225", "code": "225 طب", "name": "المناعة البيطرية", "year": 2, "pre": ["v104", "v262"], "co": [], "x": 270, "y": 380}, {"id": "v219", "code": "219 طب", "name": "مختبر الأنسجة الجهازي", "year": 2, "pre": ["v215"], "co": [], "x": 460, "y": 380}, {"id": "v215", "code": "215 طب", "name": "الأنسجة الجهازي", "year": 2, "pre": ["v114", "v122"], "co": [], "x": 650, "y": 380}, {"id": "v213", "code": "213 طب", "name": "تشريح بيطري 2", "year": 2, "pre": ["v112"], "co": [], "x": 840, "y": 380}, {"id": "v217", "code": "217 طب", "name": "مختبر تشريح 2", "year": 2, "pre": ["v116"], "co": ["v213"], "x": 1030, "y": 380}, {"id": "v231", "code": "231 طب", "name": "مقدمة البكتيريا", "year": 2, "pre": ["v103"], "co": [], "x": 1250, "y": 380}, {"id": "v233", "code": "233 طب", "name": "الحشرات البيطرية", "year": 2, "pre": ["v103"], "co": [], "x": 1520, "y": 380}, {"id": "v236", "code": "236 طب", "name": "الفيروسات البيطرية", "year": 2, "pre": ["v225"], "co": [], "x": 270, "y": 520}, {"id": "v216", "code": "216 طب", "name": "علم الأجنة", "year": 2, "pre": ["v215"], "co": [], "x": 650, "y": 520}, {"id": "v242", "code": "242 طب", "name": "مختبر البكتيريا", "year": 2, "pre": ["v231"], "co": ["v232"], "x": 1060, "y": 520}, {"id": "v232", "code": "232 طب", "name": "الجراثيم الجهازي", "year": 2, "pre": ["v231"], "co": [], "x": 1250, "y": 520}, {"id": "v238", "code": "238 طب", "name": "مختبر الطفيليات", "year": 2, "pre": ["v233"], "co": ["v234"], "x": 1440, "y": 520}, {"id": "v234", "code": "234 طب", "name": "الطفيليات البيطرية", "year": 2, "pre": ["v233"], "co": [], "x": 1630, "y": 520}, {"id": "v337", "code": "337 طب", "name": "مختبر الفيروسات", "year": 3, "pre": ["v236"], "co": [], "x": 270, "y": 690}, {"id": "v255", "code": "255 طب", "name": "الفسيولوجيا 1", "year": 3, "pre": ["v114", "v122"], "co": [], "x": 650, "y": 690}, {"id": "v361", "code": "361 طب", "name": "صحة الألبان", "year": 3, "pre": ["v242"], "co": [], "x": 1060, "y": 690}, {"id": "v365", "code": "365 طب", "name": "مختبر صحة الألبان", "year": 3, "pre": [], "co": ["v361"], "x": 1250, "y": 690}, {"id": "v363", "code": "363 طب", "name": "إدارة الدواجن", "year": 3, "pre": ["v101"], "co": [], "x": 1520, "y": 690}, {"id": "v330", "code": "330 طب", "name": "مختبر العلوم التطبيقية", "year": 3, "pre": ["v227", "v337", "v242", "v238"], "co": [], "x": 270, "y": 830}, {"id": "v258", "code": "258 طب", "name": "مختبر الفسيولوجيا", "year": 3, "pre": [], "co": ["v256"], "x": 460, "y": 830}, {"id": "v256", "code": "256 طب", "name": "الفسيولوجيا 2", "year": 3, "pre": ["v255"], "co": [], "x": 650, "y": 830}, {"id": "v321", "code": "321 طب", "name": "تغذية الحيوان", "year": 3, "pre": ["v256", "v262"], "co": [], "x": 200, "y": 970}, {"id": "v357", "code": "357 طب", "name": "مختبر أمراض الدم", "year": 3, "pre": [], "co": ["v355"], "x": 410, "y": 970}, {"id": "v355", "code": "355 طب", "name": "أمراض الدم", "year": 3, "pre": ["v114", "v215", "v225", "v234", "v256", "v122", "v219", "v242"], "co": ["v351"], "x": 600, "y": 970}, {"id": "v351", "code": "351 طب", "name": "علم الأمراض العام", "year": 3, "pre": ["v215", "v256"], "co": [], "x": 800, "y": 970}, {"id": "v353", "code": "353 طب", "name": "مختبر الأمراض العام", "year": 3, "pre": [], "co": ["v351"], "x": 990, "y": 970}, {"id": "v341", "code": "341 طب", "name": "علم الأدوية العام", "year": 3, "pre": ["v256", "v232", "v234"], "co": [], "x": 1340, "y": 970}, {"id": "v352", "code": "352 طب", "name": "الأمراض الجهازي", "year": 3, "pre": ["v351"], "co": [], "x": 550, "y": 1110}, {"id": "v354", "code": "354 طب", "name": "مختبر الأمراض الجهازي", "year": 3, "pre": [], "co": ["v352"], "x": 740, "y": 1110}, {"id": "v362", "code": "362 طب", "name": "صحة اللحوم", "year": 3, "pre": [], "co": ["v352", "v354"], "x": 930, "y": 1110}, {"id": "c364", "code": "364 طب", "name": "مختبر صحة اللحوم", "year": 3, "pre": [], "co": ["v362"], "x": 1120, "y": 1110}, {"id": "v342", "code": "342 طب", "name": "الأدوية الجهازي", "year": 3, "pre": ["v341"], "co": [], "x": 1340, "y": 1110}, {"id": "v376", "code": "376 طب", "name": "الأمراض المعدية", "year": 3, "pre": ["v351", "v341"], "co": [], "x": 740, "y": 1250}, {"id": "v372", "code": "372 طب", "name": "الطب الباطني العام", "year": 3, "pre": ["v351", "v341"], "co": ["v374"], "x": 940, "y": 1250}, {"id": "v374", "code": "374 طب", "name": "تاريخ الحالة", "year": 3, "pre": [], "co": ["v372"], "x": 1140, "y": 1250}, {"id": "v300", "code": "300 طب", "name": "التطبيق السريري", "year": 3, "pre": ["v342", "v352", "v372"], "co": [], "x": 940, "y": 1380}]
+    },
+    nursing: {
+      key: "nursing",
+      title: "التمريض والرعاية البيطرية (2026)",
+      storageKey: "vet_plan_done_nursing_v1",
+      width: 2620,
+      height: 1760,
+      bands: [
+        { year: 1, label: "السنة الأولى", top: 34, height: 430 },
+        { year: 2, label: "السنة الثانية", top: 488, height: 446 },
+        { year: 3, label: "السنة الثالثة", top: 958, height: 436 },
+        { year: 4, label: "السنة الرابعة", top: 1418, height: 300 }
+      ],
+      courses: [{"id": "n101", "code": "ع ك 101", "name": "كيمياء عامة (1)", "year": 1, "pre": [], "co": [], "x": 120, "y": 75}, {"id": "n103", "code": "ع تح 103", "name": "بيولوجيا عامة", "year": 1, "pre": [], "co": [], "x": 440, "y": 75}, {"id": "n107", "code": "ع تح 107", "name": "بيولوجيا عامة عملي", "year": 1, "pre": [], "co": ["n103"], "x": 640, "y": 75}, {"id": "n103v", "code": "ت ر ب 103", "name": "رعاية الحيوان والتمريض", "year": 1, "pre": [], "co": [], "x": 1020, "y": 75}, {"id": "n101v", "code": "ت ر ب 101", "name": "المصطلحات البيطرية", "year": 1, "pre": [], "co": ["n103v"], "x": 1220, "y": 75}, {"id": "n105", "code": "ت ر ب 105", "name": "رعاية الحيوان (عملي)", "year": 1, "pre": [], "co": ["n103v"], "x": 1420, "y": 75}, {"id": "n107v", "code": "ت ر ب 107", "name": "صحة الحيوان ورفاهيته", "year": 1, "pre": [], "co": ["n105"], "x": 1660, "y": 75}, {"id": "n109", "code": "ت ر ب 109", "name": "سلوك الحيوان", "year": 1, "pre": [], "co": ["n107v"], "x": 1900, "y": 75}, {"id": "n111", "code": "ت ر ب 111", "name": "سلوك الحيوان (عملي)", "year": 1, "pre": [], "co": ["n109"], "x": 2140, "y": 75}, {"id": "n102", "code": "ت ر ب 102", "name": "كيمياء حيوية", "year": 1, "pre": ["n101"], "co": [], "x": 120, "y": 225}, {"id": "n104", "code": "ت ر ب 104", "name": "علم التشريح المقارن", "year": 1, "pre": ["n103"], "co": [], "x": 340, "y": 225}, {"id": "n106", "code": "ت ر ب 106", "name": "علم التشريح (عملي)", "year": 1, "pre": [], "co": ["n104"], "x": 540, "y": 225}, {"id": "n108", "code": "ت ر ب 108", "name": "علم وظائف الأعضاء", "year": 1, "pre": ["n103"], "co": ["n106"], "x": 740, "y": 225}, {"id": "n110", "code": "ت ر ب 110", "name": "وظائف الأعضاء (عملي)", "year": 1, "pre": [], "co": ["n108"], "x": 940, "y": 225}, {"id": "n116", "code": "ت ر ب 116", "name": "التقنيات التطبيقية للتربية", "year": 1, "pre": ["n103"], "co": [], "x": 1140, "y": 225}, {"id": "n112", "code": "ت ر ب 112", "name": "مبادئ الإحصاء وطرق البحث", "year": 1, "pre": [], "co": [], "x": 1850, "y": 225}, {"id": "n114", "code": "ت ر ب 114", "name": "مبادئ الإحصاء (عملي)", "year": 1, "pre": [], "co": ["n112"], "x": 2050, "y": 225}, {"id": "n202", "code": "ت ر ب 202", "name": "أساسيات الفحص السريري", "year": 1, "pre": ["n103v"], "co": [], "x": 1020, "y": 365}, {"id": "n204", "code": "ت ر ب 204", "name": "الفحص السريري (عملي)", "year": 1, "pre": [], "co": ["n202"], "x": 1220, "y": 365}, {"id": "n201", "code": "ت ر ب 201", "name": "الصحة والأمن الحيوي", "year": 2, "pre": ["n103"], "co": [], "x": 120, "y": 530}, {"id": "n203", "code": "ت ر ب 203", "name": "مقدمة الأحياء الدقيقة", "year": 2, "pre": ["n103"], "co": [], "x": 340, "y": 530}, {"id": "n205", "code": "ت ر ب 205", "name": "الأحياء الدقيقة (عملي)", "year": 2, "pre": [], "co": ["n203"], "x": 540, "y": 530}, {"id": "n213", "code": "ت ر ب 213", "name": "مقدمة علم الأنسجة", "year": 2, "pre": ["n106", "n110"], "co": [], "x": 740, "y": 530}, {"id": "n215", "code": "ت ر ب 215", "name": "علم الأنسجة (عملي)", "year": 2, "pre": [], "co": ["n213"], "x": 940, "y": 530}, {"id": "n207", "code": "ت ر ب 207", "name": "مقدمة علم الأدوية", "year": 2, "pre": ["n108"], "co": [], "x": 1140, "y": 530}, {"id": "n209", "code": "ت ر ب 209", "name": "علم الأدوية (عملي)", "year": 2, "pre": [], "co": ["n207"], "x": 1340, "y": 530}, {"id": "n217", "code": "ت ر ب 217", "name": "تقنيات التصوير", "year": 2, "pre": ["n104", "n202"], "co": [], "x": 1540, "y": 530}, {"id": "n219", "code": "ت ر ب 219", "name": "إدارة السجلات والاستقبال", "year": 2, "pre": ["n202"], "co": [], "x": 1740, "y": 530}, {"id": "n221", "code": "ت ر ب 221", "name": "إدارة السجلات (عملي)", "year": 2, "pre": [], "co": ["n219"], "x": 1940, "y": 530}, {"id": "n211", "code": "ت ر ب 211", "name": "مهارات التمريض العامة", "year": 2, "pre": ["n105", "n204"], "co": [], "x": 2140, "y": 530}, {"id": "n206", "code": "ت ر ب 206", "name": "تغذية الحيوان", "year": 2, "pre": ["n108"], "co": [], "x": 120, "y": 695}, {"id": "n208", "code": "ت ر ب 208", "name": "تقنيات المختبر", "year": 2, "pre": ["n205"], "co": [], "x": 440, "y": 695}, {"id": "n212", "code": "ت ر ب 212", "name": "الإدارة التمريضية", "year": 2, "pre": ["n103v"], "co": [], "x": 740, "y": 695}, {"id": "n301", "code": "ت ر ب 301", "name": "مقدمة في الصحة الواحدة", "year": 2, "pre": [], "co": [], "x": 960, "y": 695}, {"id": "n216", "code": "ت ر ب 216", "name": "تربية حيوانات المختبر", "year": 2, "pre": ["n105", "n109"], "co": [], "x": 1660, "y": 695}, {"id": "n218", "code": "ت ر ب 218", "name": "حيوانات المختبر (عملي)", "year": 2, "pre": [], "co": ["n216"], "x": 1860, "y": 695}, {"id": "n210", "code": "ت ر ب 210", "name": "ميداني(1) صغيرة", "year": 2, "pre": ["n202"], "co": [], "x": 2140, "y": 695}, {"id": "n214", "code": "ت ر ب 214", "name": "ميداني(2) كبيرة", "year": 2, "pre": ["n210"], "co": [], "x": 2140, "y": 835}, {"id": "n311", "code": "ت ر ب 311", "name": "المناعة والأمراض المعدية", "year": 3, "pre": ["n203"], "co": [], "x": 340, "y": 1000}, {"id": "n313", "code": "ت ر ب 313", "name": "المناعة (عملي)", "year": 3, "pre": [], "co": ["n311"], "x": 540, "y": 1000}, {"id": "n303", "code": "ت ر ب 303", "name": "التخدير والمراقبة", "year": 3, "pre": ["n207", "n202"], "co": [], "x": 1140, "y": 1000}, {"id": "n305", "code": "ت ر ب 305", "name": "التخدير (عملي)", "year": 3, "pre": [], "co": ["n303"], "x": 1340, "y": 1000}, {"id": "n307", "code": "ت ر ب 307", "name": "رعاية الطيور والأسماك", "year": 3, "pre": ["n107v", "n103v"], "co": [], "x": 1580, "y": 1000}, {"id": "n309", "code": "ت ر ب 309", "name": "رعاية الطيور (عملي)", "year": 3, "pre": [], "co": ["n307"], "x": 1780, "y": 1000}, {"id": "n315", "code": "ت ر ب 315", "name": "السلوك التطبيقي", "year": 3, "pre": ["n103v", "n107v", "n109"], "co": [], "x": 1980, "y": 1000}, {"id": "n317", "code": "ت ر ب 317", "name": "السلوك التطبيقي (عملي)", "year": 3, "pre": [], "co": ["n315"], "x": 2180, "y": 1000}, {"id": "n319", "code": "ت ر ب 319", "name": "التشريح المرضي والعينات", "year": 3, "pre": ["n211"], "co": [], "x": 2380, "y": 1000}, {"id": "n310", "code": "ت ر ب 310", "name": "التشريعات وأخلاقيات", "year": 3, "pre": ["n301"], "co": [], "x": 960, "y": 1160}, {"id": "n302", "code": "ت ر ب 302", "name": "تمريض العمليات الجراحية", "year": 3, "pre": ["n211"], "co": [], "x": 1400, "y": 1160}, {"id": "n304", "code": "ت ر ب 304", "name": "تمريض العمليات (عملي)", "year": 3, "pre": [], "co": ["n302"], "x": 1600, "y": 1160}, {"id": "n312", "code": "ت ر ب 312", "name": "إدارة اللوازم والمعدات", "year": 3, "pre": ["n211"], "co": [], "x": 1850, "y": 1160}, {"id": "n306", "code": "ت ر ب 306", "name": "إدارة المزارع الذكية", "year": 3, "pre": ["n214"], "co": [], "x": 2140, "y": 1160}, {"id": "n308", "code": "ت ر ب 308", "name": "المزارع الذكية (عملي)", "year": 3, "pre": [], "co": ["n306"], "x": 2340, "y": 1160}, {"id": "n314", "code": "ت ر ب 314", "name": "التدريب الميداني المتقدم", "year": 3, "pre": ["n214"], "co": [], "x": 2140, "y": 1300}, {"id": "n403", "code": "ت ر ب 403", "name": "تقنيات التطعيم والصحة", "year": 4, "pre": ["n311"], "co": [], "x": 340, "y": 1465}, {"id": "n401", "code": "ت ر ب 401", "name": "سريري 1 تمريض كبيرة", "year": 4, "pre": ["n314"], "co": [], "x": 2140, "y": 1465}, {"id": "n406", "code": "ت ر ب 406", "name": "سلامة الغذاء", "year": 4, "pre": ["n301"], "co": [], "x": 740, "y": 1620}, {"id": "n408", "code": "ت ر ب 408", "name": "سلامة الغذاء (عملي)", "year": 4, "pre": [], "co": ["n406"], "x": 940, "y": 1620}, {"id": "n404", "code": "ت ر ب 404", "name": "مشروع التخرج", "year": 4, "pre": ["n401"], "co": [], "x": 1900, "y": 1620}, {"id": "n402", "code": "ت ر ب 402", "name": "سريري 2 تمريض صغيرة", "year": 4, "pre": ["n401"], "co": [], "x": 2140, "y": 1620}]
+    }
   };
 
+  var YEAR_NAMES = { 1: "السنة الأولى", 2: "السنة الثانية", 3: "السنة الثالثة", 4: "السنة الرابعة" };
+  var YEAR_COLORS = { 1: "#1e3a8a", 2: "#5b21b6", 3: "#0f766e", 4: "#b45309" };
+  var NODE_W = 156, NODE_H = 68;
+
   function $(id) { return document.getElementById(id); }
-  function mk(t, txt, cls) {
-    var e = document.createElement(t);
-    if (txt != null) e.textContent = txt;
-    if (cls) e.className = cls;
-    return e;
-  }
   function norm(s) {
     return String(s || "").toLowerCase()
       .replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
       .replace(/[\u064B-\u0652]/g, "");
   }
 
-  var toastTm = null;
+  var toastTimer = null;
   function toast(msg, ms) {
-    var el = $("toast");
-    el.textContent = msg;
-    el.classList.remove("hid");
-    clearTimeout(toastTm);
-    toastTm = setTimeout(function () { el.classList.add("hid"); }, ms || 2600);
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.remove("hid");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.add("hid"); }, ms || 2600);
   }
 
-  /* ===== المظهر الليلي / النهاري ===== */
+  /* ===== المظهر (ليلي / نهاري) ===== */
   function applyTheme(dark) {
     document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
-    localStorage.setItem("vet_theme", dark ? "dark" : "light");
+    $("themeBtn").innerHTML = dark
+      ? '<i data-lucide="sun" width="17"></i>'
+      : '<i data-lucide="moon" width="17"></i>';
+    if (window.lucide) lucide.createIcons();
   }
   applyTheme(localStorage.getItem("vet_theme") === "dark");
   $("themeBtn").onclick = function () {
-    applyTheme(document.documentElement.getAttribute("data-theme") !== "dark");
-    rebuildEdges();
+    var next = document.documentElement.getAttribute("data-theme") !== "dark";
+    localStorage.setItem("vet_theme", next ? "dark" : "light");
+    applyTheme(next);
+    if (activeMajor) renderLines();
   };
 
-  /* ===== حفظ واسترجاع المواد المنجزة لكل تخصص ===== */
-  function loadSaved() {
-    ["vet", "nursing"].forEach(function (m) {
-      try {
-        var raw = localStorage.getItem("vet_plan_done_" + m);
-        if (raw) state.doneMap[m] = new Set(JSON.parse(raw));
-      } catch (e) {}
-    });
-  }
-  function saveDone(m) {
-    try {
-      localStorage.setItem("vet_plan_done_" + m, JSON.stringify(Array.from(state.doneMap[m])));
-    } catch (e) {}
-  }
-  loadSaved();
+  /* ===== الحالة العامة ===== */
+  var activeMajor = "vet";
+  var currentView = "tree"; // tree | list
+  var checkMode = false;
+  var filterMode = "all"; // all | avail | done | locked
+  var selectedId = null;
+  var doneSets = { vet: loadDone("vet"), nursing: loadDone("nursing") };
 
-  function curPlan() { return PLANS[state.major]; }
-  function curDone() { return state.doneMap[state.major]; }
-  function getCourse(id) {
-    var list = curPlan().courses;
+  function loadDone(key) {
+    try {
+      var raw = localStorage.getItem(PLANS[key].storageKey);
+      var arr = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch (e) { return new Set(); }
+  }
+  function saveDone(key) {
+    try { localStorage.setItem(PLANS[key].storageKey, JSON.stringify(Array.from(doneSets[key]))); } catch (e) {}
+  }
+
+  function plan() { return PLANS[activeMajor]; }
+  function doneSet() { return doneSets[activeMajor]; }
+  function byId(id) {
+    var list = plan().courses;
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
   }
 
-  function courseStatus(c) {
-    var done = curDone();
-    if (done.has(c.id)) return "done";
-    for (var i = 0; i < c.pre.length; i++) {
-      if (!done.has(c.pre[i])) return "lock";
+  /* ===== حساب حالة كل مادة (منجزة / متاحة للتسجيل / مغلقة) ===== */
+  function computeStates() {
+    var list = plan().courses;
+    var done = doneSet();
+    var avail = new Set();
+
+    // المرحلة 1: كل مادة غير منجزة جميع متطلباتها السابقة منجزة
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      if (done.has(c.id)) continue;
+      var okPre = true;
+      for (var p = 0; p < c.pre.length; p++) {
+        if (!done.has(c.pre[p])) { okPre = false; break; }
+      }
+      if (okPre) avail.add(c.id);
     }
-    return "avail";
+
+    // المرحلة 2: التحقق التكراري من المتطلبات المتزامنة (يدعم التزامن المتبادل بدقة)
+    var changed = true;
+    var guard = 0;
+    while (changed && guard < 15) {
+      changed = false;
+      guard++;
+      avail.forEach(function (id) {
+        var c = byId(id);
+        for (var k = 0; k < c.co.length; k++) {
+          var cid = c.co[k];
+          if (!done.has(cid) && !avail.has(cid)) {
+            avail.delete(id);
+            changed = true;
+            break;
+          }
+        }
+      });
+    }
+
+    var map = {};
+    for (var j = 0; j < list.length; j++) {
+      var item = list[j];
+      if (done.has(item.id)) map[item.id] = "done";
+      else if (avail.has(item.id)) map[item.id] = "avail";
+      else map[item.id] = "locked";
+    }
+    return map;
   }
 
-  /* ===== خوارزمية المسار بالاتجاهين (قبل المادة + بعد المادة) ===== */
-  function getUpstream(startId) {
-    var nodes = new Set(), edges = new Set(), visited = new Set([startId]);
-    function dfs(id) {
-      var c = getCourse(id);
-      if (!c) return;
-      c.pre.forEach(function (pid) {
-        edges.add(pid + "->" + id);
-        nodes.add(pid);
-        if (!visited.has(pid)) { visited.add(pid); dfs(pid); }
-      });
-      c.co.forEach(function (cid) {
-        edges.add(cid + "->" + id);
-        nodes.add(cid);
-        if (!visited.has(cid)) { visited.add(cid); dfs(cid); }
-      });
-    }
-    dfs(startId);
-    return { nodes: nodes, edges: edges };
-  }
-
+  /* ===== حساب المسار بالاتجاهين (قبل المادة وبعدها) ===== */
   function getDirectUnlocks(id) {
     var out = [];
-    curPlan().courses.forEach(function (c) {
-      if (c.pre.indexOf(id) !== -1 || c.co.indexOf(id) !== -1) out.push(c);
+    plan().courses.forEach(function (c) {
+      if (c.pre.indexOf(id) !== -1) out.push({ id: c.id, type: "pre" });
+      else if (c.co.indexOf(id) !== -1) out.push({ id: c.id, type: "co" });
     });
     return out;
   }
 
-  function getDownstream(startId) {
-    var nodes = new Set(), edges = new Set(), visited = new Set([startId]);
-    function dfs(id) {
-      curPlan().courses.forEach(function (c) {
-        var isPre = c.pre.indexOf(id) !== -1;
-        var isCo = c.co.indexOf(id) !== -1;
-        if (isPre || isCo) {
-          edges.add(id + "->" + c.id);
-          if (c.id !== startId) nodes.add(c.id);
-          if (!visited.has(c.id)) { visited.add(c.id); dfs(c.id); }
-        }
+  function getAncestors(startId) {
+    var nodes = new Set();
+    var edges = new Set();
+    function walk(id) {
+      var c = byId(id);
+      if (!c) return;
+      c.pre.forEach(function (pid) {
+        edges.add(pid + "->" + id);
+        if (!nodes.has(pid) && pid !== startId) { nodes.add(pid); walk(pid); }
+      });
+      c.co.forEach(function (cid) {
+        edges.add(cid + "->" + id);
+        if (!nodes.has(cid) && cid !== startId) { nodes.add(cid); walk(cid); }
       });
     }
-    dfs(startId);
+    walk(startId);
     return { nodes: nodes, edges: edges };
   }
 
-  /* ===== محرك الكاميرا (Pan + Pinch-to-Zoom + Wheel Zoom) ===== */
-  var stageWrap = $("stageWrap");
-  var viewport = $("viewport");
-  var cam = { x: 0, y: 0, s: 0.72 };
-
-  function applyCam(animate) {
-    viewport.classList.toggle("anim", !!animate);
-    viewport.style.transform = "translate3d(" + cam.x.toFixed(1) + "px," + cam.y.toFixed(1) + "px,0) scale(" + cam.s.toFixed(4) + ")";
-  }
-
-  function fitToScreen(animate) {
-    var pl = curPlan();
-    var vw = stageWrap.clientWidth || window.innerWidth;
-    var vh = stageWrap.clientHeight || (window.innerHeight - 130);
-    var sx = (vw - 36) / pl.width;
-    var sy = (vh - 36) / pl.height;
-    var targetS = Math.max(0.28, Math.min(0.92, Math.min(sx, sy)));
-    // على الموبايل نكبر شوي ونركز على أول سنتين عشان الخط يكون مقروء
-    if (vw < 640) targetS = Math.max(0.46, targetS);
-    cam.s = targetS;
-    cam.x = (vw - pl.width * cam.s) / 2;
-    cam.y = Math.max(12, (vh - pl.height * cam.s) / 2);
-    if (vw < 640) {
-      // توجيه نحو بداية السنة الأولى بالوسط
-      cam.x = vw / 2 - 720 * cam.s;
-      cam.y = 14;
+  function getDescendants(startId) {
+    var nodes = new Set();
+    var edges = new Set();
+    function walk(id) {
+      plan().courses.forEach(function (c) {
+        if (c.pre.indexOf(id) !== -1 || c.co.indexOf(id) !== -1) {
+          edges.add(id + "->" + c.id);
+          if (!nodes.has(c.id) && c.id !== startId) { nodes.add(c.id); walk(c.id); }
+        }
+      });
     }
-    applyCam(animate);
+    walk(startId);
+    return { nodes: nodes, edges: edges };
   }
 
-  function zoomAround(cx, cy, factor, animate) {
-    var nextS = Math.max(0.24, Math.min(2.1, cam.s * factor));
-    var ratio = nextS / cam.s;
-    cam.x = cx - (cx - cam.x) * ratio;
-    cam.y = cy - (cy - cam.y) * ratio;
-    cam.s = nextS;
-    applyCam(animate);
+  /* ===== محرك التحريك والزوم السلس (Pan & Pinch-to-Zoom) ===== */
+  var vp = $("viewport");
+  var world = $("world");
+  var cam = { x: 0, y: 0, s: 0.75 };
+  var camAnim = null;
+
+  function applyCam() {
+    world.style.transform = "translate3d(" + cam.x.toFixed(1) + "px," + cam.y.toFixed(1) + "px,0) scale(" + cam.s.toFixed(4) + ")";
+    vp.style.backgroundPosition = (cam.x % 24).toFixed(1) + "px " + (cam.y % 24).toFixed(1) + "px";
   }
 
-  function flyToCourse(c) {
-    var vw = stageWrap.clientWidth || window.innerWidth;
-    var vh = stageWrap.clientHeight || (window.innerHeight - 130);
-    cam.s = Math.max(cam.s, vw < 640 ? 0.8 : 0.92);
-    var cx = c.x + CARD_W / 2;
-    var cy = c.y + CARD_H / 2;
-    cam.x = vw / 2 - cx * cam.s;
-    cam.y = (vh * 0.4) - cy * cam.s;
-    applyCam(true);
+  function animateCam(tx, ty, ts, dur) {
+    var x0 = cam.x, y0 = cam.y, s0 = cam.s;
+    var t0 = performance.now();
+    dur = dur || 380;
+    if (camAnim) cancelAnimationFrame(camAnim);
+    function step(now) {
+      var p = Math.min((now - t0) / dur, 1);
+      var e = 1 - Math.pow(1 - p, 3);
+      cam.x = x0 + (tx - x0) * e;
+      cam.y = y0 + (ty - y0) * e;
+      cam.s = s0 + (ts - s0) * e;
+      applyCam();
+      if (p < 1) camAnim = requestAnimationFrame(step);
+      else camAnim = null;
+    }
+    camAnim = requestAnimationFrame(step);
   }
 
-  // ماوس: سحب + عجلة
-  var drag = null;
-  stageWrap.addEventListener("wheel", function (e) {
-    e.preventDefault();
-    var rect = stageWrap.getBoundingClientRect();
-    var factor = e.deltaY < 0 ? 1.12 : 0.89;
-    zoomAround(e.clientX - rect.left, e.clientY - rect.top, factor, false);
-  }, { passive: false });
+  function zoomAt(factor, clientX, clientY) {
+    var rect = vp.getBoundingClientRect();
+    var px = clientX - rect.left;
+    var py = clientY - rect.top;
+    var ns = Math.max(0.22, Math.min(2.2, cam.s * factor));
+    var wx = (px - cam.x) / cam.s;
+    var wy = (py - cam.y) / cam.s;
+    cam.s = ns;
+    cam.x = px - wx * ns;
+    cam.y = py - wy * ns;
+    applyCam();
+  }
 
+  function fitToScreen(instant) {
+    var p = plan();
+    var vw = vp.clientWidth || window.innerWidth;
+    var vh = vp.clientHeight || (window.innerHeight - 160);
+    var pad = 32;
+    var sx = (vw - pad * 2) / p.width;
+    var sy = (vh - pad * 2) / p.height;
+    var targetS = Math.max(0.24, Math.min(1.0, Math.min(sx, sy)));
+    // على الموبايل نكبر شوي حتى تبقى الكروت واضحة وقابلة للقراءة مع السحب
+    if (vw < 640) targetS = Math.max(targetS, 0.42);
+    var tx = (vw - p.width * targetS) / 2;
+    var ty = Math.max(12, (vh - p.height * targetS) / 2);
+    if (vw < 640) { tx = vw - p.width * targetS + 16; ty = 12; }
+    if (instant) { cam.x = tx; cam.y = ty; cam.s = targetS; applyCam(); }
+    else animateCam(tx, ty, targetS, 420);
+  }
+
+  function centerOnCourse(id) {
+    var c = byId(id);
+    if (!c) return;
+    var vw = vp.clientWidth || window.innerWidth;
+    var vh = vp.clientHeight || (window.innerHeight - 160);
+    var targetS = vw < 640 ? 0.85 : 1.0;
+    var cx = c.x + NODE_W / 2;
+    var cy = c.y + NODE_H / 2;
+    var tx = vw / 2 - cx * targetS;
+    var ty = vh * 0.36 - cy * targetS; // نترك مساحة سفلية للبطاقة بدون تغطية المادة
+    animateCam(tx, ty, targetS, 420);
+  }
+
+  // Pointer Events (Pan بإصبع واحد + Pinch-to-Zoom بإصبعين)
   var pointers = new Map();
-  var pinchStart = null;
-  var movedDist = 0;
+  var dragMoved = false;
+  var lastSingle = null;
+  var lastPinch = null;
 
-  stageWrap.addEventListener("pointerdown", function (e) {
-    if (e.target.closest(".zoom-stack") || e.target.closest(".legend-float")) return;
+  vp.addEventListener("pointerdown", function (e) {
+    if (e.target.closest(".year-quick-btn")) return;
+    if (camAnim) { cancelAnimationFrame(camAnim); camAnim = null; }
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pointers.size === 1) {
-      movedDist = 0;
-      drag = { x0: e.clientX, y0: e.clientY, cx0: cam.x, cy0: cam.y };
-      stageWrap.classList.add("grabbing");
+      dragMoved = false;
+      lastSingle = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY };
     } else if (pointers.size === 2) {
-      drag = null;
-      var pts = Array.from(pointers.values());
-      var d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-      var rect = stageWrap.getBoundingClientRect();
-      pinchStart = {
-        dist: Math.max(10, d),
-        s0: cam.s, x0: cam.x, y0: cam.y,
-        mx: (pts[0].x + pts[1].x) / 2 - rect.left,
-        my: (pts[0].y + pts[1].y) / 2 - rect.top
+      dragMoved = true;
+      var arr = Array.from(pointers.values());
+      lastPinch = {
+        dist: Math.hypot(arr[0].x - arr[1].x, arr[0].y - arr[1].y),
+        mx: (arr[0].x + arr[1].x) / 2,
+        my: (arr[0].y + arr[1].y) / 2
       };
     }
   });
 
-  stageWrap.addEventListener("pointermove", function (e) {
+  vp.addEventListener("pointermove", function (e) {
     if (!pointers.has(e.pointerId)) return;
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pointers.size === 2 && pinchStart) {
-      var pts = Array.from(pointers.values());
-      var d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-      var rect = stageWrap.getBoundingClientRect();
-      var mx = (pts[0].x + pts[1].x) / 2 - rect.left;
-      var my = (pts[0].y + pts[1].y) / 2 - rect.top;
-      var nextS = Math.max(0.24, Math.min(2.1, pinchStart.s0 * (d / pinchStart.dist)));
-      var ratio = nextS / pinchStart.s0;
-      cam.s = nextS;
-      cam.x = mx - (pinchStart.mx - pinchStart.x0) * ratio;
-      cam.y = my - (pinchStart.my - pinchStart.y0) * ratio;
-      applyCam(false);
-    } else if (pointers.size === 1 && drag) {
-      var dx = e.clientX - drag.x0;
-      var dy = e.clientY - drag.y0;
-      movedDist = Math.max(movedDist, Math.hypot(dx, dy));
-      cam.x = drag.cx0 + dx;
-      cam.y = drag.cy0 + dy;
-      applyCam(false);
+    if (pointers.size === 1 && lastSingle) {
+      var dx = e.clientX - lastSingle.x;
+      var dy = e.clientY - lastSingle.y;
+      if (Math.hypot(e.clientX - lastSingle.sx, e.clientY - lastSingle.sy) > 6) dragMoved = true;
+      if (dragMoved) {
+        cam.x += dx;
+        cam.y += dy;
+        applyCam();
+      }
+      lastSingle.x = e.clientX;
+      lastSingle.y = e.clientY;
+    } else if (pointers.size === 2 && lastPinch) {
+      var arr = Array.from(pointers.values());
+      var dist = Math.hypot(arr[0].x - arr[1].x, arr[0].y - arr[1].y);
+      var mx = (arr[0].x + arr[1].x) / 2;
+      var my = (arr[0].y + arr[1].y) / 2;
+      cam.x += (mx - lastPinch.mx);
+      cam.y += (my - lastPinch.my);
+      if (lastPinch.dist > 10) zoomAt(dist / lastPinch.dist, mx, my);
+      else applyCam();
+      lastPinch = { dist: dist, mx: mx, my: my };
     }
   });
 
-  function endPointer(e) {
+  function endPtr(e) {
     pointers.delete(e.pointerId);
-    if (pointers.size < 2) pinchStart = null;
-    if (pointers.size === 0) {
-      if (drag && movedDist < 7 && !e.target.closest(".course-node")) {
-        clearSelection();
-      }
-      drag = null;
-      stageWrap.classList.remove("grabbing");
+    if (pointers.size === 1) {
+      var rem = Array.from(pointers.values())[0];
+      lastSingle = { x: rem.x, y: rem.y, sx: rem.x, sy: rem.y };
+      lastPinch = null;
+    } else if (pointers.size === 0) {
+      lastSingle = null;
+      lastPinch = null;
     }
   }
-  stageWrap.addEventListener("pointerup", endPointer);
-  stageWrap.addEventListener("pointercancel", endPointer);
+  vp.addEventListener("pointerup", endPtr);
+  vp.addEventListener("pointercancel", endPtr);
+  vp.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") endPtr(e); });
 
-  $("zIn").onclick = function () { zoomAround(stageWrap.clientWidth / 2, stageWrap.clientHeight / 2, 1.24, true); };
-  $("zOut").onclick = function () { zoomAround(stageWrap.clientWidth / 2, stageWrap.clientHeight / 2, 0.8, true); };
-  $("zFit").onclick = function () { fitToScreen(true); };
-  $("clearSelBtn").onclick = clearSelection;
+  vp.addEventListener("wheel", function (e) {
+    e.preventDefault();
+    if (camAnim) { cancelAnimationFrame(camAnim); camAnim = null; }
+    var factor = e.deltaY < 0 ? 1.12 : 0.89;
+    zoomAt(factor, e.clientX, e.clientY);
+  }, { passive: false });
 
-  /* ===== بناء الشجرة والخطوط الذكية ===== */
-  function setupMarkers() {
+  // النقر على الخلفية الفارغة يلغي التحديد
+  vp.addEventListener("click", function (e) {
+    if (dragMoved) return;
+    if (!e.target.closest(".c-node") && !e.target.closest(".year-quick-btn") && selectedId) {
+      clearSelection();
+    }
+  });
+
+  /* ===== رسم الخطة الشجرية (الأشرطة + الكروت + الخطوط الذكية) ===== */
+  function renderTree() {
+    var p = plan();
+    world.style.width = p.width + "px";
+    world.style.height = p.height + "px";
+
+    var bandsEl = $("bands-layer");
+    var nodesEl = $("nodes-layer");
+    bandsEl.textContent = "";
+    nodesEl.textContent = "";
+
+    // 1) أشرطة السنوات الأفقية
+    p.bands.forEach(function (b) {
+      var band = document.createElement("div");
+      band.className = "year-band yb-" + b.year;
+      band.style.top = b.top + "px";
+      band.style.height = b.height + "px";
+      band.style.width = (p.width - 48) + "px";
+
+      var tag = document.createElement("div");
+      tag.className = "year-tag";
+      tag.innerHTML = '<i></i><span>' + b.label + '</span><small id="ybCnt-' + b.year + '">0/0</small>';
+      var qBtn = document.createElement("button");
+      qBtn.type = "button";
+      qBtn.className = "year-quick-btn";
+      qBtn.textContent = "شطب السنة ✓";
+      qBtn.onclick = function (ev) { ev.stopPropagation(); toggleWholeYear(b.year); };
+      tag.appendChild(qBtn);
+      band.appendChild(tag);
+      bandsEl.appendChild(band);
+    });
+
+    // 2) بطاقات المواد
+    p.courses.forEach(function (c) {
+      var div = document.createElement("div");
+      div.className = "c-node y" + c.year;
+      div.id = "node-" + c.id;
+      div.setAttribute("data-id", c.id);
+      div.style.left = c.x + "px";
+      div.style.top = c.y + "px";
+      div.innerHTML =
+        '<span class="c-status" id="st-' + c.id + '"></span>' +
+        '<div class="c-code">' + c.code + '</div>' +
+        '<div class="c-name">' + c.name + '</div>';
+      div.onclick = function (ev) {
+        ev.stopPropagation();
+        if (dragMoved) return;
+        if (checkMode) toggleCourseDone(c.id);
+        else selectCourse(c.id, false);
+      };
+      nodesEl.appendChild(div);
+    });
+
+    renderLines();
+    refreshAllUI();
+    fitToScreen(true);
+  }
+
+  function renderLines() {
+    var p = plan();
     var svg = $("svg-lines");
-    var defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+    svg.setAttribute("width", p.width);
+    svg.setAttribute("height", p.height);
+    svg.innerHTML = "";
+
     var cs = getComputedStyle(document.documentElement);
-    var map = [
-      ["arrSolid", cs.getPropertyValue("--edge").trim() || "#8a99b2"],
-      ["arrCo", cs.getPropertyValue("--edge-co").trim() || "#a5b4cc"],
-      ["arrUp", "#f59e0b"],
-      ["arrDown", "#10b981"]
-    ];
-    map.forEach(function (item) {
-      var m = document.createElementNS("http://www.w3.org/2000/svg", "marker");
-      m.setAttribute("id", item[0]);
+    var cSolid = cs.getPropertyValue("--line").trim() || "#94a3b8";
+    var cCo = cs.getPropertyValue("--line-co").trim() || "#b2c2d9";
+    var cPre = cs.getPropertyValue("--pre-col").trim() || "#f59e0b";
+    var cNext = cs.getPropertyValue("--next-col").trim() || "#10b981";
+
+    var ns = "http://www.w3.org/2000/svg";
+    var defs = document.createElementNS(ns, "defs");
+    function mkMarker(id, color) {
+      var m = document.createElementNS(ns, "marker");
+      m.setAttribute("id", id);
       m.setAttribute("viewBox", "0 0 10 10");
-      m.setAttribute("refX", "7");
+      m.setAttribute("refX", "8");
       m.setAttribute("refY", "5");
       m.setAttribute("markerWidth", "6");
       m.setAttribute("markerHeight", "6");
-      m.setAttribute("orient", "auto");
-      var p = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      p.setAttribute("d", "M 0 1 L 9 5 L 0 9 z");
-      p.setAttribute("fill", item[1]);
-      m.appendChild(p);
-      defs.appendChild(m);
-    });
+      m.setAttribute("orient", "auto-start-reverse");
+      m.innerHTML = '<path d="M 0 1 L 9 5 L 0 9 z" fill="' + color + '"/>';
+      return m;
+    }
+    defs.appendChild(mkMarker("arrSolid", cSolid));
+    defs.appendChild(mkMarker("arrCo", cCo));
+    defs.appendChild(mkMarker("arrPre", cPre));
+    defs.appendChild(mkMarker("arrNext", cNext));
     svg.appendChild(defs);
-  }
 
-  function makeSmartPath(c1, c2) {
-    var cx1 = c1.x + CARD_W / 2, cy1 = c1.y + CARD_H / 2;
-    var cx2 = c2.x + CARD_W / 2, cy2 = c2.y + CARD_H / 2;
-    var dy = c2.y - c1.y;
-    var dx = c2.x - c1.x;
+    function drawEdge(srcId, tgtId, isCo) {
+      var a = byId(srcId), b = byId(tgtId);
+      if (!a || !b) return;
+      var d = "";
+      var sameRow = Math.abs(a.y - b.y) < 25;
 
-    // 1) نفس الصف: ربط جانبي نظيف للمتجاورين، أو قوس سفلي لطيف للمتباعدين
-    if (Math.abs(dy) <= 20) {
-      if (Math.abs(dx) <= 220) {
-        var sx = dx > 0 ? (c1.x + CARD_W) : c1.x;
-        var ex = dx > 0 ? c2.x : (c2.x + CARD_W);
-        return "M " + sx + " " + cy1 + " L " + ex + " " + cy2;
-      } else {
-        var b1 = c1.y + CARD_H, b2 = c2.y + CARD_H;
-        var drop = b1 + 36;
-        return "M " + cx1 + " " + b1 + " C " + cx1 + " " + drop + ", " + cx2 + " " + drop + ", " + cx2 + " " + b2;
-      }
-    }
-    // 2) من أعلى لأسفل (الوضع الطبيعي)
-    if (dy > 20) {
-      var sy = c1.y + CARD_H;
-      var ey = c2.y;
-      var midY = (sy + ey) / 2;
-      return "M " + cx1 + " " + sy + " C " + cx1 + " " + midY + ", " + cx2 + " " + midY + ", " + cx2 + " " + ey;
-    }
-    // 3) احتياطي لو كان لأعلى
-    var sy2 = c1.y, ey2 = c2.y + CARD_H, mid2 = (sy2 + ey2) / 2;
-    return "M " + cx1 + " " + sy2 + " C " + cx1 + " " + mid2 + ", " + cx2 + " " + mid2 + ", " + cx2 + " " + ey2;
-  }
-
-  function rebuildEdges() {
-    var svg = $("svg-lines");
-    svg.innerHTML = "";
-    setupMarkers();
-    var drawn = new Set();
-    curPlan().courses.forEach(function (c) {
-      c.pre.forEach(function (pid) {
-        var key = pid + "->" + c.id;
-        if (drawn.has(key)) return;
-        drawn.add(key);
-        addEdge(pid, c.id, false);
-      });
-      c.co.forEach(function (cid) {
-        var key = cid + "->" + c.id;
-        if (drawn.has(key)) return;
-        drawn.add(key);
-        addEdge(cid, c.id, true);
-      });
-    });
-    if (state.selectedId) applySelectionVisuals(state.selectedId);
-  }
-
-  function addEdge(srcId, tgtId, isCo) {
-    var c1 = getCourse(srcId), c2 = getCourse(tgtId);
-    if (!c1 || !c2) return;
-    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("d", makeSmartPath(c1, c2));
-    path.setAttribute("class", "edge-path" + (isCo ? " co" : ""));
-    path.setAttribute("data-edge", srcId + "->" + tgtId);
-    path.setAttribute("data-co", isCo ? "1" : "0");
-    path.setAttribute("marker-end", isCo ? "url(#arrCo)" : "url(#arrSolid)");
-    $("svg-lines").appendChild(path);
-  }
-
-  function renderTree() {
-    var pl = curPlan();
-    viewport.style.width = pl.width + "px";
-    viewport.style.height = pl.height + "px";
-
-    // أشرطة السنوات العرضية
-    var bandsLayer = $("bandsLayer");
-    bandsLayer.textContent = "";
-    pl.bands.forEach(function (b) {
-      var band = mk("div", null, "year-band");
-      band.style.top = b.top + "px";
-      band.style.height = b.height + "px";
-      band.style.background = b.color;
-      band.setAttribute("data-year", String(b.year));
-
-      var yCourses = pl.courses.filter(function (c) { return c.year === b.year; });
-      var yDone = yCourses.filter(function (c) { return curDone().has(c.id); }).length;
-
-      var tagR = mk("div", null, "year-tag right");
-      tagR.append(mk("span", b.label), mk("small", yDone + "/" + yCourses.length));
-      var tagL = mk("div", null, "year-tag left");
-      tagL.append(mk("span", b.label), mk("small", yDone + "/" + yCourses.length));
-      band.append(tagR, tagL);
-      bandsLayer.append(band);
-    });
-
-    // كروت المواد
-    var nodesLayer = $("nodesLayer");
-    nodesLayer.textContent = "";
-    pl.courses.forEach(function (c) {
-      var el = mk("div", null, "course-node");
-      el.id = "nd-" + c.id;
-      el.style.left = c.x + "px";
-      el.style.top = c.y + "px";
-
-      var top = mk("div", null, "c-top");
-      top.append(mk("span", c.code, "c-code"), mk("span", "", "c-badge"));
-      el.append(top, mk("div", c.name, "c-name"));
-
-      el.addEventListener("click", function (e) {
-        e.stopPropagation();
-        if (movedDist > 7) return;
-        if (state.checkMode) {
-          toggleCourseDone(c.id, true);
+      if (sameRow) {
+        var leftToRight = a.x < b.x;
+        var gap = Math.abs(b.x - a.x);
+        if (gap <= 240) {
+          var sx = leftToRight ? (a.x + NODE_W) : a.x;
+          var tx = leftToRight ? b.x : (b.x + NODE_W);
+          var sy = a.y + NODE_H / 2 + (isCo ? 6 : -6);
+          var ty = b.y + NODE_H / 2 + (isCo ? 6 : -6);
+          var mx = (sx + tx) / 2;
+          d = "M " + sx + " " + sy + " C " + mx + " " + sy + ", " + mx + " " + ty + ", " + tx + " " + ty;
         } else {
-          selectCourse(c.id, false);
+          // قوس علوي لطيف فوق الصف إذا كانا متباعدين بنفس السطر
+          var sx2 = a.x + NODE_W / 2;
+          var sy2 = a.y;
+          var tx2 = b.x + NODE_W / 2;
+          var ty2 = b.y;
+          var lift = Math.min(48, 22 + gap * 0.04);
+          d = "M " + sx2 + " " + sy2 + " C " + sx2 + " " + (sy2 - lift) + ", " + tx2 + " " + (ty2 - lift) + ", " + tx2 + " " + ty2;
         }
-      });
-      nodesLayer.append(el);
-    });
-
-    rebuildEdges();
-    refreshStatusesAndStats();
-  }
-
-  /* ===== تحديث حالات المواد + الفلاتر + الإحصائيات ===== */
-  function refreshStatusesAndStats() {
-    var pl = curPlan();
-    var doneSet = curDone();
-    var total = pl.courses.length;
-    var doneCnt = 0, availCnt = 0;
-
-    pl.courses.forEach(function (c) {
-      var st = courseStatus(c);
-      if (st === "done") doneCnt++;
-      else if (st === "avail") availCnt++;
-
-      var el = $("nd-" + c.id);
-      if (!el) return;
-      el.classList.remove("st-done", "st-avail", "st-lock");
-      el.classList.add("st-" + st);
-      var bdg = el.querySelector(".c-badge");
-      if (st === "done") bdg.textContent = "✓";
-      else if (st === "avail") bdg.textContent = "•";
-      else bdg.textContent = "🔒";
-    });
-
-    // تحديث عدّاد أشرطة السنوات
-    pl.bands.forEach(function (b) {
-      var yCourses = pl.courses.filter(function (c) { return c.year === b.year; });
-      var yDone = yCourses.filter(function (c) { return doneSet.has(c.id); }).length;
-      var bandEl = $("bandsLayer").querySelector('.year-band[data-year="' + b.year + '"]');
-      if (bandEl) {
-        bandEl.querySelectorAll("small").forEach(function (sm) { sm.textContent = yDone + "/" + yCourses.length; });
-      }
-    });
-
-    var pct = total ? Math.round((doneCnt / total) * 100) : 0;
-    $("progFill").style.width = pct + "%";
-    $("progTxt").textContent = doneCnt + "/" + total;
-    $("availTxt").textContent = "متاح: " + availCnt;
-
-    applyFilterVisuals();
-    if (state.selectedId) {
-      applySelectionVisuals(state.selectedId);
-      renderDetailSheet(state.selectedId);
-    }
-    if (state.view === "list") renderListView();
-  }
-
-  function applyFilterVisuals() {
-    if (state.selectedId) return; // التحديد له أولوية بصرية
-    curPlan().courses.forEach(function (c) {
-      var el = $("nd-" + c.id);
-      if (!el) return;
-      var st = courseStatus(c);
-      var match = state.filter === "all" || state.filter === st;
-      el.classList.toggle("dim", !match);
-    });
-    $("svg-lines").querySelectorAll(".edge-path").forEach(function (p) {
-      p.classList.toggle("dim", state.filter !== "all");
-    });
-  }
-
-  /* ===== التحديد والمسار بالاتجاهين + البطاقة السفلية ===== */
-  function applySelectionVisuals(id) {
-    var up = getUpstream(id);
-    var down = getDownstream(id);
-
-    curPlan().courses.forEach(function (c) {
-      var el = $("nd-" + c.id);
-      if (!el) return;
-      el.classList.remove("active", "hl-up", "hl-down", "dim");
-      if (c.id === id) el.classList.add("active");
-      else if (up.nodes.has(c.id)) el.classList.add("hl-up");
-      else if (down.nodes.has(c.id)) el.classList.add("hl-down");
-      else el.classList.add("dim");
-    });
-
-    $("svg-lines").querySelectorAll(".edge-path").forEach(function (p) {
-      var ek = p.getAttribute("data-edge");
-      var isCo = p.getAttribute("data-co") === "1";
-      p.classList.remove("up", "down", "dim");
-      if (up.edges.has(ek)) {
-        p.classList.add("up");
-        p.setAttribute("marker-end", "url(#arrUp)");
-      } else if (down.edges.has(ek)) {
-        p.classList.add("down");
-        p.setAttribute("marker-end", "url(#arrDown)");
       } else {
-        p.classList.add("dim");
-        p.setAttribute("marker-end", isCo ? "url(#arrCo)" : "url(#arrSolid)");
+        var x1 = a.x + NODE_W / 2;
+        var y1 = a.y + NODE_H;
+        var x2 = b.x + NODE_W / 2;
+        var y2 = b.y;
+        var dy = Math.max(36, (y2 - y1) * 0.52);
+        d = "M " + x1 + " " + y1 + " C " + x1 + " " + (y1 + dy) + ", " + x2 + " " + (y2 - dy) + ", " + x2 + " " + y2;
       }
+
+      var path = document.createElementNS(ns, "path");
+      path.setAttribute("d", d);
+      path.setAttribute("class", "edge" + (isCo ? " co" : ""));
+      path.setAttribute("data-key", srcId + "->" + tgtId);
+      path.setAttribute("data-co", isCo ? "1" : "0");
+      path.setAttribute("marker-end", "url(#" + (isCo ? "arrCo" : "arrSolid") + ")");
+      svg.appendChild(path);
+    }
+
+    p.courses.forEach(function (c) {
+      c.pre.forEach(function (pid) { drawEdge(pid, c.id, false); });
+      c.co.forEach(function (cid) { drawEdge(cid, c.id, true); });
     });
+
+    if (selectedId) applySelectionVisuals();
   }
 
-  function selectCourse(id, shouldFly) {
-    var c = getCourse(id);
+  /* ===== شطب مادة أو سنة كاملة ===== */
+  function toggleCourseDone(id) {
+    var c = byId(id);
     if (!c) return;
-    state.selectedId = id;
+    var beforeStates = computeStates();
+    var d = doneSet();
+    var added = false;
+
+    if (d.has(id)) {
+      d.delete(id);
+    } else {
+      d.add(id);
+      added = true;
+    }
+    saveDone(activeMajor);
+    var afterStates = computeStates();
+
+    if (added) {
+      var newlyOpened = 0;
+      plan().courses.forEach(function (x) {
+        if (beforeStates[x.id] === "locked" && afterStates[x.id] === "avail") newlyOpened++;
+      });
+      if (newlyOpened > 0) {
+        toast("✓ تم شطب «" + c.name + "» — انفتحت لك " + newlyOpened + (newlyOpened === 1 ? " مادة جديدة!" : " مواد جديدة!"));
+      } else {
+        toast("✓ تم تحديد «" + c.name + "» كمنجزة", 1800);
+      }
+    } else {
+      toast("تم إلغاء إنجاز «" + c.name + "»", 1700);
+    }
+    refreshAllUI();
+  }
+
+  function toggleWholeYear(yearNum) {
+    var list = plan().courses.filter(function (c) { return c.year === yearNum; });
+    var d = doneSet();
+    var allDone = list.every(function (c) { return d.has(c.id); });
+    list.forEach(function (c) {
+      if (allDone) d.delete(c.id);
+      else d.add(c.id);
+    });
+    saveDone(activeMajor);
+    toast(allDone ? ("تم إلغاء شطب مواد " + YEAR_NAMES[yearNum]) : ("✓ تم شطب جميع مواد " + YEAR_NAMES[yearNum]));
+    refreshAllUI();
+  }
+
+  /* ===== تحديد مادة وإبراز مسارها بالاتجاهين + البطاقة السفلية ===== */
+  function selectCourse(id, fly) {
+    if (!byId(id)) return;
+    selectedId = id;
     $("clearSelBtn").classList.remove("hid");
-    $("zoomStack").classList.add("lifted");
-    applySelectionVisuals(id);
-    renderDetailSheet(id);
-    if (shouldFly) flyToCourse(c);
+    applySelectionVisuals();
+    renderCourseSheet(id);
+    if (fly) centerOnCourse(id);
   }
 
   function clearSelection() {
-    state.selectedId = null;
+    selectedId = null;
     $("clearSelBtn").classList.add("hid");
-    $("zoomStack").classList.remove("lifted");
-    $("detailSheet").classList.add("hid");
-    curPlan().courses.forEach(function (c) {
-      var el = $("nd-" + c.id);
-      if (el) el.classList.remove("active", "hl-up", "hl-down", "dim");
-    });
-    $("svg-lines").querySelectorAll(".edge-path").forEach(function (p) {
-      var isCo = p.getAttribute("data-co") === "1";
-      p.classList.remove("up", "down", "dim");
-      p.setAttribute("marker-end", isCo ? "url(#arrCo)" : "url(#arrSolid)");
-    });
-    applyFilterVisuals();
+    $("courseSheet").classList.remove("open");
+    applySelectionVisuals();
   }
 
-  function toggleCourseDone(id, withPop) {
-    var c = getCourse(id);
-    if (!c) return;
-    var done = curDone();
-    var beforeAvail = new Set(curPlan().courses.filter(function (x) { return courseStatus(x) === "avail"; }).map(function (x) { return x.id; }));
+  function applySelectionVisuals() {
+    var states = computeStates();
+    var anc = selectedId ? getAncestors(selectedId) : null;
+    var desc = selectedId ? getDescendants(selectedId) : null;
 
-    if (done.has(id)) {
-      done.delete(id);
-      toast("تم إلغاء شطب: " + c.name, 2000);
-    } else {
-      done.add(id);
-      var newlyOpened = curPlan().courses.filter(function (x) {
-        return !beforeAvail.has(x.id) && courseStatus(x) === "avail";
-      }).length;
-      toast(newlyOpened > 0 ? ("✓ " + c.name + " — انفتح لك " + newlyOpened + " مادة جديدة!") : ("✓ تم شطب: " + c.name), 2400);
-    }
-    saveDone(state.major);
-    refreshStatusesAndStats();
-    if (withPop) {
-      var el = $("nd-" + id);
-      if (el) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
-    }
+    document.querySelectorAll(".c-node").forEach(function (el) {
+      var id = el.getAttribute("data-id");
+      el.classList.remove("active", "hi-pre", "hi-next", "dim");
+
+      if (selectedId) {
+        if (id === selectedId) el.classList.add("active");
+        else if (anc.nodes.has(id)) el.classList.add("hi-pre");
+        else if (desc.nodes.has(id)) el.classList.add("hi-next");
+        else el.classList.add("dim");
+      } else if (filterMode !== "all" && states[id] !== filterMode) {
+        el.classList.add("dim");
+      }
+    });
+
+    var svg = $("svg-lines");
+    svg.querySelectorAll("path.edge").forEach(function (path) {
+      var key = path.getAttribute("data-key");
+      var isCo = path.getAttribute("data-co") === "1";
+      path.classList.remove("hi-pre", "hi-next", "dim");
+
+      if (selectedId) {
+        if (anc.edges.has(key)) {
+          path.classList.add("hi-pre");
+          path.setAttribute("marker-end", "url(#arrPre)");
+          svg.appendChild(path); // رفعه للأمام
+        } else if (desc.edges.has(key)) {
+          path.classList.add("hi-next");
+          path.setAttribute("marker-end", "url(#arrNext)");
+          svg.appendChild(path);
+        } else {
+          path.classList.add("dim");
+          path.setAttribute("marker-end", "url(#" + (isCo ? "arrCo" : "arrSolid") + ")");
+        }
+      } else {
+        if (filterMode !== "all") path.classList.add("dim");
+        path.setAttribute("marker-end", "url(#" + (isCo ? "arrCo" : "arrSolid") + ")");
+      }
+    });
   }
 
-  function renderDetailSheet(id) {
-    var c = getCourse(id);
+  function renderCourseSheet(id) {
+    var c = byId(id);
     if (!c) return;
-    var sheet = $("detailSheet");
-    sheet.textContent = "";
-    sheet.classList.remove("hid");
+    var states = computeStates();
+    var st = states[id];
+    var d = doneSet();
 
-    var st = courseStatus(c);
-    var stText = st === "done" ? "منجزة ✓" : (st === "avail" ? "متاحة للتسجيل الآن" : "مغلقة (تحتاج متطلب)");
+    $("csCode").textContent = c.code;
+    $("csYear").textContent = YEAR_NAMES[c.year] || "";
+    $("csTitle").textContent = c.name;
 
-    var head = mk("div", null, "ds-head");
-    var left = mk("div");
-    var meta = mk("div", null, "ds-meta");
-    meta.append(
-      mk("span", c.code, "ds-code"),
-      mk("span", "السنة " + c.year + " · " + c.sem, "ds-pill lock"),
-      mk("span", stText, "ds-pill " + st)
-    );
-    left.append(meta, mk("h3", c.name));
-    var clsBtn = mk("button", "×", "ds-close");
-    clsBtn.type = "button";
-    clsBtn.onclick = clearSelection;
-    head.append(left, clsBtn);
-    sheet.append(head);
+    var stEl = $("csStatus");
+    stEl.className = "cs-st " + st;
+    stEl.textContent = st === "done" ? "منجزة ✓" : (st === "avail" ? "متاحة للتسجيل الآن" : "مغلقة (تحتاج متطلبات)");
 
-    // أزرار الشطب السريع
-    var acts = mk("div", null, "ds-actions");
-    var tBtn = mk("button", st === "done" ? "✓ منجزة (اضغط للإلغاء)" : "✓ تحديد كمادة منجزة", "ds-toggle" + (st === "done" ? " is-done" : ""));
-    tBtn.type = "button";
-    tBtn.onclick = function () { toggleCourseDone(c.id, true); };
-    acts.append(tBtn);
+    var btn = $("csDoneBtn");
+    var isDone = d.has(id);
+    btn.className = "cs-done-btn" + (isDone ? " is-done" : "");
+    btn.innerHTML = isDone
+      ? '<i data-lucide="check-circle-2" width="15"></i><span>تم الإنجاز (إلغاء)</span>'
+      : '<i data-lucide="circle-check" width="15"></i><span>أنهيت هذه المادة</span>';
+    btn.onclick = function () { toggleCourseDone(id); };
 
-    var up = getUpstream(c.id);
-    var missingUp = Array.from(up.nodes).filter(function (uid) { return !curDone().has(uid); });
-    if (missingUp.length > 0 && st !== "done") {
-      var preBtn = mk("button", "شطب مع متطلباتها (" + missingUp.length + ")", "ds-subbtn");
-      preBtn.type = "button";
-      preBtn.onclick = function () {
-        missingUp.forEach(function (uid) { curDone().add(uid); });
-        curDone().add(c.id);
-        saveDone(state.major);
-        refreshStatusesAndStats();
-        toast("✓ تم شطب المادة مع متطلباتها السابقة!", 2600);
-      };
-      acts.append(preBtn);
-    }
-    sheet.append(acts);
+    // المتطلبات
+    var preList = $("csPreList");
+    preList.textContent = "";
+    var totalPre = c.pre.length + c.co.length;
+    $("csPreCnt").textContent = totalPre ? (totalPre + " مواد") : "";
 
-    // قسم المتطلبات السابقة والمتزامنة
-    var secPre = mk("div", null, "ds-sec");
-    secPre.append(mk("h4", "المتطلبات المطلوبة قبلها / معها"));
-    var preWrap = mk("div", null, "ds-chips");
-    if (!c.pre.length && !c.co.length) {
-      preWrap.append(mk("span", "لا يوجد متطلبات — متاحة مباشرة", "ds-pill avail"));
+    if (!totalPre) {
+      preList.innerHTML = '<span class="cs-empty">لا يوجد متطلبات — تقدر تنزّلها مباشرة</span>';
     } else {
       c.pre.forEach(function (pid) {
-        var pc = getCourse(pid);
+        var pc = byId(pid);
         if (!pc) return;
-        var ok = curDone().has(pid);
-        var ch = mk("button", null, "c-chip " + (ok ? "ok" : "miss"));
-        ch.type = "button";
-        ch.append(mk("span", (ok ? "✓ " : "✕ ") + pc.name), mk("small", "سابق"));
-        ch.onclick = function () { selectCourse(pid, true); };
-        preWrap.append(ch);
+        var chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "cs-chip";
+        chip.innerHTML = '<span class="ch-dot ' + (d.has(pid) ? "ok" : "no") + '"></span><span>' + pc.name + '</span><small>(سابق)</small>';
+        chip.onclick = function () { selectCourse(pid, true); };
+        preList.appendChild(chip);
       });
       c.co.forEach(function (cid) {
-        var cc = getCourse(cid);
+        var cc = byId(cid);
         if (!cc) return;
-        var ok = curDone().has(cid);
-        var ch = mk("button", null, "c-chip " + (ok ? "ok" : "miss"));
-        ch.type = "button";
-        ch.append(mk("span", (ok ? "✓ " : "• ") + cc.name), mk("small", "متزامن"));
-        ch.onclick = function () { selectCourse(cid, true); };
-        preWrap.append(ch);
+        var chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "cs-chip";
+        chip.innerHTML = '<span class="ch-dot ' + (d.has(cid) ? "ok" : "co") + '"></span><span>' + cc.name + '</span><small>(متزامن)</small>';
+        chip.onclick = function () { selectCourse(cid, true); };
+        preList.appendChild(chip);
       });
     }
-    secPre.append(preWrap);
-    sheet.append(secPre);
 
-    // قسم المواد التي تفتحها هذه المادة
-    var directUnlocks = getDirectUnlocks(c.id);
-    var down = getDownstream(c.id);
-    var secDown = mk("div", null, "ds-sec");
-    var h4d = mk("h4");
-    h4d.append(
-      mk("span", "المواد التي تفتحها هذه المادة"),
-      mk("span", down.nodes.size > directUnlocks.length ? ("إجمالي المسار: " + down.nodes.size) : "")
-    );
-    secDown.append(h4d);
-    var downWrap = mk("div", null, "ds-chips");
-    if (!directUnlocks.length) {
-      downWrap.append(mk("span", "مادة نهائية (لا تفتح مواد بعدها)", "ds-pill lock"));
+    // المواد التي تفتحها
+    var nextList = $("csNextList");
+    nextList.textContent = "";
+    var direct = getDirectUnlocks(id);
+    var allDesc = getDescendants(id).nodes.size;
+    $("csNextCnt").textContent = direct.length
+      ? (allDesc > direct.length ? (direct.length + " مباشرة · " + allDesc + " بالمسار") : (direct.length + " مواد"))
+      : "";
+
+    if (!direct.length) {
+      nextList.innerHTML = '<span class="cs-empty">مادة ختامية لا يعتمد عليها مواد لاحقة</span>';
     } else {
-      directUnlocks.forEach(function (dc) {
-        var ch = mk("button", null, "c-chip");
-        ch.type = "button";
-        var isCoOnly = dc.pre.indexOf(c.id) === -1;
-        ch.append(mk("span", dc.name), mk("small", isCoOnly ? "متزامن" : "تفتحها"));
-        ch.onclick = function () { selectCourse(dc.id, true); };
-        downWrap.append(ch);
+      direct.forEach(function (item) {
+        var nc = byId(item.id);
+        if (!nc) return;
+        var chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "cs-chip";
+        chip.innerHTML = '<span class="ch-dot ' + (d.has(nc.id) ? "ok" : (item.type === "co" ? "co" : "ok")) + '"></span><span>' + nc.name + '</span>' + (item.type === "co" ? '<small>(تزامن)</small>' : '');
+        chip.onclick = function () { selectCourse(nc.id, true); };
+        nextList.appendChild(chip);
       });
     }
-    secDown.append(downWrap);
-    sheet.append(secDown);
+
+    $("courseSheet").classList.add("open");
+    if (window.lucide) lucide.createIcons();
   }
 
-  /* ===== عرض القائمة السنوية السريع ===== */
-  function renderListView() {
-    var inner = $("listInner");
-    inner.textContent = "";
-    var pl = curPlan();
-    var doneSet = curDone();
+  /* ===== عرض القائمة السنوية ===== */
+  function renderListView(states) {
+    var wrap = $("listWrap");
+    wrap.textContent = "";
+    var p = plan();
+    var d = doneSet();
 
-    // زر مسح التقدم إن وجد مواد مشطوبة
-    if (doneSet.size > 0) {
-      var topRow = mk("div");
-      topRow.style.cssText = "display:flex;justify-content:flex-end;";
-      var rst = mk("button", "تصفير جميع المواد المنجزة", "yr-all-btn");
-      rst.type = "button";
-      rst.onclick = function () {
-        if (confirm("هل تريد مسح جميع المواد المنجزة لهذا التخصص؟")) {
-          doneSet.clear();
-          saveDone(state.major);
-          refreshStatusesAndStats();
-          toast("تم تصفير سجل الإنجاز");
-        }
-      };
-      topRow.append(rst);
-      inner.append(topRow);
-    }
-
-    pl.bands.forEach(function (band) {
-      var yrCourses = pl.courses.filter(function (c) { return c.year === band.year; });
-      var visibleCourses = yrCourses.filter(function (c) {
-        return state.filter === "all" || courseStatus(c) === state.filter;
+    p.bands.forEach(function (b) {
+      var yearCourses = p.courses.filter(function (c) { return c.year === b.year; });
+      var filtered = yearCourses.filter(function (c) {
+        return filterMode === "all" || states[c.id] === filterMode;
       });
-      if (!visibleCourses.length) return;
+      if (!filtered.length) return;
 
-      var yDone = yrCourses.filter(function (c) { return doneSet.has(c.id); }).length;
-      var block = mk("div", null, "yr-block");
-      var head = mk("div", null, "yr-head");
-      var hl = mk("div", null, "yr-head-l");
-      hl.append(mk("h2", band.label), mk("span", yDone + " / " + yrCourses.length, "yr-cnt"));
+      var yDone = yearCourses.filter(function (c) { return d.has(c.id); }).length;
+      var sec = document.createElement("section");
+      sec.className = "lv-year";
 
-      var allDone = yDone === yrCourses.length;
-      var yBtn = mk("button", allDone ? "إلغاء تحديد السنة" : "تحديد السنة كاملة ✓", "yr-all-btn");
-      yBtn.type = "button";
-      yBtn.onclick = function () {
-        yrCourses.forEach(function (c) {
-          if (allDone) doneSet.delete(c.id);
-          else doneSet.add(c.id);
-        });
-        saveDone(state.major);
-        refreshStatusesAndStats();
-        toast(allDone ? ("تم إلغاء تحديد " + band.label) : ("✓ تم تحديد جميع مواد " + band.label));
-      };
-      head.append(hl, yBtn);
-      block.append(head);
+      var head = document.createElement("div");
+      head.className = "lv-yhead";
+      head.innerHTML =
+        '<div class="lv-yhead-r"><i style="background:' + YEAR_COLORS[b.year] + '"></i><b>' + b.label + '</b><span>' + yDone + ' / ' + yearCourses.length + '</span></div>';
 
-      // تجميع حسب الفصل
-      var sems = [];
-      visibleCourses.forEach(function (c) { if (sems.indexOf(c.sem) === -1) sems.push(c.sem); });
-      sems.forEach(function (semName) {
-        var sg = mk("div", null, "sem-group");
-        sg.append(mk("div", semName, "sem-title"));
-        var grid = mk("div", null, "sem-grid");
+      var allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "lv-yall";
+      allBtn.textContent = yDone === yearCourses.length ? "إلغاء شطب السنة" : "شطب السنة كاملة ✓";
+      allBtn.onclick = function () { toggleWholeYear(b.year); };
+      head.appendChild(allBtn);
+      sec.appendChild(head);
 
-        visibleCourses.filter(function (c) { return c.sem === semName; }).forEach(function (c) {
-          var st = courseStatus(c);
-          var item = mk("div", null, "l-item st-" + st);
-          var chk = mk("button", "✓", "l-chk");
-          chk.type = "button";
-          chk.setAttribute("aria-label", "شطب " + c.name);
-          chk.onclick = function () { toggleCourseDone(c.id, false); };
+      var grid = document.createElement("div");
+      grid.className = "lv-grid";
 
-          var info = mk("div", null, "l-info");
-          var stLbl = st === "done" ? "منجزة" : (st === "avail" ? "متاحة للتسجيل الآن" : "تحتاج: " + c.pre.filter(function (pid) { return !doneSet.has(pid); }).map(function (pid) { var x = getCourse(pid); return x ? x.name : ""; }).join("، "));
-          info.append(mk("b", c.name), mk("small", c.code + " · " + stLbl));
-          info.onclick = function () { toggleCourseDone(c.id, false); };
+      filtered.forEach(function (c) {
+        var st = states[c.id];
+        var card = document.createElement("div");
+        card.className = "lv-card st-" + st;
+        card.id = "lv-" + c.id;
 
-          var jump = mk("button", null, "l-jump");
-          jump.type = "button";
-          jump.title = "عرض المادة في الشجرة";
-          jump.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>';
-          jump.onclick = function () {
-            setView("tree");
-            setTimeout(function () { selectCourse(c.id, true); }, 60);
-          };
+        var chk = document.createElement("button");
+        chk.type = "button";
+        chk.className = "lv-chk";
+        chk.innerHTML = st === "done" ? '<i data-lucide="check" width="15"></i>' : "";
+        chk.setAttribute("aria-label", "شطب " + c.name);
+        chk.onclick = function () { toggleCourseDone(c.id); };
 
-          item.append(chk, info, jump);
-          grid.append(item);
-        });
+        var info = document.createElement("div");
+        info.className = "lv-info";
+        var stLabel = st === "done" ? "منجزة ✓" : (st === "avail" ? "متاحة للتسجيل" : "مغلقة");
+        info.innerHTML = '<b>' + c.name + '</b><small>' + c.code + ' · ' + stLabel + '</small>';
+        info.onclick = function () { toggleCourseDone(c.id); };
 
-        sg.append(grid);
-        block.append(sg);
+        var go = document.createElement("button");
+        go.type = "button";
+        go.className = "lv-go";
+        go.title = "عرض مسار المادة على الشجرة";
+        go.innerHTML = '<i data-lucide="git-fork" width="14"></i>';
+        go.onclick = function () {
+          setView("tree");
+          selectCourse(c.id, true);
+        };
+
+        card.append(chk, info, go);
+        grid.appendChild(card);
       });
-      inner.append(block);
+
+      sec.appendChild(grid);
+      wrap.appendChild(sec);
     });
 
-    if (!inner.children.length) {
-      var emp = mk("div", "لا توجد مواد مطابقة لهذا الفلتر حالياً.");
-      emp.style.cssText = "text-align:center;padding:48px 16px;color:var(--slate);font-weight:700;";
-      inner.append(emp);
+    if (!wrap.children.length) {
+      wrap.innerHTML = '<div style="text-align:center;padding:40px 16px;color:var(--slate);font-weight:700">لا توجد مواد مطابقة لهذا الفلتر حالياً.</div>';
     }
+    if (window.lucide) lucide.createIcons();
   }
 
-  /* ===== تبديل العرض والتخصصات والفلاتر والبحث ===== */
+  /* ===== تحديث جميع العناصر والعدادات ===== */
+  function refreshAllUI() {
+    var p = plan();
+    var states = computeStates();
+    var d = doneSet();
+
+    var total = p.courses.length;
+    var nDone = 0, nAvail = 0, nLocked = 0;
+
+    p.courses.forEach(function (c) {
+      var st = states[c.id];
+      if (st === "done") nDone++;
+      else if (st === "avail") nAvail++;
+      else nLocked++;
+
+      var el = $("node-" + c.id);
+      if (el) {
+        el.classList.remove("st-done", "st-avail", "st-locked");
+        el.classList.add("st-" + st);
+        var badge = $("st-" + c.id);
+        if (badge) {
+          badge.textContent = st === "done" ? "✓" : (st === "avail" ? "★" : "•");
+          badge.title = st === "done" ? "منجزة" : (st === "avail" ? "متاحة للتسجيل" : "مغلقة");
+        }
+      }
+    });
+
+    // تحديث عدادات أشرطة السنوات
+    p.bands.forEach(function (b) {
+      var yc = p.courses.filter(function (c) { return c.year === b.year; });
+      var yd = yc.filter(function (c) { return d.has(c.id); }).length;
+      var cntEl = $("ybCnt-" + b.year);
+      if (cntEl) cntEl.textContent = yd + "/" + yc.length;
+    });
+
+    // تحديث شريط التقدم والعدادات
+    var pct = total ? Math.round((nDone / total) * 100) : 0;
+    $("progText").textContent = nDone + " / " + total + " (" + pct + "%)";
+    $("progFill").style.width = pct + "%";
+    $("availText").textContent = "متاح: " + nAvail;
+
+    $("cntAll").textContent = total;
+    $("cntAvail").textContent = nAvail;
+    $("cntDone").textContent = nDone;
+    $("cntLocked").textContent = nLocked;
+    $("resetDoneBtn").classList.toggle("hid", nDone === 0);
+
+    applySelectionVisuals();
+    if (selectedId) renderCourseSheet(selectedId);
+    if (currentView === "list") renderListView(states);
+  }
+
+  /* ===== التبديل بين الشجرة والقائمة ===== */
   function setView(v) {
-    state.view = v;
+    currentView = v;
     $("vTreeBtn").classList.toggle("on", v === "tree");
     $("vListBtn").classList.toggle("on", v === "list");
-    $("stageWrap").classList.toggle("hid", v !== "tree");
-    $("listWrap").classList.toggle("hid", v !== "list");
+    $("viewport").classList.toggle("hid", v !== "tree");
+    $("listView").classList.toggle("hid", v !== "list");
+    $("zoomStack").classList.toggle("hid", v !== "tree");
+    $("miniLegend").classList.toggle("hid", v !== "tree");
     if (v === "list") {
-      clearSelection();
-      renderListView();
+      $("courseSheet").classList.remove("open");
+      renderListView(computeStates());
     } else {
-      refreshStatusesAndStats();
+      setTimeout(function () { if (selectedId) centerOnCourse(selectedId); else fitToScreen(true); }, 30);
     }
   }
   $("vTreeBtn").onclick = function () { setView("tree"); };
   $("vListBtn").onclick = function () { setView("list"); };
 
-  $("majorTabs").querySelectorAll(".major-btn").forEach(function (btn) {
+  /* ===== التبديل بين التخصصين ===== */
+  document.querySelectorAll(".major-btn").forEach(function (btn) {
     btn.onclick = function () {
       var m = btn.getAttribute("data-major");
-      if (m === state.major) return;
-      state.major = m;
-      $("majorTabs").querySelectorAll(".major-btn").forEach(function (b) { b.classList.toggle("on", b === btn); });
-      clearSelection();
+      if (m === activeMajor) return;
+      document.querySelectorAll(".major-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      activeMajor = m;
+      selectedId = null;
+      $("courseSheet").classList.remove("open");
+      $("clearSelBtn").classList.add("hid");
+      $("searchInput").value = "";
+      $("searchRes").classList.add("hid");
       renderTree();
-      fitToScreen(false);
     };
   });
 
+  /* ===== وضع الشطب السريع ===== */
   $("checkModeBtn").onclick = function () {
-    state.checkMode = !state.checkMode;
-    $("checkModeBtn").classList.toggle("on", state.checkMode);
-    $("checkModeLbl").textContent = state.checkMode ? "الشطب مفعّل ✓" : "شطب سريع";
-    if (state.checkMode) {
+    checkMode = !checkMode;
+    $("checkModeBtn").classList.toggle("on", checkMode);
+    if (checkMode) {
       clearSelection();
-      toast("وضع الشطب السريع مفعّل: اضغط على أي مادة مباشرة لشطبها ✓", 3200);
+      toast("وضع الشطب السريع مفعّل — اضغط على أي مادة لتحديدها كمنجزة ✓", 3200);
     } else {
-      toast("الوضع العادي: اضغط على المادة لعرض مسارها وتفاصيلها", 2400);
+      toast("تم الرجوع لوضع استكشاف المسار والتفاصيل", 2200);
     }
   };
 
-  $("filterBar").querySelectorAll(".fp").forEach(function (btn) {
+  /* ===== الفلاتر وتصفير الشطب ===== */
+  document.querySelectorAll("#filterPills .fp[data-f]").forEach(function (btn) {
     btn.onclick = function () {
-      state.filter = btn.getAttribute("data-f");
-      $("filterBar").querySelectorAll(".fp").forEach(function (b) { b.classList.toggle("on", b === btn); });
-      if (state.selectedId) clearSelection();
-      applyFilterVisuals();
-      if (state.view === "list") renderListView();
+      document.querySelectorAll("#filterPills .fp[data-f]").forEach(function (b) { b.classList.remove("on"); });
+      btn.classList.add("on");
+      filterMode = btn.getAttribute("data-f");
+      if (selectedId) clearSelection();
+      refreshAllUI();
     };
   });
 
-  $("availTxt").style.cursor = "pointer";
-  $("availTxt").onclick = function () {
-    var targetBtn = $("filterBar").querySelector('.fp[data-f="avail"]');
-    if (targetBtn) targetBtn.click();
+  $("resetDoneBtn").onclick = function () {
+    if (!confirm("هل تريد مسح جميع المواد المشطوبة في " + plan().title + "؟")) return;
+    doneSet().clear();
+    saveDone(activeMajor);
+    toast("تم تصفير الشطب");
+    refreshAllUI();
   };
 
-  // البحث الفوري
+  /* ===== البحث الفوري ===== */
   var sInput = $("searchInput"), sRes = $("searchRes");
   sInput.oninput = function () {
     var q = norm(sInput.value.trim());
     sRes.textContent = "";
     if (!q) { sRes.classList.add("hid"); return; }
-    var hits = curPlan().courses.filter(function (c) {
+    var states = computeStates();
+    var hits = plan().courses.filter(function (c) {
       return norm(c.name + " " + c.code).indexOf(q) !== -1;
     });
     if (!hits.length) {
-      var li0 = mk("li"); li0.append(mk("button", "لا توجد مادة مطابقة")); sRes.append(li0);
-      sRes.classList.remove("hid"); return;
+      sRes.innerHTML = '<li><button type="button" style="color:var(--slate)">لا توجد مادة مطابقة</button></li>';
+      sRes.classList.remove("hid");
+      return;
     }
     hits.slice(0, 10).forEach(function (c) {
-      var st = courseStatus(c);
-      var li = mk("li"), b = mk("button"); b.type = "button";
-      var left = mk("div");
-      left.append(mk("div", c.name), mk("div", c.code, "sc"));
-      b.append(left, mk("span", st === "done" ? "منجزة ✓" : (st === "avail" ? "متاحة" : "مغلقة"), "st " + st));
+      var st = states[c.id];
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.innerHTML =
+        '<span class="sr-code">' + c.code + '</span>' +
+        '<span>' + c.name + '</span>' +
+        '<span class="sr-st ' + st + '">' + (st === "done" ? "منجزة ✓" : (st === "avail" ? "متاحة" : "مغلقة")) + '</span>';
       b.onclick = function () {
         sRes.classList.add("hid");
         sInput.value = c.name;
-        if (state.view !== "tree") setView("tree");
-        setTimeout(function () { selectCourse(c.id, true); }, 40);
+        if (currentView !== "tree") setView("tree");
+        selectCourse(c.id, true);
       };
-      li.append(b); sRes.append(li);
+      li.appendChild(b);
+      sRes.appendChild(li);
     });
     sRes.classList.remove("hid");
   };
   document.addEventListener("click", function (e) { if (!e.target.closest(".sb")) sRes.classList.add("hid"); });
 
-  window.addEventListener("resize", function () {
-    if (state.view === "tree" && !state.selectedId) fitToScreen(false);
+  /* ===== أزرار الزوم والبطاقة ===== */
+  $("zInBtn").onclick = function () {
+    var r = vp.getBoundingClientRect();
+    zoomAt(1.22, r.left + r.width / 2, r.top + r.height / 2);
+  };
+  $("zOutBtn").onclick = function () {
+    var r = vp.getBoundingClientRect();
+    zoomAt(0.82, r.left + r.width / 2, r.top + r.height / 2);
+  };
+  $("zFitBtn").onclick = function () { fitToScreen(false); };
+  $("clearSelBtn").onclick = clearSelection;
+  $("csCloseBtn").onclick = clearSelection;
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { sRes.classList.add("hid"); clearSelection(); }
   });
 
-  // التشغيل الأولي
+  window.addEventListener("resize", function () {
+    if (currentView === "tree" && !selectedId) fitToScreen(true);
+  });
+
+  /* ===== التشغيل الأول ===== */
   renderTree();
-  fitToScreen(false);
+  if (window.lucide) lucide.createIcons();
 })();
 </script>
 <script>
