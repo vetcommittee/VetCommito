@@ -1,1 +1,271 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0d1b33" />
+<title>دليل المستجد | VetCommitto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{--navy:#0d1b33;--purple:#1e3f70;--gold:#d1aa5c;--slate:#606d85;--paper:#f5f7fa;--card:#fff;--cb:#dfe3ed;--nav:#fbfbfd;--line:#e2e6ed;--btn:#f0f3f7;--ink:#1a2233;--ok:#2f9e57;--warn:#d97706}
+[data-theme=dark]{--navy:#e0e5ed;--purple:#8baccf;--paper:#0b1120;--card:#1e293b;--cb:#334155;--nav:#0f172a;--line:#334155;--btn:#334155;--ink:#e0e5ed;--slate:#949daf}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Arabic",sans-serif;transition:background .3s}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1000px,calc(100% - 32px));margin-inline:auto}
+.top{height:68px;background:var(--nav);border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:50}
+.top .wrap{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);font-size:14px}
+.brand img{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);object-fit:cover}
+.ib{width:42px;height:42px;border:1px solid var(--cb);background:var(--card);border-radius:12px;display:grid;place-items:center;color:var(--navy);cursor:pointer;font-size:17px;border-style:solid}
+.acts{display:flex;gap:8px}
+.hero{background:linear-gradient(160deg,#0d1b33,#1e3f70);color:#fff;padding:56px 0 60px;text-align:center;border-bottom:4px solid var(--gold)}
+.hero h1{font-size:clamp(30px,6vw,48px);margin:0 0 10px}
+.hero p{max-width:620px;margin:0 auto;color:#c9d6eb;line-height:1.9;font-size:15px}
+.chips{position:sticky;top:68px;z-index:40;background:var(--nav);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.chips .wrap{display:flex;gap:8px;padding:10px 0;width:max-content;min-width:min(1000px,calc(100% - 32px))}
+.chips a{white-space:nowrap;font-size:12px;font-weight:600;padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--slate)}
+.chips a:hover{color:var(--purple);border-color:var(--purple)}
+section.s{padding:52px 0 8px;scroll-margin-top:124px}
+.sh{display:flex;gap:16px;align-items:flex-start;margin-bottom:22px}
+.sn{font:800 38px/1 Manrope,sans-serif;color:var(--gold);opacity:.9}
+.sh h2{margin:0 0 6px;font-size:26px;color:var(--navy)}.sh p{margin:0;color:var(--slate);line-height:1.8;font-size:14.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--cb);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:16px;color:var(--navy)}.card p{margin:0;font-size:13.5px;line-height:1.9;color:var(--slate)}
+.card ul{margin:2px 0 0;padding-inline-start:18px;font-size:13px;line-height:1.9;color:var(--slate)}
+.card.wide{grid-column:1/-1}
+.go{margin-top:auto;align-self:flex-start;font-size:13px;font-weight:700;color:var(--purple);border-bottom:1px solid var(--gold);padding-bottom:2px}
+.slot{aspect-ratio:16/9;border:1.5px dashed var(--cb);border-radius:12px;background:var(--btn);display:grid;place-content:center;text-align:center;gap:4px;padding:10px}
+.slot b{font-size:13px;color:var(--slate)}.slot small{font-size:11px;color:var(--slate);opacity:.8;direction:ltr}
+.ph{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.tbd{font-size:11px;font-weight:700;color:var(--warn);background:rgba(217,119,6,.12);border:1px dashed var(--warn);padding:2px 9px;border-radius:99px}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:18px}
+.kv div{background:var(--card);border:1px solid var(--cb);border-radius:14px;padding:14px}
+.kv small{display:block;font-size:12px;color:var(--slate);margin-bottom:6px}.kv b{font-size:15px;color:var(--navy)}
+.chk{background:var(--card);border:1px solid var(--cb);border-radius:18px;padding:18px 20px;margin-bottom:18px}
+.chk label{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
+.chk label:last-of-type{border-bottom:0}
+.chk input{width:20px;height:20px;accent-color:var(--purple);flex:none}
+.chk input:checked+span{opacity:.5;text-decoration:line-through}
+.bar{height:8px;border-radius:99px;background:var(--btn);overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#e8c77d);transition:width .4s}
+.cnt{font-size:12px;color:var(--slate)}
+.dec{background:var(--card);border:1px solid var(--gold);border-radius:18px;padding:20px;margin-bottom:18px}
+.dec label{font-size:13px;font-weight:600;color:var(--navy)}
+.dec input{display:block;width:100%;max-width:220px;margin:8px 0 14px;padding:12px 14px;border:1px solid var(--cb);border-radius:12px;background:var(--paper);color:var(--ink);font:700 20px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;outline:none}
+.dec input:focus{border-color:var(--purple)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.res div{background:var(--btn);border-radius:12px;padding:12px;text-align:center}.res small{display:block;font-size:11px;color:var(--slate)}.res b{font-size:17px;color:var(--navy)}
+.res em{font-style:normal;font:800 12px Manrope;color:var(--gold);display:block;margin-top:3px;direction:ltr}
+.bad{color:var(--warn);font-size:13px}
+.bld{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;max-width:420px;margin-top:16px;font-size:13px;text-align:center}
+.bld div{padding:9px;border-radius:10px;background:var(--btn)}.bld .h{background:none;font-weight:700;color:var(--purple)}.bld .c{font:700 13px Manrope;direction:ltr;color:var(--navy)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--cb);border-radius:16px;overflow:hidden;margin-bottom:18px;font-size:13.5px}
+th,td{padding:11px 14px;text-align:start;border-bottom:1px solid var(--line)}th{background:var(--btn);color:var(--navy);font-size:12.5px}tr:last-child td{border-bottom:0}
+td.n{font:700 14px Manrope,sans-serif;direction:ltr;text-align:center}
+tr.w td{background:rgba(217,119,6,.08)}
+.tl{position:relative;margin:4px 0 18px;padding-inline-start:30px}
+.tl:before{content:"";position:absolute;inset-block:8px;inset-inline-start:9px;width:2px;background:var(--cb)}
+.st{position:relative;background:var(--card);border:1px solid var(--cb);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.st:before{content:"";position:absolute;top:20px;inset-inline-start:-27px;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--paper)}
+.st.key{border-color:var(--gold);background:rgba(209,170,92,.08)}
+.st h3{margin:0 0 6px;font-size:15.5px;color:var(--navy)}.st p{margin:0;font-size:13.5px;line-height:1.9;color:var(--slate)}
+details{background:var(--card);border:1px solid var(--cb);border-radius:14px;padding:4px 18px;margin-bottom:10px}
+summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:14px;color:var(--navy)}
+details ol{margin:0 0 12px;padding-inline-start:20px;font-size:13.5px;line-height:2;color:var(--slate)}
+footer{text-align:center;color:var(--slate);font-size:12px;line-height:1.9;padding:50px 0 60px}
+@media(max-width:620px){.sh{flex-direction:column;gap:6px}.sn{font-size:30px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="index.html" class="brand"><img src="logo.jpeg" alt="شعار"/><span>المنصة الأكاديمية</span></a>
+  <div class="acts"><button class="ib" id="tt" aria-label="تبديل المظهر">🌙</button><a class="ib" href="index.html" aria-label="الرئيسية">←</a></div>
+</div></header>
 
+<div class="hero"><div class="wrap">
+  <h1>دليل المستجد</h1>
+  <p>كل ما يحتاجه طالب الطب البيطري والتمريض والرعاية البيطرية في جامعة العلوم والتكنولوجيا الأردنية: من أول أسبوع حتى التخرج.</p>
+</div></div>
+<nav class="chips"><div class="wrap" id="nav"></div></nav>
+<main class="wrap" id="app"></main>
+<footer>مبني على منشورات اللجنة وتعليمات الجامعة، وقد تتغير بعض التفاصيل. ارجع دائماً إلى المصادر الرسمية للجامعة.</footer>
+
+<script>
+/* ============ إعدادات تعدّلها أنت ============ */
+const CFG = { MAP: "map.html" };           // رابط خريطة الحرم
+const IMG = {                               // أضف مسارات الصور هنا لاحقاً، مثال: farm: "img/farm.jpg"
+  faculty: "", farm: "", clinic: "", animalhouse: "", hospital: "", mall: "", trips: ""
+};
+const FACTS = {                             // أرقام تعليمات الجامعة: اتركها null إلى أن تتأكد منها
+  minHoursNormal: null, maxHoursNormal: null, hoursSummer: null, hoursGraduating: null,
+  absenceNoExcuse: null, absenceWithExcuse: null,
+  deanContact: null, studentAffairsContact: null
+};
+const GEAR = ["سكراب", "بوتس", "لاب كوت", "سماعة"];   // مقترحة من اللجنة، تأكد منها قبل الشراء
+const ROTATIONS = null;                     // مثال: "تبدأ الروتيشنات في السنة الرابعة"
+
+/* ============ أدوات الرسم ============ */
+const $ = (s) => document.querySelector(s);
+const TBD = '<span class="tbd">بانتظار التأكيد</span>';
+const slot = (k, l) => IMG[k] ? `<img class="ph" src="${IMG[k]}" alt="${l}" loading="lazy">` : `<div class="slot"><b>${l}</b><small>IMG.${k}</small></div>`;
+const ext = (u) => /^http/.test(u) ? ' target="_blank" rel="noopener noreferrer"' : "";
+const card = (t, p, o = {}) => `<article class="card ${o.w ? "wide" : ""}">${o.k ? slot(o.k, o.l || t) : ""}<h3>${t}</h3>${p ? `<p>${p}</p>` : ""}${o.m ? `<ul>${o.m.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}${o.a ? `<a class="go" href="${o.a[1]}"${ext(o.a[1])}>${o.a[0]}</a>` : ""}</article>`;
+const cards = (a) => `<div class="cards">${a.join("")}</div>`;
+const kv = (rows) => `<div class="kv">${rows.map(([a, b]) => `<div><small>${a}</small><b>${b == null ? TBD : b}</b></div>`).join("")}</div>`;
+const st = (t, p, key) => `<div class="st ${key ? "key" : ""}"><h3>${t}</h3><p>${p}</p></div>`;
+const det = (t, steps) => `<details><summary>${t}</summary><ol>${steps.map((x) => `<li>${x}</li>`).join("")}</ol></details>`;
+const lnk = (t, p, u) => card(t, p, { a: ["فتح الرابط", u] });
+
+/* ============ الأقسام ============ */
+const CHECK = ["فعّل بريدك الجامعي من خدمات الطالب", "ادخل إلى E-Learning ببريدك الجامعي", "نزّل تطبيق JUST Students", "اتصل بشبكة الجامعة اللاسلكية", "تعلّم فك رمز القاعة (القسم 04)", "أضف المنصة إلى شاشتك الرئيسية"];
+const GRADES = [["A+", "4.20", "95-100", "امتياز"], ["A", "4.00", "85-94", "امتياز"], ["A-", "3.75", "80-84", "ممتاز"], ["B+", "3.50", "77-79", "ممتاز"], ["B", "3.25", "73-76", "جيد جداً"], ["B-", "3.00", "70-72", "جيد جداً"], ["C+", "2.75", "67-69", "جيد"], ["C", "2.50", "63-66", "جيد"], ["C-", "2.25", "60-62", "مقبول"], ["D+", "2.00", "57-59", "مقبول"], ["D", "1.75", "53-56", "إنذار"], ["D-", "1.50", "50-52", "إنذار"]];
+
+const SECS = [
+  { t: "البداية والمنصة", l: "ما تحتاجه في أسبوعك الأول لتبدأ بثقة.", h: () =>
+    `<div class="chk" id="chk">${CHECK.map((c, i) => `<label><input type="checkbox" data-i="${i}"><span>${c}</span></label>`).join("")}<div class="bar"><i id="cb"></i></div><div class="cnt" id="cc"></div></div>` +
+    cards([
+      card("دليل استخدام المنصة", "شاهد كل ميزة وهي تعمل خطوة بخطوة: المساقات، بنك الأسئلة، الخطة الشجرية وغيرها.", { a: ["افتح الدليل", "guide.html"] }),
+      card("نصائح للأسبوع الأول", "", { m: ["فعّل بريدك الجامعي أولاً: منه تصلك أخبار الجامعة وبعض رسائل الدكاترة.", "اعرف قاعتك قبل أول محاضرة، فرمزها يدلك على الاتجاه والطابق.", "اطّلع على نظام الـ 87 ساعة مبكراً، فقرارات السنوات الأولى تحدد موعد وصولك للعيادات.", "تابع معدلك بنفسك منذ الفصل الأول."] })
+    ]) },
+
+  { t: "الكلية ومرافقها", l: "نبذة عن الكلية، وأبرز الأماكن التي ستزورها خلال دراستك.", h: () =>
+    cards([
+      card("نبذة تاريخية", "بدأت الكلية عام 1985 مشتركةً مع كلية الزراعة، ثم استقلّت وتأسست كلية الطب البيطري عام 1990.", { k: "faculty", l: "صورة الكلية" }),
+      card("الموقع والمبنى", "تقع ضمن نطاق كلية الهندسة، بعد لافتة JUST بقليل، وتحمل بناياتها الرمز (G). في ممر العمادة مكاتب العميد ونوابه ومساعديه، وفي الطابقين الثاني والثالث معظم مختبرات التدريس والأبحاث."),
+      card("الأقسام الأكاديمية", "", { m: ["العلوم الطبية البيطرية الأساسية", "علم الأمراض البيطرية والصحة العامة", "العلوم الطبية البيطرية الإكلينيكية"], a: ["أعضاء هيئة التدريس", "doctors.html"] })
+    ]) +
+    `<table><tr><th></th><th>دكتور في الطب البيطري</th><th>التمريض والرعاية البيطرية</th></tr>
+     <tr><td>مدة الخطة</td><td>ست سنوات: Basic ثلاث + Clinic ثلاث</td><td>أربع سنوات حسب الخطة الشجرية على المنصة</td></tr>
+     <tr><td>الخطة الشجرية</td><td>خطة 2024</td><td>خطة 2026</td></tr>
+     <tr><td>ملاحظة</td><td>تعتمد على نظام الـ 87 ساعة للانتقال للعيادات</td><td>تخصص مستحدث، وتنفرد الكلية بتدريسه بحسب منشورات اللجنة</td></tr></table>` +
+    cards([
+      card("مزرعة الجامعة", "ستزورها أكثر من مرة، وهي مكان الجانب العملي: أغنام وأبقار وماعز وخيول، من حيث السلوك والرعاية والتغذية والفحص الأولي والتعامل مع الحيوان وسحب الدم. فرصة جيدة لكسر رهبة التعامل المباشر مع الحيوانات.", { k: "farm", l: "صورة المزرعة" }),
+      card("المركز الصحي البيطري (العيادة)", "يتوفر باص أمام الكلية ينقلك ذهاباً وإياباً حسب موعد مختبراتك. تستقبل العيادة حالات علاجية وجراحية من الكلاب والأغنام والماعز والأبقار والخيول. أول زيارة في السنة الأولى، الفصل الثاني، ضمن مادة التشريح البيطري العملي.", { k: "clinic", l: "صورة العيادة" }),
+      card("بيت الحيوان", "بعيد قليلاً عن الحرم، تذهب إليه بالباص من باب الكلية، وتزوره مرة واحدة في نهاية السنة الثانية ضمن جزء من مادة. ستتعلم التعامل مع فئران التجارب ومسكها بالطريقة السليمة وسحب الدم والحقن والتشريح. يستخدمه طلبة الماجستير في أبحاث المناعة والمطاعيم.", { k: "animalhouse", l: "صورة بيت الحيوان" })
+    ]) },
+
+  { t: "المستشفى والتدريب", l: "المستشفى البيطري، والزيارات الميدانية، وما يلزمك للتدريب العملي.", h: () =>
+    cards([
+      card("المستشفى البيطري", "بدأ إنشاؤه قبل سنوات وافتُتح جزئياً عام 2022 لإعطاء بعض المحاضرات والمختبرات واستقبال الحالات في أحد أقسامه. يقع داخل الجامعة قرب الكلية والمركز الصحي البيطري وبحيرة الجامعة.", { k: "hospital", l: "صورة المستشفى", w: true }),
+      card("أقسامه", "", { m: ["قسم الحيوانات الصغيرة", "قسم الحيوانات الكبيرة", "قسم الخيول"] }),
+      card("المرافق داخل كل قسم", "غرف استقبال للمرضى وغرف عمليات مجهزة للتعامل مع الحالات المرضية."),
+      card("موعد الروتيشنات", ROTATIONS || TBD),
+      card("قائمة التجهيز (للتأكيد قبل الشراء)", "", { m: GEAR }),
+      card("الأمن البيولوجي", "تدرس مادة «الأمن البيولوجي» في السنة الأولى، وستحتاج تطبيق قواعدها في المستشفى والمزرعة. تفاصيل قواعد السلامة المعتمدة عند المستشفى: " + TBD)
+    ]) +
+    `<h3 style="margin:8px 0 12px;color:var(--navy)">الزيارات الميدانية</h3><div class="tl">` +
+    st("مديرية الزراعة (السنة الثالثة)", "عيادة دواجن تصلها حالات من مختلف مناطق المملكة، مع فحص عينات وتشريح مرضي وتشخيص.") +
+    st("مديرية البيطرة، قطاع الثروة الحيوانية (نهاية السنة الثانية)", "زيارة واحدة ضمن مادة، للتعرف على إدارة صادرات وواردات الثروة الحيوانية وفحص الأدوية البيطرية ومطابقتها للمعايير.") +
+    st("مزارع أبقار وأغنام وماعز وجمال (نهاية السنة الثالثة)", "ضمن مساقات مثل عيادات الأمراض المعدية وصحة القطيع.") +
+    st("مصانع الألبان والأجبان (السنة الثالثة)", "ضمن مساقات منها صحة الألبان.") +
+    st("المسالخ (نهاية السنة الثالثة)", "مسلخ عمان: طرق الذبح وفحص الذبائح للأبقار والأغنام والدواجن من بداية العملية إلى نهايتها.") +
+    st("إسطبلات الخيل (نهاية السنة الثالثة)", "سلالات الخيول وتغذيتها وأشهر أمراضها وأدويتها، ومشاهدة الحالات الموجودة.") +
+    `</div>` + cards([card("صور الزيارات", "", { k: "trips", l: "صور الزيارات الميدانية", w: true })]) },
+
+  { t: "المباني والقاعات", l: "رمز القاعة يخبرك أين هي بالضبط. جرّب بنفسك.", h: () =>
+    `<div class="dec"><label for="hc">اكتب رمز القاعة (مثال: sb13)</label><input id="hc" value="sb13" maxlength="6" autocomplete="off"><div id="hr"></div>
+      <div class="bld"><div class="h"></div><div class="h">الجنوب S</div><div class="h">الشمال N</div>
+       <div class="h">الطابق الأول (B)</div><div class="c">SB</div><div class="c">NB</div>
+       <div class="h">الطابق الثاني (G)</div><div class="c">SG</div><div class="c">NG</div>
+       <div class="h">الطابق الثالث (F)</div><div class="c">SF</div><div class="c">NF</div></div></div>` +
+    cards([
+      card("«المول»", "الاسم المتداول بين الطلبة لمجمع القاعات التدريسية.", { k: "mall", l: "صورة المول" }),
+      card("رموز أخرى في جدولك", "قد تظهر في SIS رموز بصيغ مختلفة مثل G2 - L1 أو 410 أو 312. شرح هذه الرموز: " + TBD),
+      card("خريطة الحرم", "حدّد موقع قاعتك ومبانيك على الخريطة.", { a: ["افتح الخريطة", CFG.MAP] }),
+      card("مسار الوصول للقاعة", "عرض متحرك يوصلك للقاعة خطوة بخطوة: قيد الإعداد.")
+    ]) },
+
+  { t: "نظام الـ 87 ساعة", l: "لطلاب الخطة الجديدة (دفعة 2019 فما بعد) في تخصص دكتور في الطب البيطري.", h: () =>
+    `<div class="tl">` +
+    st("مرحلة Basic: السنوات 1 إلى 3", "الأساس العلمي: العلوم الأساسية والمساقات الإجبارية للكلية.") +
+    st("نقطة الفصل", "النجاح في جميع المساقات الإجبارية للكلية في السنوات الثلاث، وتعادل 87 ساعة تخصص، بمعدل تراكمي لا يقل عن 2.0. مواد العلوم الأساسية (بيولوجيا ومختبرها، كيمياء 108، فيزياء طبية) محسوبة ضمنها.", true) +
+    st("مرحلة Clinic: السنوات 4 إلى 6", "العيادات والتدريب السريري.") +
+    st("إذا رسبت أو تأخرت", "أعد المادة وانجح بها خلال سنواتك الثلاث الأولى: مادة السنة الأولى تعيدها في الثانية، ومادة الثانية في الثالثة أو في الفصل الصيفي إن طُرحت. وإلا لن تسجّل مواد السنة الرابعة وتتأخر سنة كاملة.") +
+    st("الاستثناء: الامتحان التكميلي", "رسوب في مادة أو مادتين فقط من السنة الثالثة يتيح لك امتحاناً تكميلياً بشرط أن يكون الرسوب أكاديمياً، لا بسبب الحرمان ولا بإسقاط المادة أو تأجيلها.") +
+    `</div>` + cards([card("الشرح الكامل", "", { a: ["صفحة نظام الـ 87 ساعة", "rules.html"] })]) },
+
+  { t: "الدراسة والساعات", l: "كيف تُدرَّس المواد، وما أنواعها، وما الذي يحرمك منها.", h: () =>
+    kv([["الحد الأدنى للساعات (فصل عادي)", FACTS.minHoursNormal], ["الحد الأعلى للساعات (فصل عادي)", FACTS.maxHoursNormal], ["الفصل الصيفي", FACTS.hoursSummer], ["ساعات متوقع التخرج", FACTS.hoursGraduating], ["نسبة الغياب للحرمان (بدون عذر)", FACTS.absenceNoExcuse], ["نسبة الغياب للحرمان (بعذر)", FACTS.absenceWithExcuse]]) +
+    `<h3 style="margin:8px 0 12px;color:var(--navy)">آلية التدريس</h3>` +
+    cards([card("وجاهي", "تُعقد المحاضرات داخل القاعات الجامعية وجهاً لوجه."), card("أونلاين", "تُعطى عبر موقع إلكتروني: Teams أو موقع آخر يحدده الدكتور."), card("مدمج", "نظام يجمع بين المحاضرات الوجاهية والإلكترونية.")]) +
+    `<h3 style="margin:8px 0 12px;color:var(--navy)">أنواع المواد</h3>` +
+    cards([card("المتطلب السابق", "مادة يجب النجاح فيها أولاً قبل أن تتمكن من دراسة مادة تليها."), card("المتطلب الإجباري", "مواد يجب على جميع طلبة الجامعة في كافة التخصصات أخذها."), card("المواد الحرّة", "مواد تختارها من خارج الخطة الإجبارية لتخصصك.")]) +
+    `<h3 style="margin:8px 0 12px;color:var(--navy)">الحرمان والإسقاط</h3>` +
+    cards([card("الحرمان", "إجراء أكاديمي يُتخذ بحقك عندما تتجاوز النسبة المسموح بها للغياب عن المحاضرات."), card("الإسقاط", "سحب المادة دون التأثير على معدلك.")]) },
+
+  { t: "العلامات والمعدل", l: "سلّم التقديرات على نظام 4.20.", h: () =>
+    `<table><tr><th>الرمز</th><th>النقاط</th><th>العلامة</th><th>التقدير</th></tr>${GRADES.map((g) => `<tr class="${g[3] === "إنذار" ? "w" : ""}"><td class="n">${g[0]}</td><td class="n">${g[1]}</td><td class="n">${g[2]}</td><td>${g[3]}</td></tr>`).join("")}</table>` +
+    cards([
+      card("المعدل الفصلي", "المعدل الخاص بالفصل الدراسي الحالي."),
+      card("المعدل التراكمي", "المعدل العام منذ بداية دراستك."),
+      card("الإنذار الأكاديمي", "إجراء رسمي ترسله إدارة الجامعة عندما ينخفض معدلك التراكمي عن 2.0."),
+      card("حدّ النجاح", "الحد الأدنى للنجاح في المساق D- (1.50)، والرسوب F (0.50)."),
+      card("كيف تتجنب الإنذار؟", "", { m: ["احسب معدلك المتوقع بعد كل فصل.", "تابع علاماتك أثناء الفصل ولا تنتظر النتيجة النهائية.", "شروط إعادة المادة: " + TBD], a: ["حاسبة المعدل", "gpa.html"] })
+    ]) },
+
+  { t: "المنصات الإلكترونية", l: "الروابط الرسمية وطريقة تفعيل كل منصة.", h: () =>
+    cards([
+      lnk("خدمات الطالب (SIS)", "التسجيل والجداول والعلامات والبريد وكلمات السر.", "https://services.just.edu.jo/stuservices/login.aspx"),
+      lnk("E-Learning", "محاضرات المواد الإلكترونية والتواصل مع الدكاترة. يتم الدخول عبر Microsoft.", "https://elearn.just.edu.jo/"),
+      lnk("البريد الجامعي (Outlook)", "أخبار الجامعة وتهانيها ورسائل الدكاترة.", "http://mail.office365.com"),
+      lnk("JUST Students (iPhone)", "خدمات الطالب بشكل مصغّر: الجداول والعلامات والإشعارات والغيابات والساعات المكتبية للدكاترة والمعلومات المالية. على أندرويد ابحث عن JUST Students في Google Play.", "https://apps.apple.com/jo/app/just-students/id1115178610"),
+      lnk("Outlook (iPhone)", "وصول سريع لبريدك الجامعي.", "https://apps.apple.com/jo/app/microsoft-outlook/id951937596"),
+      lnk("Zoom", "لمحاضرات المواد التي تُعطى عن بُعد.", "https://zoom.us"),
+      lnk("Microsoft Teams", "منصة تواصل ومحاضرات مباشرة ويدخلها عدد غير محدود.", "https://teams.microsoft.com")
+    ]) +
+    det("كيف أفعّل بريدي الجامعي؟", ["افتح خدمات الطالب.", "اختر «معلومات الطالب» ثم «البريد الإلكتروني».", "بجانب كلمة السر اضغط «انقر هنا» وغيّر كلمتك.", "ارجع خطوة وافتح mail.office365.com.", "سجّل الدخول ببياناتك فيتفعّل البريد."]) +
+    det("كيف أدخل إلى E-Learning؟", ["فعّل بريدك الجامعي أولاً.", "افتح elearn.just.edu.jo واختر تسجيل الدخول.", "اختر Microsoft.", "اكتب بريدك الجامعي وكلمة السر."]) +
+    det("كيف أحضر محاضرة على Zoom؟", ["نزّل التطبيق.", "اختر Join Meeting.", "أدخل Meeting ID وكلمة السر اللذين أرسلهما الدكتور.", "لا تحتاج تشغيل الفيديو.", "للسؤال دون المايك استخدم الـ Chat من النقاط في نهاية الشاشة.", "إذا خرجت فجأة فغالباً انتهى الاجتماع، والدكتور عادةً يبدأ آخر على نفس الرابط. وأحياناً يضع رابط الاجتماع على E-Learning."]) +
+    det("كيف أتصل بشبكة الجامعة؟", ["شغّل الواي فاي واختر شبكة الجامعة.", "أدخل رقمك الجامعي وكلمة مرور بريدك.", "إذا نسيت كلمة المرور: خدمات الطالب ← الكلمة السرية ← للبريد الإلكتروني والواي فاي والمكتبة.", "اسم الشبكة والإعدادات الدقيقة: " + TBD]) },
+
+  { t: "مرافق وخدمات الجامعة", l: "ملاحظات عملية عن الحياة داخل الحرم.", h: () =>
+    cards([
+      card("القبول والتسجيل", TBD), card("المركز الصحي", TBD), card("خطوط ومواعيد الباصات", TBD), card("المكتبة وأماكن الدراسة", TBD),
+      card("الباصات إلى مرافق الكلية", "باص أمام الكلية إلى العيادة البيطرية حسب موعد المختبرات، وباص من باب الكلية إلى بيت الحيوان."),
+      card("خريطة الحرم", "حدّد موقع كل مرفق.", { a: ["افتح الخريطة", CFG.MAP] })
+    ]) },
+
+  { t: "التواصل واللجنة", l: "من تتواصل معه ومن أين تتابع الأخبار.", h: () =>
+    cards([
+      card("أعضاء هيئة التدريس", "أسماء وبريد الدكاترة مرتبة حسب الأقسام.", { a: ["الدليل", "doctors.html"] }),
+      lnk("فيسبوك", "صفحة اللجنة الرسمية.", "https://www.facebook.com/vet.committee.just/"),
+      lnk("انستغرام", "حساب اللجنة.", "https://instagram.com/vet_committee"),
+      lnk("منصة X", "حساب اللجنة.", "https://twitter.com/committee_j"),
+      card("العمادة / مساعد العميد لشؤون الطلبة", FACTS.deanContact || FACTS.studentAffairsContact || TBD)
+    ]) }
+];
+
+/* ============ التركيب ============ */
+$("#nav").innerHTML = SECS.map((s, i) => `<a href="#s${i + 1}">${String(i + 1).padStart(2, "0")} · ${s.t}</a>`).join("");
+$("#app").innerHTML = SECS.map((s, i) => `<section class="s" id="s${i + 1}"><div class="sh"><span class="sn">${String(i + 1).padStart(2, "0")}</span><div><h2>${s.t}</h2><p>${s.l}</p></div></div>${s.h()}</section>`).join("");
+
+/* قائمة أول أسبوع */
+let done = []; try { done = JSON.parse(localStorage.getItem("vet_orient_chk") || "[]"); } catch (e) {}
+const paintChk = () => { $("#cb").style.width = Math.round(done.length / CHECK.length * 100) + "%"; $("#cc").textContent = done.length + " من " + CHECK.length + " منجزة"; };
+document.querySelectorAll("#chk input").forEach((c) => {
+  c.checked = done.includes(+c.dataset.i);
+  c.onchange = () => { const i = +c.dataset.i; done = c.checked ? [...new Set([...done, i])] : done.filter((x) => x !== i); try { localStorage.setItem("vet_orient_chk", JSON.stringify(done)); } catch (e) {} paintChk(); };
+});
+paintChk();
+
+/* فك رمز القاعة */
+const FL = { b: ["الأول", "B"], g: ["الثاني", "G"], f: ["الثالث", "F"] };
+function decode() {
+  const m = /^([sn])([bgf])(\d{1,3})$/i.exec($("#hc").value.trim());
+  $("#hr").innerHTML = m ? `<div class="res"><div><small>الاتجاه</small><b>${m[1].toLowerCase() === "s" ? "الجنوب" : "الشمال"}</b><em>${m[1].toUpperCase()}</em></div><div><small>الطابق</small><b>${FL[m[2].toLowerCase()][0]}</b><em>${m[2].toUpperCase()}</em></div><div><small>رقم القاعة</small><b>${+m[3]}</b><em>${m[3]}</em></div></div>` : '<span class="bad">اكتب رمزاً من هذا الشكل: حرف الاتجاه (S أو N) ثم حرف الطابق (B أو G أو F) ثم رقم القاعة، مثل sb13.</span>';
+}
+$("#hc").oninput = decode; decode();
+
+/* المظهر */
+const root = document.documentElement, tt = $("#tt");
+const setT = (t) => { root.dataset.theme = t; tt.textContent = t === "dark" ? "☀️" : "🌙"; localStorage.setItem("vet_theme", t); };
+setT(localStorage.getItem("vet_theme") === "dark" ? "dark" : "light");
+tt.onclick = () => setT(root.dataset.theme === "dark" ? "light" : "dark");
+if (window.lucide) lucide.createIcons();
+</script>
+</body>
+</html>
