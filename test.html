@@ -1,271 +1,1701 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#0d1b33" />
-<title>دليل المستجد | VetCommitto</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1b33">
+<title>دليل الطالب التفاعلي | VetCommitto</title>
+<link rel="icon" href="logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 <style>
-:root{--navy:#0d1b33;--purple:#1e3f70;--gold:#d1aa5c;--slate:#606d85;--paper:#f5f7fa;--card:#fff;--cb:#dfe3ed;--nav:#fbfbfd;--line:#e2e6ed;--btn:#f0f3f7;--ink:#1a2233;--ok:#2f9e57;--warn:#d97706}
-[data-theme=dark]{--navy:#e0e5ed;--purple:#8baccf;--paper:#0b1120;--card:#1e293b;--cb:#334155;--nav:#0f172a;--line:#334155;--btn:#334155;--ink:#e0e5ed;--slate:#949daf}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Arabic",sans-serif;transition:background .3s}
+:root{
+  --navy:#0d1b33;
+  --navy-2:#173461;
+  --navy-mid:#1e3a68;
+  --gold:#d1aa5c;
+  --gold-hi:#f4dca4;
+  --ink:#142033;
+  --slate:#64748b;
+  --paper:#ffffff;
+  --bg:#f8fafc;
+  --banner:#f1f5f9;
+  --card:#ffffff;
+  --card-2:#f8fafd;
+  --border:#e2e8f0;
+  --nav:rgba(255,255,255,.94);
+  --shadow:0 12px 34px rgba(13,27,51,.10);
+  --paper-shadow:0 10px 28px rgba(13,27,51,.10), 0 2px 6px rgba(13,27,51,.05);
+}
+[data-theme="dark"]{
+  --navy:#e7edf6;
+  --navy-2:#8eb2e0;
+  --navy-mid:#1a3056;
+  --ink:#e7edf6;
+  --slate:#94a3b8;
+  --paper:#132038;
+  --bg:#091120;
+  --banner:#0f1a2e;
+  --card:#121e33;
+  --card-2:#0d1729;
+  --border:#25354f;
+  --nav:rgba(12,21,38,.94);
+  --shadow:0 16px 40px rgba(0,0,0,.45);
+  --paper-shadow:0 12px 30px rgba(0,0,0,.42), 0 2px 8px rgba(0,0,0,.28);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;
+  background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
 a{color:inherit;text-decoration:none}
-.wrap{width:min(1000px,calc(100% - 32px));margin-inline:auto}
-.top{height:68px;background:var(--nav);border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:50}
-.top .wrap{display:flex;justify-content:space-between;align-items:center}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);font-size:14px}
-.brand img{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);object-fit:cover}
-.ib{width:42px;height:42px;border:1px solid var(--cb);background:var(--card);border-radius:12px;display:grid;place-items:center;color:var(--navy);cursor:pointer;font-size:17px;border-style:solid}
-.acts{display:flex;gap:8px}
-.hero{background:linear-gradient(160deg,#0d1b33,#1e3f70);color:#fff;padding:56px 0 60px;text-align:center;border-bottom:4px solid var(--gold)}
-.hero h1{font-size:clamp(30px,6vw,48px);margin:0 0 10px}
-.hero p{max-width:620px;margin:0 auto;color:#c9d6eb;line-height:1.9;font-size:15px}
-.chips{position:sticky;top:68px;z-index:40;background:var(--nav);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
-.chips .wrap{display:flex;gap:8px;padding:10px 0;width:max-content;min-width:min(1000px,calc(100% - 32px))}
-.chips a{white-space:nowrap;font-size:12px;font-weight:600;padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--slate)}
-.chips a:hover{color:var(--purple);border-color:var(--purple)}
-section.s{padding:52px 0 8px;scroll-margin-top:124px}
-.sh{display:flex;gap:16px;align-items:flex-start;margin-bottom:22px}
-.sn{font:800 38px/1 Manrope,sans-serif;color:var(--gold);opacity:.9}
-.sh h2{margin:0 0 6px;font-size:26px;color:var(--navy)}.sh p{margin:0;color:var(--slate);line-height:1.8;font-size:14.5px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-bottom:18px}
-.card{background:var(--card);border:1px solid var(--cb);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
-.card h3{margin:0;font-size:16px;color:var(--navy)}.card p{margin:0;font-size:13.5px;line-height:1.9;color:var(--slate)}
-.card ul{margin:2px 0 0;padding-inline-start:18px;font-size:13px;line-height:1.9;color:var(--slate)}
-.card.wide{grid-column:1/-1}
-.go{margin-top:auto;align-self:flex-start;font-size:13px;font-weight:700;color:var(--purple);border-bottom:1px solid var(--gold);padding-bottom:2px}
-.slot{aspect-ratio:16/9;border:1.5px dashed var(--cb);border-radius:12px;background:var(--btn);display:grid;place-content:center;text-align:center;gap:4px;padding:10px}
-.slot b{font-size:13px;color:var(--slate)}.slot small{font-size:11px;color:var(--slate);opacity:.8;direction:ltr}
-.ph{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
-.tbd{font-size:11px;font-weight:700;color:var(--warn);background:rgba(217,119,6,.12);border:1px dashed var(--warn);padding:2px 9px;border-radius:99px}
-.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:18px}
-.kv div{background:var(--card);border:1px solid var(--cb);border-radius:14px;padding:14px}
-.kv small{display:block;font-size:12px;color:var(--slate);margin-bottom:6px}.kv b{font-size:15px;color:var(--navy)}
-.chk{background:var(--card);border:1px solid var(--cb);border-radius:18px;padding:18px 20px;margin-bottom:18px}
-.chk label{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
-.chk label:last-of-type{border-bottom:0}
-.chk input{width:20px;height:20px;accent-color:var(--purple);flex:none}
-.chk input:checked+span{opacity:.5;text-decoration:line-through}
-.bar{height:8px;border-radius:99px;background:var(--btn);overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#e8c77d);transition:width .4s}
-.cnt{font-size:12px;color:var(--slate)}
-.dec{background:var(--card);border:1px solid var(--gold);border-radius:18px;padding:20px;margin-bottom:18px}
-.dec label{font-size:13px;font-weight:600;color:var(--navy)}
-.dec input{display:block;width:100%;max-width:220px;margin:8px 0 14px;padding:12px 14px;border:1px solid var(--cb);border-radius:12px;background:var(--paper);color:var(--ink);font:700 20px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;outline:none}
-.dec input:focus{border-color:var(--purple)}
-.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.res div{background:var(--btn);border-radius:12px;padding:12px;text-align:center}.res small{display:block;font-size:11px;color:var(--slate)}.res b{font-size:17px;color:var(--navy)}
-.res em{font-style:normal;font:800 12px Manrope;color:var(--gold);display:block;margin-top:3px;direction:ltr}
-.bad{color:var(--warn);font-size:13px}
-.bld{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;max-width:420px;margin-top:16px;font-size:13px;text-align:center}
-.bld div{padding:9px;border-radius:10px;background:var(--btn)}.bld .h{background:none;font-weight:700;color:var(--purple)}.bld .c{font:700 13px Manrope;direction:ltr;color:var(--navy)}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--cb);border-radius:16px;overflow:hidden;margin-bottom:18px;font-size:13.5px}
-th,td{padding:11px 14px;text-align:start;border-bottom:1px solid var(--line)}th{background:var(--btn);color:var(--navy);font-size:12.5px}tr:last-child td{border-bottom:0}
-td.n{font:700 14px Manrope,sans-serif;direction:ltr;text-align:center}
-tr.w td{background:rgba(217,119,6,.08)}
-.tl{position:relative;margin:4px 0 18px;padding-inline-start:30px}
-.tl:before{content:"";position:absolute;inset-block:8px;inset-inline-start:9px;width:2px;background:var(--cb)}
-.st{position:relative;background:var(--card);border:1px solid var(--cb);border-radius:16px;padding:16px 18px;margin-bottom:14px}
-.st:before{content:"";position:absolute;top:20px;inset-inline-start:-27px;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--paper)}
-.st.key{border-color:var(--gold);background:rgba(209,170,92,.08)}
-.st h3{margin:0 0 6px;font-size:15.5px;color:var(--navy)}.st p{margin:0;font-size:13.5px;line-height:1.9;color:var(--slate)}
-details{background:var(--card);border:1px solid var(--cb);border-radius:14px;padding:4px 18px;margin-bottom:10px}
-summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:14px;color:var(--navy)}
-details ol{margin:0 0 12px;padding-inline-start:20px;font-size:13.5px;line-height:2;color:var(--slate)}
-footer{text-align:center;color:var(--slate);font-size:12px;line-height:1.9;padding:50px 0 60px}
-@media(max-width:620px){.sh{flex-direction:column;gap:6px}.sn{font-size:30px}}
+.hid{display:none!important}
+
+/* ===== الهيدر العلوي ===== */
+.topbar{
+  position:sticky;top:0;z-index:80;height:62px;
+  background:var(--nav);border-bottom:1px solid var(--border);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  display:flex;align-items:center;padding:0 16px;
+}
+.top-inner{
+  width:min(1180px,100%);margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#0d1b33;flex:none}
+.brand b{display:block;font-size:14px;color:var(--navy);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;font-size:10.5px;color:var(--slate)}
+.top-acts{display:flex;align-items:center;gap:7px;flex:none}
+.ib{
+  height:38px;min-width:38px;padding:0 11px;border-radius:11px;border:1px solid var(--border);
+  background:var(--card);color:var(--navy);font-size:12px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.2s;
+}
+.ib:hover{border-color:var(--gold);color:var(--gold)}
+.ib.navy{background:#0d1b33;color:var(--gold-hi);border-color:var(--gold)}
+
+/* ===== بانر العنوان (مطابق لأسلوب الفيديو النظيف) ===== */
+.page-banner{
+  background:var(--banner);border-bottom:1px solid var(--border);
+  padding:22px 16px 26px;
+}
+.pb-inner{
+  width:min(1140px,100%);margin:0 auto;
+}
+.crumb{
+  display:flex;align-items:center;gap:6px;font-size:12px;color:var(--slate);margin-bottom:12px;
+}
+.crumb a:hover{color:var(--navy)}
+.pb-tag{
+  display:inline-block;padding:3px 11px;border-radius:999px;
+  background:rgba(209,170,92,.16);color:#9c701f;
+  font-size:11.5px;font-weight:700;margin-bottom:8px;
+}
+[data-theme="dark"] .pb-tag{color:var(--gold-hi)}
+.page-banner h1{
+  margin:0 0 8px;font-size:clamp(24px,4vw,34px);color:var(--navy);font-weight:800;line-height:1.25;
+}
+.page-banner p{
+  margin:0;color:var(--slate);font-size:14px;line-height:1.75;max-width:640px;
+}
+
+/* ===== مسرح الفولدر والأوراق الفيزيائية ===== */
+.folder-stage{
+  width:min(1160px,calc(100% - 24px));margin:22px auto 48px;
+}
+.stage-bar{
+  display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+  margin-bottom:14px;text-align:center;
+}
+.stage-hint{
+  margin:0;font-size:12.5px;color:var(--slate);font-weight:500;
+}
+.stage-mini-btn{
+  padding:5px 12px;border-radius:999px;border:1px solid var(--border);
+  background:var(--card);color:var(--navy);font-size:11.5px;font-weight:700;
+  display:inline-flex;align-items:center;gap:5px;transition:.18s;
+}
+.stage-mini-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ساحة الحركة (الأوراق والفولدر داخل نفس الإحداثيات) */
+.desk-stage{
+  position:relative;width:100%;min-height:420px;
+  transition:height .6s cubic-bezier(.22,1,.36,1);
+  user-select:none;
+}
+
+/* ===== مجسم الفولدر (الظهر خلف الأوراق + الجيب الأمامي فوق الأوراق) ===== */
+.folder-anchor{
+  position:absolute;left:50%;
+  width:min(330px,84vw);height:196px;
+  transform:translateX(-50%);
+  transition:top .62s cubic-bezier(.22,1,.36,1), transform .5s ease;
+  pointer-events:none;
+}
+.folder-back{
+  position:absolute;inset:0;border-radius:16px 16px 20px 20px;
+  background:linear-gradient(160deg,#122544,#0b172c);
+  border:1.5px solid rgba(209,170,92,.55);
+  box-shadow:0 22px 48px rgba(13,27,51,.22);
+  pointer-events:auto;cursor:pointer;
+}
+.folder-tab{
+  position:absolute;top:-24px;right:20px;width:128px;height:26px;
+  background:linear-gradient(160deg,#173059,#122544);
+  border:1.5px solid rgba(209,170,92,.55);border-bottom:0;
+  border-radius:12px 12px 0 0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;color:var(--gold-hi);letter-spacing:.03em;
+}
+.folder-front-wrap{
+  position:absolute;left:50%;
+  width:min(340px,86vw);height:164px;
+  transform:translateX(-50%);
+  transition:top .62s cubic-bezier(.22,1,.36,1);
+  perspective:900px;
+  pointer-events:none;
+}
+.folder-front{
+  position:absolute;inset:0;border-radius:18px;
+  background:linear-gradient(155deg,#1e3b68 0%,#122647 52%,#0c1930 100%);
+  border:1.5px solid rgba(209,170,92,.65);
+  box-shadow:0 18px 42px rgba(13,27,51,.34), inset 0 1px 0 rgba(255,255,255,.16);
+  transform-origin:bottom center;
+  transition:transform .52s cubic-bezier(.22,1,.36,1), box-shadow .3s;
+  pointer-events:auto;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  color:rgba(244,220,164,.9);
+}
+.folder-front:hover{
+  box-shadow:0 22px 48px rgba(13,27,51,.42), 0 0 0 2px rgba(209,170,92,.35);
+}
+.folder-front .ff-emblem{
+  width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(209,170,92,.65);
+  overflow:hidden;opacity:.92;background:#0d1b33;
+}
+.folder-front .ff-emblem img{width:100%;height:100%;object-fit:cover}
+.folder-front .ff-label{
+  font-size:12px;font-weight:700;color:var(--gold-hi);opacity:.9;
+  display:inline-flex;align-items:center;gap:5px;
+}
+.folder-front .ff-sub{
+  font-size:10.5px;color:#9eb3d4;
+}
+.desk-stage.is-open .folder-front{
+  transform:rotateX(24deg) scaleY(.92);
+}
+
+/* ===== بطاقات الأوراق الفعلية (تسقط داخل الفولدر ثم تنفرد فوقه!) ===== */
+.paper-card{
+  position:absolute;top:0;left:0;
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-radius:16px;
+  box-shadow:var(--paper-shadow);
+  padding:16px 15px 13px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  text-align:right;cursor:grab;
+  touch-action:none;
+  will-change:transform, opacity;
+  transition:
+    transform .66s cubic-bezier(.22,1.06,.36,1),
+    opacity .45s ease,
+    box-shadow .22s ease,
+    border-color .22s ease;
+}
+.paper-card:hover{
+  border-color:var(--gold);
+  box-shadow:0 18px 38px rgba(13,27,51,.17);
+}
+.paper-card.dragging{
+  cursor:grabbing;
+  transition:box-shadow .15s ease, border-color .15s ease !important;
+  box-shadow:0 26px 55px rgba(13,27,51,.28) !important;
+  border-color:var(--gold) !important;
+}
+.paper-card.pre-drop{
+  opacity:0;
+  pointer-events:none;
+}
+.pc-top{
+  display:flex;flex-direction:column;gap:5px;
+}
+.pc-head{
+  display:flex;align-items:baseline;gap:6px;
+}
+.pc-num{
+  font:800 13px Manrope,sans-serif;color:var(--slate);opacity:.7;direction:ltr;flex:none;
+}
+.pc-title{
+  margin:0;font-size:14.5px;font-weight:800;color:var(--navy);line-height:1.35;
+}
+.pc-desc{
+  margin:4px 0 0;font-size:11.8px;color:var(--slate);line-height:1.65;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.pc-foot{
+  margin-top:10px;padding-top:10px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+.pc-read{
+  font-size:11.5px;font-weight:700;color:var(--navy-2);
+  display:inline-flex;align-items:center;gap:4px;
+}
+.paper-card:hover .pc-read{color:var(--gold)}
+.pc-ico{
+  width:28px;height:28px;border-radius:8px;background:var(--card-2);
+  color:var(--slate);display:grid;place-items:center;flex:none;
+}
+.paper-card:hover .pc-ico{background:rgba(209,170,92,.16);color:#9c701f}
+
+/* بانر "عندك سؤال؟" السفلي (مطابق للفيديو) */
+.ask-banner{
+  width:min(1120px,calc(100% - 28px));margin:18px auto 60px;
+  background:linear-gradient(135deg,#0d1b33,#183562);
+  border:1.5px solid rgba(209,170,92,.55);border-radius:20px;
+  padding:22px 26px;color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  box-shadow:0 16px 38px rgba(13,27,51,.18);
+}
+.ask-banner h3{margin:0 0 4px;font-size:18px;color:var(--gold-hi)}
+.ask-banner p{margin:0;font-size:13px;color:#c3d3ec}
+.ask-btn{
+  padding:10px 22px;border-radius:999px;background:#fff;color:#0d1b33;
+  font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:7px;transition:.2s;
+}
+.ask-btn:hover{background:var(--gold);color:#0d1b33}
+
+/* ===== وضع قراءة الورقة (صفحة المعلومات الكاملة) ===== */
+.reader-layout{
+  width:min(1160px,calc(100% - 28px));margin:20px auto 70px;
+  display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:start;
+}
+.sidebar{
+  position:sticky;top:78px;background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:14px;box-shadow:var(--shadow);
+}
+.sb-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--border);
+}
+.sb-head b{font-size:13px;color:var(--navy)}
+.sb-back{
+  border:1px solid var(--border);background:var(--card-2);color:var(--navy);
+  padding:4px 10px;border-radius:9px;font-size:11px;font-weight:700;
+  display:inline-flex;align-items:center;gap:4px;
+}
+.sb-back:hover{border-color:var(--gold);color:var(--gold)}
+.sb-list{display:flex;flex-direction:column;gap:4px}
+.sb-item{
+  width:100%;border:1px solid transparent;background:transparent;color:var(--slate);
+  padding:8px 10px;border-radius:11px;text-align:start;
+  display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;transition:.15s;
+}
+.sb-item:hover{background:var(--card-2);color:var(--navy)}
+.sb-item.on{background:#0d1b33;color:#fff;border-color:var(--gold)}
+.sb-item span.n{
+  font:800 10.5px Manrope,sans-serif;width:26px;height:22px;border-radius:7px;
+  background:var(--card-2);color:var(--navy);display:grid;place-items:center;flex:none;
+}
+.sb-item.on span.n{background:var(--gold);color:#0d1b33}
+
+.mobile-strip{
+  display:none;overflow-x:auto;gap:6px;padding:4px 0 10px;scrollbar-width:none;
+}
+.mobile-strip::-webkit-scrollbar{display:none}
+.ms-pill{
+  flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--border);
+  background:var(--card);color:var(--slate);font-size:12px;font-weight:700;
+}
+.ms-pill.on{background:#0d1b33;color:var(--gold-hi);border-color:var(--gold)}
+
+.paper-sheet{
+  background:var(--card);border:1.5px solid var(--border);border-radius:24px;
+  box-shadow:var(--shadow);overflow:hidden;animation:sheetIn .26s ease;
+}
+@keyframes sheetIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.sheet-hero{
+  background:linear-gradient(145deg,#0d1b33 0%,#183663 100%);
+  color:#fff;padding:24px 26px 22px;border-bottom:3.5px solid var(--gold);
+  display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.sh-meta{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.sh-num{
+  font:800 12px Manrope,sans-serif;padding:4px 10px;border-radius:8px;
+  background:var(--gold);color:#0d1b33;direction:ltr;
+}
+.sh-sub{font-size:11.5px;color:var(--gold-hi);font-weight:600}
+.sheet-hero h2{margin:0 0 6px;font-size:clamp(20px,3vw,26px);line-height:1.3}
+.sheet-hero p{margin:0;font-size:13.5px;color:#c7d5ec;line-height:1.75;max-width:680px}
+.sheet-body{padding:24px 26px}
+.sheet-nav{
+  padding:16px 24px;border-top:1px solid var(--border);background:var(--card-2);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.sn-btn{
+  padding:9px 16px;border-radius:12px;border:1px solid var(--border);
+  background:var(--card);color:var(--navy);font-size:12.5px;font-weight:700;
+  display:inline-flex;align-items:center;gap:6px;transition:.15s;
+}
+.sn-btn:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+.sn-btn.primary{background:#0d1b33;color:var(--gold-hi);border-color:var(--gold)}
+.sn-btn:disabled{opacity:.4;cursor:not-allowed}
+.sn-count{font:800 12.5px Manrope,sans-serif;color:var(--slate);direction:ltr}
+
+/* ===== مكونات محتوى الأوراق ===== */
+.sec-title{
+  display:flex;align-items:center;gap:8px;margin:24px 0 12px;
+  font-size:16.5px;font-weight:800;color:var(--navy);
+}
+.sec-title:first-child{margin-top:0}
+.sec-title i{color:var(--gold)}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.box{
+  background:var(--card-2);border:1px solid var(--border);border-radius:16px;padding:15px 16px;
+}
+.box.gold{border-color:var(--gold);background:rgba(209,170,92,.07)}
+.box h4{margin:0 0 6px;font-size:14.5px;color:var(--navy);display:flex;align-items:center;gap:7px}
+.box p{margin:0;font-size:13px;color:var(--slate);line-height:1.75}
+.box ul{margin:8px 0 0;padding-inline-start:18px;font-size:13px;color:var(--slate);line-height:1.8}
+.box li b{color:var(--ink)}
+
+.photo-slot{
+  position:relative;border-radius:16px;overflow:hidden;border:1.5px dashed rgba(209,170,92,.6);
+  background:linear-gradient(135deg,rgba(13,27,51,.05),rgba(209,170,92,.08));
+  margin:14px 0;aspect-ratio:16/8.2;display:grid;place-items:center;
+}
+.photo-slot.compact{aspect-ratio:16/9;margin:10px 0 0}
+.photo-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.photo-slot.loaded{border-style:solid;border-color:var(--border)}
+.photo-slot.loaded .ps-ph{display:none}
+.ps-ph{text-align:center;padding:16px;color:var(--slate);display:flex;flex-direction:column;align-items:center;gap:6px}
+.ps-ph b{font-size:13px;color:var(--navy)}
+.ps-ph code{
+  font:700 11px Manrope,monospace;direction:ltr;padding:3px 9px;border-radius:8px;
+  background:var(--card);border:1px solid var(--border);color:var(--navy-2);
+}
+.ps-cap{
+  position:absolute;bottom:8px;right:10px;padding:3px 10px;border-radius:999px;
+  background:rgba(13,27,51,.82);color:#fff;font-size:11px;font-weight:600;backdrop-filter:blur(6px);
+}
+
+.cta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:9px 15px;border-radius:11px;border:1px solid var(--border);
+  background:var(--card);color:var(--navy);font-size:12.5px;font-weight:700;transition:.15s;
+}
+.btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.btn.navy{background:#0d1b33;color:#fff;border-color:#0d1b33}
+.btn.gold{background:var(--gold);color:#0d1b33;border-color:var(--gold)}
+
+.chk-list{display:grid;gap:8px;margin-top:10px}
+.chk-item{
+  display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:13px;
+  border:1px solid var(--border);background:var(--card-2);cursor:pointer;transition:.15s;
+}
+.chk-item.done{background:rgba(16,185,129,.1);border-color:#10b981}
+.chk-box{
+  width:22px;height:22px;border-radius:7px;border:2px solid var(--border);background:var(--card);
+  display:grid;place-items:center;color:#fff;flex:none;
+}
+.chk-item.done .chk-box{background:#10b981;border-color:#10b981}
+.chk-item span{font-size:13px;font-weight:600;color:var(--navy)}
+.chk-item.done span{text-decoration:line-through;opacity:.75}
+
+/* المفكك التفاعلي لقاعات المول */
+.decoder-card{
+  background:linear-gradient(155deg,#0d1b33,#16325c);color:#fff;
+  border-radius:20px;padding:20px;border:2px solid var(--gold);margin-bottom:16px;
+}
+.dec-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.dec-top h3{margin:0;font-size:17px;color:var(--gold-hi)}
+.dec-top p{margin:3px 0 0;font-size:12px;color:#c3d3ec}
+.dec-input-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dec-input{
+  width:155px;height:44px;border-radius:12px;border:2px solid var(--gold);
+  background:rgba(255,255,255,.1);color:#fff;padding:0 14px;
+  font:800 18px Manrope,sans-serif;text-align:center;text-transform:uppercase;direction:ltr;
+}
+.dec-input::placeholder{color:rgba(255,255,255,.45);font-size:13px}
+.dec-ex{display:flex;gap:5px;flex-wrap:wrap}
+.dec-ex button{
+  padding:6px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.08);color:#fff;font:700 12px Manrope,sans-serif;direction:ltr;
+}
+.dec-ex button:hover{background:var(--gold);color:#0d1b33;border-color:var(--gold)}
+.dec-parts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.dec-part{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+  border-radius:14px;padding:12px;text-align:center;
+}
+.dec-part .dp-big{font:800 22px Manrope,sans-serif;color:var(--gold-hi);direction:ltr;line-height:1.2}
+.dec-part b{display:block;font-size:13px;margin-top:4px;color:#fff}
+.dec-part small{display:block;font-size:11px;color:#b8cae6;margin-top:2px}
+.dec-result{
+  padding:11px 14px;border-radius:12px;background:rgba(209,170,92,.18);
+  border:1px solid rgba(209,170,92,.5);font-size:13.5px;font-weight:700;color:#fff;text-align:center;
+}
+.mall-diagram{
+  display:grid;grid-template-columns:1fr 80px 1fr;gap:10px;align-items:end;
+  margin-top:16px;padding:16px;border-radius:16px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);direction:ltr;
+}
+.mall-wing{display:flex;flex-direction:column;gap:6px}
+.mw-label{text-align:center;font:800 12px Manrope,sans-serif;color:var(--gold-hi);letter-spacing:.08em;margin-bottom:2px}
+.mw-floor{
+  display:flex;align-items:center;justify-content:space-between;padding:9px 12px;
+  border-radius:11px;border:1.5px solid rgba(255,255,255,.18);
+  background:rgba(20,55,95,.55);color:#fff;font-size:12px;font-weight:700;transition:.2s;
+}
+.mw-floor:hover{border-color:var(--gold-hi);background:rgba(209,170,92,.22)}
+.mw-floor.lit{
+  background:var(--gold);color:#0d1b33;border-color:#fff;
+  box-shadow:0 0 0 3px rgba(244,220,164,.45);transform:scale(1.03);
+}
+.mw-floor span.fc{font:800 13px Manrope,sans-serif}
+.mw-floor small{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:11px;opacity:.9}
+.mall-center{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;color:#b8cae6;font-size:10.5px;text-align:center;padding-bottom:6px}
+.mall-plaza{
+  width:100%;height:54px;border-radius:10px;background:rgba(209,170,92,.24);
+  border:1px dashed var(--gold);display:grid;place-items:center;font-weight:700;color:var(--gold-hi);
+}
+
+/* محاكي المسار المتحرك */
+.route-box{background:var(--card-2);border:1px solid var(--border);border-radius:18px;padding:16px;margin-top:14px}
+.route-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.route-controls select{
+  flex:1;min-width:140px;height:38px;border-radius:10px;border:1px solid var(--border);
+  background:var(--card);color:var(--ink);padding:0 10px;font-size:12.5px;font-weight:600;
+}
+.route-svg-wrap{
+  position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--border);
+  background:linear-gradient(180deg,#e9e3d2,#dfd7c3);
+}
+[data-theme="dark"] .route-svg-wrap{background:linear-gradient(180deg,#162338,#0f1a2c)}
+.route-svg-wrap svg{display:block;width:100%;height:auto}
+.route-info{
+  margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  font-size:12.5px;color:var(--navy);font-weight:700;
+}
+
+/* سلم التقديرات */
+.grade-conv{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#0d1b33,#183562);
+  color:#fff;border:1.5px solid var(--gold);margin-bottom:16px;
+}
+.grade-conv input{
+  width:95px;height:40px;border-radius:10px;border:2px solid var(--gold);
+  background:rgba(255,255,255,.12);color:#fff;text-align:center;
+  font:800 17px Manrope,sans-serif;direction:ltr;
+}
+.grade-out{margin-inline-start:auto;font-size:13.5px;font-weight:700;color:var(--gold-hi)}
+.grade-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g-tier{background:var(--card-2);border:1px solid var(--border);border-radius:16px;padding:13px;text-align:center}
+.g-tier .gt-head{
+  display:inline-block;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:800;
+  margin-bottom:10px;background:#0d1b33;color:var(--gold-hi);
+}
+.g-tier.warn .gt-head{background:#dc2626;color:#fff}
+.g-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g-cell{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:8px 4px}
+.g-cell b{display:block;font:800 15px Manrope,sans-serif;color:var(--navy);direction:ltr}
+.g-cell span{display:block;font:700 12px Manrope,sans-serif;color:var(--gold);direction:ltr}
+.g-cell small{display:block;font:600 11px Manrope,sans-serif;color:var(--slate);direction:ltr;margin-top:2px}
+
+/* تبويبات التطبيقات */
+.app-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.app-tab{
+  padding:8px 13px;border-radius:11px;border:1px solid var(--border);
+  background:var(--card-2);color:var(--slate);font-size:12.5px;font-weight:700;
+  display:inline-flex;align-items:center;gap:6px;transition:.15s;
+}
+.app-tab.on{background:#0d1b33;color:var(--gold-hi);border-color:var(--gold)}
+.app-panel{display:none}
+.app-panel.on{display:block}
+.step-list{display:grid;gap:8px;margin-top:10px}
+.step-row{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;
+  background:var(--card);border:1px solid var(--border);font-size:13px;line-height:1.7;
+}
+.step-num{
+  width:24px;height:24px;border-radius:50%;background:#0d1b33;color:var(--gold-hi);
+  font:800 11px Manrope,sans-serif;display:grid;place-items:center;flex:none;margin-top:2px;
+}
+
+/* منشئ الإيميل الرسمي */
+.mail-form{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.mail-form input,.mail-form select{
+  height:38px;border-radius:10px;border:1px solid var(--border);
+  background:var(--card);color:var(--ink);padding:0 10px;font-size:12.5px;
+}
+.mail-preview{
+  background:var(--card-2);border:1px solid var(--border);border-radius:14px;padding:14px;
+  font-size:13px;line-height:1.85;white-space:pre-line;color:var(--ink);
+}
+
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:95;
+  background:#0d1b33;color:#fff;border:1px solid var(--gold);padding:9px 18px;
+  border-radius:12px;font-size:12.5px;font-weight:700;box-shadow:0 14px 32px rgba(0,0,0,.32);
+}
+
+@media(max-width:920px){
+  .reader-layout{grid-template-columns:1fr;gap:12px}
+  .sidebar{display:none}
+  .mobile-strip{display:flex}
+}
+@media(max-width:640px){
+  .grid-2,.grid-3,.grade-grid,.dec-parts,.mail-form{grid-template-columns:1fr}
+  .mall-diagram{grid-template-columns:1fr;gap:12px}
+  .mall-center{order:-1}
+  .sheet-hero,.sheet-body{padding:18px 16px}
+  .brand small{display:none}
+  .pc-title{font-size:13px}
+  .pc-desc{font-size:11px;-webkit-line-clamp:2}
+}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a href="index.html" class="brand"><img src="logo.jpeg" alt="شعار"/><span>المنصة الأكاديمية</span></a>
-  <div class="acts"><button class="ib" id="tt" aria-label="تبديل المظهر">🌙</button><a class="ib" href="index.html" aria-label="الرئيسية">←</a></div>
-</div></header>
 
-<div class="hero"><div class="wrap">
-  <h1>دليل المستجد</h1>
-  <p>كل ما يحتاجه طالب الطب البيطري والتمريض والرعاية البيطرية في جامعة العلوم والتكنولوجيا الأردنية: من أول أسبوع حتى التخرج.</p>
-</div></div>
-<nav class="chips"><div class="wrap" id="nav"></div></nav>
-<main class="wrap" id="app"></main>
-<footer>مبني على منشورات اللجنة وتعليمات الجامعة، وقد تتغير بعض التفاصيل. ارجع دائماً إلى المصادر الرسمية للجامعة.</footer>
+<header class="topbar">
+  <div class="top-inner">
+    <a href="index.html" class="brand">
+      <img src="logo.jpeg" alt="شعار VetCommitto" onerror="this.style.display='none'">
+      <span><b>دليل الطالب</b><small>لجنة الطب والجراحة البيطرية · VetCommitto</small></span>
+    </a>
+    <div class="top-acts">
+      <button type="button" class="ib navy hid" id="toFolderBtn"><i data-lucide="folder-open" width="15"></i><span>الملف</span></button>
+      <button type="button" class="ib" id="themeBtn" aria-label="تبديل المظهر"><i data-lucide="moon" width="17"></i></button>
+      <a class="ib" href="index.html" aria-label="العودة للرئيسية"><i data-lucide="arrow-left" width="17"></i></a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 1. شاشة الفولدر الفيزيائي التفاعلي ===== -->
+<div id="homeView">
+  <section class="page-banner">
+    <div class="pb-inner">
+      <div class="crumb"><a href="index.html">الرئيسية</a><span>‹</span><span>دليل الطالب</span></div>
+      <span class="pb-tag">للطلبة الجدد والقدامى</span>
+      <h1>دليلك في التكنو والطب البيطري</h1>
+      <p>كل ما يحتاجه الطالب في رحلته الجامعية مجموع ومرتّب من لجنة الطب والجراحة البيطرية — افتح الملف واقرأ الأوراق بالترتيب أو اختر ما يهمّك.</p>
+    </div>
+  </section>
+
+  <section class="folder-stage">
+    <div class="stage-bar">
+      <p class="stage-hint" id="stageHint">اضغط على الملف ليفتح، أو اسحب أي ورقة لتحريكها وصفّها · والضغط على الورقة يفتح قسمها.</p>
+      <button type="button" class="stage-mini-btn hid" id="tidyBtn"><i data-lucide="layout-grid" width="13"></i>رتّب الأوراق</button>
+      <button type="button" class="stage-mini-btn hid" id="tuckBtn"><i data-lucide="folder-closed" width="13"></i>أعد الأوراق للملف</button>
+    </div>
+
+    <div class="desk-stage" id="deskStage">
+      <!-- ظهر الفولدر (خلف الأوراق) -->
+      <div class="folder-anchor" id="folderBackAnchor" style="z-index:2">
+        <div class="folder-back" id="folderBack" title="اضغط لفتح أو إغلاق الملف">
+          <div class="folder-tab">دليل الطالب</div>
+        </div>
+      </div>
+
+      <!-- الأوراق الـ 9 تُحقن هنا ديناميكياً لتنساب من داخل الفولدر وتنفرد فوقه -->
+      <div id="cardsMount"></div>
+
+      <!-- جيب الفولدر الأمامي (أمام الأوراق عند الإغلاق، ويُفتح أسفلها عند الفتح) -->
+      <div class="folder-front-wrap" id="folderFrontWrap" style="z-index:30">
+        <div class="folder-front" id="folderFront" role="button" tabindex="0" aria-label="فتح أو إغلاق ملف دليل الطالب">
+          <div class="ff-emblem"><img src="logo.jpeg" alt="VetCommitto" onerror="this.style.display='none'"></div>
+          <span class="ff-label" id="folderBtnTxt"><i data-lucide="folder-open" width="15"></i>اضغط لفتح الملف (9 أوراق)</span>
+          <span class="ff-sub">VetCommitto · JUST</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ask-banner">
+    <div>
+      <h3>عندك سؤال؟</h3>
+      <p>تواصل مع لجنة الطب والجراحة البيطرية أو استخدم قوالب الإيميل الرسمي للدكاترة.</p>
+    </div>
+    <button type="button" class="ask-btn" id="askContactBtn">تواصل معنا <i data-lucide="arrow-left" width="16"></i></button>
+  </section>
+</div>
+
+<!-- ===== 2. شاشة قراءة الورقة (تفتح عند الضغط على أي ورقة) ===== -->
+<section class="reader-layout hid" id="readerStage">
+  <aside class="sidebar">
+    <div class="sb-head">
+      <b>أوراق الدليل (9)</b>
+      <button type="button" class="sb-back" id="sbBackBtn"><i data-lucide="folder" width="13"></i>الملف</button>
+    </div>
+    <nav class="sb-list" id="sbList"></nav>
+  </aside>
+
+  <div>
+    <div class="mobile-strip" id="mobileStrip"></div>
+    <article class="paper-sheet">
+      <div class="sheet-hero">
+        <div>
+          <div class="sh-meta">
+            <span class="sh-num" id="shNum">01</span>
+            <span class="sh-sub" id="shSub"></span>
+          </div>
+          <h2 id="shTitle"></h2>
+          <p id="shDesc"></p>
+        </div>
+      </div>
+
+      <div class="sheet-body" id="sheetBody"></div>
+
+      <div class="sheet-nav">
+        <button type="button" class="sn-btn" id="prevBtn"><i data-lucide="chevron-right" width="16"></i>الورقة السابقة</button>
+        <span class="sn-count" id="navCount">01 / 09</span>
+        <button type="button" class="sn-btn primary" id="nextBtn">الورقة التالية<i data-lucide="chevron-left" width="16"></i></button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="toast hid" id="toast" role="status"></div>
 
 <script>
-/* ============ إعدادات تعدّلها أنت ============ */
-const CFG = { MAP: "map.html" };           // رابط خريطة الحرم
-const IMG = {                               // أضف مسارات الصور هنا لاحقاً، مثال: farm: "img/farm.jpg"
-  faculty: "", farm: "", clinic: "", animalhouse: "", hospital: "", mall: "", trips: ""
-};
-const FACTS = {                             // أرقام تعليمات الجامعة: اتركها null إلى أن تتأكد منها
-  minHoursNormal: null, maxHoursNormal: null, hoursSummer: null, hoursGraduating: null,
-  absenceNoExcuse: null, absenceWithExcuse: null,
-  deanContact: null, studentAffairsContact: null
-};
-const GEAR = ["سكراب", "بوتس", "لاب كوت", "سماعة"];   // مقترحة من اللجنة، تأكد منها قبل الشراء
-const ROTATIONS = null;                     // مثال: "تبدأ الروتيشنات في السنة الرابعة"
+(function () {
+  function $(id) { return document.getElementById(id); }
+  var toastTm = null;
+  function toast(txt, ms) {
+    var el = $("toast");
+    el.textContent = txt;
+    el.classList.remove("hid");
+    clearTimeout(toastTm);
+    toastTm = setTimeout(function () { el.classList.add("hid"); }, ms || 2600);
+  }
 
-/* ============ أدوات الرسم ============ */
-const $ = (s) => document.querySelector(s);
-const TBD = '<span class="tbd">بانتظار التأكيد</span>';
-const slot = (k, l) => IMG[k] ? `<img class="ph" src="${IMG[k]}" alt="${l}" loading="lazy">` : `<div class="slot"><b>${l}</b><small>IMG.${k}</small></div>`;
-const ext = (u) => /^http/.test(u) ? ' target="_blank" rel="noopener noreferrer"' : "";
-const card = (t, p, o = {}) => `<article class="card ${o.w ? "wide" : ""}">${o.k ? slot(o.k, o.l || t) : ""}<h3>${t}</h3>${p ? `<p>${p}</p>` : ""}${o.m ? `<ul>${o.m.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}${o.a ? `<a class="go" href="${o.a[1]}"${ext(o.a[1])}>${o.a[0]}</a>` : ""}</article>`;
-const cards = (a) => `<div class="cards">${a.join("")}</div>`;
-const kv = (rows) => `<div class="kv">${rows.map(([a, b]) => `<div><small>${a}</small><b>${b == null ? TBD : b}</b></div>`).join("")}</div>`;
-const st = (t, p, key) => `<div class="st ${key ? "key" : ""}"><h3>${t}</h3><p>${p}</p></div>`;
-const det = (t, steps) => `<details><summary>${t}</summary><ol>${steps.map((x) => `<li>${x}</li>`).join("")}</ol></details>`;
-const lnk = (t, p, u) => card(t, p, { a: ["فتح الرابط", u] });
+  /* ===== المظهر (ليلي / نهاري) ===== */
+  function applyTheme(dark) {
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    $("themeBtn").innerHTML = dark ? '<i data-lucide="sun" width="17"></i>' : '<i data-lucide="moon" width="17"></i>';
+    if (window.lucide) lucide.createIcons();
+  }
+  applyTheme(localStorage.getItem("vet_theme") === "dark");
+  $("themeBtn").onclick = function () {
+    var next = document.documentElement.getAttribute("data-theme") !== "dark";
+    localStorage.setItem("vet_theme", next ? "dark" : "light");
+    applyTheme(next);
+  };
 
-/* ============ الأقسام ============ */
-const CHECK = ["فعّل بريدك الجامعي من خدمات الطالب", "ادخل إلى E-Learning ببريدك الجامعي", "نزّل تطبيق JUST Students", "اتصل بشبكة الجامعة اللاسلكية", "تعلّم فك رمز القاعة (القسم 04)", "أضف المنصة إلى شاشتك الرئيسية"];
-const GRADES = [["A+", "4.20", "95-100", "امتياز"], ["A", "4.00", "85-94", "امتياز"], ["A-", "3.75", "80-84", "ممتاز"], ["B+", "3.50", "77-79", "ممتاز"], ["B", "3.25", "73-76", "جيد جداً"], ["B-", "3.00", "70-72", "جيد جداً"], ["C+", "2.75", "67-69", "جيد"], ["C", "2.50", "63-66", "جيد"], ["C-", "2.25", "60-62", "مقبول"], ["D+", "2.00", "57-59", "مقبول"], ["D", "1.75", "53-56", "إنذار"], ["D-", "1.50", "50-52", "إنذار"]];
+  /* ===== إطار الصور الذكي ===== */
+  function photoSlot(file, title, compact) {
+    return (
+      '<div class="photo-slot' + (compact ? " compact" : "") + '">' +
+        '<img src="img/guide/' + file + '" alt="' + title + '" onload="this.parentElement.classList.add(\'loaded\')" onerror="this.remove()">' +
+        '<div class="ps-ph">' +
+          '<i data-lucide="image-plus" width="24" style="color:var(--gold)"></i>' +
+          '<b>مساحة صورة: ' + title + '</b>' +
+          '<code>img/guide/' + file + '</code>' +
+        '</div>' +
+        '<span class="ps-cap">' + title + '</span>' +
+      '</div>'
+    );
+  }
 
-const SECS = [
-  { t: "البداية والمنصة", l: "ما تحتاجه في أسبوعك الأول لتبدأ بثقة.", h: () =>
-    `<div class="chk" id="chk">${CHECK.map((c, i) => `<label><input type="checkbox" data-i="${i}"><span>${c}</span></label>`).join("")}<div class="bar"><i id="cb"></i></div><div class="cnt" id="cc"></div></div>` +
-    cards([
-      card("دليل استخدام المنصة", "شاهد كل ميزة وهي تعمل خطوة بخطوة: المساقات، بنك الأسئلة، الخطة الشجرية وغيرها.", { a: ["افتح الدليل", "guide.html"] }),
-      card("نصائح للأسبوع الأول", "", { m: ["فعّل بريدك الجامعي أولاً: منه تصلك أخبار الجامعة وبعض رسائل الدكاترة.", "اعرف قاعتك قبل أول محاضرة، فرمزها يدلك على الاتجاه والطابق.", "اطّلع على نظام الـ 87 ساعة مبكراً، فقرارات السنوات الأولى تحدد موعد وصولك للعيادات.", "تابع معدلك بنفسك منذ الفصل الأول."] })
-    ]) },
+  /* ===== الأوراق الـ 9 الكاملة ===== */
+  var PAPERS = [
+    {
+      num: "01",
+      id: "start",
+      icon: "compass",
+      tag: "للمستجدين",
+      title: "بدايتك في التكنو والمنصة",
+      sub: "دليل الأسبوع الأول واستخدام VetCommitto",
+      short: "أهم 4 نصائح لأول أسبوع، قائمة تجهيزاتك الأولى، وكيفية الاستفادة من أدوات VetCommitto.",
+      render: function () {
+        return (
+          photoSlot("gate.jpg", "بوابة جامعة العلوم والتكنولوجيا الرئيسية") +
+          '<div class="sec-title"><i data-lucide="lightbulb" width="18"></i>4 نصائح ذهبية لأول أسبوع</div>' +
+          '<div class="grid-2">' +
+            '<div class="box"><h4><i data-lucide="footprints" width="16" style="color:var(--gold)"></i>احسب وقت المشي واعرف قاعتك</h4><p>حرم التكنو واسع، والتنقّل بين المجمع الطبي ومجمع القاعات التدريسية (410) وكلية الطب البيطري (G) يحتاج وقتاً. تأكد من موقع قاعتك قبل المحاضرة بـ 10–15 دقيقة وارتدِ حذاءً مريحاً.</p></div>' +
+            '<div class="box"><h4><i data-lucide="bell-ring" width="16" style="color:var(--gold)"></i>حافظ على غياباتك وتابع الـ E-Learning</h4><p>وفّر غياباتك للظروف الطارئة وأسبوع الامتحانات، وتفقّد منصة التعلّم الإلكتروني والإيميل الجامعي يومياً لأن الإعلانات والملفات ومواعيد الكويزات تُنشر عليها مباشرة.</p></div>' +
+            '<div class="box"><h4><i data-lucide="book-open-check" width="16" style="color:var(--gold)"></i>تدرّج مع الإنجليزي ولا تستعجل بالمشتريات</h4><p>صدمة المصطلحات الإنجليزية بأول أسبوع طبيعية جداً وتزول سريعاً؛ احفظ المصطلح العلمي بالإنجليزي كما هو. ولا تشترِ كتباً أو مستلزمات مختبر قبل معرفة المطلوب الفعلي من الدكتور.</p></div>' +
+            '<div class="box"><h4><i data-lucide="layers" width="16" style="color:var(--gold)"></i>لا تضيّع محاضرة الـ Syllabus</h4><p>أول محاضرة هي الأهم لمعرفة المرجع المعتمد وتوزيع العلامات. وبعدها اعتمد مصدراً واحداً منظماً مثل منصة <b>VetCommitto</b> بدل التشتّت بين عشرات الملفات.</p></div>' +
+          '</div>' +
 
-  { t: "الكلية ومرافقها", l: "نبذة عن الكلية، وأبرز الأماكن التي ستزورها خلال دراستك.", h: () =>
-    cards([
-      card("نبذة تاريخية", "بدأت الكلية عام 1985 مشتركةً مع كلية الزراعة، ثم استقلّت وتأسست كلية الطب البيطري عام 1990.", { k: "faculty", l: "صورة الكلية" }),
-      card("الموقع والمبنى", "تقع ضمن نطاق كلية الهندسة، بعد لافتة JUST بقليل، وتحمل بناياتها الرمز (G). في ممر العمادة مكاتب العميد ونوابه ومساعديه، وفي الطابقين الثاني والثالث معظم مختبرات التدريس والأبحاث."),
-      card("الأقسام الأكاديمية", "", { m: ["العلوم الطبية البيطرية الأساسية", "علم الأمراض البيطرية والصحة العامة", "العلوم الطبية البيطرية الإكلينيكية"], a: ["أعضاء هيئة التدريس", "doctors.html"] })
-    ]) +
-    `<table><tr><th></th><th>دكتور في الطب البيطري</th><th>التمريض والرعاية البيطرية</th></tr>
-     <tr><td>مدة الخطة</td><td>ست سنوات: Basic ثلاث + Clinic ثلاث</td><td>أربع سنوات حسب الخطة الشجرية على المنصة</td></tr>
-     <tr><td>الخطة الشجرية</td><td>خطة 2024</td><td>خطة 2026</td></tr>
-     <tr><td>ملاحظة</td><td>تعتمد على نظام الـ 87 ساعة للانتقال للعيادات</td><td>تخصص مستحدث، وتنفرد الكلية بتدريسه بحسب منشورات اللجنة</td></tr></table>` +
-    cards([
-      card("مزرعة الجامعة", "ستزورها أكثر من مرة، وهي مكان الجانب العملي: أغنام وأبقار وماعز وخيول، من حيث السلوك والرعاية والتغذية والفحص الأولي والتعامل مع الحيوان وسحب الدم. فرصة جيدة لكسر رهبة التعامل المباشر مع الحيوانات.", { k: "farm", l: "صورة المزرعة" }),
-      card("المركز الصحي البيطري (العيادة)", "يتوفر باص أمام الكلية ينقلك ذهاباً وإياباً حسب موعد مختبراتك. تستقبل العيادة حالات علاجية وجراحية من الكلاب والأغنام والماعز والأبقار والخيول. أول زيارة في السنة الأولى، الفصل الثاني، ضمن مادة التشريح البيطري العملي.", { k: "clinic", l: "صورة العيادة" }),
-      card("بيت الحيوان", "بعيد قليلاً عن الحرم، تذهب إليه بالباص من باب الكلية، وتزوره مرة واحدة في نهاية السنة الثانية ضمن جزء من مادة. ستتعلم التعامل مع فئران التجارب ومسكها بالطريقة السليمة وسحب الدم والحقن والتشريح. يستخدمه طلبة الماجستير في أبحاث المناعة والمطاعيم.", { k: "animalhouse", l: "صورة بيت الحيوان" })
-    ]) },
+          '<div class="sec-title"><i data-lucide="list-checks" width="18"></i>قائمة تجهيزات أول أسبوع (اشطب ما أنجزته)</div>' +
+          '<div class="chk-list" id="firstWeekList"></div>' +
 
-  { t: "المستشفى والتدريب", l: "المستشفى البيطري، والزيارات الميدانية، وما يلزمك للتدريب العملي.", h: () =>
-    cards([
-      card("المستشفى البيطري", "بدأ إنشاؤه قبل سنوات وافتُتح جزئياً عام 2022 لإعطاء بعض المحاضرات والمختبرات واستقبال الحالات في أحد أقسامه. يقع داخل الجامعة قرب الكلية والمركز الصحي البيطري وبحيرة الجامعة.", { k: "hospital", l: "صورة المستشفى", w: true }),
-      card("أقسامه", "", { m: ["قسم الحيوانات الصغيرة", "قسم الحيوانات الكبيرة", "قسم الخيول"] }),
-      card("المرافق داخل كل قسم", "غرف استقبال للمرضى وغرف عمليات مجهزة للتعامل مع الحالات المرضية."),
-      card("موعد الروتيشنات", ROTATIONS || TBD),
-      card("قائمة التجهيز (للتأكيد قبل الشراء)", "", { m: GEAR }),
-      card("الأمن البيولوجي", "تدرس مادة «الأمن البيولوجي» في السنة الأولى، وستحتاج تطبيق قواعدها في المستشفى والمزرعة. تفاصيل قواعد السلامة المعتمدة عند المستشفى: " + TBD)
-    ]) +
-    `<h3 style="margin:8px 0 12px;color:var(--navy)">الزيارات الميدانية</h3><div class="tl">` +
-    st("مديرية الزراعة (السنة الثالثة)", "عيادة دواجن تصلها حالات من مختلف مناطق المملكة، مع فحص عينات وتشريح مرضي وتشخيص.") +
-    st("مديرية البيطرة، قطاع الثروة الحيوانية (نهاية السنة الثانية)", "زيارة واحدة ضمن مادة، للتعرف على إدارة صادرات وواردات الثروة الحيوانية وفحص الأدوية البيطرية ومطابقتها للمعايير.") +
-    st("مزارع أبقار وأغنام وماعز وجمال (نهاية السنة الثالثة)", "ضمن مساقات مثل عيادات الأمراض المعدية وصحة القطيع.") +
-    st("مصانع الألبان والأجبان (السنة الثالثة)", "ضمن مساقات منها صحة الألبان.") +
-    st("المسالخ (نهاية السنة الثالثة)", "مسلخ عمان: طرق الذبح وفحص الذبائح للأبقار والأغنام والدواجن من بداية العملية إلى نهايتها.") +
-    st("إسطبلات الخيل (نهاية السنة الثالثة)", "سلالات الخيول وتغذيتها وأشهر أمراضها وأدويتها، ومشاهدة الحالات الموجودة.") +
-    `</div>` + cards([card("صور الزيارات", "", { k: "trips", l: "صور الزيارات الميدانية", w: true })]) },
+          '<div class="sec-title"><i data-lucide="smartphone" width="18"></i>كيف تستفيد من منصة VetCommitto؟</div>' +
+          '<div class="grid-3">' +
+            '<div class="box"><h4>مكتبة المساقات</h4><p>بدّل بين تخصصي الطب البيطري والتمريض، ابحث باسم أو رمز المساق، وثبّت موادك الفصلية بالنجمة ⭐ لتظهر أولاً.</p></div>' +
+            '<div class="box"><h4>بنك الأسئلة والخطة</h4><p>تدرّب على أسئلة السنوات مع التفسير الفوري، واستخدم الخطة الشجرية التفاعلية لشطب موادك ومعرفة المتاح للتسجيل.</p></div>' +
+            '<div class="box"><h4>أدوات يومية و PWA</h4><p>حاسبة المعدل (4.20)، عدّاد الامتحانات مع التذكير، وخريطة الحرم 3D. يمكنك تثبيت المنصة كتطبيق على شاشة هاتفك من Safari أو Chrome.</p></div>' +
+          '</div>' +
+          '<div class="cta-row">' +
+            '<a class="btn navy" href="index.html"><i data-lucide="home" width="15"></i>مكتبة المساقات</a>' +
+            '<a class="btn gold" href="map.html"><i data-lucide="map" width="15"></i>خريطة الحرم 3D</a>' +
+            '<a class="btn" href="plan.html"><i data-lucide="git-fork" width="15"></i>الخطة الشجرية</a>' +
+          '</div>'
+        );
+      },
+      init: function () {
+        var items = [
+          "استخراج الهوية الجامعية (مطلوبة لدخول الامتحانات والمكتبة)",
+          "تفعيل الإيميل الجامعي (Outlook) وتغيير كلمة السر الافتراضية",
+          "تسجيل الدخول إلى منصة E-Learning وتحميل تطبيق JUST Students",
+          "ضبط اتصال شبكة إنترنت الجامعة (JUST WLAN)",
+          "فك رموز قاعات جدولك والتأكد من مواقعها قبل أول محاضرة"
+        ];
+        var key = "vet_guide_chk_v1";
+        var saved = [];
+        try { saved = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
+        var set = new Set(saved);
+        var host = $("firstWeekList");
+        function draw() {
+          host.textContent = "";
+          items.forEach(function (txt, idx) {
+            var done = set.has(idx);
+            var row = document.createElement("div");
+            row.className = "chk-item" + (done ? " done" : "");
+            row.innerHTML = '<span class="chk-box">' + (done ? '<i data-lucide="check" width="14"></i>' : "") + '</span><span>' + txt + '</span>';
+            row.onclick = function () {
+              if (set.has(idx)) set.delete(idx); else set.add(idx);
+              try { localStorage.setItem(key, JSON.stringify(Array.from(set))); } catch (e) {}
+              draw();
+            };
+            host.appendChild(row);
+          });
+          if (window.lucide) lucide.createIcons();
+        }
+        draw();
+      }
+    },
 
-  { t: "المباني والقاعات", l: "رمز القاعة يخبرك أين هي بالضبط. جرّب بنفسك.", h: () =>
-    `<div class="dec"><label for="hc">اكتب رمز القاعة (مثال: sb13)</label><input id="hc" value="sb13" maxlength="6" autocomplete="off"><div id="hr"></div>
-      <div class="bld"><div class="h"></div><div class="h">الجنوب S</div><div class="h">الشمال N</div>
-       <div class="h">الطابق الأول (B)</div><div class="c">SB</div><div class="c">NB</div>
-       <div class="h">الطابق الثاني (G)</div><div class="c">SG</div><div class="c">NG</div>
-       <div class="h">الطابق الثالث (F)</div><div class="c">SF</div><div class="c">NF</div></div></div>` +
-    cards([
-      card("«المول»", "الاسم المتداول بين الطلبة لمجمع القاعات التدريسية.", { k: "mall", l: "صورة المول" }),
-      card("رموز أخرى في جدولك", "قد تظهر في SIS رموز بصيغ مختلفة مثل G2 - L1 أو 410 أو 312. شرح هذه الرموز: " + TBD),
-      card("خريطة الحرم", "حدّد موقع قاعتك ومبانيك على الخريطة.", { a: ["افتح الخريطة", CFG.MAP] }),
-      card("مسار الوصول للقاعة", "عرض متحرك يوصلك للقاعة خطوة بخطوة: قيد الإعداد.")
-    ]) },
+    {
+      num: "02",
+      id: "college",
+      icon: "building-2",
+      tag: "الكلية والمرافق",
+      title: "الكلية ومرافقها",
+      sub: "تاريخ كلية الطب البيطري، مباني G، المزرعة، العيادة، وبيت الحيوان",
+      short: "نشأة الكلية وتخصصاتها، موقع مباني G، والمزرعة الجامعية والعيادة البيطرية وبيت الحيوان.",
+      render: function () {
+        return (
+          photoSlot("college.jpg", "مبنى كلية الطب البيطري (مجمع G)") +
+          '<div class="sec-title"><i data-lucide="award" width="18"></i>عن كلية الطب البيطري</div>' +
+          '<div class="grid-2">' +
+            '<div class="box gold">' +
+              '<h4>النشأة والتخصصات</h4>' +
+              '<ul>' +
+                '<li>انطلقت برامج الكلية عام <b>1985</b> ضمن كلية مشتركة مع الزراعة، ثم استقلّت كـ <b>كلية الطب البيطري</b> عام <b>1990</b>.</li>' +
+                '<li>تضم تخصص <b>دكتور في الطب البيطري</b>، كما تُعد الكلية <b>الوحيدة</b> التي تدرّس تخصص <b>التمريض والرعاية البيطرية</b> المستحدث حديثاً.</li>' +
+              '</ul>' +
+            '</div>' +
+            '<div class="box">' +
+              '<h4>الموقع وتقسيم المباني (رمز G)</h4>' +
+              '<ul>' +
+                '<li>تقع ضمن نطاق <b>المباني الهندسية</b> (التخصص الطبي الوحيد في المجمع الهندسي)، بعد لافتة JUST مباشرة، وتحمل مبانيها الرمز <b>G</b>.</li>' +
+                '<li>يضم الطابق الرئيسي <b>ممر العمادة</b> ومكاتب العميد ونوابه ومساعديه (ولوحة الكلية الشهيرة للصور التذكارية)، فيما تضم الطوابق العليا <b>المختبرات التدريسية والبحثية</b>.</li>' +
+              '</ul>' +
+            '</div>' +
+          '</div>' +
 
-  { t: "نظام الـ 87 ساعة", l: "لطلاب الخطة الجديدة (دفعة 2019 فما بعد) في تخصص دكتور في الطب البيطري.", h: () =>
-    `<div class="tl">` +
-    st("مرحلة Basic: السنوات 1 إلى 3", "الأساس العلمي: العلوم الأساسية والمساقات الإجبارية للكلية.") +
-    st("نقطة الفصل", "النجاح في جميع المساقات الإجبارية للكلية في السنوات الثلاث، وتعادل 87 ساعة تخصص، بمعدل تراكمي لا يقل عن 2.0. مواد العلوم الأساسية (بيولوجيا ومختبرها، كيمياء 108، فيزياء طبية) محسوبة ضمنها.", true) +
-    st("مرحلة Clinic: السنوات 4 إلى 6", "العيادات والتدريب السريري.") +
-    st("إذا رسبت أو تأخرت", "أعد المادة وانجح بها خلال سنواتك الثلاث الأولى: مادة السنة الأولى تعيدها في الثانية، ومادة الثانية في الثالثة أو في الفصل الصيفي إن طُرحت. وإلا لن تسجّل مواد السنة الرابعة وتتأخر سنة كاملة.") +
-    st("الاستثناء: الامتحان التكميلي", "رسوب في مادة أو مادتين فقط من السنة الثالثة يتيح لك امتحاناً تكميلياً بشرط أن يكون الرسوب أكاديمياً، لا بسبب الحرمان ولا بإسقاط المادة أو تأجيلها.") +
-    `</div>` + cards([card("الشرح الكامل", "", { a: ["صفحة نظام الـ 87 ساعة", "rules.html"] })]) },
+          '<div class="sec-title"><i data-lucide="microscope" width="18"></i>أبرز المرافق التطبيقية التابعة للكلية</div>' +
+          '<div class="grid-3">' +
+            '<div class="box">' +
+              '<h4><i data-lucide="trees" width="16" style="color:var(--gold)"></i>مزرعة الجامعة</h4>' +
+              '<p>محطة أساسية للتطبيق العملي والتعامل المباشر مع حيوانات المزارع (الأغنام، الأبقار، الماعز، والخيل) في مساقات السلوك، الرعاية، التغذية، الفحوصات الأولية، وسحب الدم؛ وهي أفضل فرصة لكسر رهبة التعامل مع الحيوانات منذ البداية.</p>' +
+              photoSlot("farm.jpg", "مزرعة الجامعة التعليمية", true) +
+            '</div>' +
+            '<div class="box">' +
+              '<h4><i data-lucide="stethoscope" width="16" style="color:var(--gold)"></i>المركز الصحي البيطري (العيادة)</h4>' +
+              '<p>تُعرف أيضاً بـ <b>عيادة الطب البيطري</b>، وتصل إليها عبر باص خاص ينطلق من أمام الكلية ذهاباً وإياباً وفق مواعيد المختبرات. تبدأ زيارتك لها من <b>السنة الأولى (الفصل الثاني)</b> في مختبر التشريح العملي، وتتعامل فيها مع الكلاب والأغنام والماعز والأبقار والخيول.</p>' +
+              photoSlot("clinic.jpg", "المركز الصحي البيطري", true) +
+            '</div>' +
+            '<div class="box">' +
+              '<h4><i data-lucide="flask-conical" width="16" style="color:var(--gold)"></i>بيت الحيوان</h4>' +
+              '<p>مرفق بحثي يقع خارج الحرم وتصل إليه بباص من باب الكلية. تزوره مرة واحدة في <b>نهاية السنة الثانية</b> للتدرب على التعامل السليم مع فئران التجارب (المسك، سحب الدم، الحقن، والتشريح)، كما يُستخدم لأبحاث الماجستير في المناعة والمطاعيم.</p>' +
+              photoSlot("animal-house.jpg", "بيت الحيوان للأبحاث", true) +
+            '</div>' +
+          '</div>'
+        );
+      }
+    },
 
-  { t: "الدراسة والساعات", l: "كيف تُدرَّس المواد، وما أنواعها، وما الذي يحرمك منها.", h: () =>
-    kv([["الحد الأدنى للساعات (فصل عادي)", FACTS.minHoursNormal], ["الحد الأعلى للساعات (فصل عادي)", FACTS.maxHoursNormal], ["الفصل الصيفي", FACTS.hoursSummer], ["ساعات متوقع التخرج", FACTS.hoursGraduating], ["نسبة الغياب للحرمان (بدون عذر)", FACTS.absenceNoExcuse], ["نسبة الغياب للحرمان (بعذر)", FACTS.absenceWithExcuse]]) +
-    `<h3 style="margin:8px 0 12px;color:var(--navy)">آلية التدريس</h3>` +
-    cards([card("وجاهي", "تُعقد المحاضرات داخل القاعات الجامعية وجهاً لوجه."), card("أونلاين", "تُعطى عبر موقع إلكتروني: Teams أو موقع آخر يحدده الدكتور."), card("مدمج", "نظام يجمع بين المحاضرات الوجاهية والإلكترونية.")]) +
-    `<h3 style="margin:8px 0 12px;color:var(--navy)">أنواع المواد</h3>` +
-    cards([card("المتطلب السابق", "مادة يجب النجاح فيها أولاً قبل أن تتمكن من دراسة مادة تليها."), card("المتطلب الإجباري", "مواد يجب على جميع طلبة الجامعة في كافة التخصصات أخذها."), card("المواد الحرّة", "مواد تختارها من خارج الخطة الإجبارية لتخصصك.")]) +
-    `<h3 style="margin:8px 0 12px;color:var(--navy)">الحرمان والإسقاط</h3>` +
-    cards([card("الحرمان", "إجراء أكاديمي يُتخذ بحقك عندما تتجاوز النسبة المسموح بها للغياب عن المحاضرات."), card("الإسقاط", "سحب المادة دون التأثير على معدلك.")]) },
+    {
+      num: "03",
+      id: "hospital",
+      icon: "hospital",
+      tag: "سريري وميداني",
+      title: "المستشفى والرحلات الميدانية",
+      sub: "أقسام المستشفى البيطري التعليمي (V.H) والزيارات خارج الجامعة",
+      short: "أقسام المستشفى البيطري التعليمي (صغيرة، كبيرة، خيول) وخريطة الرحلات الميدانية.",
+      render: function () {
+        return (
+          photoSlot("hospital.jpg", "المستشفى البيطري التعليمي (V.H)") +
+          '<div class="sec-title"><i data-lucide="heart-pulse" width="18"></i>المستشفى البيطري التعليمي (V.H)</div>' +
+          '<div class="box gold">' +
+            '<h4>من أكبر المستشفيات البيطرية في الشرق الأوسط</h4>' +
+            '<p>أحدث مرافق كلية الطب البيطري؛ افتُتح جزئياً عام <b>2022</b> لإعطاء المحاضرات والمختبرات واستقبال الحالات السريرية. يقع داخل حرم الجامعة بالقرب من الكلية والمركز الصحي البيطري و<b>بحيرة الجامعة</b>.</p>' +
+          '</div>' +
+          '<div class="grid-3" style="margin-top:12px">' +
+            '<div class="box"><h4>قسم الحيوانات الصغيرة</h4><p>غرف استقبال وفحص وتشخيص وغرف عمليات مجهزة بأحدث المعدات الطبية للقطط والكلاب والحيوانات الأليفة.</p></div>' +
+            '<div class="box"><h4>قسم الحيوانات الكبيرة</h4><p>متخصص بالتعامل السريري والجراحي مع الأبقار والأغنام والماعز والحيوانات الإنتاجية وتدريب الطلبة عملياً.</p></div>' +
+            '<div class="box"><h4>قسم الخيول</h4><p>مرافق فحص وجراحة ورعاية متخصصة للخيول، تشكّل جزءاً محورياً من التدريب السريري في السنوات المتقدمة.</p></div>' +
+          '</div>' +
 
-  { t: "العلامات والمعدل", l: "سلّم التقديرات على نظام 4.20.", h: () =>
-    `<table><tr><th>الرمز</th><th>النقاط</th><th>العلامة</th><th>التقدير</th></tr>${GRADES.map((g) => `<tr class="${g[3] === "إنذار" ? "w" : ""}"><td class="n">${g[0]}</td><td class="n">${g[1]}</td><td class="n">${g[2]}</td><td>${g[3]}</td></tr>`).join("")}</table>` +
-    cards([
-      card("المعدل الفصلي", "المعدل الخاص بالفصل الدراسي الحالي."),
-      card("المعدل التراكمي", "المعدل العام منذ بداية دراستك."),
-      card("الإنذار الأكاديمي", "إجراء رسمي ترسله إدارة الجامعة عندما ينخفض معدلك التراكمي عن 2.0."),
-      card("حدّ النجاح", "الحد الأدنى للنجاح في المساق D- (1.50)، والرسوب F (0.50)."),
-      card("كيف تتجنب الإنذار؟", "", { m: ["احسب معدلك المتوقع بعد كل فصل.", "تابع علاماتك أثناء الفصل ولا تنتظر النتيجة النهائية.", "شروط إعادة المادة: " + TBD], a: ["حاسبة المعدل", "gpa.html"] })
-    ]) },
+          '<div class="sec-title"><i data-lucide="bus" width="18"></i>الزيارات والرحلات الميدانية خارج الجامعة</div>' +
+          '<p style="margin:0 0 12px;font-size:13px;color:var(--slate);line-height:1.8">لُبّ الطب البيطري هو التطبيق الميداني؛ وتنظّم الكلية زيارات منهجية لعدد من أهم المؤسسات البيطرية في المملكة:</p>' +
+          '<div class="grid-2">' +
+            '<div class="box"><h4>مديرية البيطرة — قطاع الثروة الحيوانية (جاوا)</h4><p><b>التوقيت:</b> نهاية السنة الثانية.<br>التعرّف على إدارة صادرات وواردات الثروة الحيوانية، فحص الأدوية البيطرية ومعايير جودتها، وتسلسل الفحوصات المخبرية والتشخيصية.</p></div>' +
+            '<div class="box"><h4>مديرية الزراعة (عيادة الدواجن)</h4><p><b>التوقيت:</b> السنة الثالثة.<br>تدريب عملي على حالات الدواجن الواردة من مزارع المملكة، يشمل فحص العينات والتشريح المرضي والتشخيص المخبري.</p></div>' +
+            '<div class="box"><h4>مزارع الأبقار والأغنام والماعز والجمال</h4><p><b>التوقيت:</b> السنة الثالثة وما بعدها.<br>زيارات ميدانية ضمن مساقات الأمراض المعدية وصحة القطيع للتدريب المباشر في بيئة المزارع.</p></div>' +
+            '<div class="box"><h4>مصانع الألبان والأجبان</h4><p><b>التوقيت:</b> السنة الثالثة (صحة الألبان).<br>الاطلاع على خطوط الإنتاج، فحوصات سلامة الحليب وجودته، ومعايير الرقابة الصحية والغذائية.</p></div>' +
+            '<div class="box"><h4>مسلخ عمّان</h4><p><b>التوقيت:</b> نهاية السنة الثالثة.<br>مشاهدة آليات الذبح وفحص الذبائح قبل وبعد الذبح للأبقار والأغنام والدواجن من البداية حتى الاعتماد الصحي.</p></div>' +
+            '<div class="box"><h4>إسطبلات الخيل</h4><p><b>التوقيت:</b> نهاية السنة الثالثة.<br>التعرف على تقسيمات الإسطبلات وسلالات الخيل وبرامج تغذيتها، وأبرز الأمراض التي تصيبها والأدوية المستخدمة في علاجها.</p></div>' +
+          '</div>' +
+          '<div class="cta-row"><a class="btn navy" href="map.html"><i data-lucide="map-pin" width="15"></i>عرض المستشفى البيطري (V.H) على الخريطة 3D</a></div>'
+        );
+      }
+    },
 
-  { t: "المنصات الإلكترونية", l: "الروابط الرسمية وطريقة تفعيل كل منصة.", h: () =>
-    cards([
-      lnk("خدمات الطالب (SIS)", "التسجيل والجداول والعلامات والبريد وكلمات السر.", "https://services.just.edu.jo/stuservices/login.aspx"),
-      lnk("E-Learning", "محاضرات المواد الإلكترونية والتواصل مع الدكاترة. يتم الدخول عبر Microsoft.", "https://elearn.just.edu.jo/"),
-      lnk("البريد الجامعي (Outlook)", "أخبار الجامعة وتهانيها ورسائل الدكاترة.", "http://mail.office365.com"),
-      lnk("JUST Students (iPhone)", "خدمات الطالب بشكل مصغّر: الجداول والعلامات والإشعارات والغيابات والساعات المكتبية للدكاترة والمعلومات المالية. على أندرويد ابحث عن JUST Students في Google Play.", "https://apps.apple.com/jo/app/just-students/id1115178610"),
-      lnk("Outlook (iPhone)", "وصول سريع لبريدك الجامعي.", "https://apps.apple.com/jo/app/microsoft-outlook/id951937596"),
-      lnk("Zoom", "لمحاضرات المواد التي تُعطى عن بُعد.", "https://zoom.us"),
-      lnk("Microsoft Teams", "منصة تواصل ومحاضرات مباشرة ويدخلها عدد غير محدود.", "https://teams.microsoft.com")
-    ]) +
-    det("كيف أفعّل بريدي الجامعي؟", ["افتح خدمات الطالب.", "اختر «معلومات الطالب» ثم «البريد الإلكتروني».", "بجانب كلمة السر اضغط «انقر هنا» وغيّر كلمتك.", "ارجع خطوة وافتح mail.office365.com.", "سجّل الدخول ببياناتك فيتفعّل البريد."]) +
-    det("كيف أدخل إلى E-Learning؟", ["فعّل بريدك الجامعي أولاً.", "افتح elearn.just.edu.jo واختر تسجيل الدخول.", "اختر Microsoft.", "اكتب بريدك الجامعي وكلمة السر."]) +
-    det("كيف أحضر محاضرة على Zoom؟", ["نزّل التطبيق.", "اختر Join Meeting.", "أدخل Meeting ID وكلمة السر اللذين أرسلهما الدكتور.", "لا تحتاج تشغيل الفيديو.", "للسؤال دون المايك استخدم الـ Chat من النقاط في نهاية الشاشة.", "إذا خرجت فجأة فغالباً انتهى الاجتماع، والدكتور عادةً يبدأ آخر على نفس الرابط. وأحياناً يضع رابط الاجتماع على E-Learning."]) +
-    det("كيف أتصل بشبكة الجامعة؟", ["شغّل الواي فاي واختر شبكة الجامعة.", "أدخل رقمك الجامعي وكلمة مرور بريدك.", "إذا نسيت كلمة المرور: خدمات الطالب ← الكلمة السرية ← للبريد الإلكتروني والواي فاي والمكتبة.", "اسم الشبكة والإعدادات الدقيقة: " + TBD]) },
+    {
+      num: "04",
+      id: "halls",
+      icon: "map-pinned",
+      tag: "أداة تفاعلية",
+      title: "المول وفك رموز القاعات",
+      sub: "مجمع القاعات التدريسية (SB13) + مسار متحرك للوصول لقاعتك",
+      short: "فك رمز قاعتك في مجمع القاعات التدريسية (المول) فوراً وشاهد مسار الوصول داخل الحرم.",
+      render: function () {
+        return (
+          '<div class="decoder-card">' +
+            '<div class="dec-top">' +
+              '<div>' +
+                '<h3>المفكّك التفاعلي لرموز القاعات — مجمع القاعات التدريسية (المول / 410)</h3>' +
+                '<p>اكتب رمز قاعتك كما يظهر في جدولك (مثلاً SB13 أو NG7) أو اضغط على أي طابق بالمخطط أدناه:</p>' +
+              '</div>' +
+              '<div class="dec-input-row">' +
+                '<input id="roomInput" class="dec-input" type="text" maxlength="6" value="SB13" placeholder="SB13" aria-label="رمز القاعة">' +
+                '<div class="dec-ex">' +
+                  '<button type="button" data-r="SB13">SB13</button>' +
+                  '<button type="button" data-r="SG04">SG04</button>' +
+                  '<button type="button" data-r="SF11">SF11</button>' +
+                  '<button type="button" data-r="NB08">NB08</button>' +
+                  '<button type="button" data-r="NG07">NG07</button>' +
+                  '<button type="button" data-r="NF12">NF12</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
 
-  { t: "مرافق وخدمات الجامعة", l: "ملاحظات عملية عن الحياة داخل الحرم.", h: () =>
-    cards([
-      card("القبول والتسجيل", TBD), card("المركز الصحي", TBD), card("خطوط ومواعيد الباصات", TBD), card("المكتبة وأماكن الدراسة", TBD),
-      card("الباصات إلى مرافق الكلية", "باص أمام الكلية إلى العيادة البيطرية حسب موعد المختبرات، وباص من باب الكلية إلى بيت الحيوان."),
-      card("خريطة الحرم", "حدّد موقع كل مرفق.", { a: ["افتح الخريطة", CFG.MAP] })
-    ]) },
+            '<div class="dec-parts">' +
+              '<div class="dec-part"><div class="dp-big" id="dpDir">S</div><b id="dpDirTxt">الجهة الجنوبية (South)</b><small>الحرف الأول = اتجاه الجناح</small></div>' +
+              '<div class="dec-part"><div class="dp-big" id="dpFlr">B</div><b id="dpFlrTxt">الطابق الأول (1)</b><small>الحرف الثاني = رقم الطابق</small></div>' +
+              '<div class="dec-part"><div class="dp-big" id="dpNum">13</div><b id="dpNumTxt">القاعة رقم 13</b><small>الرقم = رقم القاعة</small></div>' +
+            '</div>' +
 
-  { t: "التواصل واللجنة", l: "من تتواصل معه ومن أين تتابع الأخبار.", h: () =>
-    cards([
-      card("أعضاء هيئة التدريس", "أسماء وبريد الدكاترة مرتبة حسب الأقسام.", { a: ["الدليل", "doctors.html"] }),
-      lnk("فيسبوك", "صفحة اللجنة الرسمية.", "https://www.facebook.com/vet.committee.just/"),
-      lnk("انستغرام", "حساب اللجنة.", "https://instagram.com/vet_committee"),
-      lnk("منصة X", "حساب اللجنة.", "https://twitter.com/committee_j"),
-      card("العمادة / مساعد العميد لشؤون الطلبة", FACTS.deanContact || FACTS.studentAffairsContact || TBD)
-    ]) }
-];
+            '<div class="dec-result" id="decSummary">قاعتك SB13 تقع في الجناح الجنوبي (South) · الطابق الأول (B) · قاعة رقم 13</div>' +
 
-/* ============ التركيب ============ */
-$("#nav").innerHTML = SECS.map((s, i) => `<a href="#s${i + 1}">${String(i + 1).padStart(2, "0")} · ${s.t}</a>`).join("");
-$("#app").innerHTML = SECS.map((s, i) => `<section class="s" id="s${i + 1}"><div class="sh"><span class="sn">${String(i + 1).padStart(2, "0")}</span><div><h2>${s.t}</h2><p>${s.l}</p></div></div>${s.h()}</section>`).join("");
+            '<div class="mall-diagram">' +
+              '<div class="mall-wing">' +
+                '<div class="mw-label">SOUTH · الجناح الجنوبي</div>' +
+                '<button type="button" class="mw-floor" data-code="SF"><span class="fc">SF</span><small>الطابق الثالث (3)</small></button>' +
+                '<button type="button" class="mw-floor" data-code="SG"><span class="fc">SG</span><small>الطابق الثاني (2)</small></button>' +
+                '<button type="button" class="mw-floor lit" data-code="SB"><span class="fc">SB</span><small>الطابق الأول (1)</small></button>' +
+              '</div>' +
+              '<div class="mall-center">' +
+                '<div class="mall-plaza">الساحة<br>الوسطى</div>' +
+                '<span>مجمع 410</span>' +
+              '</div>' +
+              '<div class="mall-wing">' +
+                '<div class="mw-label">NORTH · الجناح الشمالي</div>' +
+                '<button type="button" class="mw-floor" data-code="NF"><span class="fc">NF</span><small>الطابق الثالث (3)</small></button>' +
+                '<button type="button" class="mw-floor" data-code="NG"><span class="fc">NG</span><small>الطابق الثاني (2)</small></button>' +
+                '<button type="button" class="mw-floor" data-code="NB"><span class="fc">NB</span><small>الطابق الأول (1)</small></button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
 
-/* قائمة أول أسبوع */
-let done = []; try { done = JSON.parse(localStorage.getItem("vet_orient_chk") || "[]"); } catch (e) {}
-const paintChk = () => { $("#cb").style.width = Math.round(done.length / CHECK.length * 100) + "%"; $("#cc").textContent = done.length + " من " + CHECK.length + " منجزة"; };
-document.querySelectorAll("#chk input").forEach((c) => {
-  c.checked = done.includes(+c.dataset.i);
-  c.onchange = () => { const i = +c.dataset.i; done = c.checked ? [...new Set([...done, i])] : done.filter((x) => x !== i); try { localStorage.setItem("vet_orient_chk", JSON.stringify(done)); } catch (e) {} paintChk(); };
-});
-paintChk();
+          photoSlot("ajlouni.jpg", "واجهة مجمع القاعات التدريسية (أ.د. كامل العجلوني / المول)") +
 
-/* فك رمز القاعة */
-const FL = { b: ["الأول", "B"], g: ["الثاني", "G"], f: ["الثالث", "F"] };
-function decode() {
-  const m = /^([sn])([bgf])(\d{1,3})$/i.exec($("#hc").value.trim());
-  $("#hr").innerHTML = m ? `<div class="res"><div><small>الاتجاه</small><b>${m[1].toLowerCase() === "s" ? "الجنوب" : "الشمال"}</b><em>${m[1].toUpperCase()}</em></div><div><small>الطابق</small><b>${FL[m[2].toLowerCase()][0]}</b><em>${m[2].toUpperCase()}</em></div><div><small>رقم القاعة</small><b>${+m[3]}</b><em>${m[3]}</em></div></div>` : '<span class="bad">اكتب رمزاً من هذا الشكل: حرف الاتجاه (S أو N) ثم حرف الطابق (B أو G أو F) ثم رقم القاعة، مثل sb13.</span>';
+          '<div class="sec-title"><i data-lucide="route" width="18"></i>كيف تصل لقاعتك؟ (مسار مشي متحرك داخل الحرم)</div>' +
+          '<div class="route-box">' +
+            '<div class="route-controls">' +
+              '<select id="rtFrom" aria-label="نقطة الانطلاق">' +
+                '<option value="gate">بوابة الطلبة الرئيسية (15)</option>' +
+                '<option value="mall">مجمع القاعات التدريسية (المول 410)</option>' +
+                '<option value="g1">كلية الطب البيطري (G1)</option>' +
+                '<option value="med">المجمع الطبي (M / PH / P)</option>' +
+                '<option value="lib">المكتبة المركزية (U.L)</option>' +
+              '</select>' +
+              '<span style="font-weight:800;color:var(--gold)">← إلى →</span>' +
+              '<select id="rtTo" aria-label="الوجهة">' +
+                '<option value="mall">مجمع القاعات التدريسية (المول 410)</option>' +
+                '<option value="g1" selected>كلية الطب البيطري (G1)</option>' +
+                '<option value="vh">المستشفى البيطري التعليمي (V.H)</option>' +
+                '<option value="med">المجمع الطبي (M / PH / P)</option>' +
+                '<option value="lib">المكتبة المركزية (U.L)</option>' +
+              '</select>' +
+              '<button type="button" class="btn gold" id="rtPlayBtn"><i data-lucide="play" width="14"></i>اعرض المسار</button>' +
+            '</div>' +
+
+            '<div class="route-svg-wrap">' +
+              '<svg id="routeSvg" viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg">' +
+                '<path d="M 50 150 L 710 150" stroke="#94a3b8" stroke-width="14" stroke-linecap="round" opacity=".32"/>' +
+                '<path d="M 380 245 L 380 150" stroke="#94a3b8" stroke-width="14" stroke-linecap="round" opacity=".32"/>' +
+                '<path d="M 380 150 L 380 78" stroke="#94a3b8" stroke-width="12" stroke-linecap="round" opacity=".32"/>' +
+                '<path d="M 620 150 L 685 75" stroke="#94a3b8" stroke-width="10" stroke-linecap="round" opacity=".32"/>' +
+                '<path id="walkPathBg" d="" fill="none" stroke="#0d1b33" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".2"/>' +
+                '<path id="walkPath" d="" fill="none" stroke="#d1aa5c" stroke-width="4.5" stroke-dasharray="9 6" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<g><rect x="62" y="102" width="112" height="44" rx="10" fill="#1e3a8a"/><text x="118" y="128" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">المجمع الطبي</text></g>' +
+                '<g><rect x="210" y="102" width="118" height="44" rx="10" fill="#b45309"/><text x="269" y="128" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">مجمع القاعات (410)</text></g>' +
+                '<g><circle cx="380" cy="74" r="30" fill="#8b452f"/><text x="380" y="78" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">المكتبة U.L</text></g>' +
+                '<g><rect x="318" y="222" width="124" height="38" rx="10" fill="#0d1b33" stroke="#d1aa5c" stroke-width="2"/><text x="380" y="245" fill="#f4dca4" font-size="11.5" font-weight="700" text-anchor="middle">بوابة الطلبة (15)</text></g>' +
+                '<g><rect x="488" y="102" width="124" height="44" rx="10" fill="#0d1b33" stroke="#d1aa5c" stroke-width="2.5"/><text x="550" y="128" fill="#f4dca4" font-size="11.5" font-weight="700" text-anchor="middle">الطب البيطري G1</text></g>' +
+                '<g><rect x="625" y="42" width="116" height="44" rx="10" fill="#6d28d9" stroke="#d1aa5c" stroke-width="2"/><text x="683" y="68" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">المستشفى V.H</text></g>' +
+                '<g id="walker" transform="translate(380,222)">' +
+                  '<circle r="13" fill="#10b981" opacity=".26"><animate attributeName="r" values="10;18;10" dur="1.5s" repeatCount="indefinite"/></circle>' +
+                  '<circle r="8.5" fill="#10b981" stroke="#fff" stroke-width="2.5"/>' +
+                  '<circle cy="-2.2" r="2.2" fill="#fff"/>' +
+                  '<path d="M-3 4 Q0 1 3 4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
+                '</g>' +
+              '</svg>' +
+            '</div>' +
+            '<div class="route-info">' +
+              '<span id="rtSummary">المسار: من بوابة الطلبة (15) إلى كلية الطب البيطري (G1) — نحو 7 دقائق مشياً</span>' +
+              '<a class="btn navy" href="map.html"><i data-lucide="globe" width="14"></i>افتح الخريطة 3D الكاملة</a>' +
+            '</div>' +
+          '</div>'
+        );
+      },
+      init: function () {
+        var inp = $("roomInput");
+        function decode(raw) {
+          var s = String(raw || "").trim().toUpperCase().replace(/\s+/g, "");
+          var m = s.match(/^([SN])([BGF])(\d{1,3})?$/);
+          document.querySelectorAll(".mw-floor").forEach(function (f) { f.classList.remove("lit"); });
+          if (!m) {
+            $("dpDir").textContent = "?"; $("dpDirTxt").textContent = "أدخل S أو N";
+            $("dpFlr").textContent = "?"; $("dpFlrTxt").textContent = "أدخل B أو G أو F";
+            $("dpNum").textContent = "—"; $("dpNumTxt").textContent = "رقم القاعة";
+            $("decSummary").textContent = "اكتب رمز قاعة من مجمع القاعات التدريسية مثل: SB13 أو NG7 أو SF04";
+            return;
+          }
+          var d = m[1], f = m[2], n = m[3] || "—";
+          var dirAr = d === "S" ? "الجهة الجنوبية (South)" : "الجهة الشمالية (North)";
+          var flrMap = { B: "الطابق الأول (1)", G: "الطابق الثاني (2)", F: "الطابق الثالث (3)" };
+          $("dpDir").textContent = d; $("dpDirTxt").textContent = dirAr;
+          $("dpFlr").textContent = f; $("dpFlrTxt").textContent = flrMap[f];
+          $("dpNum").textContent = n; $("dpNumTxt").textContent = n === "—" ? "اختر رقم القاعة" : ("القاعة رقم " + n);
+          $("decSummary").textContent = "القاعة " + s + " تقع في " + dirAr + " · " + flrMap[f] + (n !== "—" ? (" · رقم القاعة " + n) : "");
+          var target = document.querySelector('.mw-floor[data-code="' + d + f + '"]');
+          if (target) target.classList.add("lit");
+        }
+        inp.oninput = function () { decode(inp.value); };
+        document.querySelectorAll(".dec-ex button").forEach(function (b) {
+          b.onclick = function () { inp.value = b.dataset.r; decode(inp.value); };
+        });
+        document.querySelectorAll(".mw-floor").forEach(function (b) {
+          b.onclick = function () { inp.value = b.dataset.code + "12"; decode(inp.value); };
+        });
+        decode(inp.value);
+
+        var nodes = { gate: [380, 222], mall: [269, 150], med: [118, 150], lib: [380, 104], g1: [550, 150], vh: [683, 86] };
+        var labels = { gate: "بوابة الطلبة (15)", mall: "مجمع القاعات (410)", med: "المجمع الطبي", lib: "المكتبة المركزية", g1: "كلية الطب البيطري (G1)", vh: "المستشفى البيطري (V.H)" };
+        var animRaf = null;
+        function buildWaypoints(a, b) {
+          if (a === b) return [nodes[a]];
+          var pts = [nodes[a]];
+          if (a === "gate" || a === "lib") pts.push([380, 150]);
+          if (a === "vh") pts.push([620, 150]);
+          if (b === "gate" || b === "lib") pts.push([380, 150]);
+          if (b === "vh") pts.push([620, 150]);
+          pts.push(nodes[b]);
+          return pts;
+        }
+        function playRoute() {
+          var a = $("rtFrom").value, b = $("rtTo").value;
+          var pts = buildWaypoints(a, b);
+          var d = pts.map(function (p, i) { return (i ? "L " : "M ") + p[0] + " " + p[1]; }).join(" ");
+          var pathEl = $("walkPath");
+          $("walkPathBg").setAttribute("d", d);
+          pathEl.setAttribute("d", d);
+          var len = pathEl.getTotalLength();
+          var mins = Math.max(2, Math.round(len / 44));
+          $("rtSummary").textContent = a === b
+            ? "اختر نقطتين مختلفتين لعرض مسار المشي"
+            : ("المسار: من " + labels[a] + " إلى " + labels[b] + " — نحو " + mins + " دقائق مشياً");
+          if (animRaf) cancelAnimationFrame(animRaf);
+          if (len < 2) { $("walker").setAttribute("transform", "translate(" + pts[0][0] + "," + pts[0][1] + ")"); return; }
+          var t0 = performance.now(), dur = Math.min(3400, Math.max(1500, len * 6));
+          function step(now) {
+            var p = Math.min((now - t0) / dur, 1);
+            var pt = pathEl.getPointAtLength(len * p);
+            $("walker").setAttribute("transform", "translate(" + pt.x.toFixed(1) + "," + pt.y.toFixed(1) + ")");
+            if (p < 1) animRaf = requestAnimationFrame(step);
+          }
+          animRaf = requestAnimationFrame(step);
+        }
+        $("rtPlayBtn").onclick = playRoute;
+        $("rtFrom").onchange = playRoute;
+        $("rtTo").onchange = playRoute;
+        playRoute();
+      }
+    },
+
+    {
+      num: "05",
+      id: "rules87",
+      icon: "shield-alert",
+      tag: "قواعد أساسية",
+      title: "نظام الـ 87 ساعة",
+      sub: "شرط الانتقال من مرحلة Basic إلى العيادات لطلبة الطب البيطري",
+      short: "شرط الانتقال للسنة الرابعة والعيادات، المواد المحسوبة، واستثناء الامتحان التكميلي.",
+      render: function () {
+        return (
+          '<div class="box gold" style="margin-bottom:14px">' +
+            '<h4><i data-lucide="milestone" width="17" style="color:var(--gold)"></i>ما هو نظام الـ 87 ساعة؟</h4>' +
+            '<p>يُطبّق على طلبة الخطة الجديدة (دفعة 2019 فما بعد) في تخصص <b>دكتور في الطب البيطري</b>، وهو نقطة الفصل الرسمية بين مرحلة العلوم الأساسية <b>Basic (السنوات 1 إلى 3)</b> ومرحلة العيادات والتدريب السريري <b>Clinic (السنوات 4 إلى 6)</b>.</p>' +
+          '</div>' +
+          '<div class="grid-2">' +
+            '<div class="box"><h4>1. شرط الانتقال للسنة الرابعة</h4><p>النجاح في جميع المساقات الإجبارية للسنوات الثلاث الأولى (مجموعها <b>87 ساعة معتمدة</b>) بمعدل تراكمي لا يقل عن <b>2.00</b>.</p></div>' +
+            '<div class="box"><h4>2. العلوم الأساسية محسوبة ضمنها</h4><p>تشمل مواد السنة الأولى من العلوم الأساسية مثل <b>البيولوجيا ومختبرها، الكيمياء العضوية 108، والفيزياء الطبية</b>؛ فلا تؤجلها للسنوات اللاحقة.</p></div>' +
+            '<div class="box"><h4>3. إعادة المواد الراسبة مبكراً</h4><p>بادر بإعادة أي مادة ترسب فيها خلال السنوات الثلاث الأولى؛ لأن بقاء أي مادة من مواد الـ Basic دون نجاح يؤخر انتقالك للعيادات <b>سنة كاملة</b>.</p></div>' +
+            '<div class="box"><h4>4. استثناء الامتحان التكميلي</h4><p>الرسوب في <b>مادة أو مادتين فقط من السنة الثالثة</b> يتيح التقدم لامتحان تكميلي، بشرط أن يكون الرسوب <b>أكاديمياً</b>، لا بسبب الحرمان (ف ح)، ولا بسبب إسقاط المادة أو تأجيلها.</p></div>' +
+          '</div>' +
+          '<div class="cta-row">' +
+            '<a class="btn navy" href="rules.html"><i data-lucide="file-text" width="15"></i>قراءة التفصيل الكامل للنظام</a>' +
+            '<a class="btn gold" href="plan.html"><i data-lucide="git-fork" width="15"></i>تحقق من موادك في الخطة الشجرية</a>' +
+          '</div>'
+        );
+      }
+    },
+
+    {
+      num: "06",
+      id: "terms",
+      icon: "book-marked",
+      tag: "أنظمة الجامعة",
+      title: "التدريس والمصطلحات",
+      sub: "الوجاهي والأونلاين والمدمج + قاموس المصطلحات الأكاديمية",
+      short: "الفرق بين الوجاهي والمدمج والأونلاين، ومعنى المتطلب السابق والمواد الحرة والحرمان والإنذار.",
+      render: function () {
+        return (
+          '<div class="sec-title"><i data-lucide="presentation" width="18"></i>آلية التدريس في الجامعة</div>' +
+          '<div class="grid-3">' +
+            '<div class="box"><h4><i data-lucide="school" width="16" style="color:var(--gold)"></i>وجاهي</h4><p>عقد المحاضرات والمختبرات داخل القاعات الجامعية وجهاً لوجه وفق الجدول الدراسي.</p></div>' +
+            '<div class="box"><h4><i data-lucide="laptop" width="16" style="color:var(--gold)"></i>أونلاين (عن بُعد)</h4><p>تُعطى المحاضرات عبر منصة إلكترونية، غالباً <b>Microsoft Teams</b> أو <b>Zoom</b> أو المنصة التي يحددها الدكتور.</p></div>' +
+            '<div class="box"><h4><i data-lucide="blend" width="16" style="color:var(--gold)"></i>مُدمج</h4><p>نظام دراسي يجمع بين المحاضرات الوجاهية داخل الحرم والمحاضرات الإلكترونية عن بُعد لنفس المساق.</p></div>' +
+          '</div>' +
+
+          '<div class="sec-title"><i data-lucide="book-a" width="18"></i>مصطلحات أكاديمية أساسية</div>' +
+          '<div class="grid-2">' +
+            '<div class="box"><h4>المتطلب السابق</h4><p>مادة دراسية يجب على الطالب <b>النجاح فيها أولاً</b> قبل أن يتمكن من تسجيل ودراسة المادة التي تليها في الخطة.</p></div>' +
+            '<div class="box"><h4>المتطلب الإجباري (الجامعة)</h4><p>مواد عامة يجب على جميع طلبة الجامعة في كافة التخصصات دراستها والنجاح فيها.</p></div>' +
+            '<div class="box"><h4>المواد الحُرّة</h4><p>مجموعة من المواد الدراسية الاختيارية التي يختارها الطالب من خارج الخطة الإجبارية لتخصصه لاستكمال ساعاته.</p></div>' +
+            '<div class="box" style="border-color:rgba(220,38,38,.35)"><h4><i data-lucide="ban" width="15" style="color:#dc2626"></i>الحرمان (ف ح)</h4><p>إجراء أكاديمي يُتخذ بحق الطالب عندما يتجاوز النسبة المسموح بها للغياب عن المحاضرات، ويؤدي للرسوب في المساق.</p></div>' +
+            '<div class="box"><h4>الإسقاط (السحب)</h4><p>سحب الطالب للمادة خلال الفترة المحددة رسمياً في التقويم الجامعي <b>دون التأثير على معدله</b> التراكمي.</p></div>' +
+            '<div class="box" style="border-color:rgba(217,119,6,.45)"><h4><i data-lucide="alert-triangle" width="15" style="color:#d97706"></i>الإنذار الأكاديمي</h4><p>إجراء رسمي ترسله إدارة الجامعة للطالب عندما ينخفض <b>معدله التراكمي عن 2.00</b> في جامعة العلوم والتكنولوجيا.</p></div>' +
+          '</div>'
+        );
+      }
+    },
+
+    {
+      num: "07",
+      id: "grades",
+      icon: "calculator",
+      tag: "نظام 4.20",
+      title: "العلامات والمعدل التراكمي",
+      sub: "الفرق بين الفصلي والتراكمي + سلم التقديرات ومحوّل العلامة الفوري",
+      short: "سلم العلامات في التكنو من A+ (4.20) إلى D- (1.50)، مع محوّل فوري من النسبة المئوية للرمز.",
+      render: function () {
+        return (
+          '<div class="grid-2" style="margin-bottom:14px">' +
+            '<div class="box gold"><h4>المعدل التراكمي (CGPA)</h4><p>المعدل العام للطالب منذ بداية دراسته الجامعية وحتى آخر فصل، ويُبنى عليه التقدير العام وشروط الإنذار والانتقال.</p></div>' +
+            '<div class="box"><h4>المعدل الفصلي (SGPA)</h4><p>المعدل الخاص بمواد الفصل الدراسي الحالي فقط، ويقيس أداءك خلال ذلك الفصل.</p></div>' +
+          '</div>' +
+
+          '<div class="grade-conv">' +
+            '<div><b>محوّل العلامة الفوري</b><div style="font-size:11.5px;color:#c2d2eb">اكتب علامتك من 100 لتعرف رمزك ونقاطك:</div></div>' +
+            '<input id="pctInput" type="number" min="0" max="100" value="86" aria-label="العلامة المئوية">' +
+            '<div class="grade-out" id="gradeOut">A · 4.00 · إمتياز</div>' +
+          '</div>' +
+
+          '<div class="sec-title"><i data-lucide="table" width="18"></i>سُلّم التقديرات والرموز في التكنو</div>' +
+          '<div class="grade-grid">' +
+            '<div class="g-tier"><span class="gt-head">إمتياز</span><div class="g-pair"><div class="g-cell"><b>A+</b><span>4.20</span><small>95 – 100</small></div><div class="g-cell"><b>A</b><span>4.00</span><small>85 – 94</small></div></div></div>' +
+            '<div class="g-tier"><span class="gt-head">ممتاز</span><div class="g-pair"><div class="g-cell"><b>A-</b><span>3.75</span><small>80 – 84</small></div><div class="g-cell"><b>B+</b><span>3.50</span><small>77 – 79</small></div></div></div>' +
+            '<div class="g-tier"><span class="gt-head">جيد جداً</span><div class="g-pair"><div class="g-cell"><b>B</b><span>3.25</span><small>73 – 76</small></div><div class="g-cell"><b>B-</b><span>3.00</span><small>70 – 72</small></div></div></div>' +
+            '<div class="g-tier"><span class="gt-head">جيد</span><div class="g-pair"><div class="g-cell"><b>C+</b><span>2.75</span><small>67 – 69</small></div><div class="g-cell"><b>C</b><span>2.50</span><small>63 – 66</small></div></div></div>' +
+            '<div class="g-tier"><span class="gt-head">مقبول</span><div class="g-pair"><div class="g-cell"><b>C-</b><span>2.25</span><small>60 – 62</small></div><div class="g-cell"><b>D+</b><span>2.00</span><small>57 – 59</small></div></div></div>' +
+            '<div class="g-tier warn"><span class="gt-head">إنذار</span><div class="g-pair"><div class="g-cell"><b>D</b><span>1.75</span><small>53 – 56</small></div><div class="g-cell"><b>D-</b><span>1.50</span><small>50 – 52</small></div></div></div>' +
+          '</div>' +
+          '<p style="margin:12px 0 0;font-size:12.5px;color:var(--slate)">ملاحظة: الحد الأدنى للنجاح في المساق هو <b>D- (50% · 1.50)</b>، وما دون ذلك يُحتسب راسباً <b>F (0.50)</b>.</p>' +
+          '<div class="cta-row"><a class="btn gold" href="gpa.html"><i data-lucide="calculator" width="15"></i>افتح حاسبة المعدل الفصلي والتراكمي</a></div>'
+        );
+      },
+      init: function () {
+        var scale = [
+          [95, "A+", "4.20", "إمتياز"], [85, "A", "4.00", "إمتياز"],
+          [80, "A-", "3.75", "ممتاز"],  [77, "B+", "3.50", "ممتاز"],
+          [73, "B", "3.25", "جيد جداً"], [70, "B-", "3.00", "جيد جداً"],
+          [67, "C+", "2.75", "جيد"],     [63, "C", "2.50", "جيد"],
+          [60, "C-", "2.25", "مقبول"],   [57, "D+", "2.00", "مقبول"],
+          [53, "D", "1.75", "إنذار"],    [50, "D-", "1.50", "إنذار (حد النجاح)"]
+        ];
+        var inp = $("pctInput"), out = $("gradeOut");
+        function upd() {
+          var v = Number(inp.value);
+          if (isNaN(v) || v < 0 || v > 100) { out.textContent = "أدخل علامة بين 0 و 100"; return; }
+          for (var i = 0; i < scale.length; i++) {
+            if (v >= scale[i][0]) { out.textContent = scale[i][1] + " · " + scale[i][2] + " · " + scale[i][3]; return; }
+          }
+          out.textContent = "F · 0.50 · راسب";
+        }
+        inp.oninput = upd;
+        upd();
+      }
+    },
+
+    {
+      num: "08",
+      id: "apps",
+      icon: "wifi",
+      tag: "تفعيل وروابط",
+      title: "التطبيقات والإنترنت",
+      sub: "JUST Students، تفعيل Outlook، E-Learning، Teams/Zoom، و JUST WLAN",
+      short: "تفعيل بريدك الجامعي والدخول للـ E-Learning، تطبيق خدمات الطالب، وواي فاي الحرم.",
+      render: function () {
+        return (
+          '<div class="app-tabs" id="appTabs">' +
+            '<button type="button" class="app-tab on" data-t="just"><i data-lucide="smartphone" width="14"></i>JUST Students</button>' +
+            '<button type="button" class="app-tab" data-t="mail"><i data-lucide="mail" width="14"></i>الإيميل (Outlook)</button>' +
+            '<button type="button" class="app-tab" data-t="elearn"><i data-lucide="graduation-cap" width="14"></i>E-Learning</button>' +
+            '<button type="button" class="app-tab" data-t="online"><i data-lucide="video" width="14"></i>Zoom & Teams</button>' +
+            '<button type="button" class="app-tab" data-t="wifi"><i data-lucide="wifi" width="14"></i>واي فاي الجامعة</button>' +
+          '</div>' +
+
+          '<div class="app-panel on" id="ap-just">' +
+            '<div class="box">' +
+              '<h4>تطبيق JUST Students — خدمات الطالب على هاتفك</h4>' +
+              '<p>نسخة مصغّرة وسريعة من بوابة خدمات الطالب تتيح لك متابعة: <b>الجدول الدراسي، العلامات واعتماداتها، الإشعارات، الغيابات، الساعات المكتبية للدكاترة، المعلومات المالية، وتفاصيل المكتبة</b>.</p>' +
+              '<div class="step-list">' +
+                '<div class="step-row"><span class="step-num">1</span><div>حمّل تطبيق <b>JUST Students</b> على هاتفك من متجر التطبيقات.</div></div>' +
+                '<div class="step-row"><span class="step-num">2</span><div>سجّل الدخول باستخدام <b>رقمك الجامعي</b> و<b>كلمة السر الخاصة بخدمات الطالب</b>.</div></div>' +
+              '</div>' +
+              '<div class="cta-row">' +
+                '<a class="btn navy" href="https://apps.apple.com/jo/app/just-students/id1115178610" target="_blank" rel="noopener"><i data-lucide="download" width="14"></i>تحميل للآيفون (App Store)</a>' +
+                '<a class="btn" href="https://play.google.com/store/search?q=JUST%20Students&c=apps" target="_blank" rel="noopener"><i data-lucide="download" width="14"></i>تحميل للأندرويد (Google Play)</a>' +
+                '<a class="btn gold" href="https://services.just.edu.jo/stuservices/login.aspx" target="_blank" rel="noopener"><i data-lucide="external-link" width="14"></i>بوابة خدمات الطالب (ويب)</a>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="app-panel" id="ap-mail">' +
+            '<div class="box">' +
+              '<h4>تفعيل البريد الإلكتروني الجامعي (Microsoft Outlook)</h4>' +
+              '<p>يصلك عبر الإيميل الجامعي أخبار الجامعة والمؤتمرات والأنشطة، تهاني الأعياد والمناسبات ولوحة الشرف، بالإضافة إلى رسائل وتعميمات الدكاترة.</p>' +
+              '<div class="step-list">' +
+                '<div class="step-row"><span class="step-num">1</span><div>ادخل إلى <b>بوابة خدمات الطالب</b> واختر <b>«معلومات الطالب» ← «البريد الإلكتروني»</b>.</div></div>' +
+                '<div class="step-row"><span class="step-num">2</span><div>ستجد بريدك الجامعي مكتوباً، وبجانب كلمة السر اضغط <b>«انقر هنا»</b> لتعيين كلمة سر جديدة.</div></div>' +
+                '<div class="step-row"><span class="step-num">3</span><div>افتح <b>mail.office365.com</b> وسجّل الدخول بالبريد وكلمة السر الجديدة ليُفعّل الحساب.</div></div>' +
+                '<div class="step-row"><span class="step-num">4</span><div>للوصول السريع، حمّل تطبيق <b>Microsoft Outlook</b> وسجّل دخولك عليه مباشرة.</div></div>' +
+              '</div>' +
+              '<div class="cta-row">' +
+                '<a class="btn navy" href="https://services.just.edu.jo/stuservices/login.aspx" target="_blank" rel="noopener">خدمات الطالب</a>' +
+                '<a class="btn gold" href="https://mail.office365.com" target="_blank" rel="noopener">فتح Office 365</a>' +
+                '<a class="btn" href="https://apps.apple.com/jo/app/microsoft-outlook/id951937596" target="_blank" rel="noopener">Outlook (iOS)</a>' +
+                '<a class="btn" href="https://play.google.com/store/apps/details?id=com.microsoft.office.outlook" target="_blank" rel="noopener">Outlook (Android)</a>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="app-panel" id="ap-elearn">' +
+            '<div class="box">' +
+              '<h4>الدخول إلى منصة التعلّم الإلكتروني (E-Learning)</h4>' +
+              '<p>المنصة الرسمية التي يرفع عليها الدكاترة السلايدات والمحاضرات وروابط الحصص الإلكترونية والواجبات، وتتيح لك التواصل معهم مباشرة.</p>' +
+              '<div class="step-list">' +
+                '<div class="step-row"><span class="step-num">1</span><div>تأكد أولاً من <b>تفعيل إيميلك الجامعي</b> كما في الخطوة السابقة.</div></div>' +
+                '<div class="step-row"><span class="step-num">2</span><div>افتح موقع <b>elearn.just.edu.jo</b> واضغط على خيار تسجيل الدخول عبر <b>Microsoft</b>.</div></div>' +
+                '<div class="step-row"><span class="step-num">3</span><div>أدخل بريدك الجامعي وكلمة سره، وستظهر لك جميع مساقاتك المسجّلة تلقائياً.</div></div>' +
+              '</div>' +
+              '<div class="cta-row">' +
+                '<a class="btn gold" href="https://elearn.just.edu.jo/" target="_blank" rel="noopener"><i data-lucide="external-link" width="15"></i>فتح منصة E-Learning</a>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="app-panel" id="ap-online">' +
+            '<div class="grid-2">' +
+              '<div class="box">' +
+                '<h4>تطبيق Zoom</h4>' +
+                '<ul>' +
+                  '<li>اختر <b>Join Meeting</b> وأدخل <b>Meeting ID</b> وكلمة المرور التي يرسلها الدكتور (أو ادخل مباشرة من الرابط المنشور على الـ E-Learning).</li>' +
+                  '<li>لا تحتاج لتشغيل الكاميرا؛ ويمكنك كتابة أسئلتك للدكتور عبر الـ <b>Chat</b> دون فتح المايك.</li>' +
+                  '<li>إذا انتهت الجلسة فجأة بسبب انتهاء وقت الاجتماع، أعد الدخول على نفس الرابط عند بدء الدكتور جلسة جديدة.</li>' +
+                '</ul>' +
+              '</div>' +
+              '<div class="box">' +
+                '<h4>تطبيق Microsoft Teams</h4>' +
+                '<ul>' +
+                  '<li>المنصة المعتمدة رسمياً في التكنو للمحاضرات الإلكترونية المباشرة صوتاً وصورة، وتدعم <b>عدداً غير محدود</b> من الطلبة.</li>' +
+                  '<li>سجّل الدخول عليه باستخدام <b>بريدك الجامعي</b> وكلمة السر الخاصة به، لتظهر لك صفوف موادك مباشرة.</li>' +
+                '</ul>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="app-panel" id="ap-wifi">' +
+            '<div class="box">' +
+              '<h4>الاتصال بشبكة إنترنت الجامعة (JUST WLAN)</h4>' +
+              '<p>تغطي الشبكة جميع المباني والساحات القريبة منها داخل الحرم الجامعي، وتفيدك جداً عند انقطاع حزم الإنترنت.</p>' +
+              '<div class="step-list">' +
+                '<div class="step-row"><span class="step-num">1</span><div>شغّل الواي فاي واختر شبكة الجامعة <b>JUST WLAN</b>.</div></div>' +
+                '<div class="step-row"><span class="step-num">2</span><div>أدخل <b>رقمك الجامعي</b> في خانة الهوية/المستخدم، و<b>كلمة مرور إيميلك الجامعي</b> في خانة كلمة السر.</div></div>' +
+                '<div class="step-row"><span class="step-num">3</span><div>في حال نسيت كلمة السر، يمكنك إعادة تعيينها من: <b>خدمات الطالب ← الكلمة السرية ← للبريد الإلكتروني والواي فاي والمكتبة</b>.</div></div>' +
+              '</div>' +
+              photoSlot("wifi-settings.jpg", "إعدادات الاتصال بشبكة JUST WLAN", true) +
+            '</div>' +
+          '</div>'
+        );
+      },
+      init: function () {
+        var tabs = document.querySelectorAll("#appTabs .app-tab");
+        tabs.forEach(function (t) {
+          t.onclick = function () {
+            tabs.forEach(function (x) { x.classList.remove("on"); });
+            t.classList.add("on");
+            document.querySelectorAll(".app-panel").forEach(function (p) { p.classList.remove("on"); });
+            var tgt = $("ap-" + t.dataset.t);
+            if (tgt) tgt.classList.add("on");
+          };
+        });
+      }
+    },
+
+    {
+      num: "09",
+      id: "contact",
+      icon: "mail-check",
+      tag: "قوالب جاهزة",
+      title: "التواصل مع الدكاترة",
+      sub: "منشئ قوالب إيميل رسمي جاهزة للنسخ + دليل إيميلات الدكاترة",
+      short: "قوالب إيميل رسمي جاهزة للنسخ (عذر غياب، مراجعة علامة، استفسار) ودليل إيميلات الدكاترة.",
+      render: function () {
+        return (
+          '<div class="sec-title"><i data-lucide="pen-line" width="18"></i>منشئ الإيميل الرسمي للدكاترة</div>' +
+          '<div class="box">' +
+            '<div class="mail-form">' +
+              '<select id="mType" aria-label="نوع الرسالة">' +
+                '<option value="excuse">عذر غياب عن محاضرة / مختبر</option>' +
+                '<option value="grade">طلب مراجعة علامة امتحان</option>' +
+                '<option value="question">استفسار عن مادة / محاضرة</option>' +
+                '<option value="office">طلب موعد ساعات مكتبية</option>' +
+              '</select>' +
+              '<input id="mName" type="text" placeholder="اسمك الكامل (اختياري)">' +
+              '<input id="mId" type="text" placeholder="رقمك الجامعي (اختياري)" dir="ltr">' +
+            '</div>' +
+            '<div class="mail-preview" id="mailPreview"></div>' +
+            '<div class="cta-row">' +
+              '<button type="button" class="btn gold" id="copyMailBtn"><i data-lucide="copy" width="15"></i>نسخ نص الإيميل</button>' +
+              '<a class="btn navy" href="doctors.html"><i data-lucide="users" width="15"></i>دليل إيميلات الدكاترة</a>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="sec-title"><i data-lucide="message-circle" width="18"></i>آداب سريعة عند مراسلة الدكتور</div>' +
+          '<div class="grid-3">' +
+            '<div class="box"><h4>استخدم الإيميل الجامعي</h4><p>أرسل دائماً من بريدك الجامعي (Outlook) لا من بريد شخصي حتى يظهر اسمك الرسمي ولا تذهب الرسالة للـ Spam.</p></div>' +
+            '<div class="box"><h4>عنوان واضح ومختصر</h4><p>اكتب اسم المساق ورقم الشعبة في خانة الموضوع (Subject) مثل: <b>Vet Anatomy 1 - Sec 2 - استفسار</b>.</p></div>' +
+            '<div class="box"><h4>بياناتك في التوقيع</h4><p>اختم كل رسالة باسمك الرباعي، رقمك الجامعي، واسم المساق ورقم الشعبة لتسهيل الرد عليك.</p></div>' +
+          '</div>'
+        );
+      },
+      init: function () {
+        var templates = {
+          excuse: function (n, id) {
+            return "الموضوع: عذر غياب - [اسم المساق / رقم الشعبة]\n\nالسلام عليكم ورحمة الله وبركاته دكتور/ة [اسم الدكتور]،\nتحية طيبة وبعد،\n\nأعتذر عن عدم تمكني من حضور محاضرة / مختبر يوم [اليوم والتاريخ] بسبب [ذكر السبب باختصار، وإرفاق التقرير الطبي إن وجد].\nأرجو من حضرتكم قبول العذر، شاكراً لكم تفهمكم وتعاونكم.\n\nمع فائق الاحترام،\nالطالب/ة: " + n + "\nالرقم الجامعي: " + id + "\nالمساق والشعبة: [اسم المساق - الشعبة]";
+          },
+          grade: function (n, id) {
+            return "الموضوع: طلب مراجعة علامة - [اسم المساق / رقم الشعبة]\n\nالسلام عليكم ورحمة الله وبركاته دكتور/ة [اسم الدكتور]،\nتحية طيبة وبعد،\n\nأرجو من حضرتكم التكرم بإتاحة فرصة لمراجعة ورقة امتحان [الأول / الثاني / النصفي] لمساق [اسم المساق] خلال ساعاتكم المكتبية للاستفادة ومعرفة أخطائي.\nشاكراً لكم وقتكم وجهودكم.\n\nمع فائق الاحترام،\nالطالب/ة: " + n + "\nالرقم الجامعي: " + id;
+          },
+          question: function (n, id) {
+            return "الموضوع: استفسار حول محاضرة - [اسم المساق / رقم الشعبة]\n\nالسلام عليكم ورحمة الله وبركاته دكتور/ة [اسم الدكتور]،\nتحية طيبة وبعد،\n\nلدي استفسار بسيط بخصوص جزئية [عنوان الجزئية / رقم السلايد] في محاضرة [اسم الموضوع]:\n[اكتب سؤالك هنا بوضوح واختصار]\n\nشاكر/ة لكم حسن تعاونكم واهتمامكم.\n\nمع فائق الاحترام،\nالطالب/ة: " + n + "\nالرقم الجامعي: " + id;
+          },
+          office: function (n, id) {
+            return "الموضوع: طلب موعد خلال الساعات المكتبية - [اسم المساق]\n\nالسلام عليكم ورحمة الله وبركاته دكتور/ة [اسم الدكتور]،\nتحية طيبة وبعد،\n\nأرغب بحضور ساعاتكم المكتبية يوم [اليوم] الساعة [الوقت] لمناقشة [السبب باختصار]، أرجو تأكيد مناسبة الموعد لحضرتكم.\n\nمع فائق الاحترام،\nالطالب/ة: " + n + "\nالرقم الجامعي: " + id;
+          }
+        };
+        function draw() {
+          var n = $("mName").value.trim() || "[اسمك الكامل]";
+          var id = $("mId").value.trim() || "[رقمك الجامعي]";
+          $("mailPreview").textContent = templates[$("mType").value](n, id);
+        }
+        $("mType").onchange = draw;
+        $("mName").oninput = draw;
+        $("mId").oninput = draw;
+        $("copyMailBtn").onclick = function () {
+          var txt = $("mailPreview").textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () { toast("تم نسخ قالب الإيميل ✓"); });
+          } else {
+            toast("انسخ النص يدوياً من الصندوق");
+          }
+        };
+        draw();
+      }
+    }
+  ];
+
+  /* =========================================================
+     محرك الفولدر الفيزيائي والأوراق (مطابق تماماً للفيديو)
+     ========================================================= */
+  var deskStage = $("deskStage");
+  var cardsMount = $("cardsMount");
+  var folderBackAnchor = $("folderBackAnchor");
+  var folderFrontWrap = $("folderFrontWrap");
+  var isOpen = false;
+  var currentIdx = -1;
+  var topZ = 60;
+  var cardStates = []; // { el, idx, x, y, rot, dragged }
+
+  var sbList = $("sbList");
+  var mStrip = $("mobileStrip");
+
+  // إنشاء بطاقات الأوراق الـ 9 وعناصر الفهرس
+  PAPERS.forEach(function (p, idx) {
+    var card = document.createElement("div");
+    card.className = "paper-card pre-drop";
+    card.dataset.idx = idx;
+    card.innerHTML =
+      '<div class="pc-top">' +
+        '<div class="pc-head"><span class="pc-num">' + p.num + '</span><h3 class="pc-title">' + p.title + '</h3></div>' +
+        '<p class="pc-desc">' + p.short + '</p>' +
+      '</div>' +
+      '<div class="pc-foot">' +
+        '<span class="pc-read">اقرأ القسم <i data-lucide="arrow-left" width="13"></i></span>' +
+        '<span class="pc-ico"><i data-lucide="' + p.icon + '" width="15"></i></span>' +
+      '</div>';
+    cardsMount.appendChild(card);
+
+    var state = { el: card, idx: idx, x: 0, y: 0, rot: 0, dragged: false };
+    cardStates.push(state);
+    bindCardInteraction(state);
+
+    // الفهرس الجانبي
+    var si = document.createElement("button");
+    si.type = "button";
+    si.className = "sb-item";
+    si.dataset.idx = idx;
+    si.innerHTML = '<span class="n">' + p.num + '</span><span>' + p.title + '</span>';
+    si.onclick = function () { openPaper(idx); };
+    sbList.appendChild(si);
+
+    // شريط الموبايل
+    var mp = document.createElement("button");
+    mp.type = "button";
+    mp.className = "ms-pill";
+    mp.dataset.idx = idx;
+    mp.textContent = p.num + " · " + p.title;
+    mp.onclick = function () { openPaper(idx); };
+    mStrip.appendChild(mp);
+  });
+
+  // حساب هندسة الفولدر والشبكة حسب عرض الشاشة
+  function computeMetrics() {
+    var sw = deskStage.clientWidth || Math.min(window.innerWidth - 24, 1140);
+    var cols, cardW, cardH, gap;
+    if (sw >= 1040) {
+      cols = 5; gap = 16; cardW = Math.min(204, Math.floor((sw - gap * 4 - 16) / 5)); cardH = 232;
+    } else if (sw >= 660) {
+      cols = 3; gap = 16; cardW = Math.min(208, Math.floor((sw - gap * 2 - 16) / 3)); cardH = 224;
+    } else {
+      cols = 2; gap = 12; cardW = Math.min(176, Math.floor((sw - gap - 8) / 2)); cardH = 198;
+    }
+    var rows = Math.ceil(PAPERS.length / cols);
+    var gridH = rows * cardH + (rows - 1) * gap;
+    var closedFolderTop = 185;
+    var openFolderTop = gridH + 26;
+    return {
+      sw: sw, cols: cols, rows: rows,
+      cardW: cardW, cardH: cardH, gap: gap,
+      gridH: gridH,
+      closedFolderTop: closedFolderTop,
+      openFolderTop: openFolderTop
+    };
+  }
+
+  // إحداثيات الورقة وهي داخل الفولدر (مروحة ناعمة، والورقة 01 بارزة عاليمين كما بالفيديو)
+  function getStackedPose(idx, m) {
+    var total = PAPERS.length;
+    var centerX = m.sw / 2 - m.cardW / 2;
+    // الورقة 01 (idx=0) تكون بالأمام يميناً، وباقي الأوراق تتمايل خلفها
+    var fanOffsetsX = [44, 24, 6, -12, -28, -42, -52, -34, -14];
+    var fanOffsetsY = [-102, -96, -90, -86, -82, -78, -84, -92, -98];
+    var fanRots     = [4.5, 2.2, -0.5, -3.2, -6.0, -8.5, -5.0, -2.0, 1.5];
+    var scale = m.sw < 660 ? 0.88 : 1;
+    return {
+      x: centerX + (fanOffsetsX[idx] || 0) * (m.sw < 660 ? 0.55 : 1),
+      y: m.closedFolderTop + (fanOffsetsY[idx] || -88) * scale,
+      rot: fanRots[idx] || 0,
+      z: 28 - idx // 01 بالأمام (28) و 09 بالخلف (20)، والكل تحت جيب الفولدر (30)
+    };
+  }
+
+  // إحداثيات الورقة وهي مفرودة في الشبكة فوق الفولدر (يمين لليسار RTL)
+  function getGridPose(idx, m) {
+    var r = Math.floor(idx / m.cols);
+    var c = idx % m.cols;
+    var itemsInRow = (r === m.rows - 1 && PAPERS.length % m.cols !== 0)
+      ? (PAPERS.length % m.cols)
+      : m.cols;
+    var rowW = itemsInRow * m.cardW + (itemsInRow - 1) * m.gap;
+    var rowStartLeft = (m.sw - rowW) / 2;
+    // ترتيب RTL: الورقة 01 أقصى اليمين
+    var rtlCol = (itemsInRow - 1) - c;
+    return {
+      x: rowStartLeft + rtlCol * (m.cardW + m.gap),
+      y: 12 + r * (m.cardH + m.gap),
+      rot: 0,
+      z: 36 + idx // فوق جيب الفولدر الأمامي
+    };
+  }
+
+  function applyLayout(opts) {
+    opts = opts || {};
+    var m = computeMetrics();
+    deskStage.classList.toggle("is-open", isOpen);
+
+    var folderTop = isOpen ? m.openFolderTop : m.closedFolderTop;
+    deskStage.style.height = (folderTop + 215) + "px";
+    folderBackAnchor.style.top = folderTop + "px";
+    folderFrontWrap.style.top = (folderTop + 32) + "px";
+    folderFrontWrap.style.zIndex = isOpen ? 22 : 30;
+
+    $("folderBtnTxt").innerHTML = isOpen
+      ? '<i data-lucide="folder-closed" width="15"></i>اضغط لإعادة الأوراق للملف'
+      : '<i data-lucide="folder-open" width="15"></i>اضغط لفتح الملف (9 أوراق)';
+    $("tuckBtn").classList.toggle("hid", !isOpen);
+
+    var anyDragged = false;
+    cardStates.forEach(function (st, idx) {
+      st.el.style.width = m.cardW + "px";
+      st.el.style.height = m.cardH + "px";
+      if (opts.resetDragged) st.dragged = false;
+      if (st.dragged) { anyDragged = true; return; }
+
+      var pose = isOpen ? getGridPose(idx, m) : getStackedPose(idx, m);
+      st.x = pose.x;
+      st.y = pose.y;
+      st.rot = pose.rot;
+      st.el.style.zIndex = pose.z;
+      st.el.style.transitionDelay = opts.stagger ? ((isOpen ? idx : (PAPERS.length - 1 - idx)) * 26) + "ms" : "0ms";
+      st.el.style.transform = "translate3d(" + st.x.toFixed(1) + "px," + st.y.toFixed(1) + "px,0) rotate(" + st.rot.toFixed(1) + "deg)";
+    });
+
+    $("tidyBtn").classList.toggle("hid", !anyDragged);
+    if (window.lucide) lucide.createIcons();
+  }
+
+  // حركة سقوط الأوراق واحدة تلو الأخرى داخل الفولدر عند فتح الصفحة (مطابقة لأول ثانيتين بالفيديو!)
+  function playIntroDrop() {
+    var m = computeMetrics();
+    var folderTop = m.closedFolderTop;
+    deskStage.style.height = (folderTop + 215) + "px";
+    folderBackAnchor.style.top = folderTop + "px";
+    folderFrontWrap.style.top = (folderTop + 32) + "px";
+    folderFrontWrap.style.zIndex = 30;
+
+    // نضع الأوراق أولاً فوق الفولدر
+    cardStates.forEach(function (st, idx) {
+      var pose = getStackedPose(idx, m);
+      st.el.style.width = m.cardW + "px";
+      st.el.style.height = m.cardH + "px";
+      st.el.style.zIndex = pose.z;
+      st.el.style.transition = "none";
+      st.el.style.transform = "translate3d(" + pose.x.toFixed(1) + "px," + (pose.y - 190).toFixed(1) + "px,0) rotate(" + (pose.rot * 1.4).toFixed(1) + "deg)";
+      st.el.classList.add("pre-drop");
+    });
+
+    // ثم نسقطها بالتتابع من الورقة 09 (الخلفية) حتى 01 (الأمامية)
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        cardStates.forEach(function (st, idx) {
+          var pose = getStackedPose(idx, m);
+          st.x = pose.x; st.y = pose.y; st.rot = pose.rot;
+          var order = (PAPERS.length - 1) - idx;
+          setTimeout(function () {
+            st.el.style.transition = "";
+            st.el.style.transitionDelay = "0ms";
+            st.el.classList.remove("pre-drop");
+            st.el.style.transform = "translate3d(" + st.x.toFixed(1) + "px," + st.y.toFixed(1) + "px,0) rotate(" + st.rot.toFixed(1) + "deg)";
+          }, 80 + order * 85);
+        });
+      });
+    });
+  }
+
+  // سحب أي ورقة بالماوس أو الإصبع، والضغط عليها بدون سحب يفتح صفحتها
+  function bindCardInteraction(st) {
+    var el = st.el;
+    var down = null;
+
+    el.addEventListener("pointerdown", function (e) {
+      if (e.button && e.button !== 0) return;
+      e.stopPropagation();
+      down = {
+        pid: e.pointerId,
+        sx: e.clientX, sy: e.clientY,
+        ox: st.x, oy: st.y,
+        moved: false
+      };
+      try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+
+    el.addEventListener("pointermove", function (e) {
+      if (!down || e.pointerId !== down.pid) return;
+      var dx = e.clientX - down.sx;
+      var dy = e.clientY - down.sy;
+      if (!down.moved && Math.hypot(dx, dy) > 7) {
+        down.moved = true;
+        st.dragged = true;
+        el.classList.add("dragging");
+        el.style.zIndex = ++topZ;
+        $("tidyBtn").classList.remove("hid");
+      }
+      if (down.moved) {
+        e.preventDefault();
+        st.x = down.ox + dx;
+        st.y = down.oy + dy;
+        st.rot = Math.max(-8, Math.min(8, dx * 0.03));
+        el.style.transform = "translate3d(" + st.x.toFixed(1) + "px," + st.y.toFixed(1) + "px,0) rotate(" + st.rot.toFixed(1) + "deg) scale(1.04)";
+      }
+    });
+
+    function finish(e) {
+      if (!down || e.pointerId !== down.pid) return;
+      var wasMoved = down.moved;
+      down = null;
+      el.classList.remove("dragging");
+      try { el.releasePointerCapture(e.pointerId); } catch (err) {}
+
+      if (wasMoved) {
+        el.style.transform = "translate3d(" + st.x.toFixed(1) + "px," + st.y.toFixed(1) + "px,0) rotate(" + (st.rot * 0.5).toFixed(1) + "deg)";
+      } else {
+        // ضغطة نظيفة على الورقة ← افتح صفحة المعلومات الخاصة بها!
+        openPaper(st.idx);
+      }
+    }
+    el.addEventListener("pointerup", finish);
+    el.addEventListener("pointercancel", finish);
+  }
+
+  function toggleFolder() {
+    isOpen = !isOpen;
+    applyLayout({ stagger: true, resetDragged: true });
+  }
+
+  $("folderFront").onclick = toggleFolder;
+  $("folderBack").onclick = toggleFolder;
+  $("folderFront").onkeydown = function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleFolder(); }
+  };
+  $("tidyBtn").onclick = function () {
+    applyLayout({ stagger: true, resetDragged: true });
+  };
+  $("tuckBtn").onclick = function () {
+    if (isOpen) toggleFolder();
+  };
+  $("askContactBtn").onclick = function () { openPaper(8); };
+
+  /* ===== فتح ورقة المعلومات والرجوع للملف ===== */
+  function showFolder() {
+    currentIdx = -1;
+    $("homeView").classList.remove("hid");
+    $("readerStage").classList.add("hid");
+    $("toFolderBtn").classList.add("hid");
+    history.replaceState(null, "", location.pathname);
+    requestAnimationFrame(function () { applyLayout({ stagger: false }); });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function openPaper(idx) {
+    if (idx < 0 || idx >= PAPERS.length) return;
+    currentIdx = idx;
+    var p = PAPERS[idx];
+
+    $("homeView").classList.add("hid");
+    $("readerStage").classList.remove("hid");
+    $("toFolderBtn").classList.remove("hid");
+
+    $("shNum").textContent = "ورقة " + p.num;
+    $("shSub").textContent = p.tag;
+    $("shTitle").textContent = p.title;
+    $("shDesc").textContent = p.sub;
+
+    var body = $("sheetBody");
+    body.innerHTML = p.render();
+    if (typeof p.init === "function") p.init();
+
+    $("navCount").textContent = p.num + " / 09";
+    $("prevBtn").disabled = idx === 0;
+    $("nextBtn").disabled = idx === PAPERS.length - 1;
+
+    document.querySelectorAll(".sb-item, .ms-pill").forEach(function (el) {
+      el.classList.toggle("on", Number(el.dataset.idx) === idx);
+    });
+    var activeMob = document.querySelector('.ms-pill[data-idx="' + idx + '"]');
+    if (activeMob && activeMob.scrollIntoView) {
+      activeMob.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    }
+
+    history.replaceState(null, "", "#" + p.id);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (window.lucide) lucide.createIcons();
+  }
+
+  $("toFolderBtn").onclick = showFolder;
+  $("sbBackBtn").onclick = showFolder;
+  $("prevBtn").onclick = function () { if (currentIdx > 0) openPaper(currentIdx - 1); };
+  $("nextBtn").onclick = function () { if (currentIdx < PAPERS.length - 1) openPaper(currentIdx + 1); };
+
+  var resizeTm = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTm);
+    resizeTm = setTimeout(function () {
+      if (currentIdx === -1) applyLayout({ stagger: false });
+    }, 120);
+  });
+
+  // التشغيل الأول: لو فيه هاش افتح الورقة مباشرة، وإلا شغّل أنيميشن سقوط الأوراق بالفولدر
+  var hash = location.hash.replace("#", "");
+  var openedHash = false;
+  if (hash) {
+    for (var i = 0; i < PAPERS.length; i++) {
+      if (PAPERS[i].id === hash) { openPaper(i); openedHash = true; break; }
+    }
+  }
+  if (!openedHash) {
+    playIntroDrop();
+  }
+  if (window.lucide) lucide.createIcons();
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
 }
-$("#hc").oninput = decode; decode();
-
-/* المظهر */
-const root = document.documentElement, tt = $("#tt");
-const setT = (t) => { root.dataset.theme = t; tt.textContent = t === "dark" ? "☀️" : "🌙"; localStorage.setItem("vet_theme", t); };
-setT(localStorage.getItem("vet_theme") === "dark" ? "dark" : "light");
-tt.onclick = () => setT(root.dataset.theme === "dark" ? "light" : "dark");
-if (window.lucide) lucide.createIcons();
 </script>
 </body>
 </html>
