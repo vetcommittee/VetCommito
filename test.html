@@ -1164,6 +1164,7 @@ a{color:inherit;text-decoration:none}
           '<div class="route-box">' +
             '<div class="route-controls">' +
               '<select id="rtFrom" aria-label="نقطة الانطلاق">' +
+                '<option value="bus" selected>مجمع الباصات (الافتراضي)</option>' +
                 '<option value="gate">بوابة الطلبة الرئيسية (15)</option>' +
                 '<option value="mall">مجمع القاعات التدريسية (المول 410)</option>' +
                 '<option value="g1">كلية الطب البيطري (G1)</option>' +
@@ -1174,17 +1175,26 @@ a{color:inherit;text-decoration:none}
               '</select>' +
               '<span style="font-weight:800;color:var(--gold)">← إلى →</span>' +
               '<select id="rtTo" aria-label="الوجهة">' +
-                '<option value="mall">مجمع القاعات التدريسية (المول 410)</option>' +
                 '<option value="g1" selected>كلية الطب البيطري (G1)</option>' +
+                '<option value="mall">مجمع القاعات التدريسية (المول 410)</option>' +
                 '<option value="vh">المستشفى البيطري التعليمي (V.H)</option>' +
                 '<option value="med">المجمع الطبي (M / PH / P)</option>' +
                 '<option value="lib">المكتبة المركزية (U.L)</option>' +
                 '<option value="mosque">مسجد الجامعة (12)</option>' +
                 '<option value="lake">بحيرة الجامعة</option>' +
+                '<option value="bus">مجمع الباصات</option>' +
               '</select>' +
               '<button type="button" class="btn gold" id="rtPlayBtn"><i data-lucide="navigation" width="14"></i>اعرض المسار</button>' +
             '</div>' +
-
+            '<div id="routeEditorBar" class="hid" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 10px;margin-bottom:10px;border-radius:12px;background:rgba(209,170,92,.14);border:1px dashed var(--gold);font-size:11.5px">' +
+              '<b style="color:var(--navy)">وضع ضبط المسارات (للمطوّر):</b>' +
+              '<button type="button" class="btn" id="edModeRoute" style="padding:5px 10px;font-size:11.5px">رسم مسار بالنقر</button>' +
+              '<button type="button" class="btn" id="edModePin" style="padding:5px 10px;font-size:11.5px">تصحيح موقع البداية</button>' +
+              '<button type="button" class="btn" id="edUndo" style="padding:5px 10px;font-size:11.5px">تراجع</button>' +
+              '<button type="button" class="btn" id="edClear" style="padding:5px 10px;font-size:11.5px">مسح</button>' +
+              '<button type="button" class="btn gold" id="edCopy" style="padding:5px 10px;font-size:11.5px">نسخ الكود</button>' +
+              '<span id="edHint" style="color:var(--slate);width:100%">اضغط «رسم مسار بالنقر» ثم انقر نقاط مشي الطالب الحقيقية على الخريطة.</span>' +
+            '</div>' +
             '<div class="map-layer-bar">' +
               '<div class="layer-seg" id="layerSeg">' +
                 '<button type="button" class="on" data-l="sat">قمر صناعي حقيقي</button>' +
@@ -1310,7 +1320,7 @@ a{color:inherit;text-decoration:none}
           };
         });
         decode(inp.value);
-        /* 2. خريطة الجامعة الحقيقية (Leaflet + Esri Satellite / OSM + OSRM Foot Routing) */
+   /* 2. خريطة الجامعة الحقيقية (Leaflet + مسارات مشاة حقيقية + وضع تعديل للمطور) */
         cleanupMap();
         var mapEl = $("realRouteMap");
         if (!window.L) {
@@ -1318,8 +1328,9 @@ a{color:inherit;text-decoration:none}
           return;
         }
 
-        // إحداثيات معالم حرم التكنو (يمكن تحديث أي نقطة بدقة Google Maps في أي وقت)
+        // إحداثيات معالم حرم التكنو (اضبط أي نقطة عبر فتح guide.html?edit=1#halls)
         var PTS = {
+          bus:    { name: "مجمع الباصات", lat: 32.4944, lng: 35.9876 },
           gate:   { name: "بوابة الطلبة الرئيسية (15)", lat: 32.4950, lng: 35.9875 },
           mall:   { name: "مجمع القاعات التدريسية (410)", lat: 32.49635, lng: 35.99252 },
           med:    { name: "المجمع الطبي", lat: 32.4986, lng: 35.9912 },
@@ -1330,7 +1341,13 @@ a{color:inherit;text-decoration:none}
           vh:     { name: "المستشفى البيطري التعليمي (V.H)", lat: 32.485842, lng: 35.986462 }
         };
 
-        var map = L.map("realRouteMap", { zoomControl: true, attributionControl: false }).setView([32.4935, 35.9905], 16);
+        // مسارات المشي المختصرة الخاصة بطلبة التكنو (تُقرأ بالاتجاهين تلقائياً!)
+        // انسخ أي مسار ترسمه من وضع المطوّر (?edit=1#halls) وألصقه هنا
+        var CUSTOM_ROUTES = {
+          // مثال: "bus->g1": [[32.4944, 35.9876], [32.4932, 35.9895], [32.4914, 35.9910]]
+        };
+
+        var map = L.map("realRouteMap", { zoomControl: true, attributionControl: false }).setView([32.4935, 35.9902], 16);
         activeLeafletMap = map;
 
         var satLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 });
@@ -1352,11 +1369,13 @@ a{color:inherit;text-decoration:none}
           };
         });
 
-        // دبابيس المعالم
+        var pinMarkers = {};
         Object.keys(PTS).forEach(function (k) {
           var p = PTS[k];
-          L.circleMarker([p.lat, p.lng], {
-            radius: 6, color: "#d1aa5c", weight: 2.5, fillColor: "#0f1f38", fillOpacity: 1
+          pinMarkers[k] = L.circleMarker([p.lat, p.lng], {
+            radius: k === "bus" || k === "g1" ? 7 : 6,
+            color: k === "bus" ? "#10b981" : "#d1aa5c",
+            weight: 2.5, fillColor: "#0f1f38", fillOpacity: 1
           }).addTo(map).bindTooltip(p.name, { direction: "top", offset: [0, -6] });
         });
 
@@ -1374,6 +1393,11 @@ a{color:inherit;text-decoration:none}
             Math.cos(a[0] * Math.PI / 180) * Math.cos(b[0] * Math.PI / 180) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
           return 2 * R * Math.atan2(Math.sqrt(s), Math.sqrt(1 - s));
         }
+        function pathLength(coords) {
+          var sum = 0;
+          for (var i = 1; i < coords.length; i++) sum += haversine(coords[i - 1], coords[i]);
+          return sum;
+        }
 
         function animateWalker(latlngs) {
           if (activeWalkRaf) { cancelAnimationFrame(activeWalkRaf); activeWalkRaf = null; }
@@ -1389,7 +1413,7 @@ a{color:inherit;text-decoration:none}
           }
           if (total < 1) return;
 
-          var dur = Math.min(6000, Math.max(2600, total * 4.5));
+          var dur = Math.min(6200, Math.max(2600, total * 4.5));
           var t0 = performance.now();
           function step(now) {
             if (!activeLeafletMap) return;
@@ -1407,17 +1431,23 @@ a{color:inherit;text-decoration:none}
           activeWalkRaf = requestAnimationFrame(step);
         }
 
-        function drawRoute(coords, distMeters, isReal) {
+        function drawRoute(coords, distMeters, labelTag) {
           if (routeLineBg) map.removeLayer(routeLineBg);
           if (routeLine) map.removeLayer(routeLine);
-          routeLineBg = L.polyline(coords, { color: "#0f1f38", weight: 8, opacity: 0.45 }).addTo(map);
+          routeLineBg = L.polyline(coords, { color: "#0f1f38", weight: 8, opacity: 0.48 }).addTo(map);
           routeLine = L.polyline(coords, { color: "#f4dca4", weight: 4.5, dashArray: "10 8", opacity: 0.98 }).addTo(map);
           map.fitBounds(routeLine.getBounds(), { padding: [36, 36], maxZoom: 17 });
           animateWalker(coords);
           var mins = Math.max(1, Math.round(distMeters / 75));
           var a = PTS[$("rtFrom").value], b = PTS[$("rtTo").value];
           $("rtSummary").textContent =
-            a.name + " ← " + b.name + " · المسافة: " + Math.round(distMeters) + " م (~" + mins + " دقيقة مشياً)" + (isReal ? "" : " (مسار مباشر)");
+            a.name + " ← " + b.name + " · " + Math.round(distMeters) + " م (~" + mins + " دقيقة مشياً)" + (labelTag ? (" · " + labelTag) : "");
+        }
+
+        function getCustomRoute(fk, tk) {
+          if (CUSTOM_ROUTES[fk + "->" + tk]) return CUSTOM_ROUTES[fk + "->" + tk].slice();
+          if (CUSTOM_ROUTES[tk + "->" + fk]) return CUSTOM_ROUTES[tk + "->" + fk].slice().reverse();
+          return null;
         }
 
         function updateRoute() {
@@ -1435,8 +1465,16 @@ a{color:inherit;text-decoration:none}
             return;
           }
 
-          $("rtSummary").textContent = "جاري حساب مسار المشي عبر ممرات التكنو...";
-          var url = "https://router.project-osrm.org/route/v1/foot/" +
+          // 1) أولوية قصوى للمسارات المختصرة المخصّصة لطلبة التكنو
+          var custom = getCustomRoute(fk, tk);
+          if (custom && custom.length >= 2) {
+            drawRoute(custom, pathLength(custom), "مسار مشاة مختصر");
+            return;
+          }
+
+          // 2) محرك المشاة الحقيقي (OSM Foot Routing — وليس السيارات!)
+          $("rtSummary").textContent = "جاري حساب أقصر مسار مشي عبر ممرات التكنو...";
+          var url = "https://routing.openstreetmap.de/routed-foot/route/v1/foot/" +
             a.lng + "," + a.lat + ";" + b.lng + "," + b.lat +
             "?overview=full&geometries=geojson";
 
@@ -1444,16 +1482,78 @@ a{color:inherit;text-decoration:none}
             if (!activeLeafletMap) return;
             if (data && data.routes && data.routes[0] && data.routes[0].geometry && data.routes[0].geometry.coordinates.length) {
               var coords = data.routes[0].geometry.coordinates.map(function (c) { return [c[1], c[0]]; });
-              drawRoute(coords, data.routes[0].distance, true);
+              drawRoute(coords, data.routes[0].distance, "ممرات المشاة");
             } else {
-              var fallback = [[a.lat, a.lng], [b.lat, b.lng]];
-              drawRoute(fallback, haversine(fallback[0], fallback[1]), false);
+              var fb = [[a.lat, a.lng], [b.lat, b.lng]];
+              drawRoute(fb, haversine(fb[0], fb[1]), "مسار مباشر");
             }
           }).catch(function () {
             if (!activeLeafletMap) return;
-            var fallback = [[a.lat, a.lng], [b.lat, b.lng]];
-            drawRoute(fallback, haversine(fallback[0], fallback[1]), false);
+            var fb = [[a.lat, a.lng], [b.lat, b.lng]];
+            drawRoute(fb, haversine(fb[0], fb[1]), "مسار مباشر");
           });
+        }
+
+        /* 3. وضع المطوّر السري لضبط الدبابيس ورسم مسارات المشي الحقيقية (?edit=1#halls) */
+        var isEdit = location.search.indexOf("edit=1") !== -1;
+        if (isEdit) {
+          $("routeEditorBar").classList.remove("hid");
+          var edMode = "route";
+          var draftPts = [];
+          var draftDots = L.layerGroup().addTo(map);
+
+          function setEdMode(m) {
+            edMode = m;
+            $("edModeRoute").classList.toggle("gold", m === "route");
+            $("edModePin").classList.toggle("gold", m === "pin");
+            $("edHint").textContent = m === "route"
+              ? ("انقر نقاط المسار بالترتيب على الخريطة من «" + PTS[$("rtFrom").value].name + "» إلى «" + PTS[$("rtTo").value].name + "» ثم اضغط «نسخ الكود».")
+              : ("انقر على الموقع الحقيقي لـ «" + PTS[$("rtFrom").value].name + "» على الخريطة لتحديث إحداثياته ونسخها.");
+          }
+          function redrawDraft() {
+            draftDots.clearLayers();
+            draftPts.forEach(function (pt, i) {
+              L.circleMarker(pt, { radius: 5, color: "#fff", weight: 2, fillColor: i === 0 ? "#10b981" : "#f59e0b", fillOpacity: 1 }).addTo(draftDots);
+            });
+            if (draftPts.length >= 2) drawRoute(draftPts, pathLength(draftPts), "مسار قيد الرسم (" + draftPts.length + " نقطة)");
+          }
+
+          $("edModeRoute").onclick = function () { setEdMode("route"); };
+          $("edModePin").onclick = function () { setEdMode("pin"); };
+          $("edUndo").onclick = function () { draftPts.pop(); redrawDraft(); };
+          $("edClear").onclick = function () { draftPts = []; draftDots.clearLayers(); updateRoute(); };
+          $("edCopy").onclick = function () {
+            var fk = $("rtFrom").value, tk = $("rtTo").value;
+            var txt = "";
+            if (edMode === "pin") {
+              var p = PTS[fk];
+              txt = fk + ': { name: "' + p.name + '", lat: ' + p.lat.toFixed(6) + ', lng: ' + p.lng.toFixed(6) + ' },';
+            } else {
+              if (draftPts.length < 2) { toast("انقر نقطتين على الأقل لرسم المسار"); return; }
+              var arr = draftPts.map(function (pt) { return "[" + pt[0].toFixed(6) + "," + pt[1].toFixed(6) + "]"; }).join(",");
+              txt = '"' + fk + "->" + tk + '": [' + arr + "],";
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(txt).then(function () { toast("تم نسخ الكود ✓ ألصقه في guide.html"); });
+            } else {
+              prompt("انسخ الكود:", txt);
+            }
+          };
+
+          map.on("click", function (e) {
+            var lat = Number(e.latlng.lat.toFixed(6)), lng = Number(e.latlng.lng.toFixed(6));
+            if (edMode === "pin") {
+              var fk = $("rtFrom").value;
+              PTS[fk].lat = lat; PTS[fk].lng = lng;
+              if (pinMarkers[fk]) pinMarkers[fk].setLatLng([lat, lng]);
+              $("edHint").textContent = "تم تحديث «" + PTS[fk].name + "» إلى: " + lat + ", " + lng + " — اضغط «نسخ الكود».";
+              updateRoute();
+            } else {
+              draftPts.push([lat, lng]);
+              redrawDraft();
+            }
+          });
+          setEdMode("route");
         }
 
         $("rtPlayBtn").onclick = updateRoute;
