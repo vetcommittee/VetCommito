@@ -1495,7 +1495,7 @@ a{color:inherit;text-decoration:none}
         }
 
         /* 3. وضع المطوّر السري لضبط الدبابيس ورسم مسارات المشي الحقيقية (?edit=1#halls) */
-        var isEdit = location.search.indexOf("edit=1") !== -1;
+        var isEdit = location.href.indexOf("edit=1") !== -1;
         if (isEdit) {
           $("routeEditorBar").classList.remove("hid");
           var edMode = "route";
@@ -2133,7 +2133,7 @@ a{color:inherit;text-decoration:none}
     $("homeView").classList.remove("hid");
     $("readerStage").classList.add("hid");
     $("toFolderBtn").classList.add("hid");
-    history.replaceState(null, "", location.pathname);
+    history.replaceState(null, "", location.pathname + location.search);
     requestAnimationFrame(function () { applyLayout({ stagger: false }); });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
