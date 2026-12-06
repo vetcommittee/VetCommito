@@ -9,12 +9,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <style>
 :root{
-  --navy:#0d1b33;
-  --navy-2:#173461;
-  --navy-mid:#1e3a68;
+  --navy:#0f1f38;
+  --navy-2:#1c355e;
+  --folder-back:#0d1c33;
+  --folder-cavity:#091426;
+  --folder-front-top:#223c66;
+  --folder-front-bot:#132746;
   --gold:#d1aa5c;
   --gold-hi:#f4dca4;
   --ink:#142033;
@@ -24,15 +29,18 @@
   --banner:#f1f5f9;
   --card:#ffffff;
   --card-2:#f8fafd;
-  --border:#e2e8f0;
+  --border:#e6ebf2;
   --nav:rgba(255,255,255,.94);
-  --shadow:0 12px 34px rgba(13,27,51,.10);
-  --paper-shadow:0 10px 28px rgba(13,27,51,.10), 0 2px 6px rgba(13,27,51,.05);
+  --shadow:0 12px 34px rgba(13,27,51,.09);
+  --paper-shadow:0 8px 26px rgba(15,31,56,.08), 0 1px 4px rgba(15,31,56,.04);
 }
 [data-theme="dark"]{
   --navy:#e7edf6;
   --navy-2:#8eb2e0;
-  --navy-mid:#1a3056;
+  --folder-back:#0d1a2e;
+  --folder-cavity:#070f1d;
+  --folder-front-top:#244170;
+  --folder-front-bot:#15294a;
   --ink:#e7edf6;
   --slate:#94a3b8;
   --paper:#132038;
@@ -40,7 +48,7 @@
   --banner:#0f1a2e;
   --card:#121e33;
   --card-2:#0d1729;
-  --border:#25354f;
+  --border:#23334c;
   --nav:rgba(12,21,38,.94);
   --shadow:0 16px 40px rgba(0,0,0,.45);
   --paper-shadow:0 12px 30px rgba(0,0,0,.42), 0 2px 8px rgba(0,0,0,.28);
@@ -82,26 +90,37 @@ a{color:inherit;text-decoration:none}
   display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.2s;
 }
 .ib:hover{border-color:var(--gold);color:var(--gold)}
-.ib.navy{background:#0d1b33;color:var(--gold-hi);border-color:var(--gold)}
+.ib.navy{background:#0f1f38;color:var(--gold-hi);border-color:var(--gold)}
 
-/* ===== بانر العنوان (مطابق لأسلوب الفيديو النظيف) ===== */
+/* ===== بانر العنوان النظيف ===== */
 .page-banner{
+  position:relative;overflow:hidden;
   background:var(--banner);border-bottom:1px solid var(--border);
-  padding:22px 16px 26px;
+  padding:24px 16px 28px;
+}
+.page-banner:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size:44px 44px;
+  mask-image:linear-gradient(to left, transparent 35%, #000 100%);
+  -webkit-mask-image:linear-gradient(to left, transparent 35%, #000 100%);
 }
 .pb-inner{
+  position:relative;z-index:1;
   width:min(1140px,100%);margin:0 auto;
 }
 .crumb{
-  display:flex;align-items:center;gap:6px;font-size:12px;color:var(--slate);margin-bottom:12px;
+  display:flex;align-items:center;gap:6px;font-size:12px;color:var(--slate);margin-bottom:14px;
 }
 .crumb a:hover{color:var(--navy)}
 .pb-tag{
   display:inline-block;padding:3px 11px;border-radius:999px;
-  background:rgba(209,170,92,.16);color:#9c701f;
+  background:rgba(28,53,94,.09);color:var(--navy-2);
   font-size:11.5px;font-weight:700;margin-bottom:8px;
 }
-[data-theme="dark"] .pb-tag{color:var(--gold-hi)}
+[data-theme="dark"] .pb-tag{background:rgba(209,170,92,.16);color:var(--gold-hi)}
 .page-banner h1{
   margin:0 0 8px;font-size:clamp(24px,4vw,34px);color:var(--navy);font-weight:800;line-height:1.25;
 }
@@ -109,13 +128,13 @@ a{color:inherit;text-decoration:none}
   margin:0;color:var(--slate);font-size:14px;line-height:1.75;max-width:640px;
 }
 
-/* ===== مسرح الفولدر والأوراق الفيزيائية ===== */
+/* ===== مسرح الفولدر الفيزيائي النظيف (مطابق 100% للفيديو) ===== */
 .folder-stage{
-  width:min(1160px,calc(100% - 24px));margin:22px auto 48px;
+  width:min(1160px,calc(100% - 24px));margin:28px auto 48px;
 }
 .stage-bar{
   display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
-  margin-bottom:14px;text-align:center;
+  margin-bottom:16px;text-align:center;
 }
 .stage-hint{
   margin:0;font-size:12.5px;color:var(--slate);font-weight:500;
@@ -127,153 +146,165 @@ a{color:inherit;text-decoration:none}
 }
 .stage-mini-btn:hover{border-color:var(--gold);color:var(--gold)}
 
-/* ساحة الحركة (الأوراق والفولدر داخل نفس الإحداثيات) */
 .desk-stage{
-  position:relative;width:100%;min-height:420px;
+  position:relative;width:100%;min-height:460px;
   transition:height .6s cubic-bezier(.22,1,.36,1);
   user-select:none;
 }
 
-/* ===== مجسم الفولدر (الظهر خلف الأوراق + الجيب الأمامي فوق الأوراق) ===== */
-.folder-anchor{
+/* ظهر الفولدر المطفأ (بدون حدود ذهبية ولا زحمة) */
+.folder-back-wrap{
   position:absolute;left:50%;
-  width:min(330px,84vw);height:196px;
+  width:min(360px,84vw);height:224px;
   transform:translateX(-50%);
-  transition:top .62s cubic-bezier(.22,1,.36,1), transform .5s ease;
+  transition:top .62s cubic-bezier(.22,1,.36,1), height .5s ease;
   pointer-events:none;
 }
 .folder-back{
-  position:absolute;inset:0;border-radius:16px 16px 20px 20px;
-  background:linear-gradient(160deg,#122544,#0b172c);
-  border:1.5px solid rgba(209,170,92,.55);
-  box-shadow:0 22px 48px rgba(13,27,51,.22);
+  position:absolute;inset:0;
+  border-radius:16px 20px 22px 22px;
+  background:linear-gradient(180deg, var(--folder-back) 0%, var(--folder-cavity) 100%);
+  box-shadow:0 24px 48px rgba(10,22,42,.22);
   pointer-events:auto;cursor:pointer;
 }
+/* اللسان العلوي للفولدر */
 .folder-tab{
-  position:absolute;top:-24px;right:20px;width:128px;height:26px;
-  background:linear-gradient(160deg,#173059,#122544);
-  border:1.5px solid rgba(209,170,92,.55);border-bottom:0;
+  position:absolute;top:-20px;right:20px;width:130px;height:26px;
+  background:var(--folder-back);
   border-radius:12px 12px 0 0;
-  display:flex;align-items:center;justify-content:center;
-  font-size:11px;font-weight:700;color:var(--gold-hi);letter-spacing:.03em;
 }
+/* تجويف الفولدر الداكن الداخلي */
+.folder-cavity{
+  position:absolute;left:12px;right:12px;top:16px;bottom:14px;
+  border-radius:12px;
+  background:radial-gradient(ellipse at top, rgba(0,0,0,.38), rgba(0,0,0,.08) 70%);
+}
+
+/* الجيب الأمامي المطفأ (شبه منحرف بزاوية 3D نظيفة جداً كما بالفيديو) */
 .folder-front-wrap{
   position:absolute;left:50%;
-  width:min(340px,86vw);height:164px;
+  width:min(384px,88vw);height:210px;
   transform:translateX(-50%);
   transition:top .62s cubic-bezier(.22,1,.36,1);
-  perspective:900px;
+  perspective:760px;
   pointer-events:none;
 }
 .folder-front{
-  position:absolute;inset:0;border-radius:18px;
-  background:linear-gradient(155deg,#1e3b68 0%,#122647 52%,#0c1930 100%);
-  border:1.5px solid rgba(209,170,92,.65);
-  box-shadow:0 18px 42px rgba(13,27,51,.34), inset 0 1px 0 rgba(255,255,255,.16);
+  position:absolute;inset:0;
+  border-radius:18px 18px 22px 22px;
+  background:linear-gradient(180deg, var(--folder-front-top) 0%, var(--folder-front-bot) 100%);
+  box-shadow:
+    0 22px 46px rgba(10,22,42,.28),
+    inset 0 1.5px 0 rgba(255,255,255,.16),
+    inset 0 -10px 20px rgba(0,0,0,.22);
   transform-origin:bottom center;
-  transition:transform .52s cubic-bezier(.22,1,.36,1), box-shadow .3s;
+  transform:rotateX(10deg);
+  transition:transform .52s cubic-bezier(.22,1,.36,1), box-shadow .32s ease, filter .25s ease;
   pointer-events:auto;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-  color:rgba(244,220,164,.9);
 }
+/* لمسة ناعمة جداً عند تمرير الماوس: الجيب يميل للأمام ليظهر الأوراق كما في ثانية 00:03 بالفيديو */
 .folder-front:hover{
-  box-shadow:0 22px 48px rgba(13,27,51,.42), 0 0 0 2px rgba(209,170,92,.35);
+  transform:rotateX(24deg);
+  filter:brightness(1.06);
 }
-.folder-front .ff-emblem{
-  width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(209,170,92,.65);
-  overflow:hidden;opacity:.92;background:#0d1b33;
-}
-.folder-front .ff-emblem img{width:100%;height:100%;object-fit:cover}
-.folder-front .ff-label{
-  font-size:12px;font-weight:700;color:var(--gold-hi);opacity:.9;
-  display:inline-flex;align-items:center;gap:5px;
-}
-.folder-front .ff-sub{
-  font-size:10.5px;color:#9eb3d4;
-}
+/* عند الفتح: الجيب يميل أكثر ويصبح منخفضاً وأنيقاً أسفل شبكة الأوراق كما في 00:05 بالفيديو */
 .desk-stage.is-open .folder-front{
-  transform:rotateX(24deg) scaleY(.92);
+  transform:rotateX(44deg) scaleY(.82);
+  box-shadow:
+    0 18px 34px rgba(10,22,42,.24),
+    inset 0 2px 0 rgba(255,255,255,.14);
+}
+.desk-stage.is-open .folder-front:hover{
+  transform:rotateX(36deg) scaleY(.86);
+}
+.desk-stage.is-open .folder-back-wrap{
+  height:178px;
 }
 
-/* ===== بطاقات الأوراق الفعلية (تسقط داخل الفولدر ثم تنفرد فوقه!) ===== */
+/* ظل ناعم على الأرضية تحت الفولدر */
+.folder-floor-shadow{
+  position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);
+  width:78%;height:24px;border-radius:50%;
+  background:radial-gradient(ellipse, rgba(10,22,42,.24) 0%, transparent 72%);
+  pointer-events:none;
+}
+
+/* ===== بطاقات الأوراق البيضاء النقية ===== */
 .paper-card{
   position:absolute;top:0;left:0;
   background:var(--paper);
   border:1px solid var(--border);
-  border-radius:16px;
+  border-radius:14px;
   box-shadow:var(--paper-shadow);
-  padding:16px 15px 13px;
+  padding:18px 16px 14px;
   display:flex;flex-direction:column;justify-content:space-between;
   text-align:right;cursor:grab;
   touch-action:none;
   will-change:transform, opacity;
   transition:
-    transform .66s cubic-bezier(.22,1.06,.36,1),
+    transform .68s cubic-bezier(.22,1.05,.36,1),
     opacity .45s ease,
     box-shadow .22s ease,
     border-color .22s ease;
 }
 .paper-card:hover{
-  border-color:var(--gold);
-  box-shadow:0 18px 38px rgba(13,27,51,.17);
+  border-color:rgba(28,53,94,.28);
+  box-shadow:0 18px 38px rgba(15,31,56,.14);
 }
+[data-theme="dark"] .paper-card:hover{border-color:var(--gold)}
 .paper-card.dragging{
   cursor:grabbing;
   transition:box-shadow .15s ease, border-color .15s ease !important;
-  box-shadow:0 26px 55px rgba(13,27,51,.28) !important;
+  box-shadow:0 26px 56px rgba(15,31,56,.26) !important;
   border-color:var(--gold) !important;
 }
 .paper-card.pre-drop{
   opacity:0;
   pointer-events:none;
 }
-.pc-top{
-  display:flex;flex-direction:column;gap:5px;
-}
-.pc-head{
-  display:flex;align-items:baseline;gap:6px;
-}
+.pc-top{display:flex;flex-direction:column;gap:6px}
+.pc-head{display:flex;align-items:baseline;gap:6px}
 .pc-num{
-  font:800 13px Manrope,sans-serif;color:var(--slate);opacity:.7;direction:ltr;flex:none;
+  font:800 13px Manrope,sans-serif;color:var(--slate);opacity:.65;direction:ltr;flex:none;
 }
 .pc-title{
-  margin:0;font-size:14.5px;font-weight:800;color:var(--navy);line-height:1.35;
+  margin:0;font-size:15px;font-weight:800;color:var(--navy);line-height:1.38;
 }
 .pc-desc{
-  margin:4px 0 0;font-size:11.8px;color:var(--slate);line-height:1.65;
+  margin:4px 0 0;font-size:12px;color:var(--slate);line-height:1.7;
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
 }
 .pc-foot{
-  margin-top:10px;padding-top:10px;border-top:1px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  margin-top:12px;padding-top:11px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
-.pc-read{
-  font-size:11.5px;font-weight:700;color:var(--navy-2);
-  display:inline-flex;align-items:center;gap:4px;
-}
-.paper-card:hover .pc-read{color:var(--gold)}
 .pc-ico{
-  width:28px;height:28px;border-radius:8px;background:var(--card-2);
-  color:var(--slate);display:grid;place-items:center;flex:none;
+  width:30px;height:30px;border-radius:9px;background:var(--banner);
+  color:var(--slate);display:grid;place-items:center;flex:none;transition:.2s;
 }
-.paper-card:hover .pc-ico{background:rgba(209,170,92,.16);color:#9c701f}
+.paper-card:hover .pc-ico{background:rgba(209,170,92,.18);color:#9c701f}
+.pc-read{
+  font-size:11.5px;font-weight:700;color:var(--slate);
+  display:inline-flex;align-items:center;gap:4px;transition:.2s;
+}
+.paper-card:hover .pc-read{color:var(--navy)}
+[data-theme="dark"] .paper-card:hover .pc-read{color:var(--gold-hi)}
 
-/* بانر "عندك سؤال؟" السفلي (مطابق للفيديو) */
+/* بانر "عندك سؤال؟" السفلي */
 .ask-banner{
   width:min(1120px,calc(100% - 28px));margin:18px auto 60px;
-  background:linear-gradient(135deg,#0d1b33,#183562);
-  border:1.5px solid rgba(209,170,92,.55);border-radius:20px;
-  padding:22px 26px;color:#fff;
+  background:linear-gradient(135deg,#132746,#1f3b68);
+  border-radius:18px;padding:24px 28px;color:#fff;
   display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  box-shadow:0 16px 38px rgba(13,27,51,.18);
+  box-shadow:0 16px 36px rgba(13,27,51,.16);
 }
-.ask-banner h3{margin:0 0 4px;font-size:18px;color:var(--gold-hi)}
+.ask-banner h3{margin:0 0 4px;font-size:18px;color:#fff}
 .ask-banner p{margin:0;font-size:13px;color:#c3d3ec}
 .ask-btn{
-  padding:10px 22px;border-radius:999px;background:#fff;color:#0d1b33;
-  font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:7px;transition:.2s;
+  padding:10px 22px;border-radius:999px;background:#fff;color:#0f1f38;
+  font-size:13px;font-weight:800;display:inline-flex;align-items:center;gap:7px;transition:.2s;border:0;
 }
-.ask-btn:hover{background:var(--gold);color:#0d1b33}
+.ask-btn:hover{background:var(--gold);color:#0f1f38}
 
 /* ===== وضع قراءة الورقة (صفحة المعلومات الكاملة) ===== */
 .reader-layout{
@@ -302,12 +333,12 @@ a{color:inherit;text-decoration:none}
   display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;transition:.15s;
 }
 .sb-item:hover{background:var(--card-2);color:var(--navy)}
-.sb-item.on{background:#0d1b33;color:#fff;border-color:var(--gold)}
+.sb-item.on{background:#0f1f38;color:#fff;border-color:var(--gold)}
 .sb-item span.n{
   font:800 10.5px Manrope,sans-serif;width:26px;height:22px;border-radius:7px;
   background:var(--card-2);color:var(--navy);display:grid;place-items:center;flex:none;
 }
-.sb-item.on span.n{background:var(--gold);color:#0d1b33}
+.sb-item.on span.n{background:var(--gold);color:#0f1f38}
 
 .mobile-strip{
   display:none;overflow-x:auto;gap:6px;padding:4px 0 10px;scrollbar-width:none;
@@ -317,7 +348,7 @@ a{color:inherit;text-decoration:none}
   flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--border);
   background:var(--card);color:var(--slate);font-size:12px;font-weight:700;
 }
-.ms-pill.on{background:#0d1b33;color:var(--gold-hi);border-color:var(--gold)}
+.ms-pill.on{background:#0f1f38;color:var(--gold-hi);border-color:var(--gold)}
 
 .paper-sheet{
   background:var(--card);border:1.5px solid var(--border);border-radius:24px;
@@ -325,14 +356,14 @@ a{color:inherit;text-decoration:none}
 }
 @keyframes sheetIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .sheet-hero{
-  background:linear-gradient(145deg,#0d1b33 0%,#183663 100%);
+  background:linear-gradient(145deg,#0f1f38 0%,#1c355e 100%);
   color:#fff;padding:24px 26px 22px;border-bottom:3.5px solid var(--gold);
   display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;
 }
 .sh-meta{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
 .sh-num{
   font:800 12px Manrope,sans-serif;padding:4px 10px;border-radius:8px;
-  background:var(--gold);color:#0d1b33;direction:ltr;
+  background:var(--gold);color:#0f1f38;direction:ltr;
 }
 .sh-sub{font-size:11.5px;color:var(--gold-hi);font-weight:600}
 .sheet-hero h2{margin:0 0 6px;font-size:clamp(20px,3vw,26px);line-height:1.3}
@@ -348,7 +379,7 @@ a{color:inherit;text-decoration:none}
   display:inline-flex;align-items:center;gap:6px;transition:.15s;
 }
 .sn-btn:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
-.sn-btn.primary{background:#0d1b33;color:var(--gold-hi);border-color:var(--gold)}
+.sn-btn.primary{background:#0f1f38;color:var(--gold-hi);border-color:var(--gold)}
 .sn-btn:disabled{opacity:.4;cursor:not-allowed}
 .sn-count{font:800 12.5px Manrope,sans-serif;color:var(--slate);direction:ltr}
 
@@ -397,8 +428,8 @@ a{color:inherit;text-decoration:none}
   background:var(--card);color:var(--navy);font-size:12.5px;font-weight:700;transition:.15s;
 }
 .btn:hover{border-color:var(--gold);transform:translateY(-1px)}
-.btn.navy{background:#0d1b33;color:#fff;border-color:#0d1b33}
-.btn.gold{background:var(--gold);color:#0d1b33;border-color:var(--gold)}
+.btn.navy{background:#0f1f38;color:#fff;border-color:#0f1f38}
+.btn.gold{background:var(--gold);color:#0f1f38;border-color:var(--gold)}
 
 .chk-list{display:grid;gap:8px;margin-top:10px}
 .chk-item{
@@ -416,8 +447,8 @@ a{color:inherit;text-decoration:none}
 
 /* المفكك التفاعلي لقاعات المول */
 .decoder-card{
-  background:linear-gradient(155deg,#0d1b33,#16325c);color:#fff;
-  border-radius:20px;padding:20px;border:2px solid var(--gold);margin-bottom:16px;
+  background:linear-gradient(155deg,#0f1f38,#193663);color:#fff;
+  border-radius:20px;padding:20px;border:1.5px solid var(--gold);margin-bottom:16px;
 }
 .dec-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .dec-top h3{margin:0;font-size:17px;color:var(--gold-hi)}
@@ -434,7 +465,7 @@ a{color:inherit;text-decoration:none}
   padding:6px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.22);
   background:rgba(255,255,255,.08);color:#fff;font:700 12px Manrope,sans-serif;direction:ltr;
 }
-.dec-ex button:hover{background:var(--gold);color:#0d1b33;border-color:var(--gold)}
+.dec-ex button:hover{background:var(--gold);color:#0f1f38;border-color:var(--gold)}
 .dec-parts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
 .dec-part{
   background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
@@ -461,7 +492,7 @@ a{color:inherit;text-decoration:none}
 }
 .mw-floor:hover{border-color:var(--gold-hi);background:rgba(209,170,92,.22)}
 .mw-floor.lit{
-  background:var(--gold);color:#0d1b33;border-color:#fff;
+  background:var(--gold);color:#0f1f38;border-color:#fff;
   box-shadow:0 0 0 3px rgba(244,220,164,.45);transform:scale(1.03);
 }
 .mw-floor span.fc{font:800 13px Manrope,sans-serif}
@@ -472,28 +503,49 @@ a{color:inherit;text-decoration:none}
   border:1px dashed var(--gold);display:grid;place-items:center;font-weight:700;color:var(--gold-hi);
 }
 
-/* محاكي المسار المتحرك */
+/* ===== خريطة المسار الحقيقية (Leaflet + قمر صناعي + OSRM Routing) ===== */
 .route-box{background:var(--card-2);border:1px solid var(--border);border-radius:18px;padding:16px;margin-top:14px}
-.route-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.route-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .route-controls select{
   flex:1;min-width:140px;height:38px;border-radius:10px;border:1px solid var(--border);
   background:var(--card);color:var(--ink);padding:0 10px;font-size:12.5px;font-weight:600;
 }
-.route-svg-wrap{
-  position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--border);
-  background:linear-gradient(180deg,#e9e3d2,#dfd7c3);
+.map-layer-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;
 }
-[data-theme="dark"] .route-svg-wrap{background:linear-gradient(180deg,#162338,#0f1a2c)}
-.route-svg-wrap svg{display:block;width:100%;height:auto}
+.layer-seg{
+  display:inline-flex;padding:3px;border-radius:10px;background:var(--card);border:1px solid var(--border);gap:3px;
+}
+.layer-seg button{
+  border:0;background:transparent;color:var(--slate);padding:5px 11px;border-radius:7px;
+  font-size:11.5px;font-weight:700;transition:.15s;
+}
+.layer-seg button.on{background:#0f1f38;color:var(--gold-hi)}
+.real-map-wrap{
+  position:relative;border-radius:15px;overflow:hidden;border:1.5px solid var(--border);
+  height:360px;background:#dfe5ee;direction:ltr;
+}
+#realRouteMap{width:100%;height:100%;z-index:1}
+.leaflet-popup-content{font-family:"IBM Plex Sans Arabic",sans-serif;direction:rtl;text-align:right;font-size:12.5px}
+.walker-pin{
+  width:24px;height:24px;border-radius:50%;background:#10b981;border:3px solid #fff;
+  box-shadow:0 0 0 6px rgba(16,185,129,.28), 0 4px 12px rgba(0,0,0,.35);
+  display:grid;place-items:center;color:#fff;
+}
+.campus-dot{
+  padding:3px 8px;border-radius:999px;background:#0f1f38;color:#fff;
+  border:1.5px solid #d1aa5c;font:700 10.5px "IBM Plex Sans Arabic",sans-serif;
+  white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.3);
+}
 .route-info{
-  margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
   font-size:12.5px;color:var(--navy);font-weight:700;
 }
 
 /* سلم التقديرات */
 .grade-conv{
   display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-  padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#0d1b33,#183562);
+  padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#0f1f38,#1c355e);
   color:#fff;border:1.5px solid var(--gold);margin-bottom:16px;
 }
 .grade-conv input{
@@ -506,7 +558,7 @@ a{color:inherit;text-decoration:none}
 .g-tier{background:var(--card-2);border:1px solid var(--border);border-radius:16px;padding:13px;text-align:center}
 .g-tier .gt-head{
   display:inline-block;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:800;
-  margin-bottom:10px;background:#0d1b33;color:var(--gold-hi);
+  margin-bottom:10px;background:#0f1f38;color:var(--gold-hi);
 }
 .g-tier.warn .gt-head{background:#dc2626;color:#fff}
 .g-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -522,7 +574,7 @@ a{color:inherit;text-decoration:none}
   background:var(--card-2);color:var(--slate);font-size:12.5px;font-weight:700;
   display:inline-flex;align-items:center;gap:6px;transition:.15s;
 }
-.app-tab.on{background:#0d1b33;color:var(--gold-hi);border-color:var(--gold)}
+.app-tab.on{background:#0f1f38;color:var(--gold-hi);border-color:var(--gold)}
 .app-panel{display:none}
 .app-panel.on{display:block}
 .step-list{display:grid;gap:8px;margin-top:10px}
@@ -531,7 +583,7 @@ a{color:inherit;text-decoration:none}
   background:var(--card);border:1px solid var(--border);font-size:13px;line-height:1.7;
 }
 .step-num{
-  width:24px;height:24px;border-radius:50%;background:#0d1b33;color:var(--gold-hi);
+  width:24px;height:24px;border-radius:50%;background:#0f1f38;color:var(--gold-hi);
   font:800 11px Manrope,sans-serif;display:grid;place-items:center;flex:none;margin-top:2px;
 }
 
@@ -548,7 +600,7 @@ a{color:inherit;text-decoration:none}
 
 .toast{
   position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:95;
-  background:#0d1b33;color:#fff;border:1px solid var(--gold);padding:9px 18px;
+  background:#0f1f38;color:#fff;border:1px solid var(--gold);padding:9px 18px;
   border-radius:12px;font-size:12.5px;font-weight:700;box-shadow:0 14px 32px rgba(0,0,0,.32);
 }
 
@@ -565,6 +617,7 @@ a{color:inherit;text-decoration:none}
   .brand small{display:none}
   .pc-title{font-size:13px}
   .pc-desc{font-size:11px;-webkit-line-clamp:2}
+  .real-map-wrap{height:300px}
 }
 </style>
 </head>
@@ -584,14 +637,14 @@ a{color:inherit;text-decoration:none}
   </div>
 </header>
 
-<!-- ===== 1. شاشة الفولدر الفيزيائي التفاعلي ===== -->
+<!-- ===== 1. شاشة الفولدر النظيف المطابق للفيديو ===== -->
 <div id="homeView">
   <section class="page-banner">
     <div class="pb-inner">
       <div class="crumb"><a href="index.html">الرئيسية</a><span>‹</span><span>دليل الطالب</span></div>
       <span class="pb-tag">للطلبة الجدد والقدامى</span>
       <h1>دليلك في التكنو والطب البيطري</h1>
-      <p>كل ما يحتاجه الطالب في رحلته الجامعية مجموع ومرتّب من لجنة الطب والجراحة البيطرية — افتح الملف واقرأ الأوراق بالترتيب أو اختر ما يهمّك.</p>
+      <p>كل ما يحتاجه الطالب في بداية طريقه الجامعي مجموع ومرتّب من لجنة الطب والجراحة البيطرية — افتح الملف واقرأ الأوراق بالترتيب أو اختر ما يهمّك.</p>
     </div>
   </section>
 
@@ -603,23 +656,21 @@ a{color:inherit;text-decoration:none}
     </div>
 
     <div class="desk-stage" id="deskStage">
-      <!-- ظهر الفولدر (خلف الأوراق) -->
-      <div class="folder-anchor" id="folderBackAnchor" style="z-index:2">
+      <!-- ظهر الفولدر المطفأ (خلف الأوراق) -->
+      <div class="folder-back-wrap" id="folderBackWrap" style="z-index:2">
         <div class="folder-back" id="folderBack" title="اضغط لفتح أو إغلاق الملف">
-          <div class="folder-tab">دليل الطالب</div>
+          <div class="folder-tab"></div>
+          <div class="folder-cavity"></div>
+          <div class="folder-floor-shadow"></div>
         </div>
       </div>
 
-      <!-- الأوراق الـ 9 تُحقن هنا ديناميكياً لتنساب من داخل الفولدر وتنفرد فوقه -->
+      <!-- الأوراق الـ 9 -->
       <div id="cardsMount"></div>
 
-      <!-- جيب الفولدر الأمامي (أمام الأوراق عند الإغلاق، ويُفتح أسفلها عند الفتح) -->
+      <!-- الجيب الأمامي النظيف للفولدر (بدون كتابات أو شعارات مزدحمة — مطابق للفيديو) -->
       <div class="folder-front-wrap" id="folderFrontWrap" style="z-index:30">
-        <div class="folder-front" id="folderFront" role="button" tabindex="0" aria-label="فتح أو إغلاق ملف دليل الطالب">
-          <div class="ff-emblem"><img src="logo.jpeg" alt="VetCommitto" onerror="this.style.display='none'"></div>
-          <span class="ff-label" id="folderBtnTxt"><i data-lucide="folder-open" width="15"></i>اضغط لفتح الملف (9 أوراق)</span>
-          <span class="ff-sub">VetCommitto · JUST</span>
-        </div>
+        <div class="folder-front" id="folderFront" role="button" tabindex="0" aria-label="فتح أو إغلاق ملف دليل الطالب" title="اضغط لفتح أو إغلاق الملف"></div>
       </div>
     </div>
   </section>
@@ -708,6 +759,17 @@ a{color:inherit;text-decoration:none}
         '<span class="ps-cap">' + title + '</span>' +
       '</div>'
     );
+  }
+
+  /* متغير تنظيف خريطة Leaflet عند تبديل الورقة */
+  var activeLeafletMap = null;
+  var activeWalkRaf = null;
+  function cleanupMap() {
+    if (activeWalkRaf) { cancelAnimationFrame(activeWalkRaf); activeWalkRaf = null; }
+    if (activeLeafletMap) {
+      try { activeLeafletMap.remove(); } catch (e) {}
+      activeLeafletMap = null;
+    }
   }
 
   /* ===== الأوراق الـ 9 الكاملة ===== */
@@ -874,8 +936,8 @@ a{color:inherit;text-decoration:none}
       icon: "map-pinned",
       tag: "أداة تفاعلية",
       title: "المول وفك رموز القاعات",
-      sub: "مجمع القاعات التدريسية (SB13) + مسار متحرك للوصول لقاعتك",
-      short: "فك رمز قاعتك في مجمع القاعات التدريسية (المول) فوراً وشاهد مسار الوصول داخل الحرم.",
+      sub: "مجمع القاعات التدريسية (SB13) + مسار المشي الحقيقي على خريطة الجامعة",
+      short: "فك رمز قاعتك في مجمع القاعات التدريسية (المول) فوراً وشاهد مسار الوصول الحقيقي على القمر الصناعي.",
       render: function () {
         return (
           '<div class="decoder-card">' +
@@ -927,7 +989,7 @@ a{color:inherit;text-decoration:none}
 
           photoSlot("ajlouni.jpg", "واجهة مجمع القاعات التدريسية (أ.د. كامل العجلوني / المول)") +
 
-          '<div class="sec-title"><i data-lucide="route" width="18"></i>كيف تصل لقاعتك؟ (مسار مشي متحرك داخل الحرم)</div>' +
+          '<div class="sec-title"><i data-lucide="route" width="18"></i>كيف تصل لقاعتك؟ (خريطة الحرم الحقيقية + مسار مشي متحرك)</div>' +
           '<div class="route-box">' +
             '<div class="route-controls">' +
               '<select id="rtFrom" aria-label="نقطة الانطلاق">' +
@@ -936,6 +998,8 @@ a{color:inherit;text-decoration:none}
                 '<option value="g1">كلية الطب البيطري (G1)</option>' +
                 '<option value="med">المجمع الطبي (M / PH / P)</option>' +
                 '<option value="lib">المكتبة المركزية (U.L)</option>' +
+                '<option value="mosque">مسجد الجامعة (12)</option>' +
+                '<option value="lake">بحيرة الجامعة</option>' +
               '</select>' +
               '<span style="font-weight:800;color:var(--gold)">← إلى →</span>' +
               '<select id="rtTo" aria-label="الوجهة">' +
@@ -944,40 +1008,34 @@ a{color:inherit;text-decoration:none}
                 '<option value="vh">المستشفى البيطري التعليمي (V.H)</option>' +
                 '<option value="med">المجمع الطبي (M / PH / P)</option>' +
                 '<option value="lib">المكتبة المركزية (U.L)</option>' +
+                '<option value="mosque">مسجد الجامعة (12)</option>' +
+                '<option value="lake">بحيرة الجامعة</option>' +
               '</select>' +
-              '<button type="button" class="btn gold" id="rtPlayBtn"><i data-lucide="play" width="14"></i>اعرض المسار</button>' +
+              '<button type="button" class="btn gold" id="rtPlayBtn"><i data-lucide="navigation" width="14"></i>اعرض المسار</button>' +
             '</div>' +
 
-            '<div class="route-svg-wrap">' +
-              '<svg id="routeSvg" viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg">' +
-                '<path d="M 50 150 L 710 150" stroke="#94a3b8" stroke-width="14" stroke-linecap="round" opacity=".32"/>' +
-                '<path d="M 380 245 L 380 150" stroke="#94a3b8" stroke-width="14" stroke-linecap="round" opacity=".32"/>' +
-                '<path d="M 380 150 L 380 78" stroke="#94a3b8" stroke-width="12" stroke-linecap="round" opacity=".32"/>' +
-                '<path d="M 620 150 L 685 75" stroke="#94a3b8" stroke-width="10" stroke-linecap="round" opacity=".32"/>' +
-                '<path id="walkPathBg" d="" fill="none" stroke="#0d1b33" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".2"/>' +
-                '<path id="walkPath" d="" fill="none" stroke="#d1aa5c" stroke-width="4.5" stroke-dasharray="9 6" stroke-linecap="round" stroke-linejoin="round"/>' +
-                '<g><rect x="62" y="102" width="112" height="44" rx="10" fill="#1e3a8a"/><text x="118" y="128" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">المجمع الطبي</text></g>' +
-                '<g><rect x="210" y="102" width="118" height="44" rx="10" fill="#b45309"/><text x="269" y="128" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">مجمع القاعات (410)</text></g>' +
-                '<g><circle cx="380" cy="74" r="30" fill="#8b452f"/><text x="380" y="78" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">المكتبة U.L</text></g>' +
-                '<g><rect x="318" y="222" width="124" height="38" rx="10" fill="#0d1b33" stroke="#d1aa5c" stroke-width="2"/><text x="380" y="245" fill="#f4dca4" font-size="11.5" font-weight="700" text-anchor="middle">بوابة الطلبة (15)</text></g>' +
-                '<g><rect x="488" y="102" width="124" height="44" rx="10" fill="#0d1b33" stroke="#d1aa5c" stroke-width="2.5"/><text x="550" y="128" fill="#f4dca4" font-size="11.5" font-weight="700" text-anchor="middle">الطب البيطري G1</text></g>' +
-                '<g><rect x="625" y="42" width="116" height="44" rx="10" fill="#6d28d9" stroke="#d1aa5c" stroke-width="2"/><text x="683" y="68" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">المستشفى V.H</text></g>' +
-                '<g id="walker" transform="translate(380,222)">' +
-                  '<circle r="13" fill="#10b981" opacity=".26"><animate attributeName="r" values="10;18;10" dur="1.5s" repeatCount="indefinite"/></circle>' +
-                  '<circle r="8.5" fill="#10b981" stroke="#fff" stroke-width="2.5"/>' +
-                  '<circle cy="-2.2" r="2.2" fill="#fff"/>' +
-                  '<path d="M-3 4 Q0 1 3 4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
-                '</g>' +
-              '</svg>' +
+            '<div class="map-layer-bar">' +
+              '<div class="layer-seg" id="layerSeg">' +
+                '<button type="button" class="on" data-l="sat">قمر صناعي حقيقي</button>' +
+                '<button type="button" data-l="osm">خريطة طرق وممرات</button>' +
+              '</div>' +
+              '<span style="font-size:11.5px;color:var(--slate)">يُرسم المسار الفعلي عبر ممرات الجامعة تلقائياً</span>' +
             '</div>' +
+
+            '<div class="real-map-wrap"><div id="realRouteMap"></div></div>' +
+
             '<div class="route-info">' +
-              '<span id="rtSummary">المسار: من بوابة الطلبة (15) إلى كلية الطب البيطري (G1) — نحو 7 دقائق مشياً</span>' +
-              '<a class="btn navy" href="map.html"><i data-lucide="globe" width="14"></i>افتح الخريطة 3D الكاملة</a>' +
+              '<span id="rtSummary">جاري تحميل المسار الحقيقي على خريطة التكنو...</span>' +
+              '<div class="cta-row" style="margin-top:0">' +
+                '<a class="btn gold" id="gmapsWalkBtn" href="#" target="_blank" rel="noopener"><i data-lucide="map-pin" width="14"></i>فتح في Google Maps</a>' +
+                '<a class="btn navy" href="map.html"><i data-lucide="globe" width="14"></i>خريطة الحرم 3D</a>' +
+              '</div>' +
             '</div>' +
           '</div>'
         );
       },
       init: function () {
+        /* 1. المفكّك التفاعلي لرموز المول */
         var inp = $("roomInput");
         function decode(raw) {
           var s = String(raw || "").trim().toUpperCase().replace(/\s+/g, "");
@@ -1009,46 +1067,161 @@ a{color:inherit;text-decoration:none}
         });
         decode(inp.value);
 
-        var nodes = { gate: [380, 222], mall: [269, 150], med: [118, 150], lib: [380, 104], g1: [550, 150], vh: [683, 86] };
-        var labels = { gate: "بوابة الطلبة (15)", mall: "مجمع القاعات (410)", med: "المجمع الطبي", lib: "المكتبة المركزية", g1: "كلية الطب البيطري (G1)", vh: "المستشفى البيطري (V.H)" };
-        var animRaf = null;
-        function buildWaypoints(a, b) {
-          if (a === b) return [nodes[a]];
-          var pts = [nodes[a]];
-          if (a === "gate" || a === "lib") pts.push([380, 150]);
-          if (a === "vh") pts.push([620, 150]);
-          if (b === "gate" || b === "lib") pts.push([380, 150]);
-          if (b === "vh") pts.push([620, 150]);
-          pts.push(nodes[b]);
-          return pts;
+        /* 2. خريطة الجامعة الحقيقية (Leaflet + Esri Satellite / OSM + OSRM Foot Routing) */
+        cleanupMap();
+        var mapEl = $("realRouteMap");
+        if (!window.L) {
+          mapEl.innerHTML = '<div style="display:grid;place-items:center;height:100%;padding:20px;text-align:center;color:#475569;direction:rtl">تعذّر تحميل الخريطة الحقيقية (تأكد من الاتصال بالإنترنت) — يمكنك فتح المسار مباشرة في Google Maps أدناه.</div>';
+          return;
         }
-        function playRoute() {
-          var a = $("rtFrom").value, b = $("rtTo").value;
-          var pts = buildWaypoints(a, b);
-          var d = pts.map(function (p, i) { return (i ? "L " : "M ") + p[0] + " " + p[1]; }).join(" ");
-          var pathEl = $("walkPath");
-          $("walkPathBg").setAttribute("d", d);
-          pathEl.setAttribute("d", d);
-          var len = pathEl.getTotalLength();
-          var mins = Math.max(2, Math.round(len / 44));
-          $("rtSummary").textContent = a === b
-            ? "اختر نقطتين مختلفتين لعرض مسار المشي"
-            : ("المسار: من " + labels[a] + " إلى " + labels[b] + " — نحو " + mins + " دقائق مشياً");
-          if (animRaf) cancelAnimationFrame(animRaf);
-          if (len < 2) { $("walker").setAttribute("transform", "translate(" + pts[0][0] + "," + pts[0][1] + ")"); return; }
-          var t0 = performance.now(), dur = Math.min(3400, Math.max(1500, len * 6));
-          function step(now) {
-            var p = Math.min((now - t0) / dur, 1);
-            var pt = pathEl.getPointAtLength(len * p);
-            $("walker").setAttribute("transform", "translate(" + pt.x.toFixed(1) + "," + pt.y.toFixed(1) + ")");
-            if (p < 1) animRaf = requestAnimationFrame(step);
+
+        // إحداثيات معالم حرم التكنو (يمكن تحديث أي نقطة بدقة Google Maps في أي وقت)
+        var PTS = {
+          gate:   { name: "بوابة الطلبة الرئيسية (15)", lat: 32.4950, lng: 35.9875 },
+          mall:   { name: "مجمع القاعات التدريسية (410)", lat: 32.49635, lng: 35.99252 },
+          med:    { name: "المجمع الطبي", lat: 32.4986, lng: 35.9912 },
+          lib:    { name: "المكتبة المركزية (U.L)", lat: 32.4948, lng: 35.9914 },
+          mosque: { name: "مسجد الجامعة (12)", lat: 32.4962, lng: 35.9888 },
+          g1:     { name: "كلية الطب البيطري (G1)", lat: 32.4914, lng: 35.9910 },
+          lake:   { name: "بحيرة الجامعة", lat: 32.4865, lng: 35.9902 },
+          vh:     { name: "المستشفى البيطري التعليمي (V.H)", lat: 32.485842, lng: 35.986462 }
+        };
+
+        var map = L.map("realRouteMap", { zoomControl: true, attributionControl: false }).setView([32.4935, 35.9905], 16);
+        activeLeafletMap = map;
+
+        var satLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 });
+        var satLabels = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 });
+        var osmLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 });
+        var satGroup = L.layerGroup([satLayer, satLabels]).addTo(map);
+
+        document.querySelectorAll("#layerSeg button").forEach(function (b) {
+          b.onclick = function () {
+            document.querySelectorAll("#layerSeg button").forEach(function (x) { x.classList.remove("on"); });
+            b.classList.add("on");
+            if (b.dataset.l === "sat") {
+              if (map.hasLayer(osmLayer)) map.removeLayer(osmLayer);
+              if (!map.hasLayer(satGroup)) satGroup.addTo(map);
+            } else {
+              if (map.hasLayer(satGroup)) map.removeLayer(satGroup);
+              if (!map.hasLayer(osmLayer)) osmLayer.addTo(map);
+            }
+          };
+        });
+
+        // دبابيس المعالم
+        Object.keys(PTS).forEach(function (k) {
+          var p = PTS[k];
+          L.circleMarker([p.lat, p.lng], {
+            radius: 6, color: "#d1aa5c", weight: 2.5, fillColor: "#0f1f38", fillOpacity: 1
+          }).addTo(map).bindTooltip(p.name, { direction: "top", offset: [0, -6] });
+        });
+
+        var routeLineBg = null, routeLine = null, walkerMarker = null;
+        var walkerIcon = L.divIcon({
+          className: "",
+          html: '<div class="walker-pin"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><path d="M9 20l2-6 3 2v4M13 10l-3 4M10 10l4 1 3-2"/></svg></div>',
+          iconSize: [24, 24],
+          iconAnchor: [12, 12]
+        });
+
+        function haversine(a, b) {
+          var R = 6371000, dLat = (b[0] - a[0]) * Math.PI / 180, dLng = (b[1] - a[1]) * Math.PI / 180;
+          var s = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(a[0] * Math.PI / 180) * Math.cos(b[0] * Math.PI / 180) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+          return 2 * R * Math.atan2(Math.sqrt(s), Math.sqrt(1 - s));
+        }
+
+        function animateWalker(latlngs) {
+          if (activeWalkRaf) { cancelAnimationFrame(activeWalkRaf); activeWalkRaf = null; }
+          if (walkerMarker) map.removeLayer(walkerMarker);
+          if (!latlngs || !latlngs.length) return;
+          walkerMarker = L.marker(latlngs[0], { icon: walkerIcon, zIndexOffset: 1000 }).addTo(map);
+          if (latlngs.length < 2) return;
+
+          var cum = [0], total = 0;
+          for (var i = 1; i < latlngs.length; i++) {
+            total += haversine(latlngs[i - 1], latlngs[i]);
+            cum.push(total);
           }
-          animRaf = requestAnimationFrame(step);
+          if (total < 1) return;
+
+          var dur = Math.min(6000, Math.max(2600, total * 4.5));
+          var t0 = performance.now();
+          function step(now) {
+            if (!activeLeafletMap) return;
+            var p = ((now - t0) % dur) / dur;
+            var targetD = p * total;
+            var seg = 0;
+            while (seg < cum.length - 2 && cum[seg + 1] < targetD) seg++;
+            var segLen = cum[seg + 1] - cum[seg] || 1;
+            var f = (targetD - cum[seg]) / segLen;
+            var lat = latlngs[seg][0] + (latlngs[seg + 1][0] - latlngs[seg][0]) * f;
+            var lng = latlngs[seg][1] + (latlngs[seg + 1][1] - latlngs[seg][1]) * f;
+            walkerMarker.setLatLng([lat, lng]);
+            activeWalkRaf = requestAnimationFrame(step);
+          }
+          activeWalkRaf = requestAnimationFrame(step);
         }
-        $("rtPlayBtn").onclick = playRoute;
-        $("rtFrom").onchange = playRoute;
-        $("rtTo").onchange = playRoute;
-        playRoute();
+
+        function drawRoute(coords, distMeters, isReal) {
+          if (routeLineBg) map.removeLayer(routeLineBg);
+          if (routeLine) map.removeLayer(routeLine);
+          routeLineBg = L.polyline(coords, { color: "#0f1f38", weight: 8, opacity: 0.45 }).addTo(map);
+          routeLine = L.polyline(coords, { color: "#f4dca4", weight: 4.5, dashArray: "10 8", opacity: 0.98 }).addTo(map);
+          map.fitBounds(routeLine.getBounds(), { padding: [36, 36], maxZoom: 17 });
+          animateWalker(coords);
+          var mins = Math.max(1, Math.round(distMeters / 75));
+          var a = PTS[$("rtFrom").value], b = PTS[$("rtTo").value];
+          $("rtSummary").textContent =
+            a.name + " ← " + b.name + " · المسافة: " + Math.round(distMeters) + " م (~" + mins + " دقيقة مشياً)" + (isReal ? "" : " (مسار مباشر)");
+        }
+
+        function updateRoute() {
+          var fk = $("rtFrom").value, tk = $("rtTo").value;
+          var a = PTS[fk], b = PTS[tk];
+          $("gmapsWalkBtn").href =
+            "https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=" + a.lat + "," + a.lng + "&destination=" + b.lat + "," + b.lng;
+
+          if (fk === tk) {
+            $("rtSummary").textContent = "اختر نقطتين مختلفتين لعرض مسار المشي داخل الجامعة";
+            map.setView([a.lat, a.lng], 17);
+            if (routeLineBg) map.removeLayer(routeLineBg);
+            if (routeLine) map.removeLayer(routeLine);
+            animateWalker([[a.lat, a.lng]]);
+            return;
+          }
+
+          $("rtSummary").textContent = "جاري حساب مسار المشي عبر ممرات التكنو...";
+          var url = "https://router.project-osrm.org/route/v1/foot/" +
+            a.lng + "," + a.lat + ";" + b.lng + "," + b.lat +
+            "?overview=full&geometries=geojson";
+
+          fetch(url).then(function (r) { return r.json(); }).then(function (data) {
+            if (!activeLeafletMap) return;
+            if (data && data.routes && data.routes[0] && data.routes[0].geometry && data.routes[0].geometry.coordinates.length) {
+              var coords = data.routes[0].geometry.coordinates.map(function (c) { return [c[1], c[0]]; });
+              drawRoute(coords, data.routes[0].distance, true);
+            } else {
+              var fallback = [[a.lat, a.lng], [b.lat, b.lng]];
+              drawRoute(fallback, haversine(fallback[0], fallback[1]), false);
+            }
+          }).catch(function () {
+            if (!activeLeafletMap) return;
+            var fallback = [[a.lat, a.lng], [b.lat, b.lng]];
+            drawRoute(fallback, haversine(fallback[0], fallback[1]), false);
+          });
+        }
+
+        $("rtPlayBtn").onclick = updateRoute;
+        $("rtFrom").onchange = updateRoute;
+        $("rtTo").onchange = updateRoute;
+        setTimeout(function () {
+          if (activeLeafletMap) {
+            activeLeafletMap.invalidateSize();
+            updateRoute();
+          }
+        }, 160);
       }
     },
 
@@ -1357,21 +1530,20 @@ a{color:inherit;text-decoration:none}
   ];
 
   /* =========================================================
-     محرك الفولدر الفيزيائي والأوراق (مطابق تماماً للفيديو)
+     محرك الفولدر المطفأ والأوراق الفيزيائية (مطابق تماماً للفيديو)
      ========================================================= */
   var deskStage = $("deskStage");
   var cardsMount = $("cardsMount");
-  var folderBackAnchor = $("folderBackAnchor");
+  var folderBackWrap = $("folderBackWrap");
   var folderFrontWrap = $("folderFrontWrap");
   var isOpen = false;
   var currentIdx = -1;
   var topZ = 60;
-  var cardStates = []; // { el, idx, x, y, rot, dragged }
+  var cardStates = [];
 
   var sbList = $("sbList");
   var mStrip = $("mobileStrip");
 
-  // إنشاء بطاقات الأوراق الـ 9 وعناصر الفهرس
   PAPERS.forEach(function (p, idx) {
     var card = document.createElement("div");
     card.className = "paper-card pre-drop";
@@ -1382,8 +1554,8 @@ a{color:inherit;text-decoration:none}
         '<p class="pc-desc">' + p.short + '</p>' +
       '</div>' +
       '<div class="pc-foot">' +
-        '<span class="pc-read">اقرأ القسم <i data-lucide="arrow-left" width="13"></i></span>' +
         '<span class="pc-ico"><i data-lucide="' + p.icon + '" width="15"></i></span>' +
+        '<span class="pc-read">اقرأ القسم <i data-lucide="arrow-left" width="13"></i></span>' +
       '</div>';
     cardsMount.appendChild(card);
 
@@ -1391,7 +1563,6 @@ a{color:inherit;text-decoration:none}
     cardStates.push(state);
     bindCardInteraction(state);
 
-    // الفهرس الجانبي
     var si = document.createElement("button");
     si.type = "button";
     si.className = "sb-item";
@@ -1400,7 +1571,6 @@ a{color:inherit;text-decoration:none}
     si.onclick = function () { openPaper(idx); };
     sbList.appendChild(si);
 
-    // شريط الموبايل
     var mp = document.createElement("button");
     mp.type = "button";
     mp.className = "ms-pill";
@@ -1410,21 +1580,20 @@ a{color:inherit;text-decoration:none}
     mStrip.appendChild(mp);
   });
 
-  // حساب هندسة الفولدر والشبكة حسب عرض الشاشة
   function computeMetrics() {
     var sw = deskStage.clientWidth || Math.min(window.innerWidth - 24, 1140);
     var cols, cardW, cardH, gap;
     if (sw >= 1040) {
-      cols = 5; gap = 16; cardW = Math.min(204, Math.floor((sw - gap * 4 - 16) / 5)); cardH = 232;
+      cols = 5; gap = 16; cardW = Math.min(206, Math.floor((sw - gap * 4 - 16) / 5)); cardH = 236;
     } else if (sw >= 660) {
-      cols = 3; gap = 16; cardW = Math.min(208, Math.floor((sw - gap * 2 - 16) / 3)); cardH = 224;
+      cols = 3; gap = 16; cardW = Math.min(210, Math.floor((sw - gap * 2 - 16) / 3)); cardH = 226;
     } else {
       cols = 2; gap = 12; cardW = Math.min(176, Math.floor((sw - gap - 8) / 2)); cardH = 198;
     }
     var rows = Math.ceil(PAPERS.length / cols);
     var gridH = rows * cardH + (rows - 1) * gap;
-    var closedFolderTop = 185;
-    var openFolderTop = gridH + 26;
+    var closedFolderTop = 190;
+    var openFolderTop = gridH + 14;
     return {
       sw: sw, cols: cols, rows: rows,
       cardW: cardW, cardH: cardH, gap: gap,
@@ -1434,24 +1603,22 @@ a{color:inherit;text-decoration:none}
     };
   }
 
-  // إحداثيات الورقة وهي داخل الفولدر (مروحة ناعمة، والورقة 01 بارزة عاليمين كما بالفيديو)
   function getStackedPose(idx, m) {
-    var total = PAPERS.length;
     var centerX = m.sw / 2 - m.cardW / 2;
-    // الورقة 01 (idx=0) تكون بالأمام يميناً، وباقي الأوراق تتمايل خلفها
-    var fanOffsetsX = [44, 24, 6, -12, -28, -42, -52, -34, -14];
-    var fanOffsetsY = [-102, -96, -90, -86, -82, -78, -84, -92, -98];
-    var fanRots     = [4.5, 2.2, -0.5, -3.2, -6.0, -8.5, -5.0, -2.0, 1.5];
-    var scale = m.sw < 660 ? 0.88 : 1;
+    // الورقة 01 بارزة عاليمين كما في ثانية 00:02–00:03 بالفيديو، وبقية الأوراق مروحة خلفها
+    var fanX = [64, 38, 16, -6, -28, -48, -68, -42, -16];
+    var fanY = [-116, -104, -98, -94, -90, -88, -92, -96, -102];
+    var fanR = [2.2, 0.5, -1.6, -3.5, -5.2, -7.2, -9.0, -4.5, -1.2];
+    var sx = m.sw < 660 ? 0.5 : 1;
+    var sy = m.sw < 660 ? 0.85 : 1;
     return {
-      x: centerX + (fanOffsetsX[idx] || 0) * (m.sw < 660 ? 0.55 : 1),
-      y: m.closedFolderTop + (fanOffsetsY[idx] || -88) * scale,
-      rot: fanRots[idx] || 0,
-      z: 28 - idx // 01 بالأمام (28) و 09 بالخلف (20)، والكل تحت جيب الفولدر (30)
+      x: centerX + (fanX[idx] || 0) * sx,
+      y: m.closedFolderTop + (fanY[idx] || -94) * sy,
+      rot: fanR[idx] || 0,
+      z: 28 - idx
     };
   }
 
-  // إحداثيات الورقة وهي مفرودة في الشبكة فوق الفولدر (يمين لليسار RTL)
   function getGridPose(idx, m) {
     var r = Math.floor(idx / m.cols);
     var c = idx % m.cols;
@@ -1460,13 +1627,12 @@ a{color:inherit;text-decoration:none}
       : m.cols;
     var rowW = itemsInRow * m.cardW + (itemsInRow - 1) * m.gap;
     var rowStartLeft = (m.sw - rowW) / 2;
-    // ترتيب RTL: الورقة 01 أقصى اليمين
     var rtlCol = (itemsInRow - 1) - c;
     return {
       x: rowStartLeft + rtlCol * (m.cardW + m.gap),
       y: 12 + r * (m.cardH + m.gap),
       rot: 0,
-      z: 36 + idx // فوق جيب الفولدر الأمامي
+      z: 36 + idx
     };
   }
 
@@ -1476,14 +1642,11 @@ a{color:inherit;text-decoration:none}
     deskStage.classList.toggle("is-open", isOpen);
 
     var folderTop = isOpen ? m.openFolderTop : m.closedFolderTop;
-    deskStage.style.height = (folderTop + 215) + "px";
-    folderBackAnchor.style.top = folderTop + "px";
-    folderFrontWrap.style.top = (folderTop + 32) + "px";
+    deskStage.style.height = (folderTop + (isOpen ? 205 : 238)) + "px";
+    folderBackWrap.style.top = folderTop + "px";
+    folderFrontWrap.style.top = (folderTop + (isOpen ? 10 : 18)) + "px";
     folderFrontWrap.style.zIndex = isOpen ? 22 : 30;
 
-    $("folderBtnTxt").innerHTML = isOpen
-      ? '<i data-lucide="folder-closed" width="15"></i>اضغط لإعادة الأوراق للملف'
-      : '<i data-lucide="folder-open" width="15"></i>اضغط لفتح الملف (9 أوراق)';
     $("tuckBtn").classList.toggle("hid", !isOpen);
 
     var anyDragged = false;
@@ -1498,35 +1661,32 @@ a{color:inherit;text-decoration:none}
       st.y = pose.y;
       st.rot = pose.rot;
       st.el.style.zIndex = pose.z;
-      st.el.style.transitionDelay = opts.stagger ? ((isOpen ? idx : (PAPERS.length - 1 - idx)) * 26) + "ms" : "0ms";
+      st.el.style.transitionDelay = opts.stagger ? ((isOpen ? idx : (PAPERS.length - 1 - idx)) * 24) + "ms" : "0ms";
       st.el.style.transform = "translate3d(" + st.x.toFixed(1) + "px," + st.y.toFixed(1) + "px,0) rotate(" + st.rot.toFixed(1) + "deg)";
     });
 
     $("tidyBtn").classList.toggle("hid", !anyDragged);
-    if (window.lucide) lucide.createIcons();
   }
 
-  // حركة سقوط الأوراق واحدة تلو الأخرى داخل الفولدر عند فتح الصفحة (مطابقة لأول ثانيتين بالفيديو!)
+  // حركة سقوط الأوراق داخل الملف عند الفتح (كما في 00:01 بالفيديو)
   function playIntroDrop() {
     var m = computeMetrics();
     var folderTop = m.closedFolderTop;
-    deskStage.style.height = (folderTop + 215) + "px";
-    folderBackAnchor.style.top = folderTop + "px";
-    folderFrontWrap.style.top = (folderTop + 32) + "px";
+    deskStage.style.height = (folderTop + 238) + "px";
+    folderBackWrap.style.top = folderTop + "px";
+    folderFrontWrap.style.top = (folderTop + 18) + "px";
     folderFrontWrap.style.zIndex = 30;
 
-    // نضع الأوراق أولاً فوق الفولدر
     cardStates.forEach(function (st, idx) {
       var pose = getStackedPose(idx, m);
       st.el.style.width = m.cardW + "px";
       st.el.style.height = m.cardH + "px";
       st.el.style.zIndex = pose.z;
       st.el.style.transition = "none";
-      st.el.style.transform = "translate3d(" + pose.x.toFixed(1) + "px," + (pose.y - 190).toFixed(1) + "px,0) rotate(" + (pose.rot * 1.4).toFixed(1) + "deg)";
+      st.el.style.transform = "translate3d(" + pose.x.toFixed(1) + "px," + (pose.y - 210).toFixed(1) + "px,0) rotate(" + (pose.rot * 1.35).toFixed(1) + "deg)";
       st.el.classList.add("pre-drop");
     });
 
-    // ثم نسقطها بالتتابع من الورقة 09 (الخلفية) حتى 01 (الأمامية)
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
         cardStates.forEach(function (st, idx) {
@@ -1538,13 +1698,31 @@ a{color:inherit;text-decoration:none}
             st.el.style.transitionDelay = "0ms";
             st.el.classList.remove("pre-drop");
             st.el.style.transform = "translate3d(" + st.x.toFixed(1) + "px," + st.y.toFixed(1) + "px,0) rotate(" + st.rot.toFixed(1) + "deg)";
-          }, 80 + order * 85);
+          }, 70 + order * 80);
         });
       });
     });
   }
 
-  // سحب أي ورقة بالماوس أو الإصبع، والضغط عليها بدون سحب يفتح صفحتها
+  // تمرير الماوس على الجيب الأمامي (وهو مغلق) يرفع الأوراق قليلاً بلمسة حيوية مثل ثانية 00:03 بالفيديو!
+  $("folderFront").addEventListener("mouseenter", function () {
+    if (isOpen) return;
+    cardStates.forEach(function (st, idx) {
+      if (st.dragged) return;
+      var lift = idx === 0 ? -24 : -14;
+      st.el.style.transitionDelay = "0ms";
+      st.el.style.transform = "translate3d(" + (st.x + (idx === 0 ? 12 : -idx * 2)).toFixed(1) + "px," + (st.y + lift).toFixed(1) + "px,0) rotate(" + (st.rot * 1.12).toFixed(1) + "deg)";
+    });
+  });
+  $("folderFront").addEventListener("mouseleave", function () {
+    if (isOpen) return;
+    cardStates.forEach(function (st) {
+      if (st.dragged) return;
+      st.el.style.transitionDelay = "0ms";
+      st.el.style.transform = "translate3d(" + st.x.toFixed(1) + "px," + st.y.toFixed(1) + "px,0) rotate(" + st.rot.toFixed(1) + "deg)";
+    });
+  });
+
   function bindCardInteraction(st) {
     var el = st.el;
     var down = null;
@@ -1552,19 +1730,13 @@ a{color:inherit;text-decoration:none}
     el.addEventListener("pointerdown", function (e) {
       if (e.button && e.button !== 0) return;
       e.stopPropagation();
-      down = {
-        pid: e.pointerId,
-        sx: e.clientX, sy: e.clientY,
-        ox: st.x, oy: st.y,
-        moved: false
-      };
+      down = { pid: e.pointerId, sx: e.clientX, sy: e.clientY, ox: st.x, oy: st.y, moved: false };
       try { el.setPointerCapture(e.pointerId); } catch (err) {}
     });
 
     el.addEventListener("pointermove", function (e) {
       if (!down || e.pointerId !== down.pid) return;
-      var dx = e.clientX - down.sx;
-      var dy = e.clientY - down.sy;
+      var dx = e.clientX - down.sx, dy = e.clientY - down.sy;
       if (!down.moved && Math.hypot(dx, dy) > 7) {
         down.moved = true;
         st.dragged = true;
@@ -1587,11 +1759,9 @@ a{color:inherit;text-decoration:none}
       down = null;
       el.classList.remove("dragging");
       try { el.releasePointerCapture(e.pointerId); } catch (err) {}
-
       if (wasMoved) {
-        el.style.transform = "translate3d(" + st.x.toFixed(1) + "px," + st.y.toFixed(1) + "px,0) rotate(" + (st.rot * 0.5).toFixed(1) + "deg)";
+        el.style.transform = "translate3d(" + st.x.toFixed(1) + "px," + st.y.toFixed(1) + "px,0) rotate(" + (st.rot * 0.45).toFixed(1) + "deg)";
       } else {
-        // ضغطة نظيفة على الورقة ← افتح صفحة المعلومات الخاصة بها!
         openPaper(st.idx);
       }
     }
@@ -1609,16 +1779,13 @@ a{color:inherit;text-decoration:none}
   $("folderFront").onkeydown = function (e) {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleFolder(); }
   };
-  $("tidyBtn").onclick = function () {
-    applyLayout({ stagger: true, resetDragged: true });
-  };
-  $("tuckBtn").onclick = function () {
-    if (isOpen) toggleFolder();
-  };
+  $("tidyBtn").onclick = function () { applyLayout({ stagger: true, resetDragged: true }); };
+  $("tuckBtn").onclick = function () { if (isOpen) toggleFolder(); };
   $("askContactBtn").onclick = function () { openPaper(8); };
 
   /* ===== فتح ورقة المعلومات والرجوع للملف ===== */
   function showFolder() {
+    cleanupMap();
     currentIdx = -1;
     $("homeView").classList.remove("hid");
     $("readerStage").classList.add("hid");
@@ -1630,6 +1797,7 @@ a{color:inherit;text-decoration:none}
 
   function openPaper(idx) {
     if (idx < 0 || idx >= PAPERS.length) return;
+    cleanupMap();
     currentIdx = idx;
     var p = PAPERS[idx];
 
@@ -1673,10 +1841,10 @@ a{color:inherit;text-decoration:none}
     clearTimeout(resizeTm);
     resizeTm = setTimeout(function () {
       if (currentIdx === -1) applyLayout({ stagger: false });
+      else if (activeLeafletMap) activeLeafletMap.invalidateSize();
     }, 120);
   });
 
-  // التشغيل الأول: لو فيه هاش افتح الورقة مباشرة، وإلا شغّل أنيميشن سقوط الأوراق بالفولدر
   var hash = location.hash.replace("#", "");
   var openedHash = false;
   if (hash) {
