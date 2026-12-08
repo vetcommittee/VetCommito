@@ -53,7 +53,7 @@
     position: absolute;
     inset: 0;
     background: linear-gradient(155deg, var(--navy-2) 0%, var(--navy-1) 48%, var(--navy-0) 100%);
-    clip-path: polygon(0 0, 47% 0, 52% 100%, 0 100%);
+    clip-path: polygon(0 0, 45.5% 0, 49.5% 100%, 0 100%);
     overflow: hidden;
   }
 
@@ -70,7 +70,7 @@
     position: absolute;
     inset: 0;
     background: linear-gradient(180deg, rgba(201, 154, 62, 0.3), #e6c273 45%, rgba(201, 154, 62, 0.4));
-    clip-path: polygon(47% 0, calc(47% + 2.5px) 0, calc(52% + 2.5px) 100%, 52% 100%);
+    clip-path: polygon(45.5% 0, calc(45.5% + 2.5px) 0, calc(49.5% + 2.5px) 100%, 49.5% 100%);
   }
 
   /* إضاءات Aurora داخل النص الكحلي تتغير مع كل شريحة (8 شرائح) */
@@ -248,19 +248,21 @@
     scroll-snap-align: start;
     scroll-snap-stop: always;
     display: grid;
-    grid-template-columns: 1.05fr 1fr;
+    grid-template-columns: 1fr 1fr;
     align-items: center;
-    padding: 56px 68px 62px;
-    gap: 34px;
+    padding: 56px 58px 62px 48px;
+    gap: 48px;
     position: relative;
   }
 
-  /* عمود النص (على الجانب الأبيض النظيف) */
+  /* عمود النص (متمركز بوضوح في النصف الأبيض وبعيد عن الخط الذهبي القطري) */
   .text-col {
-    padding-inline-start: 28px;
-    max-width: 500px;
-    margin-inline-start: auto;
-    margin-inline-end: 14px;
+    width: 100%;
+    max-width: 485px;
+    padding-inline-start: 0;
+    padding-inline-end: 24px;
+    margin-inline-start: 0;
+    margin-inline-end: auto;
     opacity: 0;
     transform: translateY(24px);
     transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2, .85, .25, 1);
