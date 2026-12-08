@@ -1,0 +1,2445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1b33">
+<title>مساحتي | VetCommitto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<style>
+/* =========================================================
+   1. BRAND TOKENS & THEME VARIABLES (Exact palette)
+   ========================================================= */
+:root{
+  --navy:#0d1b33;
+  --navy2:#152c50;
+  --purple:#1e3f70;
+  --violet:#2b5696;
+  --ink:#1a2233;
+  --slate:#606d85;
+  --muted:#edf0f5;
+  --paper:#f5f7fa;
+  --line:#e2e6ed;
+  --gold:#d1aa5c;
+  --card-bg:#fff;
+  --card-border:#dfe3ed;
+  --btn-bg:#f0f3f7;
+  --text-muted:#8893a4;
+  --teal:#b8d7d2;
+  --danger:#e5484d;
+
+  /* Desk & tactile paper surfaces derived from brand palette */
+  --desk-grain:rgba(13,27,51,.028);
+  --shadow-sm:0 2px 8px rgba(13,27,51,.05);
+  --shadow-md:0 12px 30px rgba(13,27,51,.07), 0 2px 6px rgba(13,27,51,.04);
+  --shadow-lg:0 20px 44px rgba(13,27,51,.11), 0 4px 12px rgba(13,27,51,.05);
+  --note-1:#fcf7e6;
+  --note-2:#edf6f4;
+  --note-3:#f3f0f9;
+  --note-4:#f9f1ec;
+  --note-bd:rgba(13,27,51,.08);
+  --notebook-line:rgba(30,63,112,.09);
+  --spine-shadow:rgba(13,27,51,.08);
+  --heat-1:rgba(209,170,92,.26);
+  --heat-2:rgba(209,170,92,.50);
+  --heat-3:rgba(209,170,92,.76);
+  --heat-4:#d1aa5c;
+}
+
+[data-theme="dark"]{
+  --navy:#e0e5ed;
+  --navy2:#8baccf;
+  --purple:#8baccf;
+  --violet:#a8bcd9;
+  --ink:#e0e5ed;
+  --slate:#949daf;
+  --muted:#1e293b;
+  --paper:#0b1120;
+  --line:#334155;
+  --card-bg:#1e293b;
+  --card-border:#334155;
+  --btn-bg:#334155;
+  --text-muted:#949daf;
+
+  --desk-grain:rgba(255,255,255,.025);
+  --shadow-sm:0 4px 12px rgba(0,0,0,.28);
+  --shadow-md:0 14px 34px rgba(0,0,0,.38), 0 2px 8px rgba(0,0,0,.24);
+  --shadow-lg:0 22px 48px rgba(0,0,0,.5);
+  --note-1:#2a2822;
+  --note-2:#1d2e32;
+  --note-3:#24263a;
+  --note-4:#2d2526;
+  --note-bd:rgba(224,229,237,.10);
+  --notebook-line:rgba(148,157,175,.14);
+  --spine-shadow:rgba(0,0,0,.38);
+  --heat-1:rgba(209,170,92,.22);
+  --heat-2:rgba(209,170,92,.44);
+  --heat-3:rgba(209,170,92,.72);
+  --heat-4:#d1aa5c;
+}
+
+/* =========================================================
+   2. BASE & DESK SURFACE
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  background-color:var(--paper);
+  /* Subtle top-down desk paper-linen texture via CSS only */
+  background-image:
+    radial-gradient(circle at 18% 8%, rgba(209,170,92,.07), transparent 42%),
+    radial-gradient(circle at 86% 24%, rgba(184,215,210,.09), transparent 46%),
+    radial-gradient(var(--desk-grain) 1px, transparent 1px);
+  background-size:100% 100%, 100% 100%, 22px 22px;
+  transition:background-color .3s ease, color .3s ease;
+  overflow-x:hidden;
+}
+
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.num{font-family:"Manrope",sans-serif;direction:ltr;unicode-bidi:isolate}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.hid{display:none!important}
+
+:focus-visible{
+  outline:2.5px solid var(--gold);
+  outline-offset:2px;
+}
+
+/* =========================================================
+   3. HEADER BAR
+   ========================================================= */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  height:64px;
+  background:color-mix(in srgb, var(--card-bg) 88%, transparent);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  padding:0 16px;
+  display:flex;align-items:center;
+}
+.top-in{
+  width:min(1180px,100%);
+  margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-logo{
+  width:40px;height:40px;border-radius:50%;flex:none;
+  border:2px solid var(--gold);
+  background:linear-gradient(145deg,#0d1b33,#1e3f70);
+  color:#f5ebd4;
+  display:grid;place-items:center;
+  font:800 13px "Manrope",sans-serif;
+  position:relative;overflow:hidden;
+  box-shadow:0 4px 12px rgba(13,27,51,.16);
+}
+.brand-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.brand-title{min-width:0}
+.brand-title h1{margin:0;font-size:17px;font-weight:700;color:var(--navy);line-height:1.2}
+.brand-title small{display:block;font-size:11px;color:var(--slate)}
+
+.top-actions{display:flex;align-items:center;gap:8px;flex:none}
+.icon-btn{
+  width:40px;height:40px;border-radius:12px;
+  border:1px solid var(--card-border);
+  background:var(--card-bg);color:var(--navy);
+  display:grid;place-items:center;
+  box-shadow:var(--shadow-sm);
+  transition:transform .2s ease, border-color .2s ease, background-color .2s ease;
+}
+.icon-btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.back-link{
+  height:40px;padding:0 14px;border-radius:12px;
+  border:1px solid var(--card-border);
+  background:var(--card-bg);color:var(--navy);
+  font-size:13px;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px;
+  box-shadow:var(--shadow-sm);
+  transition:transform .2s ease, border-color .2s ease;
+}
+.back-link:hover{border-color:var(--gold);transform:translateY(-1px)}
+
+/* =========================================================
+   4. MAIN DESK GRID
+   ========================================================= */
+.desk{
+  width:min(1180px,calc(100% - 28px));
+  margin:22px auto 64px;
+  display:flex;flex-direction:column;gap:22px;
+}
+.desk-row{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+  align-items:stretch;
+}
+.span-2{grid-column:span 2}
+.span-3{grid-column:1 / -1}
+
+/* Physical desk object card */
+.desk-card{
+  position:relative;
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:20px;
+  padding:22px;
+  box-shadow:var(--shadow-md);
+  display:flex;flex-direction:column;
+  transition:box-shadow .28s ease, border-color .28s ease;
+}
+.desk-card::before{
+  /* Very subtle paper grain overlay */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background-image:linear-gradient(135deg, rgba(255,255,255,.35) 0%, transparent 45%, rgba(13,27,51,.015) 100%);
+  opacity:.65;
+}
+[data-theme="dark"] .desk-card::before{
+  background-image:linear-gradient(135deg, rgba(255,255,255,.04) 0%, transparent 50%);
+}
+.desk-card > *{position:relative;z-index:1}
+
+.card-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  margin-bottom:18px;
+}
+.card-title{display:flex;align-items:center;gap:11px;min-width:0}
+.card-ico{
+  width:38px;height:38px;border-radius:12px;flex:none;
+  background:var(--btn-bg);color:var(--purple);
+  border:1px solid var(--line);
+  display:grid;place-items:center;
+}
+.card-title h2{margin:0;font-size:16px;font-weight:700;color:var(--navy);line-height:1.3}
+.card-title p{margin:2px 0 0;font-size:12px;color:var(--slate)}
+
+/* Shared Inputs & Buttons */
+.field{
+  height:40px;padding:0 12px;border-radius:12px;
+  border:1px solid var(--card-border);
+  background:var(--paper);color:var(--ink);
+  font-size:13px;width:100%;min-width:0;
+  transition:border-color .2s ease, background-color .2s ease;
+}
+.field:focus{outline:none;border-color:var(--gold);background:var(--card-bg)}
+.field::placeholder{color:var(--text-muted)}
+
+.btn{
+  height:40px;padding:0 16px;border-radius:12px;border:1px solid transparent;
+  font-size:13px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  transition:transform .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+  white-space:nowrap;
+}
+.btn:active{transform:scale(.98)}
+.btn-primary{
+  background:#0d1b33;color:#fff;
+  box-shadow:0 6px 16px rgba(13,27,51,.18);
+}
+.btn-primary:hover{background:#152c50;transform:translateY(-1px)}
+[data-theme="dark"] .btn-primary{background:var(--gold);color:#0d1b33}
+[data-theme="dark"] .btn-primary:hover{filter:brightness(1.06)}
+
+.btn-ghost{
+  background:var(--btn-bg);color:var(--navy);
+  border-color:var(--card-border);
+}
+.btn-ghost:hover{border-color:var(--gold);background:var(--card-bg)}
+
+.chip{
+  height:34px;padding:0 13px;border-radius:999px;
+  border:1px solid var(--card-border);
+  background:var(--card-bg);color:var(--slate);
+  font-size:12.5px;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px;
+  transition:all .2s ease;
+}
+.chip:hover{border-color:var(--gold);color:var(--navy)}
+.chip.on{
+  background:#0d1b33;border-color:#0d1b33;color:#fff;
+  box-shadow:0 4px 12px rgba(13,27,51,.18);
+}
+[data-theme="dark"] .chip.on{background:var(--gold);border-color:var(--gold);color:#0d1b33}
+
+/* =========================================================
+   5. HERO GREETING CARD (Dynamic Sky by Time of Day)
+   ========================================================= */
+.hero{
+  position:relative;overflow:hidden;
+  border-radius:22px;padding:26px 28px;
+  color:#fff;
+  border:1px solid rgba(209,170,92,.35);
+  box-shadow:var(--shadow-lg);
+}
+/* Four CSS-only sky gradients */
+.hero.sky-dawn{
+  background:
+    radial-gradient(circle at 18% 85%, rgba(209,170,92,.48), transparent 46%),
+    linear-gradient(135deg, #152c50 0%, #2b5696 52%, #b5845c 100%);
+}
+.hero.sky-day{
+  background:
+    radial-gradient(circle at 14% 20%, rgba(184,215,210,.34), transparent 44%),
+    radial-gradient(circle at 88% 88%, rgba(209,170,92,.22), transparent 48%),
+    linear-gradient(135deg, #0d1b33 0%, #1e3f70 55%, #2b5696 100%);
+}
+.hero.sky-sunset{
+  background:
+    radial-gradient(circle at 16% 80%, rgba(209,170,92,.46), transparent 48%),
+    linear-gradient(135deg, #0d1b33 0%, #243b6b 48%, #7d4e57 82%, #c08a58 100%);
+}
+.hero.sky-night{
+  background:
+    radial-gradient(circle at 18% 22%, rgba(209,170,92,.22), transparent 36%),
+    radial-gradient(rgba(255,255,255,.32) 1px, transparent 1px),
+    linear-gradient(145deg, #070e1c 0%, #0d1b33 55%, #152c50 100%);
+  background-size:100% 100%, 48px 48px, 100% 100%;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg, rgba(255,255,255,.07), transparent 45%);
+}
+.hero-grid{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center;
+}
+.hero-meta{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.date-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px;border-radius:999px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.18);
+  font-size:12px;color:#edf2fa;
+}
+.rank-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px;border-radius:999px;
+  background:rgba(209,170,92,.2);
+  border:1px solid rgba(209,170,92,.65);
+  color:#f6e2b3;font-size:12px;font-weight:700;
+}
+.hero-greet-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hero h2{
+  margin:0;
+  font-size:clamp(22px,3.2vw,30px);
+  font-weight:700;line-height:1.3;color:#fff;
+}
+.name-edit-btn{
+  width:30px;height:30px;border-radius:9px;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.10);color:#f6e2b3;
+  display:grid;place-items:center;transition:.2s;
+}
+.name-edit-btn:hover{background:rgba(209,170,92,.28);border-color:var(--gold)}
+
+/* First-visit polite name prompt */
+.name-prompt{
+  margin-top:12px;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:10px 12px;border-radius:14px;
+  background:rgba(13,27,51,.46);
+  border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(8px);
+}
+.name-prompt label{font-size:12.5px;font-weight:600;color:#f6e2b3;white-space:nowrap}
+.name-prompt input{
+  flex:1;min-width:130px;height:34px;padding:0 11px;border-radius:9px;
+  border:1px solid rgba(255,255,255,.24);
+  background:rgba(255,255,255,.12);color:#fff;font-size:13px;
+}
+.name-prompt input::placeholder{color:rgba(255,255,255,.55)}
+.name-prompt button{
+  height:34px;padding:0 12px;border-radius:9px;border:0;
+  font-size:12px;font-weight:700;
+}
+.np-save{background:var(--gold);color:#0d1b33}
+.np-skip{background:rgba(255,255,255,.12);color:#e2eaf5}
+
+/* Hero stats & weekly goal */
+.hero-stats-wrap{display:flex;flex-direction:column;gap:12px}
+.hero-counters{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+}
+.h-stat{
+  padding:12px 10px;border-radius:16px;text-align:center;
+  background:rgba(13,27,51,.36);
+  border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(6px);
+}
+.h-stat b{
+  display:block;font:800 24px/1.15 "Manrope",sans-serif;
+  color:#f6e2b3;direction:ltr;
+}
+.h-stat small{display:block;margin-top:4px;font-size:11.5px;color:#d6e0ee}
+
+.goal-box{
+  padding:12px 14px;border-radius:16px;
+  background:rgba(13,27,51,.36);
+  border:1px solid rgba(255,255,255,.14);
+}
+.goal-top{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  font-size:12px;color:#e0e8f5;margin-bottom:8px;
+}
+.goal-edit{display:inline-flex;align-items:center;gap:6px}
+.goal-edit input{
+  width:56px;height:28px;border-radius:8px;text-align:center;
+  border:1px solid rgba(209,170,92,.55);
+  background:rgba(255,255,255,.12);color:#fff;
+  font:700 13px "Manrope",sans-serif;direction:ltr;
+}
+.goal-track{
+  height:8px;border-radius:999px;
+  background:rgba(255,255,255,.16);overflow:hidden;
+}
+.goal-fill{
+  height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg, #b8d7d2, var(--gold));
+  transition:width .4s ease;
+}
+
+/* =========================================================
+   6. A) FOCUS TIMER (Tactile Desk Dial)
+   ========================================================= */
+.timer-presets{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.custom-row{
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  padding:10px 12px;border-radius:14px;
+  background:var(--paper);border:1px solid var(--line);
+  margin-bottom:14px;
+}
+.custom-row label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--slate)}
+.custom-row input{width:68px;height:34px;text-align:center}
+
+.timer-stage{
+  display:grid;grid-template-columns:220px 1fr;gap:24px;
+  align-items:center;margin:6px 0 14px;
+}
+.dial-wrap{
+  position:relative;width:210px;height:210px;margin:0 auto;
+  display:grid;place-items:center;border-radius:50%;
+  background:radial-gradient(circle at 50% 42%, var(--card-bg) 58%, var(--muted) 100%);
+  box-shadow:
+    inset 0 2px 6px rgba(13,27,51,.06),
+    0 12px 26px rgba(13,27,51,.09);
+}
+.dial-svg{width:196px;height:196px;transform:rotate(-90deg)}
+.dial-bg{fill:none;stroke:var(--line);stroke-width:8}
+.dial-fg{
+  fill:none;stroke:var(--gold);stroke-width:8.5;
+  stroke-linecap:round;
+  stroke-dasharray:552.92;
+  stroke-dashoffset:552.92;
+  transition:stroke-dashoffset .4s ease, filter .3s ease;
+}
+.dial-wrap.running .dial-fg{
+  animation:ringBreathe 3.2s ease-in-out infinite;
+}
+@keyframes ringBreathe{
+  0%,100%{filter:drop-shadow(0 0 3px rgba(209,170,92,.35))}
+  50%{filter:drop-shadow(0 0 13px rgba(209,170,92,.85))}
+}
+.dial-center{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;pointer-events:none;
+}
+.dial-mode{
+  font-size:11.5px;font-weight:700;color:var(--purple);
+  padding:2px 10px;border-radius:999px;background:var(--btn-bg);
+  margin-bottom:6px;
+}
+.dial-time{
+  font:800 42px/1 "Manrope",sans-serif;
+  color:var(--navy);direction:ltr;letter-spacing:-.02em;
+}
+.dial-sub{margin-top:6px;font-size:11px;color:var(--text-muted)}
+
+.timer-panel{display:flex;flex-direction:column;gap:14px}
+.timer-btns{display:flex;gap:8px;flex-wrap:wrap}
+.timer-btns .btn-primary{min-width:116px}
+
+.sound-box{
+  padding:12px 14px;border-radius:14px;
+  background:var(--paper);border:1px solid var(--line);
+  display:flex;flex-direction:column;gap:9px;
+}
+.sound-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sound-row select{flex:1;min-width:140px;height:36px}
+.vol-wrap{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--slate)}
+.vol-wrap input[type="range"]{
+  flex:1;accent-color:var(--gold);height:5px;cursor:pointer;
+}
+.file-tag{font-size:11.5px;color:var(--purple);font-weight:600}
+
+.quote-strip{
+  margin-top:auto;
+  padding:12px 14px;border-radius:14px;
+  background:var(--paper);
+  border-inline-start:3px solid var(--gold);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.quote-strip p{margin:0;font-size:12.5px;color:var(--slate);line-height:1.7}
+.quote-next{
+  width:30px;height:30px;border-radius:9px;border:1px solid var(--line);
+  background:var(--card-bg);color:var(--slate);flex:none;display:grid;place-items:center;
+}
+.quote-next:hover{border-color:var(--gold);color:var(--navy)}
+
+/* Full-screen Focus Overlay */
+.focus-overlay{
+  position:fixed;inset:0;z-index:200;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(30,63,112,.38), transparent 60%),
+    #091120;
+  color:#e0e5ed;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:24px;padding:28px;text-align:center;
+}
+.focus-overlay[hidden]{display:none}
+.fo-mode{
+  padding:6px 16px;border-radius:999px;
+  background:rgba(209,170,92,.16);border:1px solid rgba(209,170,92,.5);
+  color:#f6e2b3;font-size:14px;font-weight:700;
+}
+.fo-time{
+  font:800 clamp(72px,20vw,186px)/1 "Manrope",sans-serif;
+  color:#fff;direction:ltr;letter-spacing:-.03em;
+  text-shadow:0 12px 42px rgba(0,0,0,.45);
+}
+.fo-quote{max-width:560px;margin:0;font-size:15px;color:#a8bcd9;line-height:1.85}
+.fo-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.fo-actions .btn-primary{background:var(--gold);color:#0d1b33;min-width:132px;height:44px}
+.fo-actions .btn-ghost{background:rgba(255,255,255,.08);color:#e0e5ed;border-color:rgba(255,255,255,.18);height:44px}
+
+/* =========================================================
+   7. B) TO-DO STICKY NOTES
+   ========================================================= */
+.todo-form{display:flex;gap:8px;margin-bottom:14px}
+.notes-board{
+  display:grid;grid-template-columns:1fr;gap:11px;
+  max-height:310px;overflow-y:auto;padding:4px 2px 6px;
+}
+.sticky-note{
+  position:relative;
+  padding:12px 13px;border-radius:12px;
+  border:1px solid var(--note-bd);
+  box-shadow:0 6px 14px rgba(13,27,51,.07), 0 1px 2px rgba(13,27,51,.05);
+  display:flex;align-items:flex-start;gap:10px;
+  transform:rotate(var(--rot, 0deg));
+  transition:transform .28s ease, opacity .28s ease, box-shadow .22s ease;
+}
+.sticky-note::after{
+  /* subtle tape/pin top detail */
+  content:"";position:absolute;top:-4px;left:50%;transform:translateX(-50%);
+  width:34px;height:7px;border-radius:4px;
+  background:rgba(209,170,92,.36);
+}
+.sticky-note:hover{
+  transform:rotate(0deg) translateY(-2px);
+  box-shadow:0 10px 20px rgba(13,27,51,.12);
+}
+.sticky-note.c0{background:var(--note-1)}
+.sticky-note.c1{background:var(--note-2)}
+.sticky-note.c2{background:var(--note-3)}
+.sticky-note.c3{background:var(--note-4)}
+.sticky-note.folding{
+  transform:perspective(420px) rotateX(-55deg) translateY(14px) scale(.92);
+  opacity:0;
+}
+.note-chk{
+  width:20px;height:20px;margin-top:2px;border-radius:6px;flex:none;
+  border:1.8px solid var(--purple);background:var(--card-bg);
+  display:grid;place-items:center;color:#fff;padding:0;
+  transition:background-color .2s ease, border-color .2s ease;
+}
+.note-chk:hover{border-color:var(--gold)}
+.note-txt{flex:1;font-size:13px;line-height:1.55;color:var(--ink);word-break:break-word}
+.note-del{
+  width:26px;height:26px;border-radius:8px;border:0;background:transparent;
+  color:var(--text-muted);display:grid;place-items:center;flex:none;
+  transition:color .2s ease, background-color .2s ease;
+}
+.note-del:hover{color:var(--danger);background:rgba(229,72,77,.1)}
+
+.done-area{
+  margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);
+}
+.done-toggle{
+  background:none;border:0;padding:4px 0;font-size:12px;font-weight:700;
+  color:var(--slate);display:inline-flex;align-items:center;gap:6px;
+}
+.done-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.done-item{
+  display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;
+  background:var(--paper);font-size:12px;color:var(--text-muted);
+}
+.done-item span{flex:1;text-decoration:line-through;word-break:break-word}
+.done-item .note-chk{background:var(--gold);border-color:var(--gold);color:#0d1b33;width:18px;height:18px}
+
+/* =========================================================
+   8. C) WEEKLY PLANNER (Open Paper Notebook)
+   ========================================================= */
+.notebook{
+  position:relative;
+  background:var(--card-bg);
+  border:1px solid var(--card-border);
+  border-radius:20px;
+  box-shadow:var(--shadow-md);
+  overflow:hidden;
+}
+.notebook-head{
+  padding:20px 22px 16px;
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.day-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.day-tab{
+  position:relative;height:34px;padding:0 13px;border-radius:10px;
+  border:1px solid var(--card-border);background:var(--paper);color:var(--slate);
+  font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;
+  transition:all .2s ease;
+}
+.day-tab:hover{border-color:var(--gold);color:var(--navy)}
+.day-tab.on{background:#0d1b33;border-color:#0d1b33;color:#fff}
+[data-theme="dark"] .day-tab.on{background:var(--gold);border-color:var(--gold);color:#0d1b33}
+.today-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block;
+}
+.day-tab.on .today-dot{background:#fff}
+[data-theme="dark"] .day-tab.on .today-dot{background:#0d1b33}
+
+/* Two-page open spread with realistic center spine */
+.notebook-spread{
+  position:relative;
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:245px;
+}
+.notebook-spread::before{
+  /* Center spine crease */
+  content:"";position:absolute;top:0;bottom:0;left:50%;width:28px;
+  transform:translateX(-50%);pointer-events:none;z-index:2;
+  background:linear-gradient(90deg, transparent, var(--spine-shadow) 48%, rgba(13,27,51,.15) 50%, var(--spine-shadow) 52%, transparent);
+}
+.nb-page{
+  padding:20px 24px;
+  background-image:repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 35px,
+    var(--notebook-line) 35px,
+    var(--notebook-line) 36px
+  );
+}
+.nb-page-title{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:12.5px;font-weight:700;color:var(--purple);
+  margin-bottom:14px;padding-bottom:6px;border-bottom:1.5px solid rgba(209,170,92,.45);
+}
+.planner-form{display:grid;grid-template-columns:120px 1fr auto;gap:8px;margin-bottom:14px}
+.planner-entries{display:flex;flex-direction:column;gap:8px}
+.plan-entry{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 12px;border-radius:12px;
+  background:color-mix(in srgb, var(--card-bg) 90%, transparent);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
+}
+.plan-time{
+  padding:3px 9px;border-radius:8px;
+  background:var(--btn-bg);color:var(--purple);
+  font:700 12px "Manrope",sans-serif;direction:ltr;flex:none;
+}
+.plan-txt{flex:1;font-size:13px;color:var(--ink);word-break:break-word}
+
+/* Thin gold "now" line on today's schedule */
+.now-line{
+  display:flex;align-items:center;gap:8px;margin:4px 0;
+}
+.now-line::before,.now-line::after{
+  content:"";flex:1;height:1.5px;background:var(--gold);
+}
+.now-line span{
+  padding:2px 9px;border-radius:999px;
+  background:var(--gold);color:#0d1b33;
+  font:800 10.5px "Manrope",sans-serif;direction:ltr;
+}
+
+/* =========================================================
+   9. D) ACTIVITY WALL (12-Week Gold Heatmap)
+   ========================================================= */
+.heat-wrap{overflow-x:auto;padding-bottom:4px}
+.heat-layout{display:inline-flex;gap:8px;align-items:flex-start;min-width:100%}
+.heat-days{
+  display:grid;grid-template-rows:repeat(7,18px);gap:5px;
+  padding-top:2px;font-size:10px;color:var(--text-muted);
+  text-align:start;min-width:34px;
+}
+.heat-days span{line-height:18px}
+.heat-grid{
+  display:grid;
+  grid-template-columns:repeat(12,minmax(16px,1fr));
+  grid-template-rows:repeat(7,18px);
+  grid-auto-flow:column;
+  gap:5px;flex:1;
+}
+.heat-cell{
+  border-radius:5px;background:var(--btn-bg);
+  border:1px solid transparent;padding:0;
+  transition:transform .18s ease, border-color .18s ease;
+}
+.heat-cell:hover,.heat-cell:focus-visible{transform:scale(1.16);border-color:var(--navy);z-index:2}
+.heat-cell.l1{background:var(--heat-1)}
+.heat-cell.l2{background:var(--heat-2)}
+.heat-cell.l3{background:var(--heat-3)}
+.heat-cell.l4{background:var(--heat-4)}
+.heat-cell.future{opacity:.28;pointer-events:none}
+.heat-cell.is-today{box-shadow:0 0 0 1.8px var(--navy)}
+
+.heat-foot{
+  margin-top:14px;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--slate);
+}
+.heat-tip{min-height:18px;font-weight:600;color:var(--navy)}
+.heat-legend{display:inline-flex;align-items:center;gap:5px}
+.heat-legend i{width:13px;height:13px;border-radius:4px;display:inline-block;background:var(--btn-bg)}
+.heat-legend i.l1{background:var(--heat-1)}
+.heat-legend i.l2{background:var(--heat-2)}
+.heat-legend i.l3{background:var(--heat-3)}
+.heat-legend i.l4{background:var(--heat-4)}
+
+/* =========================================================
+   10. E) GROWTH PLANT (Botanical SVG)
+   ========================================================= */
+.plant-stage{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  text-align:center;gap:10px;
+}
+.plant-frame{
+  width:176px;height:168px;border-radius:18px;
+  background:radial-gradient(circle at 50% 72%, rgba(184,215,210,.22), transparent 68%), var(--paper);
+  border:1px solid var(--line);
+  display:grid;place-items:center;overflow:hidden;
+}
+.plant-svg{width:154px;height:154px}
+.plant-group{
+  transform-origin:80px 118px;
+  transition:opacity .4s ease, transform .4s ease;
+}
+.plant-sway{
+  transform-origin:80px 118px;
+  animation:leafSway 5.4s ease-in-out infinite;
+}
+@keyframes leafSway{
+  0%,100%{transform:rotate(-1.8deg)}
+  50%{transform:rotate(2deg)}
+}
+.plant-info{width:100%}
+.plant-stage-name{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px;border-radius:999px;
+  background:rgba(209,170,92,.16);border:1px solid rgba(209,170,92,.45);
+  color:var(--navy);font-size:12.5px;font-weight:700;
+}
+.plant-next{margin:8px 0 10px;font-size:12px;color:var(--slate)}
+.mini-bar{height:7px;border-radius:999px;background:var(--btn-bg);overflow:hidden}
+.mini-bar u{display:block;height:100%;background:var(--gold);border-radius:999px;transition:width .4s ease}
+
+/* =========================================================
+   11. F) ABSENCE TRACKER (Hearts)
+   ========================================================= */
+.abs-form{display:grid;grid-template-columns:1fr 140px auto;gap:8px;margin-bottom:14px}
+.abs-list{display:flex;flex-direction:column;gap:10px}
+.abs-row{
+  padding:13px 14px;border-radius:15px;
+  background:var(--paper);border:1px solid var(--line);
+  display:flex;flex-direction:column;gap:10px;
+  transition:border-color .25s ease, background-color .25s ease;
+}
+.abs-row.danger{
+  border-color:rgba(229,72,77,.65);
+  background:rgba(229,72,77,.07);
+}
+.abs-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.abs-name{font-size:14px;font-weight:700;color:var(--navy)}
+.abs-row.danger .abs-name{color:var(--danger)}
+.abs-controls{display:flex;align-items:center;gap:6px}
+.abs-cnt{font:700 12.5px "Manrope",sans-serif;color:var(--slate);direction:ltr;min-width:44px;text-align:center}
+.step-btn{
+  width:30px;height:30px;border-radius:9px;
+  border:1px solid var(--card-border);background:var(--card-bg);color:var(--navy);
+  font:700 15px "Manrope",sans-serif;display:grid;place-items:center;
+  transition:border-color .2s ease, background-color .2s ease;
+}
+.step-btn:hover{border-color:var(--gold)}
+
+.hearts-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.heart-ico{
+  width:19px;height:19px;display:inline-flex;align-items:center;justify-content:center;
+  transition:transform .25s ease, opacity .25s ease;
+}
+.heart-ico.full svg{fill:var(--gold);stroke:var(--gold)}
+.heart-ico.empty svg{fill:none;stroke:var(--text-muted);opacity:.45}
+.heart-ico.last svg{fill:var(--danger);stroke:var(--danger);animation:heartPulse 1.3s ease-in-out infinite}
+@keyframes heartPulse{
+  0%,100%{transform:scale(1)}
+  45%{transform:scale(1.24)}
+}
+.danger-pill{
+  margin-inline-start:auto;
+  padding:3px 10px;border-radius:999px;
+  background:var(--danger);color:#fff;
+  font-size:11px;font-weight:700;
+}
+
+/* =========================================================
+   12. G) CONTINUE WHERE YOU LEFT OFF
+   ========================================================= */
+.resume-body{
+  flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+}
+.resume-card-inner{
+  position:relative;padding:16px;border-radius:16px;
+  background:var(--paper);border:1px solid var(--line);
+  border-inline-start:4px solid var(--gold);
+}
+.resume-kicker{font-size:11px;font-weight:700;color:var(--purple);margin-bottom:6px;display:block}
+.resume-title{margin:0 0 8px;font-size:15.5px;font-weight:700;color:var(--navy);line-height:1.45}
+.resume-time{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--slate)}
+.empty-state{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;gap:8px;padding:18px 12px;border-radius:16px;
+  background:var(--paper);border:1px dashed var(--card-border);color:var(--slate);
+  font-size:12.5px;line-height:1.7;
+}
+.empty-state b{color:var(--navy);font-size:13.5px}
+
+/* =========================================================
+   13. TOAST & FOOTER
+   ========================================================= */
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(16px);
+  z-index:260;padding:10px 18px;border-radius:14px;
+  background:#0d1b33;color:#fff;border:1px solid rgba(209,170,92,.6);
+  font-size:13px;font-weight:600;box-shadow:0 14px 32px rgba(0,0,0,.32);
+  opacity:0;pointer-events:none;transition:opacity .25s ease, transform .25s ease;
+  max-width:calc(100vw - 32px);text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.desk-foot{
+  text-align:center;color:var(--text-muted);font-size:12px;
+  padding:6px 0 18px;
+}
+
+/* =========================================================
+   14. RESPONSIVE & REDUCED MOTION
+   ========================================================= */
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .desk-row{grid-template-columns:1fr}
+  .span-2,.span-3{grid-column:auto}
+  .notebook-spread{grid-template-columns:1fr}
+  .notebook-spread::before{display:none}
+}
+@media(max-width:600px){
+  .desk{width:calc(100% - 20px);margin:14px auto 48px;gap:16px}
+  .desk-card{padding:18px 16px}
+  .hero{padding:20px 16px}
+  .timer-stage{grid-template-columns:1fr;gap:16px}
+  .dial-wrap{width:192px;height:192px}
+  .dial-svg{width:178px;height:178px}
+  .dial-time{font-size:38px}
+  .planner-form{grid-template-columns:112px 1fr}
+  .planner-form .btn{grid-column:1 / -1}
+  .hero-counters{gap:7px}
+  .h-stat{padding:10px 6px}
+  .h-stat small{font-size:10.5px}
+  .heat-grid{gap:4px}
+  .heat-days{gap:4px;min-width:28px;font-size:9.5px}
+  .abs-form{grid-template-columns:1fr}
+  .nb-page{padding:16px}
+  .brand-title small{display:none}
+  .back-link span{display:none}
+  .back-link{width:40px;padding:0;justify-content:center}
+  .h-stat b{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== 1. HEADER BAR ==================== -->
+<header class="topbar">
+  <div class="top-in">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <span>VC</span>
+        <img src="logo.jpeg" alt="" onerror="this.remove()">
+      </div>
+      <div class="brand-title">
+        <h1>مساحتي</h1>
+        <small>مكتب الدراسة الشخصي · VetCommitto</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="تبديل المظهر الليلي والنهاري">
+        <i data-lucide="moon" width="18"></i>
+      </button>
+      <a href="index.html" class="back-link" aria-label="العودة إلى الصفحة الرئيسية">
+        <span>الرئيسية</span>
+        <i data-lucide="arrow-left" width="17"></i>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="desk">
+
+  <!-- ==================== 2. HERO GREETING CARD ==================== -->
+  <section class="hero sky-day" id="heroCard" aria-label="الترحيب والإحصائيات">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-meta">
+          <span class="date-pill" id="todayDate"><i data-lucide="calendar" width="13"></i><span></span></span>
+          <span class="rank-badge" id="rankBadge"><i data-lucide="award" width="13"></i><span id="rankText">طالب جديد</span></span>
+        </div>
+        <div class="hero-greet-row">
+          <h2 id="greetingHeading">صباح الخير</h2>
+          <button type="button" class="name-edit-btn" id="editNameBtn" aria-label="تعديل الاسم" title="تعديل الاسم">
+            <i data-lucide="pencil" width="13"></i>
+          </button>
+        </div>
+
+        <form class="name-prompt hid" id="namePrompt" autocomplete="off">
+          <label for="nameInput">شو نناديك؟</label>
+          <input id="nameInput" type="text" maxlength="32" placeholder="اكتب اسمك الأول...">
+          <button type="submit" class="np-save">حفظ</button>
+          <button type="button" class="np-skip" id="skipNameBtn">تخطي</button>
+        </form>
+      </div>
+
+      <div class="hero-stats-wrap">
+        <div class="hero-counters">
+          <div class="h-stat">
+            <b id="cntStreak">0</b>
+            <small>أيام متواصلة</small>
+          </div>
+          <div class="h-stat">
+            <b id="cntToday">0</b>
+            <small>دقيقة اليوم</small>
+          </div>
+          <div class="h-stat">
+            <b id="cntWeek">0.0</b>
+            <small>ساعة هذا الأسبوع</small>
+          </div>
+        </div>
+
+        <div class="goal-box">
+          <div class="goal-top">
+            <span>الهدف الأسبوعي للتركيز</span>
+            <span class="goal-edit">
+              <span class="num" id="goalPct">0%</span>
+              <span>· الهدف:</span>
+              <input type="number" id="goalInput" min="1" max="100" value="10" aria-label="الهدف الأسبوعي بالساعات">
+              <span>ساعة</span>
+            </span>
+          </div>
+          <div class="goal-track"><div class="goal-fill" id="goalBar"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. ROW 1: TIMER (2) + STICKY NOTES (1) ==================== -->
+  <div class="desk-row">
+    <!-- A) Focus Timer -->
+    <article class="desk-card span-2" aria-label="مؤقّت التركيز">
+      <div class="card-head">
+        <div class="card-title">
+          <span class="card-ico"><i data-lucide="timer" width="19"></i></span>
+          <div>
+            <h2>مؤقّت التركيز</h2>
+            <p>جلسات منظّمة بدقة حتى في الخلفية</p>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="expandBtn" aria-label="وضع التركيز بملء الشاشة" title="وضع التركيز بملء الشاشة">
+          <i data-lucide="maximize-2" width="17"></i>
+        </button>
+      </div>
+
+      <div class="timer-presets" id="presetChips" role="group" aria-label="أوضاع المؤقّت">
+        <button type="button" class="chip" data-preset="25-5">25 / 5</button>
+        <button type="button" class="chip" data-preset="50-10">50 / 10</button>
+        <button type="button" class="chip" data-preset="90-20">90 / 20</button>
+        <button type="button" class="chip" data-preset="custom">مخصّص</button>
+      </div>
+
+      <div class="custom-row hid" id="customRow">
+        <label>تركيز (د)<input type="number" class="field num" id="customFocus" min="1" max="180" value="25"></label>
+        <label>استراحة (د)<input type="number" class="field num" id="customBreak" min="1" max="60" value="5"></label>
+        <button type="button" class="btn btn-ghost" id="applyCustomBtn" style="height:34px;padding:0 14px">تطبيق</button>
+      </div>
+
+      <div class="timer-stage">
+        <div class="dial-wrap" id="dialWrap">
+          <svg class="dial-svg" viewBox="0 0 196 196" aria-hidden="true">
+            <circle class="dial-bg" cx="98" cy="98" r="88"></circle>
+            <circle class="dial-fg" id="dialRing" cx="98" cy="98" r="88"></circle>
+          </svg>
+          <div class="dial-center">
+            <span class="dial-mode" id="timerModeLabel">جلسة تركيز</span>
+            <span class="dial-time" id="timerReadout">25:00</span>
+            <span class="dial-sub" id="timerSub">جاهز للبدء</span>
+          </div>
+        </div>
+
+        <div class="timer-panel">
+          <div class="timer-btns">
+            <button type="button" class="btn btn-primary" id="startPauseBtn">
+              <i data-lucide="play" width="16"></i>
+              <span id="startPauseTxt">ابدأ</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="resetTimerBtn">
+              <i data-lucide="rotate-ccw" width="15"></i>
+              <span>إعادة ضبط</span>
+            </button>
+          </div>
+
+          <div class="sound-box">
+            <div class="sound-row">
+              <i data-lucide="volume-2" width="16" style="color:var(--purple);flex:none"></i>
+              <select id="soundSelect" class="field" aria-label="صوت الخلفية">
+                <option value="none">بدون صوت</option>
+                <option value="brown">ضوضاء بنية دافئة (بدون ملفات)</option>
+                <option value="white">ضوضاء بيضاء هادئة (بدون ملفات)</option>
+                <option value="file">اختر ملف من جهازك…</option>
+              </select>
+              <input type="file" id="soundFileInput" accept="audio/*" class="hid">
+            </div>
+            <div class="file-tag hid" id="soundFileName" style="cursor:pointer" title="اضغط لتغيير الملف الصوتي"></div>
+            <div class="vol-wrap">
+              <span>مستوى الصوت</span>
+              <input type="range" id="volSlider" min="0" max="1" step="0.05" value="0.5" aria-label="مستوى الصوت">
+              <span class="num" id="volLabel" style="min-width:34px;text-align:end">50%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-strip">
+        <p id="quoteText"></p>
+        <button type="button" class="quote-next" id="nextQuoteBtn" aria-label="عبارة تحفيزية أخرى" title="عبارة أخرى">
+          <i data-lucide="refresh-cw" width="14"></i>
+        </button>
+      </div>
+    </article>
+
+    <!-- B) To-do as Sticky Notes -->
+    <article class="desk-card" aria-label="ملاحظات المهام">
+      <div class="card-head">
+        <div class="card-title">
+          <span class="card-ico"><i data-lucide="sticky-note" width="19"></i></span>
+          <div>
+            <h2>ملاحظات اليوم</h2>
+            <p>أوراق لاصقة سريعة على مكتبك</p>
+          </div>
+        </div>
+        <span class="num" id="todoCounter" style="font-size:12px;font-weight:700;color:var(--slate)">0</span>
+      </div>
+
+      <form class="todo-form" id="todoForm" autocomplete="off">
+        <input type="text" class="field" id="todoInput" maxlength="100" placeholder="أضف مهمة قصيرة..." aria-label="نص المهمة">
+        <button type="submit" class="btn btn-primary" aria-label="إضافة مهمة" style="padding:0 13px">
+          <i data-lucide="plus" width="18"></i>
+        </button>
+      </form>
+
+      <div class="notes-board" id="todoList"></div>
+
+      <div class="done-area hid" id="doneArea">
+        <button type="button" class="done-toggle" id="doneToggleBtn" aria-expanded="false">
+          <i data-lucide="check-circle-2" width="14" style="color:var(--gold)"></i>
+          <span id="doneToggleTxt">المنجزة (0)</span>
+        </button>
+        <div class="done-list hid" id="doneList"></div>
+      </div>
+    </article>
+  </div>
+
+  <!-- ==================== 4. ROW 2: WEEKLY PLANNER NOTEBOOK (FULL) ==================== -->
+  <section class="notebook" aria-label="مخطط الأسبوع">
+    <div class="notebook-head">
+      <div class="card-title">
+        <span class="card-ico"><i data-lucide="book-open" width="19"></i></span>
+        <div>
+          <h2>دفتر مخطط الأسبوع</h2>
+          <p>محاضراتك ومواعيد دراستك مرتّبة حسب الوقت</p>
+        </div>
+      </div>
+      <div class="day-tabs" id="dayTabs" role="tablist" aria-label="أيام الأسبوع"></div>
+    </div>
+
+    <div class="notebook-spread">
+      <!-- Right page (in RTL): Add entry + overview -->
+      <div class="nb-page">
+        <div class="nb-page-title">
+          <span id="nbSelectedDayLabel">يوم الأحد</span>
+          <span class="num" id="nbDayCount" style="font-size:11.5px;color:var(--slate)">0 مواعيد</span>
+        </div>
+        <form class="planner-form" id="plannerForm" autocomplete="off">
+          <input type="time" class="field num" id="planTime" aria-label="الوقت">
+          <input type="text" class="field" id="planText" maxlength="80" placeholder="محاضرة، مختبر، مراجعة..." aria-label="عنوان الموعد">
+          <button type="submit" class="btn btn-primary">إضافة</button>
+        </form>
+        <p style="margin:6px 0 0;font-size:12px;color:var(--slate);line-height:1.8">
+          المواعيد تُرتّب تلقائياً حسب الساعة، ويظهر خط ذهبي رفيع يوضّح موقع الوقت الحالي في جدول اليوم.
+        </p>
+      </div>
+
+      <!-- Left page (in RTL): Sorted schedule entries -->
+      <div class="nb-page">
+        <div class="nb-page-title">
+          <span>جدول اليوم</span>
+          <span class="num" id="nbClockNow" style="font-size:11.5px;color:var(--gold)">--:--</span>
+        </div>
+        <div class="planner-entries" id="plannerList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. ROW 3: ACTIVITY HEATMAP (2) + GROWTH PLANT (1) ==================== -->
+  <div class="desk-row">
+    <!-- D) Activity Wall -->
+    <article class="desk-card span-2" aria-label="جدار النشاط">
+      <div class="card-head">
+        <div class="card-title">
+          <span class="card-ico"><i data-lucide="grid-3x3" width="19"></i></span>
+          <div>
+            <h2>جدار النشاط</h2>
+            <p>سجل دقائق التركيز خلال آخر 12 أسبوعاً</p>
+          </div>
+        </div>
+        <span class="num" id="totalHoursPill" style="font-size:12px;font-weight:700;color:var(--purple)">0.0 ساعة</span>
+      </div>
+
+      <div class="heat-wrap">
+        <div class="heat-layout">
+          <div class="heat-days" aria-hidden="true">
+            <span>أحد</span><span>إثنين</span><span>ثلاثاء</span><span>أربعاء</span><span>خميس</span><span>جمعة</span><span>سبت</span>
+          </div>
+          <div class="heat-grid" id="heatGrid" role="grid" aria-label="خريطة نشاط آخر 12 أسبوعاً"></div>
+        </div>
+      </div>
+
+      <div class="heat-foot">
+        <span class="heat-tip" id="heatTip">مرّر أو اضغط على أي يوم لعرض التفاصيل</span>
+        <div class="heat-legend" aria-label="مفتاح الكثافة">
+          <span>أقل</span>
+          <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i>
+          <span>أكثر</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- E) Growth Plant -->
+    <article class="desk-card" aria-label="نبتة النمو">
+      <div class="card-head">
+        <div class="card-title">
+          <span class="card-ico"><i data-lucide="sprout" width="19"></i></span>
+          <div>
+            <h2>نبتة المكتب</h2>
+            <p>تنمو مع مجموع ساعات تركيزك</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="plant-stage">
+        <div class="plant-frame">
+          <svg class="plant-svg" viewBox="0 0 160 160" role="img" aria-label="نبتة تنمو مع ساعات الدراسة">
+            <!-- Ground shadow -->
+            <ellipse cx="80" cy="144" rx="34" ry="5" fill="rgba(13,27,51,.12)"/>
+            <!-- Ceramic terracotta-navy pot -->
+            <path d="M52 114 L108 114 L101 142 C100 144 98 145 96 145 L64 145 C62 145 60 144 59 142 Z" fill="#b47252"/>
+            <path d="M52 114 L108 114 L106 122 L54 122 Z" fill="#9a5c3e" opacity=".35"/>
+            <rect x="48" y="107" width="64" height="9" rx="4.5" fill="#c78360"/>
+            <ellipse cx="80" cy="111" rx="26" ry="3.5" fill="#4e3829"/>
+
+            <!-- Stage 0: Seed -->
+            <g class="plant-group" id="pStage0" opacity="1">
+              <ellipse cx="80" cy="109" rx="6.5" ry="4.5" fill="#d1aa5c" stroke="#7d5d28" stroke-width="1.2"/>
+              <path d="M77 109 Q80 106 83 109" fill="none" stroke="#fff3d1" stroke-width="1"/>
+            </g>
+
+            <!-- Stage 1: Sprout -->
+            <g class="plant-group plant-sway" id="pStage1" opacity="0">
+              <path d="M80 111 Q79 98 80 88" fill="none" stroke="#3c7a62" stroke-width="3" stroke-linecap="round"/>
+              <path d="M80 91 C71 86 67 78 73 76 C79 75 81 84 80 91 Z" fill="#529a7c"/>
+              <path d="M80 90 C89 85 93 78 87 76 C81 75 79 83 80 90 Z" fill="#6fb597"/>
+            </g>
+
+            <!-- Stage 2: Small Plant -->
+            <g class="plant-group plant-sway" id="pStage2" opacity="0">
+              <path d="M80 111 Q78 90 80 68" fill="none" stroke="#356e57" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M80 96 C64 91 58 80 66 76 C74 73 79 86 80 96 Z" fill="#46896d"/>
+              <path d="M80 92 C96 86 102 76 94 72 C86 69 81 82 80 92 Z" fill="#5ca385"/>
+              <path d="M80 76 C69 68 67 57 74 56 C80 55 82 66 80 76 Z" fill="#6fb597"/>
+              <path d="M80 73 C91 65 93 55 86 54 C80 53 78 64 80 73 Z" fill="#88c7ac"/>
+            </g>
+
+            <!-- Stage 3: Leafy Plant -->
+            <g class="plant-group plant-sway" id="pStage3" opacity="0">
+              <path d="M80 111 Q78 82 80 48" fill="none" stroke="#2f634f" stroke-width="4" stroke-linecap="round"/>
+              <path d="M80 94 Q67 86 60 76" fill="none" stroke="#2f634f" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M80 86 Q95 78 102 68" fill="none" stroke="#2f634f" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M63 79 C48 75 46 62 56 60 C65 59 68 70 63 79 Z" fill="#3e7d63"/>
+              <path d="M99 71 C114 67 115 54 105 52 C96 51 94 62 99 71 Z" fill="#4c9175"/>
+              <path d="M80 80 C62 72 58 58 68 54 C77 51 82 66 80 80 Z" fill="#5aa284"/>
+              <path d="M80 72 C98 64 102 50 92 46 C83 43 78 58 80 72 Z" fill="#6eb698"/>
+              <path d="M80 54 C70 43 72 30 80 28 C88 30 90 43 80 54 Z" fill="#88c7ac"/>
+              <circle cx="80" cy="40" r="3.2" fill="#d1aa5c"/>
+            </g>
+
+            <!-- Stage 4: Small Tree -->
+            <g class="plant-group plant-sway" id="pStage4" opacity="0">
+              <path d="M80 112 C78 96 77 80 80 62" fill="none" stroke="#6b4b35" stroke-width="7.5" stroke-linecap="round"/>
+              <path d="M79 84 Q65 74 58 64" fill="none" stroke="#6b4b35" stroke-width="3.8" stroke-linecap="round"/>
+              <path d="M81 78 Q96 68 103 58" fill="none" stroke="#6b4b35" stroke-width="3.8" stroke-linecap="round"/>
+              <circle cx="56" cy="56" r="20" fill="#356f58"/>
+              <circle cx="104" cy="54" r="21" fill="#3f8066"/>
+              <circle cx="80" cy="42" r="26" fill="#4f9679"/>
+              <circle cx="72" cy="36" r="14" fill="#6bb395" opacity=".75"/>
+              <circle cx="94" cy="44" r="11" fill="#88c7ac" opacity=".6"/>
+              <!-- Subtle gold blossoms -->
+              <circle cx="64" cy="46" r="3" fill="#d1aa5c"/>
+              <circle cx="91" cy="34" r="3.2" fill="#f3d896"/>
+              <circle cx="106" cy="56" r="2.6" fill="#d1aa5c"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="plant-info">
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:5px">المرحلة الحالية</div>
+          <span class="plant-stage-name" id="plantStageName">بذرة</span>
+          <p class="plant-next" id="plantNextTxt">باقي 2.0 ساعة للمرحلة التالية</p>
+          <div class="mini-bar"><u id="plantBar" style="width:0"></u></div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- ==================== 6. ROW 4: ABSENCES (2) + CONTINUE (1) ==================== -->
+  <div class="desk-row">
+    <!-- F) Absence Tracker -->
+    <article class="desk-card span-2" aria-label="عدّاد الغياب">
+      <div class="card-head">
+        <div class="card-title">
+          <span class="card-ico"><i data-lucide="heart-pulse" width="19"></i></span>
+          <div>
+            <h2>عدّاد الغياب</h2>
+            <p>كل قلب يمثّل غياباً مسموحاً قبل الحرمان</p>
+          </div>
+        </div>
+      </div>
+
+      <form class="abs-form" id="absForm" autocomplete="off">
+        <input type="text" class="field" id="absName" maxlength="40" placeholder="اسم المساق (مثلاً: تشريح بيطري 1)" aria-label="اسم المساق">
+        <input type="number" class="field num" id="absMax" min="1" max="30" placeholder="المسموح (مثلاً 6)" aria-label="الغيابات المسموحة">
+        <button type="submit" class="btn btn-primary">إضافة</button>
+      </form>
+
+      <div class="abs-list" id="absList"></div>
+    </article>
+
+    <!-- G) Continue Where You Left Off -->
+    <article class="desk-card" aria-label="كمّل من وين وقفت">
+      <div class="card-head">
+        <div class="card-title">
+          <span class="card-ico"><i data-lucide="bookmark" width="19"></i></span>
+          <div>
+            <h2>كمّل من وين وقفت</h2>
+            <p>آخر ما فتحته في المنصة</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="resume-body" id="resumeBody"></div>
+    </article>
+  </div>
+
+  <footer class="desk-foot">مساحتي · منصة VetCommitto — لجنة الطب والجراحة البيطرية · جامعة العلوم والتكنولوجيا الأردنية</footer>
+</main>
+
+<!-- ==================== FULL-SCREEN FOCUS OVERLAY ==================== -->
+<div class="focus-overlay" id="focusOverlay" hidden role="dialog" aria-modal="true" aria-label="وضع التركيز الكامل">
+  <span class="fo-mode" id="foMode">جلسة تركيز</span>
+  <div class="fo-time" id="foTime">25:00</div>
+  <p class="fo-quote" id="foQuote"></p>
+  <div class="fo-actions">
+    <button type="button" class="btn btn-primary" id="foToggleBtn">
+      <i data-lucide="play" width="17"></i>
+      <span id="foToggleTxt">ابدأ</span>
+    </button>
+    <button type="button" class="btn btn-ghost" id="foCloseBtn">
+      <i data-lucide="x" width="17"></i>
+      <span>إغلاق</span>
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* =========================================================
+     1. UTILITIES & SAFE STORAGE
+     ========================================================= */
+  const $ = (id) => document.getElementById(id);
+  const BASE_TITLE = document.title;
+
+  function esc(str) {
+    return String(str == null ? "" : str).replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+
+  function uid() {
+    if (window.crypto && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+    return "id-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+  }
+
+  /* Local date YYYY-MM-DD (never UTC) */
+  function dateKey(d = new Date()) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  const store = {
+    getJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw === null) return fallback;
+        return JSON.parse(raw);
+      } catch {
+        return fallback;
+      }
+    },
+    setJSON(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    },
+    getStr(key, fallback = "") {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw === null) return fallback;
+        if (raw.startsWith('"') && raw.endsWith('"')) {
+          try { return JSON.parse(raw); } catch { return raw; }
+        }
+        return raw;
+      } catch {
+        return fallback;
+      }
+    },
+    setStr(key, val) {
+      try { localStorage.setItem(key, String(val)); } catch {}
+    }
+  };
+
+  function refreshIcons() {
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+      window.lucide.createIcons();
+    }
+  }
+
+  let toastTimer = null;
+  function showToast(msg, ms = 3000) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), ms);
+  }
+
+  /* =========================================================
+     2. OPTIONAL ?demo=1 SEED (ONLY WHEN STORAGE IS EMPTY)
+     ========================================================= */
+  function maybeSeedDemo() {
+    const hasDemoParam = new URLSearchParams(location.search).get("demo") === "1";
+    if (!hasDemoParam) return;
+    let isEmpty = true;
+    try {
+      const keys = ["vet_study_log", "vet_planner", "vet_absences", "just-vet-todos", "vet_user_name", "vet_last_opened"];
+      isEmpty = keys.every((k) => localStorage.getItem(k) === null);
+    } catch { isEmpty = false; }
+    if (!isEmpty) return;
+
+    const now = new Date();
+    const log = {};
+    const sampleMins = [45, 75, 0, 50, 95, 60, 120, 40, 80, 30, 0, 65, 90, 55, 110, 45, 70, 85, 50, 100];
+    for (let i = 0; i < 68; i++) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      const val = i < 6 ? [65, 90, 50, 120, 75, 45][i] : (i % 3 === 0 ? 0 : sampleMins[i % sampleMins.length]);
+      if (val > 0) log[dateKey(d)] = val;
+    }
+
+    const today = now.getDay();
+    store.setStr("vet_user_name", "ليث");
+    store.setJSON("vet_study_log", log);
+    store.setJSON("vet_goal", 12);
+    store.setJSON("just-vet-todos", [
+      { id: uid(), text: "مراجعة شرائح علم الأنسجة الجهازي قبل المختبر", done: false },
+      { id: uid(), text: "حل 25 سؤال من بنك الفسيولوجيا 2", done: false },
+      { id: uid(), text: "تحضير تقرير مختبر التشريح البيطري", done: false },
+      { id: uid(), text: "تثبيت جدول الامتحانات النصفية", done: true }
+    ]);
+    store.setJSON("vet_planner", [
+      { id: uid(), day: today, time: "09:00", text: "محاضرة التشريح البيطري 2 — مبنى G1" },
+      { id: uid(), day: today, time: "11:30", text: "مختبر علم الأنسجة العام" },
+      { id: uid(), day: today, time: "14:00", text: "جلسة مراجعة الفسيولوجيا في المكتبة" },
+      { id: uid(), day: today, time: "17:30", text: "حل أسئلة سنوات علم الأدوية العام" },
+      { id: uid(), day: (today + 1) % 7, time: "10:00", text: "محاضرة المناعة البيطرية — قاعة SB13" }
+    ]);
+    store.setJSON("vet_absences", [
+      { id: uid(), name: "تشريح بيطري 2", max: 6, count: 2 },
+      { id: uid(), name: "علم الأدوية العام", max: 5, count: 4 },
+      { id: uid(), name: "مختبر الأحياء الدقيقة", max: 3, count: 3 }
+    ]);
+    store.setJSON("vet_last_opened", {
+      title: "علم الأمراض العام — المحاضرة السادسة",
+      url: "index.html",
+      ts: Date.now() - 42 * 60 * 1000
+    });
+  }
+  maybeSeedDemo();
+
+  /* =========================================================
+     3. THEME MANAGEMENT (vet_theme)
+     ========================================================= */
+  function applyTheme(theme) {
+    const dark = theme === "dark";
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    const btn = $("themeToggle");
+    btn.innerHTML = dark ? '<i data-lucide="sun" width="18"></i>' : '<i data-lucide="moon" width="18"></i>';
+    btn.setAttribute("aria-label", dark ? "التبديل إلى الوضع النهاري" : "التبديل إلى الوضع الليلي");
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", dark ? "#0b1120" : "#0d1b33");
+    refreshIcons();
+  }
+  applyTheme(store.getStr("vet_theme", "light"));
+  $("themeToggle").addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    store.setStr("vet_theme", next);
+    applyTheme(next);
+  });
+
+  /* =========================================================
+     4. STUDY LOG, STATS, RANK & HERO GREETING
+     ========================================================= */
+  const RANKS = [
+    { min: 150, name: "استشاري" },
+    { min: 60,  name: "اختصاصي" },
+    { min: 20,  name: "مقيم" },
+    { min: 5,   name: "متدرّب" },
+    { min: 0,   name: "طالب جديد" }
+  ];
+
+  function getLog() {
+    const raw = store.getJSON("vet_study_log", {});
+    return raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  }
+
+  function addFocusMinutes(mins) {
+    const log = getLog();
+    const k = dateKey();
+    log[k] = (Number(log[k]) || 0) + mins;
+    store.setJSON("vet_study_log", log);
+    renderAllStats(true);
+  }
+
+  function calcTotalMinutes(log) {
+    return Object.values(log).reduce((sum, v) => sum + (Number(v) || 0), 0);
+  }
+
+  function calcWeekMinutes(log) {
+    const now = new Date();
+    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay());
+    let sum = 0;
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      sum += Number(log[dateKey(d)]) || 0;
+    }
+    return sum;
+  }
+
+  function calcStreak(log) {
+    const d = new Date();
+    if (!(Number(log[dateKey(d)]) > 0)) d.setDate(d.getDate() - 1);
+    let count = 0;
+    while (Number(log[dateKey(d)]) > 0) {
+      count++;
+      d.setDate(d.getDate() - 1);
+    }
+    return count;
+  }
+
+  function getRank(totalHours) {
+    for (const r of RANKS) {
+      if (totalHours >= r.min) return r.name;
+    }
+    return "طالب جديد";
+  }
+
+  /* Smooth counter animation */
+  function animateNumber(el, target, decimals = 0) {
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const from = Number(el.dataset.val || 0);
+    el.dataset.val = String(target);
+    if (reduced || from === target) {
+      el.textContent = decimals ? target.toFixed(decimals) : String(Math.round(target));
+      return;
+    }
+    const t0 = performance.now();
+    const dur = 360;
+    function step(now) {
+      const p = Math.min(1, (now - t0) / dur);
+      const ease = 1 - Math.pow(1 - p, 3);
+      const cur = from + (target - from) * ease;
+      el.textContent = decimals ? cur.toFixed(decimals) : String(Math.round(cur));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function renderHeroSkyAndGreeting() {
+    const h = new Date().getHours();
+    const hero = $("heroCard");
+    hero.classList.remove("sky-dawn", "sky-day", "sky-sunset", "sky-night");
+    let sky = "sky-day";
+    let greet = "مساء الخير";
+    if (h >= 5 && h < 8) { sky = "sky-dawn"; greet = "صباح الخير"; }
+    else if (h >= 8 && h < 12) { sky = "sky-day"; greet = "صباح الخير"; }
+    else if (h >= 12 && h < 17) { sky = "sky-day"; greet = "مساء الخير"; }
+    else if (h >= 17 && h < 20) { sky = "sky-sunset"; greet = "مساء الخير"; }
+    else { sky = "sky-night"; greet = "ليلتك سعيدة"; }
+    hero.classList.add(sky);
+
+    const savedName = store.getStr("vet_user_name", "").trim();
+    $("greetingHeading").textContent = savedName ? `${greet}، ${savedName}` : greet;
+
+    try {
+      const fmt = new Intl.DateTimeFormat("ar-JO", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      $("todayDate").querySelector("span").textContent = fmt.format(new Date());
+    } catch {
+      $("todayDate").querySelector("span").textContent = dateKey();
+    }
+  }
+
+  /* Polite one-time name prompt */
+  const namePrompt = $("namePrompt");
+  const nameInput = $("nameInput");
+  const hasAskedName = store.getStr("vet_user_name_asked", "") === "1";
+  if (!store.getStr("vet_user_name", "").trim() && !hasAskedName) {
+    namePrompt.classList.remove("hid");
+  }
+  $("editNameBtn").addEventListener("click", () => {
+    nameInput.value = store.getStr("vet_user_name", "");
+    namePrompt.classList.toggle("hid");
+    if (!namePrompt.classList.contains("hid")) nameInput.focus();
+  });
+  namePrompt.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const val = nameInput.value.trim().slice(0, 32);
+    store.setStr("vet_user_name", val);
+    store.setStr("vet_user_name_asked", "1");
+    namePrompt.classList.add("hid");
+    renderHeroSkyAndGreeting();
+    if (val) showToast(`أهلاً بك يا ${val}`);
+  });
+  $("skipNameBtn").addEventListener("click", () => {
+    store.setStr("vet_user_name_asked", "1");
+    namePrompt.classList.add("hid");
+  });
+
+  $("goalInput").addEventListener("change", (e) => {
+    const g = Math.min(100, Math.max(1, Number(e.target.value) || 10));
+    e.target.value = g;
+    store.setJSON("vet_goal", g);
+    renderAllStats(false);
+  });
+
+  function renderAllStats(animate = true) {
+    const log = getLog();
+    const st = calcStreak(log);
+    const todayM = Number(log[dateKey()]) || 0;
+    const weekM = calcWeekMinutes(log);
+    const weekH = weekM / 60;
+    const totalH = calcTotalMinutes(log) / 60;
+    const goal = Math.max(1, Number(store.getJSON("vet_goal", 10)) || 10);
+    const pct = Math.min(100, Math.round((weekM / (goal * 60)) * 100));
+
+    if (animate) {
+      animateNumber($("cntStreak"), st, 0);
+      animateNumber($("cntToday"), todayM, 0);
+      animateNumber($("cntWeek"), weekH, 1);
+    } else {
+      $("cntStreak").textContent = String(st);
+      $("cntToday").textContent = String(todayM);
+      $("cntWeek").textContent = weekH.toFixed(1);
+    }
+
+    $("rankText").textContent = getRank(totalH);
+    $("goalInput").value = goal;
+    $("goalPct").textContent = pct + "%";
+    $("goalBar").style.width = pct + "%";
+    $("totalHoursPill").textContent = `${totalH.toFixed(1)} ساعة إجمالاً`;
+
+    renderHeatmap(log);
+    renderPlant(totalH);
+  }
+
+  /* =========================================================
+     5. A) FOCUS TIMER, WAKE LOCK & AMBIENT AUDIO
+     ========================================================= */
+  const QUOTES = [
+    "ابدأ الآن، فالتركيز يأتي بعد البداية وليس قبلها.",
+    "كل صفحة تنجزها تقرّبك خطوة نحو هدفك.",
+    "ليس شرطاً أن تكون مثالياً، بل أن تكون مستمراً.",
+    "التقدم البسيط كل يوم يتراكم ليصبح إنجازاً كبيراً.",
+    "حافظ على تركيزك، فالعالم يمكنه الانتظار قليلاً.",
+    "العقول المتقنة تُبنى بالصبر والالتزام اليومي.",
+    "المسافة بين الحلم والواقع تسمى العمل الهادئ المستمر.",
+    "الدقائق التي تستثمرها اليوم في فهمك ستشكرك عليها غداً.",
+    "الاستمرارية هي الفارق الحقيقي بين النجاح والتأجيل.",
+    "خطوة واحدة مركّزة أفضل من ساعات من التشتت.",
+    "اجعل هذه الجلسة هادئة وخالصة لإنجاز مهمة واحدة.",
+    "كل لحظة تركيز تبني جسراً متيناً نحو تخرجك."
+  ];
+
+  let currentQuote = "";
+  function pickQuote() {
+    let next = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+    if (next === currentQuote && QUOTES.length > 1) {
+      next = QUOTES[(QUOTES.indexOf(next) + 1) % QUOTES.length];
+    }
+    currentQuote = next;
+    $("quoteText").textContent = `«${currentQuote}»`;
+    $("foQuote").textContent = `«${currentQuote}»`;
+  }
+  $("nextQuoteBtn").addEventListener("click", pickQuote);
+
+  /* Audio Engine: local file + Web Audio generated white/brown noise */
+  const sound = {
+    type: "none",
+    vol: Math.min(1, Math.max(0, Number(store.getJSON("vet_vol", 0.5)) || 0.5)),
+    audioEl: null,
+    fileUrl: null,
+    ctx: null,
+    noiseNode: null,
+    gainNode: null,
+
+    ensureCtx() {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) this.ctx = new AC();
+      }
+      if (this.ctx && this.ctx.state === "suspended") {
+        this.ctx.resume().catch(() => {});
+      }
+      return this.ctx;
+    },
+
+    stopAll() {
+      if (this.audioEl) {
+        try { this.audioEl.pause(); } catch {}
+      }
+      if (this.noiseNode) {
+        try { this.noiseNode.stop(); this.noiseNode.disconnect(); } catch {}
+        this.noiseNode = null;
+      }
+      if (this.gainNode) {
+        try { this.gainNode.disconnect(); } catch {}
+        this.gainNode = null;
+      }
+    },
+
+    setVolume(v) {
+      this.vol = Math.min(1, Math.max(0, Number(v) || 0));
+      store.setJSON("vet_vol", this.vol);
+      $("volLabel").textContent = Math.round(this.vol * 100) + "%";
+      if (this.audioEl) this.audioEl.volume = this.vol;
+      if (this.gainNode && this.ctx) {
+        this.gainNode.gain.setTargetAtTime(this.vol * 0.16, this.ctx.currentTime, 0.05);
+      }
+    },
+
+    playIfFocus() {
+      if (!T.running || T.mode !== "focus" || this.type === "none") {
+        this.stopAll();
+        return;
+      }
+      this.stopAll();
+      if (this.type === "file") {
+        if (!this.fileUrl) return;
+        if (!this.audioEl) {
+          this.audioEl = new Audio();
+          this.audioEl.loop = true;
+        }
+        if (this.audioEl.src !== this.fileUrl) this.audioEl.src = this.fileUrl;
+        this.audioEl.volume = this.vol;
+        this.audioEl.play().catch(() => {});
+        return;
+      }
+      if (this.type === "white" || this.type === "brown") {
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        const sr = ctx.sampleRate;
+        const len = sr * 3;
+        const buf = ctx.createBuffer(1, len, sr);
+        const data = buf.getChannelData(0);
+        if (this.type === "white") {
+          for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * 0.5;
+        } else {
+          let last = 0;
+          for (let i = 0; i < len; i++) {
+            const w = Math.random() * 2 - 1;
+            last = (last + 0.02 * w) / 1.02;
+            data[i] = last * 3.2;
+          }
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = this.type === "brown" ? 480 : 1800;
+
+        const gain = ctx.createGain();
+        gain.gain.value = this.vol * 0.16;
+
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        src.start();
+        this.noiseNode = src;
+        this.gainNode = gain;
+      }
+    },
+
+    beep() {
+      try {
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        [0, 0.22, 0.44].forEach((offset, idx) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = idx === 2 ? 1046 : 880;
+          g.gain.setValueAtTime(0.001, ctx.currentTime + offset);
+          g.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + offset + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.17);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(ctx.currentTime + offset);
+          osc.stop(ctx.currentTime + offset + 0.18);
+        });
+      } catch {}
+      try { navigator.vibrate && navigator.vibrate([180, 90, 180]); } catch {}
+    }
+  };
+
+  $("volSlider").value = sound.vol;
+  $("volLabel").textContent = Math.round(sound.vol * 100) + "%";
+  $("volSlider").addEventListener("input", (e) => sound.setVolume(e.target.value));
+
+  $("soundSelect").addEventListener("change", (e) => {
+    const val = e.target.value;
+    if (val === "file") {
+      $("soundFileInput").click();
+      if (!sound.fileUrl) {
+        sound.type = "none";
+      } else {
+        sound.type = "file";
+        sound.playIfFocus();
+      }
+    } else {
+      sound.type = val;
+      $("soundFileName").classList.add("hid");
+      sound.playIfFocus();
+    }
+  });
+
+  $("soundFileName").addEventListener("click", () => $("soundFileInput").click());
+  $("soundFileInput").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) {
+      if (!sound.fileUrl) {
+        $("soundSelect").value = "none";
+        sound.type = "none";
+      }
+      return;
+    }
+    if (sound.fileUrl) {
+      try { URL.revokeObjectURL(sound.fileUrl); } catch {}
+    }
+    sound.fileUrl = URL.createObjectURL(file);
+    sound.type = "file";
+    $("soundFileName").textContent = `الملف المختار: ${file.name}`;
+    $("soundFileName").classList.remove("hid");
+    sound.playIfFocus();
+  });
+
+  /* Timer state */
+  const savedCfg = store.getJSON("vet_timer_cfg", { preset: "25-5", focus: 25, brk: 5 });
+  const CIRC = 2 * Math.PI * 88; // 552.92
+  const T = {
+    preset: savedCfg.preset || "25-5",
+    focus: Math.min(180, Math.max(1, Number(savedCfg.focus) || 25)),
+    brk: Math.min(60, Math.max(1, Number(savedCfg.brk) || 5)),
+    mode: "focus",
+    running: false,
+    left: (Math.min(180, Math.max(1, Number(savedCfg.focus) || 25))) * 60,
+    endAt: 0,
+    interval: null
+  };
+
+  let wakeLock = null;
+  async function requestWakeLock() {
+    try {
+      if ("wakeLock" in navigator && !wakeLock) {
+        wakeLock = await navigator.wakeLock.request("screen");
+        wakeLock.addEventListener("release", () => { wakeLock = null; });
+      }
+    } catch {}
+  }
+  function releaseWakeLock() {
+    try { wakeLock && wakeLock.release(); } catch {}
+    wakeLock = null;
+  }
+
+  function formatMMSS(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function paintTimer() {
+    const total = (T.mode === "focus" ? T.focus : T.brk) * 60;
+    const progress = total > 0 ? Math.min(1, Math.max(0, (total - T.left) / total)) : 0;
+    const mmss = formatMMSS(T.left);
+    const modeStr = T.mode === "focus" ? `جلسة تركيز · ${T.focus} د` : `استراحة · ${T.brk} د`;
+
+    $("timerReadout").textContent = mmss;
+    $("foTime").textContent = mmss;
+    $("timerModeLabel").textContent = modeStr;
+    $("foMode").textContent = modeStr;
+    $("timerSub").textContent = T.running
+      ? (T.mode === "focus" ? "ركّز بهدوء…" : "وقت استراحة قصيرة")
+      : (T.left === total ? "جاهز للبدء" : "متوقف مؤقتاً");
+
+    $("dialRing").style.strokeDasharray = CIRC.toFixed(2);
+    $("dialRing").style.strokeDashoffset = (CIRC * (1 - progress)).toFixed(2);
+    $("dialWrap").classList.toggle("running", T.running);
+
+    const toggleLabel = T.running ? "إيقاف" : "ابدأ";
+    const icoName = T.running ? "pause" : "play";
+    $("startPauseBtn").innerHTML = `<i data-lucide="${icoName}" width="16"></i><span id="startPauseTxt">${toggleLabel}</span>`;
+    $("foToggleBtn").innerHTML = `<i data-lucide="${icoName}" width="17"></i><span id="foToggleTxt">${toggleLabel}</span>`;
+    refreshIcons();
+
+    document.title = T.running ? `${mmss} · ${BASE_TITLE}` : BASE_TITLE;
+
+    document.querySelectorAll("#presetChips .chip").forEach((c) => {
+      c.classList.toggle("on", c.dataset.preset === T.preset);
+    });
+    $("customRow").classList.toggle("hid", T.preset !== "custom");
+  }
+
+  function syncTimer() {
+    if (!T.running) return;
+    const rem = Math.max(0, Math.round((T.endAt - Date.now()) / 1000));
+    T.left = rem;
+    if (rem <= 0) {
+      finishSession();
+    } else {
+      paintTimer();
+    }
+  }
+
+  function startTimer() {
+    if (T.left <= 0) T.left = (T.mode === "focus" ? T.focus : T.brk) * 60;
+    T.endAt = Date.now() + T.left * 1000;
+    T.running = true;
+    clearInterval(T.interval);
+    T.interval = setInterval(syncTimer, 400);
+    requestWakeLock();
+    sound.playIfFocus();
+    paintTimer();
+  }
+
+  function pauseTimer() {
+    if (T.running) {
+      T.left = Math.max(0, Math.round((T.endAt - Date.now()) / 1000));
+    }
+    clearInterval(T.interval);
+    T.running = false;
+    sound.stopAll();
+    if ($("focusOverlay").hidden) releaseWakeLock();
+    paintTimer();
+  }
+
+  function resetTimer() {
+    clearInterval(T.interval);
+    T.running = false;
+    T.mode = "focus";
+    T.left = T.focus * 60;
+    sound.stopAll();
+    if ($("focusOverlay").hidden) releaseWakeLock();
+    paintTimer();
+  }
+
+  function finishSession() {
+    clearInterval(T.interval);
+    T.running = false;
+    sound.stopAll();
+    sound.beep();
+
+    if (T.mode === "focus") {
+      addFocusMinutes(T.focus);
+      showToast(`أحسنت! أنهيت ${T.focus} دقيقة من التركيز — خذ استراحة`);
+      T.mode = "break";
+      T.left = T.brk * 60;
+    } else {
+      showToast("انتهت الاستراحة، مستعد لجلسة تركيز جديدة");
+      T.mode = "focus";
+      T.left = T.focus * 60;
+    }
+
+    if ($("focusOverlay").hidden) releaseWakeLock();
+    pickQuote();
+    paintTimer();
+  }
+
+  function setTimerPreset(f, b, preset) {
+    T.focus = f;
+    T.brk = b;
+    T.preset = preset;
+    store.setJSON("vet_timer_cfg", { preset, focus: f, brk: b });
+    resetTimer();
+  }
+
+  $("startPauseBtn").addEventListener("click", () => (T.running ? pauseTimer() : startTimer()));
+  $("foToggleBtn").addEventListener("click", () => (T.running ? pauseTimer() : startTimer()));
+  $("resetTimerBtn").addEventListener("click", resetTimer);
+
+  $("presetChips").addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-preset]");
+    if (!chip) return;
+    const p = chip.dataset.preset;
+    if (p === "custom") {
+      T.preset = "custom";
+      $("customFocus").value = T.focus;
+      $("customBreak").value = T.brk;
+      paintTimer();
+    } else {
+      const [f, b] = p.split("-").map(Number);
+      setTimerPreset(f, b, p);
+    }
+  });
+
+  $("applyCustomBtn").addEventListener("click", () => {
+    const f = Math.min(180, Math.max(1, Number($("customFocus").value) || 25));
+    const b = Math.min(60, Math.max(1, Number($("customBreak").value) || 5));
+    $("customFocus").value = f;
+    $("customBreak").value = b;
+    setTimerPreset(f, b, "custom");
+    showToast(`تم ضبط المؤقّت: ${f} د تركيز / ${b} د استراحة`);
+  });
+
+  /* Full-screen Focus Mode */
+  function openFocusOverlay() {
+    const ov = $("focusOverlay");
+    ov.hidden = false;
+    document.body.style.overflow = "hidden";
+    requestWakeLock();
+    try {
+      if (ov.requestFullscreen) ov.requestFullscreen().catch(() => {});
+    } catch {}
+  }
+  function closeFocusOverlay() {
+    const ov = $("focusOverlay");
+    ov.hidden = true;
+    document.body.style.overflow = "";
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    } catch {}
+    if (!T.running) releaseWakeLock();
+  }
+
+  $("expandBtn").addEventListener("click", openFocusOverlay);
+  $("foCloseBtn").addEventListener("click", closeFocusOverlay);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !$("focusOverlay").hidden) closeFocusOverlay();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && T.running) {
+      syncTimer();
+      requestWakeLock();
+    }
+  });
+
+  /* =========================================================
+     6. B) TO-DO STICKY NOTES (just-vet-todos)
+     ========================================================= */
+  const NOTE_ROTS = [-2, 1, -1, 2];
+  let showDoneList = false;
+
+  function getTodos() {
+    const arr = store.getJSON("just-vet-todos", []);
+    return Array.isArray(arr) ? arr : [];
+  }
+
+  function renderTodos() {
+    const all = getTodos();
+    const active = all.filter((t) => !t.done);
+    const done = all.filter((t) => t.done);
+
+    $("todoCounter").textContent = `${active.length} متبقية`;
+
+    const board = $("todoList");
+    if (!active.length) {
+      board.innerHTML = `<div class="empty-state"><b>مكتبك مرتّب!</b><span>أضف ملاحظة لاصقة لمهامك اليومية.</span></div>`;
+    } else {
+      board.innerHTML = active.map((t, idx) => {
+        const rot = NOTE_ROTS[idx % NOTE_ROTS.length];
+        const col = idx % 4;
+        return `
+          <div class="sticky-note c${col}" data-todo-id="${esc(t.id)}" style="--rot:${rot}deg">
+            <button type="button" class="note-chk" data-todo-act="done" data-id="${esc(t.id)}" aria-label="تحديد كمكتملة"></button>
+            <span class="note-txt">${esc(t.text)}</span>
+            <button type="button" class="note-del" data-todo-act="del" data-id="${esc(t.id)}" aria-label="حذف المهمة">
+              <i data-lucide="x" width="15"></i>
+            </button>
+          </div>`;
+      }).join("");
+    }
+
+    const doneArea = $("doneArea");
+    const doneList = $("doneList");
+    doneArea.classList.toggle("hid", done.length === 0);
+    $("doneToggleTxt").textContent = `المنجزة (${done.length})`;
+    $("doneToggleBtn").setAttribute("aria-expanded", String(showDoneList));
+    doneList.classList.toggle("hid", !showDoneList);
+
+    doneList.innerHTML = done.map((t) => `
+      <div class="done-item">
+        <button type="button" class="note-chk" data-todo-act="undone" data-id="${esc(t.id)}" aria-label="استعادة المهمة">
+          <i data-lucide="check" width="12"></i>
+        </button>
+        <span>${esc(t.text)}</span>
+        <button type="button" class="note-del" data-todo-act="del" data-id="${esc(t.id)}" aria-label="حذف المهمة">
+          <i data-lucide="trash-2" width="14"></i>
+        </button>
+      </div>`).join("");
+
+    refreshIcons();
+  }
+
+  $("todoForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const txt = $("todoInput").value.trim().slice(0, 100);
+    if (!txt) return;
+    const all = getTodos();
+    all.unshift({ id: uid(), text: txt, done: false });
+    store.setJSON("just-vet-todos", all);
+    $("todoInput").value = "";
+    renderTodos();
+  });
+
+  $("doneToggleBtn").addEventListener("click", () => {
+    showDoneList = !showDoneList;
+    renderTodos();
+  });
+
+  function handleTodoClick(e) {
+    const btn = e.target.closest("[data-todo-act]");
+    if (!btn) return;
+    const act = btn.dataset.todoAct;
+    const id = btn.dataset.id;
+
+    if (act === "done") {
+      const noteEl = btn.closest(".sticky-note");
+      if (noteEl) {
+        noteEl.classList.add("folding");
+        setTimeout(() => {
+          const next = getTodos().map((t) => (String(t.id) === id ? { ...t, done: true } : t));
+          store.setJSON("just-vet-todos", next);
+          renderTodos();
+        }, 240);
+        return;
+      }
+    }
+    if (act === "undone") {
+      const next = getTodos().map((t) => (String(t.id) === id ? { ...t, done: false } : t));
+      store.setJSON("just-vet-todos", next);
+      renderTodos();
+    } else if (act === "del") {
+      const next = getTodos().filter((t) => String(t.id) !== id);
+      store.setJSON("just-vet-todos", next);
+      renderTodos();
+    }
+  }
+  $("todoList").addEventListener("click", handleTodoClick);
+  $("doneList").addEventListener("click", handleTodoClick);
+
+  /* =========================================================
+     7. C) WEEKLY PLANNER (vet_planner)
+     ========================================================= */
+  const DAYS = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+  let selectedDay = new Date().getDay();
+
+  function getPlanner() {
+    const arr = store.getJSON("vet_planner", []);
+    return Array.isArray(arr) ? arr : [];
+  }
+
+  function currentHHMM() {
+    const n = new Date();
+    return `${String(n.getHours()).padStart(2, "0")}:${String(n.getMinutes()).padStart(2, "0")}`;
+  }
+
+  function renderPlanner() {
+    const today = new Date().getDay();
+    const nowStr = currentHHMM();
+    $("nbClockNow").textContent = nowStr;
+    $("nbSelectedDayLabel").textContent = `يوم ${DAYS[selectedDay]}`;
+
+    $("dayTabs").innerHTML = DAYS.map((name, idx) => `
+      <button type="button" class="day-tab ${idx === selectedDay ? "on" : ""}" role="tab" aria-selected="${idx === selectedDay}" data-day="${idx}">
+        ${esc(name)}${idx === today ? '<span class="today-dot" title="اليوم"></span>' : ""}
+      </button>`).join("");
+
+    const entries = getPlanner()
+      .filter((x) => Number(x.day) === selectedDay)
+      .sort((a, b) => (a.time || "99:99").localeCompare(b.time || "99:99"));
+
+    $("nbDayCount").textContent = `${entries.length} ${entries.length === 1 ? "موعد" : "مواعيد"}`;
+
+    const listEl = $("plannerList");
+    const isToday = selectedDay === today;
+    const nowLineHtml = `<div class="now-line" aria-label="الوقت الحالي"><span>الآن ${nowStr}</span></div>`;
+
+    if (!entries.length) {
+      listEl.innerHTML =
+        (isToday ? nowLineHtml : "") +
+        `<div class="empty-state" style="min-height:130px"><b>صفحة فارغة</b><span>لا توجد مواعيد مجدولة ليوم ${esc(DAYS[selectedDay])}.</span></div>`;
+      return;
+    }
+
+    let html = "";
+    let nowInserted = false;
+    entries.forEach((item) => {
+      if (isToday && !nowInserted && item.time && item.time >= nowStr) {
+        html += nowLineHtml;
+        nowInserted = true;
+      }
+      html += `
+        <div class="plan-entry">
+          <span class="plan-time">${esc(item.time || "--:--")}</span>
+          <span class="plan-txt">${esc(item.text)}</span>
+          <button type="button" class="note-del" data-plan-del="${esc(item.id)}" aria-label="حذف الموعد">
+            <i data-lucide="x" width="15"></i>
+          </button>
+        </div>`;
+    });
+    if (isToday && !nowInserted) html += nowLineHtml;
+
+    listEl.innerHTML = html;
+    refreshIcons();
+  }
+
+  $("dayTabs").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-day]");
+    if (!btn) return;
+    selectedDay = Number(btn.dataset.day);
+    renderPlanner();
+  });
+
+  $("plannerForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = $("planText").value.trim().slice(0, 80);
+    if (!text) return;
+    const time = $("planTime").value || "";
+    const all = getPlanner();
+    all.push({ id: uid(), day: selectedDay, time, text });
+    store.setJSON("vet_planner", all);
+    $("planText").value = "";
+    renderPlanner();
+  });
+
+  $("plannerList").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-plan-del]");
+    if (!btn) return;
+    const id = btn.dataset.planDel;
+    store.setJSON("vet_planner", getPlanner().filter((x) => String(x.id) !== id));
+    renderPlanner();
+  });
+
+  /* Refresh the thin gold "now" line every minute */
+  setInterval(() => {
+    if (selectedDay === new Date().getDay()) renderPlanner();
+  }, 60000);
+
+  /* =========================================================
+     8. D) ACTIVITY WALL (12 Weeks x 7 Days Heatmap)
+     ========================================================= */
+  function heatLevel(mins) {
+    if (mins <= 0) return "";
+    if (mins < 30) return "l1";
+    if (mins < 60) return "l2";
+    if (mins < 120) return "l3";
+    return "l4";
+  }
+
+  function renderHeatmap(log) {
+    const today = new Date();
+    const todayStr = dateKey(today);
+    const todayEnd = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    /* Start on Sunday 11 weeks prior to the start of this week => exactly 12 weeks (84 cells) */
+    const thisWeekSun = new Date(today.getFullYear(), today.getMonth(), today.getDate() - today.getDay());
+    const startSun = new Date(thisWeekSun.getFullYear(), thisWeekSun.getMonth(), thisWeekSun.getDate() - 11 * 7);
+
+    let dateFmt = null;
+    try { dateFmt = new Intl.DateTimeFormat("ar-JO", { day: "numeric", month: "short", year: "numeric" }); } catch {}
+
+    const cells = [];
+    for (let i = 0; i < 84; i++) {
+      const d = new Date(startSun.getFullYear(), startSun.getMonth(), startSun.getDate() + i);
+      const key = dateKey(d);
+      const isFuture = d > todayEnd;
+      const mins = isFuture ? 0 : (Number(log[key]) || 0);
+      const lvl = heatLevel(mins);
+      const labelDate = dateFmt ? dateFmt.format(d) : key;
+      const tip = isFuture ? `${labelDate}` : `${labelDate} — ${mins} دقيقة تركيز`;
+      cells.push(
+        `<button type="button" class="heat-cell ${lvl} ${isFuture ? "future" : ""} ${key === todayStr ? "is-today" : ""}" data-tip="${esc(tip)}" aria-label="${esc(tip)}" title="${esc(tip)}"></button>`
+      );
+    }
+    $("heatGrid").innerHTML = cells.join("");
+  }
+
+  $("heatGrid").addEventListener("mouseover", (e) => {
+    const c = e.target.closest(".heat-cell");
+    if (c && c.dataset.tip) $("heatTip").textContent = c.dataset.tip;
+  });
+  $("heatGrid").addEventListener("click", (e) => {
+    const c = e.target.closest(".heat-cell");
+    if (c && c.dataset.tip) $("heatTip").textContent = c.dataset.tip;
+  });
+
+  /* =========================================================
+     9. E) GROWTH PLANT (Thresholds: 0, 2, 8, 20, 50 hours)
+     ========================================================= */
+  const PLANT_STAGES = [
+    { min: 0,  name: "بذرة",         next: 2 },
+    { min: 2,  name: "برعم",         next: 8 },
+    { min: 8,  name: "نبتة صغيرة",   next: 20 },
+    { min: 20, name: "نبتة مورقة",   next: 50 },
+    { min: 50, name: "شجرة صغيرة",   next: null }
+  ];
+
+  function renderPlant(totalHours) {
+    let idx = 0;
+    for (let i = PLANT_STAGES.length - 1; i >= 0; i--) {
+      if (totalHours >= PLANT_STAGES[i].min) { idx = i; break; }
+    }
+    for (let i = 0; i < 5; i++) {
+      const g = $("pStage" + i);
+      if (g) g.setAttribute("opacity", i === idx ? "1" : "0");
+    }
+    const st = PLANT_STAGES[idx];
+    $("plantStageName").textContent = st.name;
+    if (st.next === null) {
+      $("plantNextTxt").textContent = `بلغت أقصى نمو (${totalHours.toFixed(1)} ساعة تركيز)`;
+      $("plantBar").style.width = "100%";
+    } else {
+      const rem = Math.max(0, st.next - totalHours);
+      const pct = Math.min(100, Math.max(0, ((totalHours - st.min) / (st.next - st.min)) * 100));
+      $("plantNextTxt").textContent = `باقي ${rem.toFixed(1)} ساعة لمرحلة «${PLANT_STAGES[idx + 1].name}»`;
+      $("plantBar").style.width = pct.toFixed(1) + "%";
+    }
+  }
+
+  /* =========================================================
+     10. F) ABSENCE TRACKER WITH HEARTS (vet_absences)
+     ========================================================= */
+  function getAbsences() {
+    const arr = store.getJSON("vet_absences", []);
+    return Array.isArray(arr) ? arr : [];
+  }
+
+  function renderAbsences() {
+    const items = getAbsences();
+    const list = $("absList");
+    if (!items.length) {
+      list.innerHTML = `<div class="empty-state"><b>لا توجد مساقات مضافة</b><span>أضف مساقك وحدّد عدد الغيابات المسموحة لمتابعتها بالقلوب.</span></div>`;
+      return;
+    }
+
+    const heartSvg = `<svg width="17" height="17" viewBox="0 0 24 24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`;
+
+    list.innerHTML = items.map((x) => {
+      const max = Math.max(1, Number(x.max) || 1);
+      const count = Math.max(0, Number(x.count) || 0);
+      const rem = Math.max(0, max - count);
+      const atLimit = count >= max;
+
+      let hearts = "";
+      for (let i = 0; i < max; i++) {
+        const isFull = i < rem;
+        const isLast = rem === 1 && i === 0;
+        const cls = isLast ? "last" : (isFull ? "full" : "empty");
+        hearts += `<span class="heart-ico ${cls}">${heartSvg}</span>`;
+      }
+
+      return `
+        <div class="abs-row ${atLimit ? "danger" : ""}">
+          <div class="abs-top">
+            <span class="abs-name">${esc(x.name)}</span>
+            <div class="abs-controls">
+              <span class="abs-cnt">${count} / ${max}</span>
+              <button type="button" class="step-btn" data-abs-act="dec" data-id="${esc(x.id)}" aria-label="إنقاص غياب">−</button>
+              <button type="button" class="step-btn" data-abs-act="inc" data-id="${esc(x.id)}" aria-label="تسجيل غياب">+</button>
+              <button type="button" class="note-del" data-abs-act="del" data-id="${esc(x.id)}" aria-label="حذف المساق">
+                <i data-lucide="x" width="15"></i>
+              </button>
+            </div>
+          </div>
+          <div class="hearts-row">
+            ${hearts}
+            ${atLimit ? '<span class="danger-pill">وصلت للحد المسموح</span>' : ""}
+          </div>
+        </div>`;
+    }).join("");
+
+    refreshIcons();
+  }
+
+  $("absForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = $("absName").value.trim().slice(0, 40);
+    const max = Math.min(30, Math.max(1, Number($("absMax").value) || 0));
+    if (!name || !max) return;
+    const list = getAbsences();
+    list.push({ id: uid(), name, max, count: 0 });
+    store.setJSON("vet_absences", list);
+    $("absName").value = "";
+    $("absMax").value = "";
+    renderAbsences();
+  });
+
+  $("absList").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-abs-act]");
+    if (!btn) return;
+    const act = btn.dataset.absAct;
+    const id = btn.dataset.id;
+    let list = getAbsences();
+    if (act === "inc") {
+      list = list.map((x) => (String(x.id) === id ? { ...x, count: (Number(x.count) || 0) + 1 } : x));
+    } else if (act === "dec") {
+      list = list.map((x) => (String(x.id) === id ? { ...x, count: Math.max(0, (Number(x.count) || 0) - 1) } : x));
+    } else if (act === "del") {
+      list = list.filter((x) => String(x.id) !== id);
+    }
+    store.setJSON("vet_absences", list);
+    renderAbsences();
+  });
+
+  /* =========================================================
+     11. G) CONTINUE WHERE YOU LEFT OFF (vet_last_opened)
+     ========================================================= */
+  function safeUrl(raw) {
+    const s = String(raw || "").trim();
+    if (!s || /^javascript:/i.test(s) || /^data:/i.test(s)) return "index.html";
+    return s;
+  }
+
+  function relativeTimeAr(ts) {
+    const diffSec = Math.max(0, Math.floor((Date.now() - Number(ts || 0)) / 1000));
+    if (diffSec < 60) return "قبل لحظات";
+    const mins = Math.floor(diffSec / 60);
+    if (mins < 60) return mins === 1 ? "قبل دقيقة" : mins === 2 ? "قبل دقيقتين" : `قبل ${mins} دقيقة`;
+    const hrs = Math.floor(mins / 60);
+    if (hrs < 24) return hrs === 1 ? "قبل ساعة" : hrs === 2 ? "قبل ساعتين" : `قبل ${hrs} ساعات`;
+    const days = Math.floor(hrs / 24);
+    return days === 1 ? "منذ يوم" : days === 2 ? "منذ يومين" : `منذ ${days} أيام`;
+  }
+
+  function renderResume() {
+    const host = $("resumeBody");
+    const rec = store.getJSON("vet_last_opened", null);
+    if (rec && rec.title && rec.url) {
+      const href = safeUrl(rec.url);
+      host.innerHTML = `
+        <div class="resume-card-inner">
+          <span class="resume-kicker">آخر مساق أو صفحة فتحتها</span>
+          <h3 class="resume-title">${esc(rec.title)}</h3>
+          <span class="resume-time"><i data-lucide="clock" width="13"></i><span>${esc(relativeTimeAr(rec.ts))}</span></span>
+        </div>
+        <a href="${esc(href)}" class="btn btn-primary" style="width:100%">
+          <span>متابعة من نفس المكان</span>
+          <i data-lucide="arrow-left" width="16"></i>
+        </a>`;
+    } else {
+      host.innerHTML = `
+        <div class="empty-state">
+          <i data-lucide="book-marked" width="26" style="color:var(--gold)"></i>
+          <b>لا يوجد سجل مفتوح بعد</b>
+          <span>عندما تتصفح مساقاً أو ملفاً في المنصة سيظهر هنا تلقائياً لتكمل منه بسرعة.</span>
+        </div>
+        <a href="index.html" class="btn btn-ghost" style="width:100%">
+          <span>تصفّح مكتبة المساقات</span>
+          <i data-lucide="arrow-left" width="15"></i>
+        </a>`;
+    }
+    refreshIcons();
+  }
+
+  /* =========================================================
+     12. INITIALIZE
+     ========================================================= */
+  pickQuote();
+  renderHeroSkyAndGreeting();
+  paintTimer();
+  renderAllStats(true);
+  renderTodos();
+  renderPlanner();
+  renderAbsences();
+  renderResume();
+  refreshIcons();
+})();
+</script>
+</body>
+</html>
