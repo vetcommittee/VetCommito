@@ -1798,8 +1798,8 @@
 
   if (totNum) totNum.textContent = (slides.length < 10 ? "0" : "") + slides.length;
 
-  function finishIntro(targetUrl) {
-    try { localStorage.setItem("vet_intro_seen", "1"); } catch (e) {}
+ function finishIntro(targetUrl) {
+    try { localStorage.setItem("vet_intro_ts", String(Date.now())); } catch (e) {}
     location.replace(targetUrl || "index.html");
   }
 
