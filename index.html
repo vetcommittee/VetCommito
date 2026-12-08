@@ -8,6 +8,20 @@
     <meta name="description" content="المنصة الأكاديمية الرسمية للجنة الطب والجراحة البيطرية في جامعة العلوم والتكنولوجيا الأردنية. بنوك أسئلة، خطة دراسية، وحاسبة معدل." />
     <meta name="keywords" content="طب بيطري, جامعة العلوم والتكنولوجيا, Vetcommitto, vetcommitto, لجنة الطب البيطري, بنك أسئلة بيطري, JUST, Veterinary, منصة بيطرية" />
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M4FQ5QHZ"></script>
+    <script>
+  (function () {
+    try {
+      var isBot = /bot|crawl|spider|google|bing/i.test(navigator.userAgent);
+      var force = location.search.indexOf("intro=1") !== -1;
+      var HOURS_48 = 48 * 60 * 60 * 1000;
+      var last = Number(localStorage.getItem("vet_intro_ts") || 0);
+      if (!isBot && (force || !last || (Date.now() - last >= HOURS_48))) {
+        if (!force) localStorage.setItem("vet_intro_ts", String(Date.now()));
+        location.replace("intro.html");
+      }
+    } catch (e) {}
+  })();
+</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
