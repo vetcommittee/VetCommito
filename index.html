@@ -64,14 +64,77 @@
       
       .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
       
-      .topbar { height: 74px; background: var(--nav-bg); border-bottom: 1px solid var(--nav-border); display: flex; align-items: center; position: relative; z-index: 10; transition: 0.3s; }
-      .navrow { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-      .brand { display: flex; align-items: center; gap: 13px; min-width: 0; flex: 1; }
-      .brand-logo { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); box-shadow: 0 3px 10px rgba(13, 27, 51, 0.15); background: #0d1b33; }
+      .topbar { height: 74px; background: var(--nav-bg); border-bottom: 1px solid var(--nav-border); display: flex; align-items: center; position: sticky; top: 0; z-index: 60; transition: 0.3s; }
+      .navrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      .brand { display: flex; align-items: center; gap: 13px; min-width: 0; flex: 0 0 auto; }
+      .brand-logo { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); box-shadow: 0 3px 10px rgba(13, 27, 51, 0.15); background: #0d1b33; flex: none; }
       .brand-name { font-size: 14px; line-height: 1.45; font-weight: 700; color: var(--navy); }
       .brand-name small { display: block; color: var(--slate); font-size: 10px; font-weight: 500; }
-      
-      .menu-btn { width: 44px; height: 44px; border: 1px solid var(--line); background: var(--card-bg); border-radius: 12px; display: grid; place-items: center; color: var(--navy); flex: none; transition: 0.2s; }
+
+      /* شريط التنقل بالمنتصف للّابتوب والآيباد (>= 900px) — بدون أي إطار غريب */
+      .desktop-nav { display: flex; align-items: center; justify-content: center; gap: 4px; margin-inline: auto; }
+      .nav-link, .dd-trigger {
+        height: 40px; padding: 0 14px; border-radius: 10px; border: 0;
+        background: transparent; color: var(--navy); font-size: 13.5px; font-weight: 600;
+        display: inline-flex; align-items: center; gap: 6px; transition: color 0.18s, background-color 0.18s; white-space: nowrap;
+      }
+      .nav-link:hover, .dd-trigger:hover, .nav-dd.open .dd-trigger {
+        background: var(--btn-bg); color: var(--purple);
+      }
+
+      .nav-dd { position: relative; }
+      .dd-trigger .dd-chev { transition: transform 0.22s ease; color: var(--slate); margin-top: 1px; }
+      .nav-dd.open .dd-trigger .dd-chev { transform: rotate(180deg); color: var(--purple); }
+
+      /* جسر غير مرئي لمنع إغلاق القائمة أثناء تحريك الماوس من الزر للبطاقة */
+      .dd-menu::after { content: ""; position: absolute; top: -14px; left: 0; right: 0; height: 14px; }
+      /* سهم علوي صغير يشير للزر */
+      .dd-menu::before {
+        content: ""; position: absolute; top: -6px; right: 50%;
+        width: 11px; height: 11px; background: var(--card-bg);
+        border-top: 1px solid var(--card-border); border-right: 1px solid var(--card-border);
+        transform: translateX(50%) rotate(-45deg);
+      }
+      .dd-menu {
+        position: absolute; top: calc(100% + 10px); right: 50%;
+        width: 286px; background: var(--card-bg); border: 1px solid var(--card-border);
+        border-radius: 16px; padding: 8px;
+        box-shadow: 0 20px 48px rgba(13, 27, 51, 0.13), 0 4px 12px rgba(13, 27, 51, 0.05);
+        opacity: 0; visibility: hidden;
+        transform: translateX(50%) translateY(8px);
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s; z-index: 80;
+      }
+      .nav-dd.open .dd-menu { opacity: 1; visibility: visible; transform: translateX(50%) translateY(0); }
+
+      .dd-item {
+        display: flex; align-items: center; gap: 12px; padding: 10px 11px; border-radius: 12px;
+        text-align: right; transition: background-color 0.18s;
+      }
+      .dd-item:hover { background: var(--btn-bg); }
+      .dd-ico {
+        width: 36px; height: 36px; border-radius: 10px; flex: none;
+        background: var(--btn-bg); color: var(--purple);
+        display: grid; place-items: center; transition: 0.18s;
+      }
+      .dd-item:hover .dd-ico { background: var(--purple); color: #fff; }
+      .dd-txt { min-width: 0; flex: 1; }
+      .dd-txt b { display: block; font-size: 13px; font-weight: 700; color: var(--navy); line-height: 1.35; }
+      .dd-item:hover .dd-txt b { color: var(--purple); }
+      .dd-txt small { display: block; font-size: 11px; color: var(--slate); margin-top: 2px; line-height: 1.4; }
+
+      .dd-sep { height: 1px; background: var(--line); margin: 6px 10px; }
+      .dd-label { font-size: 10.5px; font-weight: 700; color: var(--text-muted); padding: 4px 12px 2px; }
+
+      .nav-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+      .nav-icon-btn {
+        width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--line);
+        background: var(--card-bg); color: var(--navy); display: grid; place-items: center;
+        flex: none; transition: 0.2s;
+      }
+      .nav-icon-btn:hover { background: var(--btn-bg); border-color: var(--purple); color: var(--purple); }
+
+      /* زر الدراور يظهر على الموبايل فقط (< 860px) */
+      .menu-btn { width: 44px; height: 44px; border: 1px solid var(--line); background: var(--card-bg); border-radius: 12px; display: none; place-items: center; color: var(--navy); flex: none; transition: 0.2s; }
       .menu-btn:hover { background: var(--btn-bg); }
       .menu-btn svg { width: 22px; height: 22px; }
 
@@ -119,12 +182,53 @@
       .searchbox input::placeholder { color: #b5c3d9; }
 
       .notice-strip { position: relative; z-index: 3; margin-top: -25px; display: grid; gap: 16px; grid-template-columns: 1fr; }
-      .notice-box { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 15px; padding: 18px 24px; display: flex; align-items: flex-start; gap: 16px; box-shadow: 0 12px 34px rgba(0,0,0,0.05); min-height: 75px; transition: 0.3s;}
-      .notice-icon { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: var(--btn-bg); color: var(--purple); flex: none; }
-      .notice-content { flex: 1; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 2px;}
-      .notice-content b { font-size: 14px; color: var(--navy); }
-      .notice-content p { font-size: 13px; color: var(--slate); margin: 0; }
-      .notice-date { font-size: 12px; color: var(--slate); white-space: nowrap;}
+      .notice-box {
+        background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px;
+        padding: 16px 20px; display: flex; align-items: center; gap: 15px;
+        box-shadow: 0 12px 34px rgba(0,0,0,0.06); min-height: 78px; transition: 0.3s; position: relative; overflow: hidden;
+      }
+      .notice-badge {
+        display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 11px;
+        background: rgba(209, 170, 92, 0.14); border: 1px solid rgba(209, 170, 92, 0.4);
+        color: var(--navy); font-size: 12px; font-weight: 700; flex: none; white-space: nowrap;
+      }
+      .notice-badge i { color: var(--gold); }
+      .news-dot-live {
+        width: 7px; height: 7px; border-radius: 50%; background: var(--gold);
+        box-shadow: 0 0 0 0 rgba(209, 170, 92, 0.65); animation: newsPulse 2s infinite;
+      }
+      @keyframes newsPulse {
+        0% { box-shadow: 0 0 0 0 rgba(209, 170, 92, 0.6); }
+        70% { box-shadow: 0 0 0 7px rgba(209, 170, 92, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(209, 170, 92, 0); }
+      }
+      .notice-content {
+        flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px;
+        transition: opacity 0.28s ease, transform 0.28s ease;
+      }
+      .notice-content.fading { opacity: 0; transform: translateY(5px); }
+      .notice-content b { font-size: 14px; color: var(--navy); line-height: 1.45; }
+      .notice-content p { font-size: 13px; color: var(--slate); margin: 0; line-height: 1.6; }
+      .notice-side { display: flex; align-items: center; gap: 10px; flex: none; }
+      .notice-date { font-size: 11.5px; color: var(--slate); white-space: nowrap; }
+      .news-controls { display: inline-flex; align-items: center; gap: 5px; }
+      .news-controls[hidden] { display: none; }
+      .news-nav-btn {
+        width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line);
+        background: var(--paper); color: var(--navy); display: grid; place-items: center; transition: 0.2s;
+      }
+      .news-nav-btn:hover { border-color: var(--gold); color: var(--purple); background: var(--btn-bg); }
+      .news-counter { font: 700 11px Manrope, sans-serif; color: var(--slate); min-width: 30px; text-align: center; direction: ltr; }
+      .news-progress {
+        position: absolute; bottom: 0; right: 0; left: 0; height: 2.5px; background: transparent; pointer-events: none;
+      }
+      .news-progress i {
+        display: block; height: 100%; width: 100%; background: var(--gold);
+        transform-origin: right center; transform: scaleX(0);
+      }
+      .news-progress.running i { animation: newsBar 5s linear infinite; }
+      .notice-box:hover .news-progress.running i { animation-play-state: paused; }
+      @keyframes newsBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
       
       .recent-adds { margin-top: 30px; background: var(--card-bg); border: 1px dashed var(--purple); border-radius: 16px; padding: 20px; box-shadow: 0 5px 15px rgba(30,63,112,0.03);}
       .recent-adds-title { font-size: 14px; color: var(--navy); margin: 0 0 15px; display: flex; align-items: center; gap: 8px; font-weight: 700;}
@@ -161,40 +265,17 @@
       .exam-ring.urgent .ring-wrap { animation: ring-pulse 2s ease-in-out infinite; }
       @keyframes ring-pulse { 0%, 100% { filter: drop-shadow(0 0 0 rgba(229,72,77,0)); } 50% { filter: drop-shadow(0 0 6px rgba(229,72,77,.55)); } }
 
-      .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-      .tool-card { border: 1px solid var(--card-border); border-radius: 20px; background: var(--card-bg); padding: 24px; min-height: 235px; position: relative; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.02); transition: 0.3s;}
-      .tool-card:after { content: ""; position: absolute; inset: auto -15px -50px auto; width: 145px; height: 145px; border-radius: 50%; background: var(--btn-bg); pointer-events: none; transition: 0.3s;}
-      .tool-head { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1; }
-      .tool-heading { display: flex; align-items: center; gap: 12px; }
-      .tool-ico { width: 42px; height: 42px; border-radius: 12px; background: var(--btn-bg); color: var(--purple); display: grid; place-items: center; }
-      .tool-heading strong { display: block; color: var(--navy); font-size: 15px; }
-      .tool-heading small { font-size: 11px; color: var(--text-muted); }
-      .tool-card-body { position: relative; z-index: 1; margin-top: 24px; }
-      
       .field, .select, .textarea { width: 100%; border: 1px solid var(--card-border); background: var(--paper); padding: 12px 14px; border-radius: 10px; outline: none; color: var(--ink); font-size: 13px; transition: 0.2s;}
       .field:focus, .select:focus, .textarea:focus { border-color: var(--purple); background: var(--card-bg);}
-      
-      .tool-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; gap: 8px; }
-      .tool-result { font: 700 18px Manrope, sans-serif; color: var(--purple); }
-      .primary-btn { border: 0; background: var(--purple); color: #fff; padding: 12px 18px; border-radius: 10px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s; }
-      .primary-btn:hover { opacity: 0.9; transform: translateY(-1px);}
-      .ghost-btn { border: 1px solid var(--line); background: var(--card-bg); color: var(--navy); padding: 11px 16px; border-radius: 10px; font-size: 12px; font-weight: 500; display: inline-flex; align-items: center; justify-content: center; gap: 7px; transition: 0.2s;}
-      .ghost-btn:hover { background: var(--btn-bg); }
-      
-      .timer { display: flex; align-items: center; justify-content: center; gap: 20px; }
-      .timer-ring { --p: 0; position: relative; width: 120px; height: 120px; border-radius: 50%; background: conic-gradient(var(--purple) calc(var(--p) * 1%), var(--btn-bg) 0); display: grid; place-items: center; }
-      .timer-ring::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--card-bg); }
-      .timer-readout { position: relative; font: 700 28px Manrope, sans-serif; color: var(--navy); direction: ltr; }
-      .timer-controls { display: flex; flex-direction: column; gap: 10px; }
-      .timer-mode { font-size: 11px; color: var(--slate); margin-bottom: 4px; }
-      
-      .todo-form { display: flex; gap: 8px; }
-      .todo-form .field { flex: 1; }
-      .todo-list { list-style: none; padding: 0; margin: 16px 0 0; max-height: 120px; overflow: auto; }
-      .todo-list li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--slate); }
-      .todo-list input { accent-color: var(--purple); width: 16px; height: 16px; }
-      .todo-delete { margin-inline-start: auto; border: 0; background: none; color: var(--text-muted); padding: 4px; border-radius: 6px; transition: 0.2s;}
-      .todo-delete:hover { color: #ef4444; }
+
+      /* شريط تقدّم المساق وملاحظاته داخل نافذة المواد */
+      .pg-bar { margin-bottom: 20px; font-size: 12px; color: var(--slate); }
+      .pg-track { height: 8px; border-radius: 99px; background: var(--btn-bg); overflow: hidden; margin-top: 8px; }
+      .pg-track u { display: block; height: 100%; background: var(--purple); border-radius: 99px; transition: width 0.4s; }
+      .pg-chk { width: 18px; height: 18px; accent-color: var(--purple); flex: none; cursor: pointer; }
+      .pg-mini { height: 4px; border-radius: 99px; background: var(--btn-bg); overflow: hidden; margin-top: 10px; }
+      .pg-mini u { display: block; height: 100%; background: var(--gold); }
+      .pg-note { min-height: 110px; resize: vertical; }
 
       .course-section { background: var(--paper); border-block: 1px solid var(--line); padding-bottom: 80px; transition: 0.3s;}
       .course-shell { display: grid; grid-template-columns: 240px 1fr; gap: 40px; }
@@ -258,22 +339,26 @@
       .footer-brand { display: flex; align-items: center; gap: 14px; color: #d6dae5;}
       .footer-logo { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.1); }
       
-      @media (min-width: 850px) { .notice-strip { grid-template-columns: 1fr; } }
-      @media (max-width: 850px) {
+      /* على الشاشات الكبيرة والآيباد (>= 860px): إلغاء الدراور تماماً والاعتماد على القائمة المنسدلة */
+      @media (min-width: 900px) {
+        .drawer, .drawer-overlay { display: none !important; }
+      }
+      @media (max-width: 899px) {
+        .desktop-nav, .desktop-only-btn { display: none; }
+        .menu-btn { display: grid; }
         .course-shell { grid-template-columns: 100%; gap: 24px; }
         .category-list { flex-direction: row; overflow-x: auto; padding-bottom: 10px; }
         .category-btn { white-space: nowrap; background: var(--card-bg); border: 1px solid var(--line); }
-        .category-btn.active { background: var(--purple); color: #fff;}
-        .tools-grid { grid-template-columns: 1fr 1fr; }
+        .category-btn.active { background: var(--purple); color: #fff; }
       }
       @media (max-width: 620px) {
-        .wrap { width: calc(100% - 40px); } 
+        .wrap { width: calc(100% - 40px); }
         .topbar { height: 68px; }
         .hero { min-height: 420px; }
         .hero h1 { font-size: 28px; line-height: 1.4; }
-        .notice-box { flex-direction: column; align-items: stretch; padding: 20px;}
-        .tools-grid { grid-template-columns: 1fr; }
-        .dialog { width: 100%; max-height: 90vh; border-radius: 28px 28px 0 0; position: absolute; bottom: 0; margin: 0;}
+        .notice-box { flex-direction: column; align-items: stretch; padding: 16px 18px; gap: 12px; }
+        .notice-side { justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--line); }
+        .dialog { width: 100%; max-height: 90vh; border-radius: 28px 28px 0 0; position: absolute; bottom: 0; margin: 0; }
         .section-head { flex-direction: column; align-items: flex-start; }
         .head-side { width: 100%; justify-content: space-between; }
         .brand-name { font-size: 13px; }
@@ -288,13 +373,92 @@
           <img src="logo.jpeg" alt="شعار لجنة الطب البيطري" class="brand-logo" />
           <span class="brand-name">المنصة الأكاديمية - VetCommitto<small>لجنة الطب والجراحة البيطرية</small></span>
         </a>
-        <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="drawer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
-        </button>
+
+        <!-- روابط وقوائم المنتصف للّابتوب والآيباد -->
+        <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+          <a href="myspace.html" class="nav-link">مساحتي</a>
+          <a href="studentGuide.html" class="nav-link">دليل الطالب</a>
+
+          <div class="nav-dd">
+            <button type="button" class="dd-trigger" aria-expanded="false" aria-haspopup="true">
+              أدوات الطالب
+              <i data-lucide="chevron-down" width="14" class="dd-chev"></i>
+            </button>
+            <div class="dd-menu" role="menu">
+              <a href="tree.html" class="dd-item">
+                <span class="dd-ico"><i data-lucide="git-branch" width="17"></i></span>
+                <span class="dd-txt"><b>الخطة الشجرية</b><small>تصفّح خطتك الدراسية والمواد المتاحة</small></span>
+              </a>
+              <a href="gpa.html" class="dd-item">
+                <span class="dd-ico"><i data-lucide="calculator" width="17"></i></span>
+                <span class="dd-txt"><b>حاسبة المعدل</b><small>احسب معدلك الفصلي والتراكمي</small></span>
+              </a>
+              <a href="exams.html" class="dd-item">
+                <span class="dd-ico"><i data-lucide="calendar" width="17"></i></span>
+                <span class="dd-txt"><b>جدول الامتحانات</b><small>مواعيد الامتحانات الأكاديمية القادمة</small></span>
+              </a>
+               <a href="Qsbank.html" class="dd-item">
+                <span class="dd-ico"><i data-lucide="git-branch" width="17"></i></span>
+                <span class="dd-txt"><b>بنك الاسئلة</b><small>ادرس وتأكد من تعلمك</small></span>
+              </a>
+              <a href="map.html" class="dd-item">
+                <span class="dd-ico"><i data-lucide="git-branch" width="17"></i></span>
+                <span class="dd-txt"><b>حرم الجامعة</b><small>اعرف الطريق الى قاعتك</small></span>
+              </a>
+              <a href="rules.html" class="dd-item">
+                <span class="dd-ico"><i data-lucide="shield-alert" width="17"></i></span>
+                <span class="dd-txt"><b>نظام الـ 87 ساعة</b><small>ضوابط وشروط الساعات المقطوعة</small></span>
+              </a>
+            </div>
+          </div>
+
+          <div class="nav-dd">
+            <button type="button" class="dd-trigger" aria-expanded="false" aria-haspopup="true">
+              اللجنة والكلية
+              <i data-lucide="chevron-down" width="14" class="dd-chev"></i>
+            </button>
+            <div class="dd-menu" role="menu">
+              <a href="about.html" class="dd-item">
+                <span class="dd-ico"><i data-lucide="info" width="17"></i></span>
+                <span class="dd-txt"><b>عن اللجنة</b><small>تعرّف على لجنة الطب والجراحة البيطرية</small></span>
+              </a>
+              <a href="doctors.html" class="dd-item">
+                <span class="dd-ico"><i data-lucide="users" width="17"></i></span>
+                <span class="dd-txt"><b>إيميلات الدكاترة</b><small>التواصل الرسمي مع أعضاء الهيئة التدريسية</small></span>
+              </a>
+              <a href="honor.html" class="dd-item">
+                <span class="dd-ico"><i data-lucide="trophy" width="17"></i></span>
+                <span class="dd-txt"><b>لوحة الشرف</b><small>الطلبة المتفوقون والمتميزون</small></span>
+              </a>
+              <a href="guide.html" class="dd-item">
+                <span class="dd-ico"><i data-lucide="help-circle" width="17"></i></span>
+                <span class="dd-txt"><b>كيف تستخدم المنصة</b><small>دليل سريع للاستفادة من خدمات المنصة</small></span>
+              </a>
+              <div id="desktopLinksWrap" hidden>
+                <div class="dd-sep"></div>
+                <div class="dd-label">روابط مفيدة</div>
+                <div id="desktopDropdownLinks"></div>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- أزرار اليسار -->
+        <div class="nav-actions">
+          <button class="nav-icon-btn desktop-only-btn" id="navSearchBtn" type="button" aria-label="البحث عن مساق" title="البحث عن مساق">
+            <i data-lucide="search" width="17"></i>
+          </button>
+          <button class="nav-icon-btn desktop-only-btn" id="desktopThemeToggle" type="button" aria-label="تبديل المظهر" title="تبديل الوضع الداكن">
+            <i data-lucide="moon" width="17"></i>
+          </button>
+          <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="drawer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -307,14 +471,18 @@
       <div class="drawer-body">
         <nav class="drawer-nav">
           <a href="about.html" class="drawer-item"><i data-lucide="info" width="18"></i>عن اللجنة</a>
+          <a href="myspace.html" class="drawer-item"><i data-lucide="sparkles" width="18"></i>مساحتي</a>
+          <a href="studentGuide.html" class="drawer-item"><i data-lucide="sparkles" width="18"></i>دليل الطالب</a>
+          <a href="Qsbank.html" class="drawer-item"><i data-lucide="database" width="18"></i>بنك الأسئلة</a>
           <a href="tree.html" class="drawer-item"><i data-lucide="git-branch" width="18"></i>الخطة الشجرية</a>
           <a href="exams.html" class="drawer-item"><i data-lucide="calendar" width="18"></i>جدول الامتحانات</a>
-          <a href="Qsbank.html" class="drawer-item"><i data-lucide="database" width="18"></i>بنك الأسئلة</a>
           <a href="gpa.html" class="drawer-item"><i data-lucide="calculator" width="18"></i>حاسبة المعدل</a>
-          <a href="guide.html" class="drawer-item"><i data-lucide="help-circle" width="18"></i>كيف تستخدم المنصة</a>
           <a href="rules.html" class="drawer-item"><i data-lucide="shield-alert" width="18"></i>نظام الـ 87 ساعة</a>
-          <a href="doctors.html" class="drawer-item"><i data-lucide="users" width="18"></i>ايميلات الدكاترة</a>
+          <a href="doctors.html" class="drawer-item"><i data-lucide="users" width="18"></i>إيميلات الدكاترة</a>
           <a href="honor.html" class="drawer-item"><i data-lucide="trophy" width="18"></i>لوحة الشرف</a>
+          <a href="map.html" class="drawer-item"><i data-lucide="database" width="18"></i>حرم الجامعة</a>
+          <a href="guide.html" class="drawer-item"><i data-lucide="help-circle" width="18"></i>كيف تستخدم المنصة</a>
+      
         </nav>
         <div class="drawer-section" id="linksSection" hidden>
           <div class="drawer-label">روابط مفيدة</div>
@@ -337,7 +505,7 @@
           <div class="hero-content">
             <div class="eyebrow">كلية الطب البيطري · جامعة العلوم والتكنولوجيا الأردنية</div>
             <h1>معرفةٌ أقرب،<br /><span>ورعايةٌ تبدأ من هنا.</span></h1>
-            <p class="hero-copy">مساحتك الأكاديمية للعثور على مواد المساقات، متابعة الإعلانات الرسمية، وتنظيم رحلة تعلّمك في الكلية.</p>
+            <p class="hero-copy">مساحتك الأكاديمية للعثور على مواد المساقات، متابعة آخر الأخبار الرسمية، وتنظيم رحلة تعلّمك في الكلية.</p>
             
             <label class="searchbox" for="courseSearch">
               <i data-lucide="search" width="20"></i>
@@ -348,13 +516,29 @@
       </section>
       
       <div class="wrap notice-strip">
-        <article class="notice-box">
-          <span class="notice-icon"><i data-lucide="megaphone" width="18"></i></span>
-          <div class="notice-content" id="announcementContent">
-            <b>الإعلانات الأكاديمية</b>
-            <p>جارٍ التحقق من آخر الإعلانات الرسمية…</p>
+        <article class="notice-box" id="newsTickerBox" aria-label="آخر الأخبار">
+          <span class="notice-badge">
+            <span class="news-dot-live" aria-hidden="true"></span>
+            <i data-lucide="newspaper" width="16"></i>
+            <span>آخر الأخبار</span>
+          </span>
+          <div class="notice-content" id="announcementContent" aria-live="polite">
+            <b>آخر الأخبار الأكاديمية</b>
+            <p>جارٍ التحقق من آخر الأخبار…</p>
           </div>
-          <span class="notice-date" id="announcementDate"></span>
+          <div class="notice-side">
+            <span class="notice-date" id="announcementDate"></span>
+            <div class="news-controls" id="newsControls" hidden>
+              <button type="button" class="news-nav-btn" id="newsPrevBtn" aria-label="الخبر السابق">
+                <i data-lucide="chevron-right" width="15"></i>
+              </button>
+              <span class="news-counter" id="newsCounter">1 / 1</span>
+              <button type="button" class="news-nav-btn" id="newsNextBtn" aria-label="الخبر التالي">
+                <i data-lucide="chevron-left" width="15"></i>
+              </button>
+            </div>
+          </div>
+          <div class="news-progress" id="newsProgress" aria-hidden="true"><i></i></div>
         </article>
       </div>
 
@@ -364,35 +548,6 @@
           <div class="recent-list" id="recentAddsList"></div>
         </div>
       </div>
-      
-      <section class="section" id="toolkit">
-        <div class="wrap">
-          <div class="section-head" id="toolsSectionHeader" style="align-items: center;">
-            <div>
-              <div class="section-kicker">مساحتك اليومية</div>
-              <h2 class="section-title">أدوات تساعدك على التقدّم</h2>
-              <p class="section-desc">أدواتك محفوظة على هذا الجهاز فقط.</p>
-            </div>
-          </div>
-          <div class="tools-grid" id="mainToolsGrid">
-            <article class="tool-card">
-              <div class="tool-head">
-                <div class="tool-heading">
-                  <span class="tool-ico"><i data-lucide="list-checks" width="20"></i></span>
-                  <div><strong>قائمة مهامي</strong><small>خطوة صغيرة كل يوم</small></div>
-                </div>
-              </div>
-              <div class="tool-card-body">
-                <form class="todo-form" id="todoForm">
-                  <input id="todoInput" class="field" maxlength="100" placeholder="أضف مهمة..." />
-                  <button class="primary-btn" type="submit"><i data-lucide="plus" width="16"></i></button>
-                </form>
-                <ul class="todo-list" id="todoList"></ul>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
 
       <section class="section course-section" id="courses">
         <div class="wrap">
@@ -569,9 +724,10 @@
             this.courses = courses.map(c => ({...c, major: c.major || "vet"})); 
             this.exams = exams;
             
-            UI.renderAnnouncement(announcements.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0))[0]); 
+            const sortedNews = announcements.slice().sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+            UI.renderNews(sortedNews);
             UI.renderLinks(links); UI.renderRecent(recents); UI.renderCountdown();
-            UI.renderCategories(); UI.renderSemesters(); UI.renderCourses(); UI.renderTools();
+            UI.renderCategories(); UI.renderSemesters(); UI.renderCourses();
             setInterval(() => UI.renderCountdown(), 3600000);
           } catch (error) { console.error(error); }
         },
@@ -600,6 +756,12 @@
           document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
           const m = document.querySelector('meta[name="theme-color"]');
           if (m) m.setAttribute("content", isDark ? "#0b1120" : "#0d1b33");
+          const dBtn = this.el("desktopThemeToggle");
+          if (dBtn) {
+            dBtn.innerHTML = isDark ? '<i data-lucide="sun" width="18"></i>' : '<i data-lucide="moon" width="18"></i>';
+            dBtn.setAttribute("title", isDark ? "التبديل للوضع النهاري" : "التبديل للوضع الداكن");
+            this.icons();
+          }
         },
         toggleTheme() {
           const isDark = document.documentElement.getAttribute("data-theme") === "dark";
@@ -608,7 +770,57 @@
         },
 
         bind() {
-          this.el("themeToggle").addEventListener("click", () => this.toggleTheme());
+          this.el("themeToggle")?.addEventListener("click", () => this.toggleTheme());
+          this.el("desktopThemeToggle")?.addEventListener("click", () => this.toggleTheme());
+
+          this.el("navSearchBtn")?.addEventListener("click", () => {
+            const s = this.el("courseSearch");
+            if (!s) return;
+            s.scrollIntoView({ behavior: "smooth", block: "center" });
+            setTimeout(() => s.focus(), 260);
+          });
+
+          /* تفعيل القوائم المنسدلة بالمرور (hover) على اللابتوب وبالضغط على الآيباد */
+          const dds = Array.from(document.querySelectorAll(".nav-dd"));
+          const canHover = () => window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+          const openDD = (dd) => {
+            dds.forEach(other => {
+              if (other !== dd) {
+                other.classList.remove("open");
+                other.querySelector(".dd-trigger")?.setAttribute("aria-expanded", "false");
+              }
+            });
+            dd.classList.add("open");
+            dd.querySelector(".dd-trigger")?.setAttribute("aria-expanded", "true");
+          };
+          const closeAllDD = () => dds.forEach(dd => {
+            dd.classList.remove("open");
+            dd.querySelector(".dd-trigger")?.setAttribute("aria-expanded", "false");
+          });
+          dds.forEach(dd => {
+            let hoverTm = null;
+            const btn = dd.querySelector(".dd-trigger");
+            dd.addEventListener("mouseenter", () => {
+              if (!canHover()) return;
+              clearTimeout(hoverTm);
+              openDD(dd);
+            });
+            dd.addEventListener("mouseleave", () => {
+              if (!canHover()) return;
+              hoverTm = setTimeout(() => {
+                dd.classList.remove("open");
+                btn?.setAttribute("aria-expanded", "false");
+              }, 140);
+            });
+            btn?.addEventListener("click", (e) => {
+              e.stopPropagation();
+              const wasOpen = dd.classList.contains("open");
+              closeAllDD();
+              if (!wasOpen) openDD(dd);
+            });
+          });
+          document.addEventListener("click", (e) => { if (!e.target.closest(".nav-dd")) closeAllDD(); });
+          document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAllDD(); });
           
           document.querySelectorAll(".major-btn").forEach(btn => {
             btn.addEventListener("click", (e) => {
@@ -659,15 +871,7 @@
             const b = e.target.closest("[data-ics]"); if (b) this.downloadICS(b.dataset.ics);
           });
           
-          this.el("todoForm").addEventListener("submit", (e) => { e.preventDefault(); const text = this.el("todoInput").value.trim(); if (!text) return; const todos = this.getTodos(); todos.push({ id: crypto.randomUUID(), text, done: false }); this.saveTodos(todos); this.el("todoInput").value = ""; this.renderTodos(); });
-          this.el("todoList").addEventListener("click", (e) => {
-            const del = e.target.closest("[data-delete-todo]");
-            if (del) { this.saveTodos(this.getTodos().filter(t => t.id !== del.dataset.deleteTodo)); this.renderTodos(); }
-          });
-          this.el("todoList").addEventListener("change", (e) => {
-            const cb = e.target.closest("[data-toggle-todo]");
-            if (cb) { this.saveTodos(this.getTodos().map(t => t.id === cb.dataset.toggleTodo ? { ...t, done: cb.checked } : t)); this.renderTodos(); }
-          });
+
         },
 
         renderCategories() {
@@ -722,7 +926,20 @@
               </div>`;
             }).join("");
           }
+          this.decorateCourseProgress();
           this.icons();
+        },
+
+        getProgress() { try { return JSON.parse(localStorage.getItem("vet_progress") || "{}"); } catch { return {}; } },
+        saveProgress(p) { try { localStorage.setItem("vet_progress", JSON.stringify(p)); } catch {} },
+        decorateCourseProgress() {
+          const p = this.getProgress();
+          document.querySelectorAll("#courseGrid .course-card").forEach((c) => {
+            c.querySelector(".pg-mini")?.remove();
+            const r = p[c.dataset.courseId];
+            if (!r || !r.total) return;
+            c.insertAdjacentHTML("beforeend", `<div class="pg-mini"><u style="width:${Math.round((r.done.length / r.total) * 100)}%"></u></div>`);
+          });
         },
         
         async openResources(id) {
@@ -750,21 +967,152 @@
                   return `<section class="resource-group"><h3><i data-lucide="${ico}" width="18"></i>${lbl}</h3>${sub.map((item) => `<article class="resource-item"><span class="resource-symbol"><i data-lucide="${ico}" width="18"></i></span><div class="resource-meta"><b>${this.esc(item.title)}</b><small>${this.esc(item.url ? "رابط خارجي" : "")}</small></div><a class="tiny-btn" href="${this.esc(item.url)}" target="_blank" rel="noopener noreferrer"><i data-lucide="external-link" width="14"></i>فتح</a></article>`).join("")}</section>`;
                 }).join("");
             }
+            /* حفظ آخر مساق فتحه الطالب ليظهر في "كمّل من وين وقفت" داخل مساحتي */
+            try {
+              localStorage.setItem("vet_last_opened", JSON.stringify({
+                title: c.name || c.title || "مساق",
+                url: "index.html",
+                ts: Date.now()
+              }));
+            } catch {}
+
+            /* شريط الإنجاز + خانات التحديد + ملاحظات المساق (محفوظة محلياً) */
+            const body = this.el("resourceBody");
+            const items = [...body.querySelectorAll(".resource-item")];
+            const prog = this.getProgress();
+            const rec = prog[id] || { done: [], total: 0 };
+            rec.total = items.length;
+            prog[id] = rec;
+            if (items.length) {
+              const bar = document.createElement("div");
+              bar.className = "pg-bar";
+              const paintBar = () => {
+                const n = rec.done.length, t = rec.total;
+                bar.innerHTML = `إنجازك بالمساق: <b>${n} / ${t}</b><div class="pg-track"><u style="width:${t ? Math.round((n / t) * 100) : 0}%"></u></div>`;
+              };
+              items.forEach((it) => {
+                const url = it.querySelector("a")?.getAttribute("href") || "";
+                const cb = document.createElement("input");
+                cb.type = "checkbox"; cb.className = "pg-chk";
+                cb.checked = rec.done.includes(url); cb.title = "علّم كمنجز";
+                cb.addEventListener("change", () => {
+                  rec.done = cb.checked ? [...new Set([...rec.done, url])] : rec.done.filter((u) => u !== url);
+                  const allP = this.getProgress(); allP[id] = rec;
+                  this.saveProgress(allP); paintBar(); this.decorateCourseProgress();
+                });
+                it.prepend(cb);
+              });
+              paintBar(); body.prepend(bar); this.saveProgress(prog); this.decorateCourseProgress();
+            }
+            const note = document.createElement("section");
+            note.className = "resource-group";
+            note.innerHTML = `<h3><i data-lucide="notebook-pen" width="18"></i>ملاحظاتي</h3><textarea class="textarea pg-note" placeholder="اكتب ملاحظاتك عن هذا المساق… يتم حفظها تلقائياً على جهازك"></textarea>`;
+            const ta = note.querySelector("textarea");
+            try { ta.value = JSON.parse(localStorage.getItem("vet_note_" + id) || '""'); } catch { ta.value = localStorage.getItem("vet_note_" + id) || ""; }
+            ta.addEventListener("input", () => { try { localStorage.setItem("vet_note_" + id, JSON.stringify(ta.value)); } catch {} });
+            body.append(note);
+
             this.icons();
           } catch { this.el("resourceBody").innerHTML = `<div style="text-align:center; padding:40px; color:red;">تعذر التحميل</div>`; }
         },
 
-        renderAnnouncement(item) {
-          if (!item) return;
-          this.el("announcementContent").innerHTML = `<b>${this.esc(item.title)}</b><p>${this.esc(item.message || item.body || "")}</p>`;
-          try { const d = item.createdAt?.seconds ? new Date(item.createdAt.seconds * 1000) : new Date(); this.el("announcementDate").textContent = new Intl.DateTimeFormat("ar-JO", { day: "numeric", month: "short" }).format(d); } catch {}
+        /* آخر الأخبار: يبدّل تلقائياً كل 5 ثوانٍ بحد أقصى 5 أخبار (قابل للتعديل من MAX_NEWS) */
+        renderNews(items) {
+          const MAX_NEWS = 5;
+          const INTERVAL_MS = 5000;
+          const list = (items || []).slice(0, MAX_NEWS);
+          const contentEl = this.el("announcementContent");
+          const dateEl = this.el("announcementDate");
+          const controlsEl = this.el("newsControls");
+          const counterEl = this.el("newsCounter");
+          const progEl = this.el("newsProgress");
+          const boxEl = this.el("newsTickerBox");
+
+          if (this._newsTimer) { clearInterval(this._newsTimer); this._newsTimer = null; }
+
+          if (!list.length) {
+            contentEl.innerHTML = `<b>آخر الأخبار</b><p>لا توجد أخبار منشورة حالياً.</p>`;
+            dateEl.textContent = "";
+            controlsEl.hidden = true;
+            progEl.classList.remove("running");
+            return;
+          }
+
+          let idx = 0;
+          let paused = false;
+
+          const restartBar = () => {
+            progEl.classList.remove("running");
+            void progEl.offsetWidth;
+            if (list.length > 1) progEl.classList.add("running");
+          };
+
+          const showItem = (i, animate = true) => {
+            idx = (i + list.length) % list.length;
+            const item = list[idx];
+            const paint = () => {
+              contentEl.innerHTML = `<b>${this.esc(item.title || "خبر")}</b><p>${this.esc(item.message || item.body || "")}</p>`;
+              try {
+                const d = item.createdAt?.seconds ? new Date(item.createdAt.seconds * 1000) : new Date();
+                dateEl.textContent = new Intl.DateTimeFormat("ar-JO", { day: "numeric", month: "short" }).format(d);
+              } catch { dateEl.textContent = ""; }
+              if (counterEl) counterEl.textContent = `${idx + 1} / ${list.length}`;
+              contentEl.classList.remove("fading");
+            };
+            if (animate) {
+              contentEl.classList.add("fading");
+              setTimeout(paint, 220);
+            } else {
+              paint();
+            }
+          };
+
+          showItem(0, false);
+
+          if (list.length > 1) {
+            controlsEl.hidden = false;
+            restartBar();
+            const startCycle = () => {
+              clearInterval(this._newsTimer);
+              this._newsTimer = setInterval(() => {
+                if (!paused) { showItem(idx + 1, true); restartBar(); }
+              }, INTERVAL_MS);
+            };
+            startCycle();
+
+            this.el("newsNextBtn").onclick = () => { showItem(idx + 1, true); restartBar(); startCycle(); };
+            this.el("newsPrevBtn").onclick = () => { showItem(idx - 1, true); restartBar(); startCycle(); };
+
+            if (!boxEl.dataset.boundNews) {
+              boxEl.dataset.boundNews = "1";
+              boxEl.addEventListener("mouseenter", () => { paused = true; });
+              boxEl.addEventListener("mouseleave", () => { paused = false; });
+              boxEl.addEventListener("focusin", () => { paused = true; });
+              boxEl.addEventListener("focusout", () => { paused = false; });
+            }
+          } else {
+            controlsEl.hidden = true;
+            progEl.classList.remove("running");
+          }
         },
         
         renderLinks(links) {
-          const target = this.el("navDropdownLinks"); 
-          if (!target || !links.length) return;
-          this.el("linksSection").hidden = false;
-          target.innerHTML = links.map(l => `<a href="${this.esc(l.url)}" target="_blank" rel="noopener noreferrer"><i data-lucide="${this.esc(l.icon || "external-link")}" width="15"></i>${this.esc(l.title || l.name)}</a>`).join("");
+          if (!links || !links.length) return;
+          const markup = links.map(l => `<a href="${this.esc(l.url)}" target="_blank" rel="noopener noreferrer"><i data-lucide="${this.esc(l.icon || "external-link")}" width="15"></i>${this.esc(l.title || l.name)}</a>`).join("");
+          const mobileTarget = this.el("navDropdownLinks");
+          if (mobileTarget) {
+            this.el("linksSection").hidden = false;
+            mobileTarget.innerHTML = markup;
+          }
+          const desktopTarget = this.el("desktopDropdownLinks");
+          if (desktopTarget) {
+            this.el("desktopLinksWrap").hidden = false;
+            desktopTarget.innerHTML = links.map(l => `
+              <a href="${this.esc(l.url)}" target="_blank" rel="noopener noreferrer" class="dd-item">
+                <span class="dd-ico"><i data-lucide="${this.esc(l.icon || "external-link")}" width="17"></i></span>
+                <span class="dd-txt"><b>${this.esc(l.title || l.name)}</b><small>رابط خارجي مفيد</small></span>
+              </a>`).join("");
+          }
           this.icons();
         },
 
@@ -877,16 +1225,6 @@
           document.body.appendChild(a); a.click(); a.remove();
           setTimeout(() => URL.revokeObjectURL(a.href), 2000);
           this.toast("تم تجهيز التذكير، افتح الملف لإضافته إلى تقويمك");
-        },
-
-        getTodos() { try { return JSON.parse(localStorage.getItem("just-vet-todos") || "[]"); } catch { return []; } },
-        saveTodos(items) { localStorage.setItem("just-vet-todos", JSON.stringify(items)); },
-        renderTodos() {
-          this.el("todoList").innerHTML = this.getTodos().map((t) => `<li style="${t.done?'opacity:0.5; text-decoration:line-through':''}"><input type="checkbox" data-toggle-todo="${this.esc(t.id)}" ${t.done ? "checked" : ""}><span>${this.esc(t.text)}</span><button class="todo-delete" data-delete-todo="${this.esc(t.id)}" aria-label="حذف"><i data-lucide="x" width="15"></i></button></li>`).join("");
-          this.icons();
-        },
-        renderTools() {
-          this.renderTodos();
         }
       };
 
@@ -929,9 +1267,7 @@
       })();
     </script>
     
-    <script type="module" src="study-tools.js"></script>
 
-<script src="pet-timer.js"></script>
 
     <!-- كود تسجيل الـ Service Worker (الأوفلاين) -->
     <script>
