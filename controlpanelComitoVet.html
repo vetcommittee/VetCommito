@@ -1,125 +1,260 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d1b33" />
   <title>VetCommitto | بوابة الإدارة</title>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="logo.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <style>
     :root {
       --navy: #0d1b33; --navy2: #152c50; --purple: #1e3f70; --violet: #2b5696;
       --ink: #1a2233; --slate: #606d85; --muted: #edf0f5; --paper: #f5f7fa;
-      --line: #e2e6ed; --white: #fff; --teal: #b8d7d2; --gold: #d1aa5c;
-      --card-bg: #fff; --card-border: #dfe3ed;
-      --btn-bg: #f0f3f7; --text-muted: #8893a4;
-      --nav-bg: #fbfbfd; --nav-border: #e8eaf1;
+      --line: #e2e6ed; --white: #fff; --gold: #d1aa5c; --gold-soft: rgba(209, 170, 92, 0.16);
+      --card-bg: #fff; --card-border: #dfe3ed; --btn-bg: #f0f3f7;
+      --ok-bg: #dcfce7; --ok-fg: #15803d; --warn-bg: #fef3c7; --warn-fg: #b45309;
+      --bad-bg: #fee2e2; --bad-fg: #dc2626;
     }
     [data-theme="dark"] {
-      --navy: #e0e5ed; --navy2: #8baccf; --purple: #8baccf; --violet: #a8bcd9;
-      --ink: #e0e5ed; --slate: #949daf; --muted: #1e293b; --paper: #0b1120;
-      --line: #334155; --white: #0f172a; --teal: #b8d7d2; --gold: #d1aa5c;
-      --card-bg: #1e293b; --card-border: #334155;
-      --btn-bg: #334155; --text-muted: #949daf;
-      --nav-bg: #0f172a; --nav-border: #1e293b;
+      --navy: #e6ecf5; --navy2: #8baccf; --purple: #8baccf; --violet: #a8bcd9;
+      --ink: #e6ecf5; --slate: #94a3b8; --muted: #1e293b; --paper: #0b1120;
+      --line: #334155; --white: #0f172a; --gold: #d1aa5c; --gold-soft: rgba(209, 170, 92, 0.18);
+      --card-bg: #162033; --card-border: #2a3a52; --btn-bg: #23324b;
+      --ok-bg: rgba(34, 197, 94, 0.16); --ok-fg: #4ade80;
+      --warn-bg: rgba(245, 158, 11, 0.18); --warn-fg: #fbbf24;
+      --bad-bg: rgba(239, 68, 68, 0.18); --bad-fg: #f87171;
     }
-    
+
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "IBM Plex Sans Arabic", sans-serif; padding-bottom: 80px;}
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "IBM Plex Sans Arabic", sans-serif; padding-bottom: 80px; transition: background 0.25s, color 0.25s; }
     button, input, select, textarea { font: inherit; }
     button { cursor: pointer; }
     a { color: inherit; text-decoration: none; }
-    
-    .wrap { width: min(1000px, calc(100% - 30px)); margin-inline: auto; }
-    
-    .topbar { background: var(--card-bg); border-bottom: 1px solid var(--line); padding: 15px 0; position: sticky; top: 0; z-index: 100; }
-    .navrow { display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; color: var(--navy); }
-    
-    .tab-bar { display: flex; gap: 10px; margin-top: 30px; border-bottom: 1px solid var(--line); padding-bottom: 15px; overflow-x: auto;}
-    .tab-btn { background: transparent; border: none; padding: 8px 16px; font-size: 14px; color: var(--slate); font-weight: 600; border-radius: 8px; transition: 0.2s; white-space: nowrap;}
-    .tab-btn.active { background: var(--btn-bg); color: var(--purple); }
-    .tab-content { display: none; margin-top: 30px; animation: fadein 0.3s; }
-    .tab-content.active { display: block; }
-    @keyframes fadein { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-    
-    .card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
-    .card-title { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; color: var(--navy); margin: 0 0 20px; }
-    
-    .field { width: 100%; border: 1px solid var(--card-border); background: var(--paper); padding: 12px 14px; border-radius: 10px; outline: none; color: var(--ink); font-size: 13px; transition: 0.2s; margin-bottom: 15px;}
-    .field:focus { border-color: var(--purple); background: var(--card-bg);}
-    
-    .primary-btn { border: 0; background: var(--navy); color: #fff; padding: 12px 20px; border-radius: 10px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; transition: 0.2s; }
-    .primary-btn:hover { opacity: 0.9; }
-    .primary-btn:disabled { opacity: 0.6; cursor: not-allowed; background: var(--slate); }
-    .ghost-btn { border: 1px solid var(--line); background: var(--card-bg); color: var(--navy); padding: 12px 20px; border-radius: 10px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; transition: 0.2s; }
-    .ghost-btn:hover { background: var(--btn-bg); }
-    .danger-btn { border: 0; background: #fee2e2; color: #dc2626; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px; }
-    
-    .data-list { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
-    .data-item { display: flex; align-items: center; justify-content: space-between; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); gap: 15px;}
-    .data-meta { font-size: 13px; color: var(--navy); font-weight: 600; line-height: 1.4;}
-    .data-sub { font-size: 11px; color: var(--slate); margin-top: 4px; display: block;}
-    
-    .filters-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; background: var(--btn-bg); padding: 10px; border-radius: 12px;}
-    .filter-sel { border: 1px solid var(--line); background: var(--card-bg); color: var(--navy); border-radius: 8px; padding: 6px 10px; font-size: 12px; outline: none;}
 
-    .toast { position: fixed; bottom: 20px; left: 20px; background: var(--navy); color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 13px; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); z-index: 3000; animation: toast-in 0.3s, toast-out 0.3s 4s forwards; }
-    @keyframes toast-in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
-    @keyframes toast-out { to { opacity:0; transform:translateY(10px); } }
-    
-    #loginOverlay { position: fixed; inset: 0; background: var(--card-bg); z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .wrap { width: min(1060px, calc(100% - 28px)); margin-inline: auto; }
+
+    .topbar { background: var(--card-bg); border-bottom: 1px solid var(--line); padding: 12px 0; position: sticky; top: 0; z-index: 100; }
+    .navrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--navy); font-size: 14.5px; }
+    .brand small { display: block; font-size: 10.5px; font-weight: 500; color: var(--slate); }
+
+    .admin-nav { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
+    .admin-nav::-webkit-scrollbar { display: none; }
+    .nav-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--paper); color: var(--slate);
+      font-size: 12px; font-weight: 600; white-space: nowrap; transition: 0.18s;
+    }
+    .nav-pill:hover { border-color: var(--gold); color: var(--navy); }
+    .nav-pill.current { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--paper); color: var(--navy); display: grid; place-items: center; transition: 0.18s;
+    }
+    .icon-btn:hover { border-color: var(--gold); color: var(--purple); }
+    .logout-btn {
+      height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--paper); color: var(--slate); font-size: 12px; font-weight: 600;
+      display: none; align-items: center; gap: 6px; transition: 0.18s;
+    }
+    .logout-btn:hover { border-color: var(--bad-fg); color: var(--bad-fg); }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px; }
+    .stat-card {
+      background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px;
+      padding: 14px 16px; display: flex; align-items: center; gap: 12px;
+    }
+    .stat-ico {
+      width: 40px; height: 40px; border-radius: 11px; background: var(--btn-bg); color: var(--purple);
+      display: grid; place-items: center; flex: none;
+    }
+    .stat-card b { display: block; font: 800 20px Manrope, sans-serif; color: var(--navy); line-height: 1.15; }
+    .stat-card small { display: block; font-size: 11.5px; color: var(--slate); margin-top: 2px; }
+
+    .tab-bar { display: flex; gap: 8px; margin-top: 22px; border-bottom: 1px solid var(--line); padding-bottom: 12px; overflow-x: auto; scrollbar-width: none; }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: transparent; border: 1px solid transparent; padding: 9px 15px; font-size: 13.5px;
+      color: var(--slate); font-weight: 600; border-radius: 10px; transition: 0.2s; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+    .tab-btn:hover { background: var(--btn-bg); color: var(--navy); }
+    .tab-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .tab-content { display: none; margin-top: 22px; animation: fadein 0.25s; }
+    .tab-content.active { display: block; }
+    @keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    .card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 22px; margin-bottom: 18px; box-shadow: 0 4px 16px rgba(0,0,0,0.03); }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .card-title { display: flex; align-items: center; gap: 9px; font-size: 15.5px; font-weight: 700; color: var(--navy); margin: 0 0 16px; }
+    .card-head .card-title { margin: 0; }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { width: 100%; border: 1px solid var(--card-border); background: var(--paper); padding: 11px 13px; border-radius: 10px; outline: none; color: var(--ink); font-size: 13px; transition: 0.2s; margin-bottom: 12px; }
+    .field:focus { border-color: var(--purple); background: var(--card-bg); }
+
+    .primary-btn { border: 0; background: var(--navy); color: var(--white); padding: 11px 18px; border-radius: 10px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; transition: 0.2s; }
+    .primary-btn:hover { opacity: 0.92; }
+    .primary-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .ghost-btn { border: 1px solid var(--line); background: var(--card-bg); color: var(--navy); padding: 11px 18px; border-radius: 10px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; transition: 0.2s; }
+    .ghost-btn:hover { background: var(--btn-bg); border-color: var(--gold); }
+
+    .act-btn { border: 0; padding: 7px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; transition: 0.18s; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .act-btn.edit { background: #f59e0b; color: #fff; }
+    .act-btn.res { background: var(--purple); color: #fff; }
+    .act-btn.del { background: var(--bad-bg); color: var(--bad-fg); }
+    .act-btn.del-solid { background: #dc2626; color: #fff; }
+    .act-btn.soft { background: var(--btn-bg); color: var(--navy); border: 1px solid var(--line); }
+    .act-btn:hover { filter: brightness(0.95); }
+
+    .filters-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; background: var(--btn-bg); padding: 10px; border-radius: 12px; align-items: center; }
+    .filter-sel, .filter-inp { border: 1px solid var(--line); background: var(--card-bg); color: var(--navy); border-radius: 8px; padding: 7px 11px; font-size: 12.5px; outline: none; }
+    .filter-inp { flex: 1; min-width: 190px; }
+    .filter-inp:focus, .filter-sel:focus { border-color: var(--gold); }
+
+    .data-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .data-item { display: flex; align-items: center; justify-content: space-between; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); gap: 12px; flex-wrap: wrap; }
+    .data-item.dim { opacity: 0.65; }
+    .data-main { flex: 1; min-width: 200px; }
+    .data-meta { font-size: 13.5px; color: var(--navy); font-weight: 700; line-height: 1.45; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .data-sub { font-size: 11.5px; color: var(--slate); margin-top: 4px; display: block; line-height: 1.5; }
+    .data-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .badge.gold { background: var(--gold-soft); color: var(--navy); border: 1px solid rgba(209,170,92,0.45); }
+    .badge.ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .badge.bad { background: var(--bad-bg); color: var(--bad-fg); }
+    .badge.mute { background: var(--btn-bg); color: var(--slate); }
+
+    .icon-preview-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .icon-preview-box {
+      width: 42px; height: 42px; border-radius: 11px; background: var(--btn-bg); color: var(--purple);
+      display: grid; place-items: center; flex: none; border: 1px solid var(--line);
+    }
+
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(6, 13, 26, 0.62);
+      backdrop-filter: blur(4px); z-index: 2000; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card { width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; margin: 0; }
+    .modal-close { background: var(--btn-bg); border: 1px solid var(--line); color: var(--slate); width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; }
+
+    .toast { position: fixed; bottom: 20px; left: 20px; background: var(--navy); color: var(--white); padding: 12px 18px; border-radius: 12px; font-size: 13px; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.22); z-index: 3000; animation: toast-in 0.25s; }
+    @keyframes toast-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    #loginOverlay { position: fixed; inset: 0; background: var(--paper); z-index: 2500; display: flex; align-items: center; justify-content: center; padding: 20px; }
     .login-box { max-width: 400px; width: 100%; text-align: center; }
+
+    @media (max-width: 720px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .row-2 { grid-template-columns: 1fr; }
+      .card { padding: 16px; }
+    }
   </style>
 </head>
 <body>
-  
+
+  <!-- شاشة تسجيل الدخول -->
   <div id="loginOverlay">
-    <div class="login-box card">
-      <h2 style="color:var(--navy); margin-bottom:10px;">تسجيل الدخول</h2>
-      <p style="color:var(--slate); font-size:13px; margin-bottom:20px;">بوابة الإدارة خاصة بأعضاء اللجنة فقط.</p>
-      <input type="email" id="authEmail" class="field" placeholder="البريد الإلكتروني" />
-      <input type="password" id="authPass" class="field" placeholder="كلمة المرور" />
-      <button class="primary-btn" id="loginBtn" style="margin-bottom:10px;">تسجيل الدخول</button>
-      <div id="loginErr" style="color:#dc2626; font-size:12px; display:none;">بيانات غير صحيحة.</div>
-    </div>
+    <form class="login-box card" id="loginForm">
+      <div style="width:52px;height:52px;border-radius:16px;background:var(--gold-soft);color:var(--gold);display:grid;place-items:center;margin:0 auto 12px;">
+        <i data-lucide="shield-check" width="26"></i>
+      </div>
+      <h2 style="color:var(--navy); margin:0 0 6px;">بوابة الإدارة الأكاديمية</h2>
+      <p style="color:var(--slate); font-size:13px; margin:0 0 18px;">مخصّصة لأعضاء لجنة الطب والجراحة البيطرية فقط.</p>
+      <input type="email" id="authEmail" class="field" placeholder="البريد الإلكتروني" autocomplete="username" required dir="ltr" />
+      <input type="password" id="authPass" class="field" placeholder="كلمة المرور" autocomplete="current-password" required dir="ltr" />
+      <button type="submit" class="primary-btn" id="loginBtn" style="margin-bottom:10px;">تسجيل الدخول</button>
+      <div id="loginErr" style="color:var(--bad-fg); font-size:12px; display:none;">بيانات الدخول غير صحيحة أو الحساب غير مصرّح له.</div>
+      <a href="index.html" style="display:inline-block;margin-top:12px;font-size:12px;color:var(--slate);">العودة إلى المنصة ←</a>
+    </form>
   </div>
 
+  <!-- الشريط العلوي الموحّد للوحات الأدمن -->
   <header class="topbar">
     <div class="wrap navrow">
       <div class="brand">
         <i data-lucide="shield-check" width="24" style="color:var(--gold)"></i>
-        <span>VetCommitto | بوابة الإدارة</span>
+        <div>
+          <span>VetCommitto | الإدارة الأكاديمية</span>
+          <small id="adminEmailLabel">لجنة الطب والجراحة البيطرية</small>
+        </div>
       </div>
-      <button id="logoutBtn" style="border:none; background:transparent; color:var(--slate); font-size:12px; display:none;"><i data-lucide="log-out" width="16" style="vertical-align:middle"></i> خروج</button>
+
+      <nav class="admin-nav" aria-label="التنقل بين لوحات الإدارة">
+        <a href="controlpanelComitoVet.html" class="nav-pill current"><i data-lucide="layout-dashboard" width="14"></i>الأكاديمي</a>
+        <a href="Qspanel.html" class="nav-pill"><i data-lucide="database" width="14"></i>بنك الأسئلة</a>
+        <a href="honor-admin.html" class="nav-pill"><i data-lucide="trophy" width="14"></i>لوحة الشرف</a>
+        <a href="community-admin.html" class="nav-pill"><i data-lucide="messages-square" width="14"></i>المجتمع</a>
+        <a href="store-admin.html" class="nav-pill"><i data-lucide="shopping-bag" width="14"></i>المتجر</a>
+        <a href="index.html" target="_blank" rel="noopener" class="nav-pill"><i data-lucide="external-link" width="14"></i>عرض المنصة</a>
+      </nav>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="تبديل المظهر" title="تبديل المظهر">
+          <i data-lucide="moon" width="17"></i>
+        </button>
+        <button class="logout-btn" id="logoutBtn" type="button">
+          <i data-lucide="log-out" width="15"></i>خروج
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="wrap" style="display:none;" id="mainContent">
+
+    <!-- إحصائيات سريعة -->
+    <section class="stats-grid" aria-label="ملخص البيانات">
+      <div class="stat-card">
+        <span class="stat-ico"><i data-lucide="book-open" width="19"></i></span>
+        <div><b id="statCourses">0</b><small id="statCoursesSub">مساق دراسي</small></div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-ico"><i data-lucide="calendar" width="19"></i></span>
+        <div><b id="statExams">0</b><small id="statExamsSub">امتحان قادم</small></div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-ico"><i data-lucide="newspaper" width="19"></i></span>
+        <div><b id="statAnns">0</b><small>أخبار (أحدث 5 بالشريط)</small></div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-ico"><i data-lucide="link" width="19"></i></span>
+        <div><b id="statLinks">0</b><small>روابط مفيدة بالقائمة</small></div>
+      </div>
+    </section>
+
     <div class="tab-bar" id="tabBar">
-      <button class="tab-btn active" data-tab="tab-courses">المساقات والمواد</button>
-      <button class="tab-btn" data-tab="tab-exams">الامتحانات</button>
-      <button class="tab-btn" data-tab="tab-announcements">الإعلانات</button>
-      <button class="tab-btn" data-tab="tab-links">الروابط</button>
-      <button class="tab-btn" data-tab="tab-system">بيانات النظام</button>
+      <button class="tab-btn active" data-tab="tab-courses" type="button"><i data-lucide="book-open" width="15"></i>المساقات والمواد</button>
+      <button class="tab-btn" data-tab="tab-exams" type="button"><i data-lucide="calendar" width="15"></i>الامتحانات</button>
+      <button class="tab-btn" data-tab="tab-announcements" type="button"><i data-lucide="newspaper" width="15"></i>آخر الأخبار والإعلانات</button>
+      <button class="tab-btn" data-tab="tab-links" type="button"><i data-lucide="link" width="15"></i>روابط القائمة</button>
+      <button class="tab-btn" data-tab="tab-system" type="button"><i data-lucide="settings" width="15"></i>بيانات النظام</button>
     </div>
 
-    <!-- تبويب المساقات -->
+    <!-- ================= تبويب المساقات ================= -->
     <div id="tab-courses" class="tab-content active">
       <div class="card">
-        <h3 class="card-title"><i data-lucide="folder-plus"></i> إضافة مساق جديد</h3>
-        <form id="courseForm" onsubmit="event.preventDefault();">
-          <div style="display:flex; gap:10px;">
-              <select id="cMajor" class="field" required>
-                <option value="vet" selected>تخصص دكتور في الطب البيطري</option>
-                <option value="nursing">تخصص الرعاية والتمريض البيطري</option>
-              </select>
+        <h3 class="card-title"><i data-lucide="folder-plus" width="18"></i> إضافة مساق جديد</h3>
+        <form id="courseForm">
+          <select id="cMajor" class="field" required>
+            <option value="vet" selected>تخصص دكتور في الطب البيطري</option>
+            <option value="nursing">تخصص الرعاية والتمريض البيطري</option>
+          </select>
+          <div class="row-2">
+            <input type="text" id="cName" class="field" placeholder="اسم المساق (مثال: علم أمراض الدم)" required />
+            <input type="text" id="cCode" class="field" placeholder="الرمز (مثال: VM 355)" />
           </div>
-          <input type="text" id="cName" class="field" placeholder="اسم المساق (مثال: علم أمراض الدم)" required />
-          <input type="text" id="cCode" class="field" placeholder="الرمز (مثال: طب 355)" />
-          <div style="display:flex; gap:10px;">
+          <div class="row-2">
             <select id="cYear" class="field" required>
-              <option value="" disabled selected>السنة...</option>
+              <option value="" disabled selected>التصنيف / السنة...</option>
               <option value="1">السنة الأولى</option><option value="2">السنة الثانية</option>
               <option value="3">السنة الثالثة</option><option value="4">السنة الرابعة</option>
               <option value="5">السنة الخامسة</option><option value="6">السنة السادسة</option>
@@ -127,7 +262,7 @@
             </select>
             <select id="cSem" class="field" required>
               <option value="" disabled selected>الفصل...</option>
-              <option value="1">الأول</option><option value="2">الثاني</option><option value="summer">صيفي</option>
+              <option value="1">الفصل الأول</option><option value="2">الفصل الثاني</option><option value="summer">الصيفي</option>
             </select>
           </div>
           <button type="submit" class="primary-btn">إضافة مساق</button>
@@ -135,17 +270,23 @@
       </div>
 
       <div class="card">
-        <h3 class="card-title"><i data-lucide="book-open"></i> إدارة المساقات</h3>
+        <div class="card-head">
+          <h3 class="card-title"><i data-lucide="book-open" width="18"></i> إدارة المساقات</h3>
+          <span class="badge mute" id="coursesFilteredCount">0 مساق</span>
+        </div>
         <div class="filters-row">
+          <input type="search" id="searchCourse" class="filter-inp" placeholder="ابحث باسم المساق أو الرمز..." />
           <select id="filterMajor" class="filter-sel">
             <option value="all">كل التخصصات</option>
             <option value="vet" selected>الطب البيطري</option>
             <option value="nursing">التمريض البيطري</option>
           </select>
           <select id="filterYear" class="filter-sel">
-            <option value="all">كل السنوات</option>
+            <option value="all">كل التصنيفات</option>
             <option value="1">السنة 1</option><option value="2">السنة 2</option><option value="3">السنة 3</option>
             <option value="4">السنة 4</option><option value="5">السنة 5</option><option value="6">السنة 6</option>
+            <option value="elective">مواد اختيارية</option>
+            <option value="university">متطلبات جامعة</option>
           </select>
           <select id="filterSem" class="filter-sel">
             <option value="all">كل الفصول</option>
@@ -156,215 +297,333 @@
       </div>
     </div>
 
-    <!-- تبويب الامتحانات -->
+    <!-- ================= تبويب الامتحانات ================= -->
     <div id="tab-exams" class="tab-content">
-      
-      <!-- إضافة جدول كامل (نصي) -->
       <div class="card">
-        <h3 class="card-title"><i data-lucide="list-plus"></i> إضافة جدول كامل (نصي)</h3>
-        <p style="font-size:12px; color:var(--slate); margin-bottom:10px;">
-          سيتعرف النظام على السنة تلقائياً من كلمة (السنة الأولى، السنة الثانية... إلخ)<br>
-          الصيغة: اسم المادة / نوع الامتحان / اليوم والتاريخ / الساعة / القاعة (اختياري)<br>
+        <h3 class="card-title"><i data-lucide="list-plus" width="18"></i> إضافة جدول كامل (نصي)</h3>
+        <p style="font-size:12px; color:var(--slate); margin:0 0 10px; line-height:1.7;">
+          يتعرّف النظام تلقائياً على السنة من سطور العناوين (السنة الأولى.. السادسة، اختياري، متطلبات جامعة) وعلى التخصص إذا ذُكرت كلمة (تمريض).<br />
+          الصيغة: <strong>اسم المادة / نوع الامتحان / اليوم والتاريخ / الساعة / القاعة (اختياري)</strong>
         </p>
-        <textarea id="bulkExamsInput" class="field" rows="5" placeholder="الصق الجدول هنا..."></textarea>
-        <button id="bulkExamsBtn" class="primary-btn" style="background:var(--purple)">إضافة الجدول</button>
+        <div class="row-2">
+          <select id="bulkExamMajor" class="field">
+            <option value="vet" selected>التخصص الافتراضي: الطب البيطري</option>
+            <option value="nursing">التخصص الافتراضي: التمريض البيطري</option>
+          </select>
+          <div style="font-size:11.5px; color:var(--slate); display:flex; align-items:center; padding-bottom:12px;">
+            يدعم التواريخ بصيغة <code style="margin:0 4px; direction:ltr;">DD/MM/YYYY</code> أو <code style="margin:0 4px; direction:ltr;">YYYY-MM-DD</code>
+          </div>
+        </div>
+        <textarea id="bulkExamsInput" class="field" rows="5" placeholder="السنة الثالثة&#10;علم الأمراض / ميد / 2026-12-20 / 11:00-12:00 / SB13"></textarea>
+        <button id="bulkExamsBtn" class="primary-btn" type="button" style="background:var(--purple);">إضافة الجدول</button>
       </div>
 
       <div class="card">
-        <h3 class="card-title"><i data-lucide="calendar-plus"></i> إضافة امتحان (فردي)</h3>
-        <form id="examForm" onsubmit="event.preventDefault();">
-          <input type="text" id="exTitle" class="field" placeholder="اسم الامتحان (مثال: فاينل - باثولوجي)" required />
-          <input type="date" id="exDate" class="field" required />
-          <div style="display:flex; gap:10px;">
+        <h3 class="card-title"><i data-lucide="calendar-plus" width="18"></i> إضافة امتحان (فردي)</h3>
+        <form id="examForm">
+          <div class="row-2">
+            <input type="text" id="exTitle" class="field" placeholder="اسم الامتحان (مثال: فاينل - باثولوجي)" required />
+            <input type="date" id="exDate" class="field" required />
+          </div>
+          <div class="row-2">
             <input type="text" id="exTime" class="field" placeholder="الوقت (مثال: 15:00-16:00)" />
-            <input type="text" id="exPlace" class="field" placeholder="القاعة (اختياري)" />
+            <input type="text" id="exPlace" class="field" placeholder="القاعة (اختياري، مثال: SB13)" />
           </div>
-          <div style="display:flex; gap:10px;">
+          <div class="row-2">
+            <select id="exMajor" class="field" required>
+              <option value="vet" selected>دكتور في الطب البيطري</option>
+              <option value="nursing">التمريض والرعاية البيطرية</option>
+            </select>
             <select id="exYear" class="field" required>
-              <option value="" disabled selected>حدد السنة أولاً...</option>
-              <option value="1">السنة الأولى</option>
-              <option value="2">السنة الثانية</option>
-              <option value="3">السنة الثالثة</option>
-              <option value="4">السنة الرابعة</option>
-              <option value="5">السنة الخامسة</option>
-              <option value="6">السنة السادسة</option>
-              <option value="elective">مواد اختيارية</option>
-              <option value="university">متطلبات جامعة</option>
-            </select>
-            <select id="exCourse" class="field">
-              <option value="">غير مرتبط بمساق محدد</option>
+              <option value="" disabled selected>حدد التصنيف / السنة...</option>
+              <option value="1">السنة الأولى</option><option value="2">السنة الثانية</option>
+              <option value="3">السنة الثالثة</option><option value="4">السنة الرابعة</option>
+              <option value="5">السنة الخامسة</option><option value="6">السنة السادسة</option>
+              <option value="elective">مواد اختيارية</option><option value="university">متطلبات جامعة</option>
             </select>
           </div>
+          <select id="exCourse" class="field">
+            <option value="">-- غير مرتبط بمساق محدد --</option>
+          </select>
           <button type="submit" class="primary-btn">إضافة امتحان</button>
         </form>
       </div>
-      
+
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
-          <h3 class="card-title" style="margin:0;"><i data-lucide="calendar"></i> الامتحانات المجدولة</h3>
-          <button id="delAllExamsBtn" class="danger-btn" style="background:#ef4444; color:#fff; cursor:pointer;"><i data-lucide="trash-2" width="14"></i> حذف الكل</button>
+        <div class="card-head">
+          <h3 class="card-title"><i data-lucide="calendar" width="18"></i> الامتحانات المجدولة</h3>
+          <div class="data-acts">
+            <button id="delPastExamsBtn" class="act-btn soft" type="button"><i data-lucide="calendar-x" width="14"></i>حذف المنتهية</button>
+            <button id="delAllExamsBtn" class="act-btn del-solid" type="button"><i data-lucide="trash-2" width="14"></i>حذف الكل</button>
+          </div>
         </div>
-        
         <div class="filters-row">
+          <input type="search" id="searchExam" class="filter-inp" placeholder="ابحث باسم الامتحان أو القاعة..." />
+          <select id="filterExamMajor" class="filter-sel">
+            <option value="all">كل التخصصات</option>
+            <option value="vet">الطب البيطري</option>
+            <option value="nursing">التمريض البيطري</option>
+          </select>
           <select id="filterExamYear" class="filter-sel">
-            <option value="all">كل السنوات</option>
-            <option value="1">السنة الأولى</option>
-            <option value="2">السنة الثانية</option>
-            <option value="3">السنة الثالثة</option>
-            <option value="4">السنة الرابعة</option>
-            <option value="5">السنة الخامسة</option>
-            <option value="6">السنة السادسة</option>
+            <option value="all">كل التصنيفات</option>
+            <option value="1">السنة الأولى</option><option value="2">السنة الثانية</option>
+            <option value="3">السنة الثالثة</option><option value="4">السنة الرابعة</option>
+            <option value="5">السنة الخامسة</option><option value="6">السنة السادسة</option>
+            <option value="elective">مواد اختيارية</option><option value="university">متطلبات جامعة</option>
           </select>
         </div>
         <div class="data-list" id="examsList">جاري التحميل...</div>
       </div>
     </div>
 
-    <!-- تبويب الإعلانات -->
+    <!-- ================= تبويب آخر الأخبار والإعلانات ================= -->
     <div id="tab-announcements" class="tab-content">
       <div class="card">
-        <h3 class="card-title"><i data-lucide="megaphone"></i> إضافة إعلان</h3>
-        <form id="annForm" onsubmit="event.preventDefault();">
-          <input type="text" id="aTitle" class="field" placeholder="عنوان الإعلان" required />
-          <textarea id="aMsg" class="field" rows="3" placeholder="نص الإعلان..." required></textarea>
-          <button type="submit" class="primary-btn">نشر الإعلان</button>
+        <h3 class="card-title"><i data-lucide="megaphone" width="18"></i> إضافة خبر لشريط «آخر الأخبار»</h3>
+        <p style="font-size:12px; color:var(--slate); margin:0 0 12px;">
+          الصفحة الرئيسية تعرض <strong>أحدث 5 أخبار</strong> تلقائياً بالتبديل كل 5 ثوانٍ، مرتّبة من الأحدث للأقدم.
+        </p>
+        <form id="annForm">
+          <input type="text" id="aTitle" class="field" placeholder="عنوان الخبر أو الإعلان" required />
+          <textarea id="aMsg" class="field" rows="3" placeholder="نص الخبر المختصر..." required></textarea>
+          <button type="submit" class="primary-btn">نشر الخبر الآن</button>
         </form>
       </div>
       <div class="card">
-        <h3 class="card-title"><i data-lucide="list"></i> الإعلانات السابقة</h3>
+        <div class="card-head">
+          <h3 class="card-title"><i data-lucide="list" width="18"></i> الأخبار المنشورة (الأحدث أولاً)</h3>
+          <span class="badge gold">أول 5 تظهر في الشريط</span>
+        </div>
         <div class="data-list" id="annsList"></div>
       </div>
     </div>
 
-    <!-- تبويب الروابط -->
+    <!-- ================= تبويب روابط القائمة ================= -->
     <div id="tab-links" class="tab-content">
       <div class="card">
-        <h3 class="card-title"><i data-lucide="link"></i> إضافة رابط (للقائمة الجانبية)</h3>
-        <form id="linkForm" onsubmit="event.preventDefault();">
-          <input type="text" id="lTitle" class="field" placeholder="اسم الرابط (مثال: بنك الأسئلة)" required />
-          <input type="url" id="lUrl" class="field" placeholder="https://..." required />
+        <h3 class="card-title"><i data-lucide="link" width="18"></i> إضافة رابط مفيد (لقائمة «اللجنة والكلية» المنسدلة والموبايل)</h3>
+        <form id="linkForm">
+          <div class="row-2">
+            <input type="text" id="lTitle" class="field" placeholder="اسم الرابط (مثال: بوابة خدمات الطالب)" required />
+            <input type="url" id="lUrl" class="field" placeholder="https://..." required dir="ltr" />
+          </div>
+          <div class="row-2">
+            <input type="text" id="lDesc" class="field" placeholder="وصف مختصر يظهر تحت الرابط (اختياري)" />
+            <div class="icon-preview-row">
+              <div class="icon-preview-box" id="lIconPreview"><i data-lucide="external-link" width="18"></i></div>
+              <select id="lIcon" class="field" style="margin-bottom:0;" aria-label="أيقونة الرابط">
+                <option value="external-link">رابط خارجي (external-link)</option>
+                <option value="globe">موقع إلكتروني (globe)</option>
+                <option value="graduation-cap">بوابة أكاديمية (graduation-cap)</option>
+                <option value="book-open">مكتبة / كتاب (book-open)</option>
+                <option value="file-text">ملف / دليل (file-text)</option>
+                <option value="send">تيليجرام / إرسال (send)</option>
+                <option value="youtube">يوتيوب / فيديو (youtube)</option>
+                <option value="instagram">إنستغرام (instagram)</option>
+                <option value="message-circle">واتساب / تواصل (message-circle)</option>
+                <option value="folder-open">جوجل درايف (folder-open)</option>
+                <option value="calendar">تقويم جامعي (calendar)</option>
+                <option value="sparkles">ميزة خاصة (sparkles)</option>
+              </select>
+            </div>
+          </div>
           <button type="submit" class="primary-btn">إضافة رابط</button>
         </form>
       </div>
       <div class="card">
-        <h3 class="card-title"><i data-lucide="list"></i> الروابط الحالية</h3>
+        <h3 class="card-title"><i data-lucide="list" width="18"></i> الروابط الحالية</h3>
         <div class="data-list" id="linksList"></div>
       </div>
     </div>
 
-    <!-- تبويب النظام -->
+    <!-- ================= تبويب بيانات النظام ================= -->
     <div id="tab-system" class="tab-content">
-      <!-- زر تنظيف التكرار -->
-      <div class="card" style="margin-bottom: 30px; border: 2px dashed #ef4444;">
-        <h3 class="card-title" style="color:#ef4444"><i data-lucide="trash-2"></i> تنظيف التكرار</h3>
-        <p style="font-size:13px; color:var(--slate); margin-bottom:15px;">سيقوم هذا الزر بفحص جميع المساقات وحذف النسخ المكررة وإبقاء نسخة واحدة فقط.</p>
-        <button id="cleanBtn" class="primary-btn" style="background:#ef4444;">تنظيف المواد المكررة الآن</button>
+      <div class="card" style="border: 1px solid var(--gold);">
+        <h3 class="card-title"><i data-lucide="refresh-cw" width="18" style="color:var(--gold)"></i> تحديث كاش المنصة عند الطلاب</h3>
+        <p style="font-size:12.5px; color:var(--slate); margin:0 0 14px;">
+          يتم تحديث النسخة تلقائياً بعد كل تعديل، ويمكنك الضغط هنا لإجبار أجهزة الطلاب على جلب أحدث البيانات فوراً.
+        </p>
+        <button id="forceCacheBtn" class="ghost-btn" type="button"><i data-lucide="zap" width="16"></i>تحديث كاش الطلاب الآن</button>
       </div>
 
-      <div class="card" style="margin-bottom: 20px;">
-        <h3 class="card-title"><i data-lucide="download-cloud"></i> تصدير البيانات</h3>
-        <button id="exportBtn" class="ghost-btn"><i data-lucide="download"></i> تحميل النسخة الاحتياطية (JSON)</button>
+      <div class="card" style="border: 2px dashed #ef4444;">
+        <h3 class="card-title" style="color:#ef4444"><i data-lucide="trash-2" width="18"></i> تنظيف المساقات المكررة</h3>
+        <p style="font-size:12.5px; color:var(--slate); margin:0 0 14px;">
+          يفحص جميع المساقات ويحذف النسخ المكررة لنفس التخصص والاسم مع إبقاء نسخة واحدة فقط.
+        </p>
+        <button id="cleanBtn" class="primary-btn" type="button" style="background:#ef4444;">تنظيف المواد المكررة الآن</button>
       </div>
+
       <div class="card">
-        <h3 class="card-title"><i data-lucide="upload-cloud"></i> استعادة البيانات (JSON ذكي)</h3>
-        <p style="font-size:12px; color:var(--slate);">يدعم رفع المساقات، الامتحانات، أو الروابط. وسيقوم تلقائياً بربطها بالمساقات. إذا لم يُحدد التخصص سيتم اعتباره طب بيطري تلقائياً.</p>
-        <textarea id="jsonInput" class="field" rows="5" placeholder='الصق كود الـ JSON هنا...'></textarea>
-        <button id="importBtn" class="primary-btn">مزامنة ورفع البيانات</button>
+        <h3 class="card-title"><i data-lucide="download-cloud" width="18"></i> تصدير نسخة احتياطية كاملة</h3>
+        <p style="font-size:12.5px; color:var(--slate); margin:0 0 14px;">
+          يصدّر جميع المساقات، المواد الدراسية (مع ربطها باسم المساق والتخصص)، الامتحانات، الأخبار، والروابط بملف JSON واحد.
+        </p>
+        <button id="exportBtn" class="ghost-btn" type="button"><i data-lucide="download" width="16"></i>تحميل النسخة الاحتياطية الكاملة (JSON)</button>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title"><i data-lucide="upload-cloud" width="18"></i> استعادة أو رفع بيانات (JSON ذكي)</h3>
+        <p style="font-size:12px; color:var(--slate); margin:0 0 10px;">
+          يدعم استعادة ملف النسخة الاحتياطية بالكامل (المساقات، المواد، الامتحانات، الأخبار، والروابط) دون تكرار.
+        </p>
+        <textarea id="jsonInput" class="field" rows="6" placeholder="الصق كود الـ JSON هنا..." dir="ltr"></textarea>
+        <button id="importBtn" class="primary-btn" type="button">مزامنة ورفع البيانات</button>
       </div>
     </div>
   </main>
 
   <div id="toastRegion"></div>
 
-  <!-- Modals (النوافذ المنبثقة للتعديل والمواد) -->
-  <div id="resModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:2000; align-items:center; justify-content:center; padding:20px;">
-    <div class="card" style="width:100%; max-width:500px; max-height:90vh; overflow-y:auto;">
-      <div style="display:flex; justify-content:space-between; margin-bottom:15px;"><h3 style="margin:0; color:var(--navy);" id="resModalTitle">مواد المساق</h3><button style="background:none; border:none; color:var(--slate);" onclick="document.getElementById('resModal').style.display='none'"><i data-lucide="x"></i></button></div>
-      <form id="resForm" style="background:var(--paper); padding:15px; border-radius:12px; margin-bottom:15px;" onsubmit="event.preventDefault();">
+  <!-- ================= النوافذ المنبثقة ================= -->
+  <div id="resModal" class="modal-bg">
+    <div class="card modal-card">
+      <div class="card-head">
+        <h3 class="card-title" id="resModalTitle">مواد المساق</h3>
+        <button class="modal-close" type="button" data-close="resModal" aria-label="إغلاق"><i data-lucide="x" width="17"></i></button>
+      </div>
+      <form id="resForm" style="background:var(--paper); padding:14px; border-radius:12px; margin-bottom:14px; border:1px solid var(--line);">
         <input type="hidden" id="rCourseId" />
         <input type="text" id="rTitle" class="field" placeholder="اسم الملف/الرابط (مثال: سلايدات الفاينل)" required />
-        <input type="url" id="rUrl" class="field" placeholder="رابط جوجل درايف أو الموقع" required />
+        <input type="url" id="rUrl" class="field" placeholder="رابط جوجل درايف أو الموقع" required dir="ltr" />
         <select id="rType" class="field" required>
-          <option value="lecture">محاضرة / سلايد</option><option value="records">تسجيل صوتي</option>
-          <option value="exam">ملخص / سنوات</option><option value="other">أخرى</option>
+          <option value="lecture">محاضرة / سلايد</option>
+          <option value="records">تسجيل صوتي</option>
+          <option value="exam">ملخص / سنوات</option>
+          <option value="other">أخرى</option>
         </select>
-        <button type="submit" class="primary-btn" style="background:var(--purple)">إضافة مادة</button>
+        <button type="submit" class="primary-btn" style="background:var(--purple);">إضافة مادة</button>
       </form>
       <div class="data-list" id="resList"></div>
     </div>
   </div>
 
-  <!-- Edit Course Modal -->
-  <div id="editCourseModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:2100; align-items:center; justify-content:center; padding:20px;">
-    <div class="card" style="width:100%; max-width:500px;">
-      <div style="display:flex; justify-content:space-between; margin-bottom:15px;"><h3 style="margin:0; color:var(--navy);">تعديل المساق</h3><button style="background:none; border:none; color:var(--slate);" onclick="document.getElementById('editCourseModal').style.display='none'"><i data-lucide="x"></i></button></div>
-      <form id="editCourseForm" onsubmit="event.preventDefault();">
+  <div id="editCourseModal" class="modal-bg" style="z-index:2100;">
+    <div class="card modal-card">
+      <div class="card-head">
+        <h3 class="card-title">تعديل المساق</h3>
+        <button class="modal-close" type="button" data-close="editCourseModal" aria-label="إغلاق"><i data-lucide="x" width="17"></i></button>
+      </div>
+      <form id="editCourseForm">
         <input type="hidden" id="ecId" />
         <select id="ecMajor" class="field" required>
           <option value="vet">تخصص دكتور في الطب البيطري</option>
           <option value="nursing">تخصص الرعاية والتمريض البيطري</option>
         </select>
         <input type="text" id="ecName" class="field" required />
-        <input type="text" id="ecCode" class="field" />
-        <div style="display:flex; gap:10px;">
-          <select id="ecYear" class="field"><option value="1">السنة الأولى</option><option value="2">السنة الثانية</option><option value="3">السنة الثالثة</option><option value="4">السنة الرابعة</option><option value="5">السنة الخامسة</option><option value="6">السنة السادسة</option><option value="elective">مواد اختيارية</option><option value="university">متطلبات جامعة</option></select>
-          <select id="ecSem" class="field"><option value="1">الأول</option><option value="2">الثاني</option><option value="summer">صيفي</option></select>
-        </div>
-        <button type="submit" class="primary-btn" style="background:#f59e0b;">حفظ التعديلات</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Edit Exam Modal -->
-  <div id="editExamModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:2100; align-items:center; justify-content:center; padding:20px;">
-    <div class="card" style="width:100%; max-width:500px;">
-      <div style="display:flex; justify-content:space-between; margin-bottom:15px;"><h3 style="margin:0; color:var(--navy);">تعديل الامتحان</h3><button style="background:none; border:none; color:var(--slate);" onclick="document.getElementById('editExamModal').style.display='none'"><i data-lucide="x"></i></button></div>
-      <form id="editExamForm" onsubmit="event.preventDefault();">
-        <input type="hidden" id="eeId" /><input type="text" id="eeTitle" class="field" required /><input type="date" id="eeDate" class="field" required />
-        <div style="display:flex; gap:10px;"><input type="text" id="eeTime" class="field" placeholder="الوقت (مثال: 15:00-16:00)" /><input type="text" id="eePlace" class="field" placeholder="القاعة (اختياري)" /></div>
-        
-        <div style="display:flex; gap:10px;">
-          <select id="eeYear" class="field" required>
-            <option value="1">السنة الأولى</option><option value="2">السنة الثانية</option><option value="3">السنة الثالثة</option><option value="4">السنة الرابعة</option><option value="5">السنة الخامسة</option><option value="6">السنة السادسة</option><option value="elective">مواد اختيارية</option><option value="university">متطلبات جامعة</option>
+        <input type="text" id="ecCode" class="field" placeholder="الرمز" />
+        <div class="row-2">
+          <select id="ecYear" class="field" required>
+            <option value="1">السنة الأولى</option><option value="2">السنة الثانية</option><option value="3">السنة الثالثة</option>
+            <option value="4">السنة الرابعة</option><option value="5">السنة الخامسة</option><option value="6">السنة السادسة</option>
+            <option value="elective">مواد اختيارية</option><option value="university">متطلبات جامعة</option>
           </select>
-          <select id="eeCourse" class="field"><option value="">غير مرتبط بمساق محدد</option></select>
+          <select id="ecSem" class="field" required>
+            <option value="1">الفصل الأول</option><option value="2">الفصل الثاني</option><option value="summer">الصيفي</option>
+          </select>
         </div>
-
-        <button type="submit" class="primary-btn" style="background:#f59e0b;">حفظ التعديلات</button>
+        <button type="submit" class="primary-btn" style="background:#f59e0b; color:#fff;">حفظ التعديلات</button>
       </form>
     </div>
   </div>
 
-  <!-- Edit Ann Modal -->
-  <div id="editAnnModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:2100; align-items:center; justify-content:center; padding:20px;">
-    <div class="card" style="width:100%; max-width:500px;">
-      <div style="display:flex; justify-content:space-between; margin-bottom:15px;"><h3 style="margin:0; color:var(--navy);">تعديل الإعلان</h3><button style="background:none; border:none; color:var(--slate);" onclick="document.getElementById('editAnnModal').style.display='none'"><i data-lucide="x"></i></button></div>
-      <form id="editAnnForm" onsubmit="event.preventDefault();">
-        <input type="hidden" id="eaId" /><input type="text" id="eaTitle" class="field" required /><textarea id="eaMsg" class="field" rows="3" required></textarea>
-        <button type="submit" class="primary-btn" style="background:#f59e0b;">حفظ التعديلات</button>
+  <div id="editExamModal" class="modal-bg" style="z-index:2100;">
+    <div class="card modal-card">
+      <div class="card-head">
+        <h3 class="card-title">تعديل الامتحان</h3>
+        <button class="modal-close" type="button" data-close="editExamModal" aria-label="إغلاق"><i data-lucide="x" width="17"></i></button>
+      </div>
+      <form id="editExamForm">
+        <input type="hidden" id="eeId" />
+        <input type="text" id="eeTitle" class="field" required />
+        <input type="date" id="eeDate" class="field" required />
+        <div class="row-2">
+          <input type="text" id="eeTime" class="field" placeholder="الوقت (مثال: 15:00-16:00)" />
+          <input type="text" id="eePlace" class="field" placeholder="القاعة (اختياري)" />
+        </div>
+        <div class="row-2">
+          <select id="eeMajor" class="field" required>
+            <option value="vet">الطب البيطري</option>
+            <option value="nursing">التمريض البيطري</option>
+          </select>
+          <select id="eeYear" class="field" required>
+            <option value="1">السنة الأولى</option><option value="2">السنة الثانية</option><option value="3">السنة الثالثة</option>
+            <option value="4">السنة الرابعة</option><option value="5">السنة الخامسة</option><option value="6">السنة السادسة</option>
+            <option value="elective">مواد اختيارية</option><option value="university">متطلبات جامعة</option>
+          </select>
+        </div>
+        <select id="eeCourse" class="field"><option value="">-- غير مرتبط بمساق محدد --</option></select>
+        <button type="submit" class="primary-btn" style="background:#f59e0b; color:#fff;">حفظ التعديلات</button>
       </form>
     </div>
   </div>
 
-  <!-- Edit Link Modal -->
-  <div id="editLinkModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:2100; align-items:center; justify-content:center; padding:20px;">
-    <div class="card" style="width:100%; max-width:500px;">
-      <div style="display:flex; justify-content:space-between; margin-bottom:15px;"><h3 style="margin:0; color:var(--navy);">تعديل الرابط</h3><button style="background:none; border:none; color:var(--slate);" onclick="document.getElementById('editLinkModal').style.display='none'"><i data-lucide="x"></i></button></div>
-      <form id="editLinkForm" onsubmit="event.preventDefault();">
-        <input type="hidden" id="elId" /><input type="text" id="elTitle" class="field" required /><input type="url" id="elUrl" class="field" required />
-        <button type="submit" class="primary-btn" style="background:#f59e0b;">حفظ التعديلات</button>
+  <div id="editAnnModal" class="modal-bg" style="z-index:2100;">
+    <div class="card modal-card">
+      <div class="card-head">
+        <h3 class="card-title">تعديل الخبر</h3>
+        <button class="modal-close" type="button" data-close="editAnnModal" aria-label="إغلاق"><i data-lucide="x" width="17"></i></button>
+      </div>
+      <form id="editAnnForm">
+        <input type="hidden" id="eaId" />
+        <input type="text" id="eaTitle" class="field" required />
+        <textarea id="eaMsg" class="field" rows="3" required></textarea>
+        <button type="submit" class="primary-btn" style="background:#f59e0b; color:#fff;">حفظ التعديلات</button>
       </form>
     </div>
   </div>
-  
-  <!-- Edit Resource Modal -->
-  <div id="editResModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:2200; align-items:center; justify-content:center; padding:20px;">
-    <div class="card" style="width:100%; max-width:500px;">
-      <div style="display:flex; justify-content:space-between; margin-bottom:15px;"><h3 style="margin:0; color:var(--navy);">تعديل المادة</h3><button style="background:none; border:none; color:var(--slate);" onclick="document.getElementById('editResModal').style.display='none'"><i data-lucide="x"></i></button></div>
-      <form id="editResForm" onsubmit="event.preventDefault();">
-        <input type="hidden" id="erId" /><input type="hidden" id="erCourseId" /><input type="text" id="erTitle" class="field" required /><input type="url" id="erUrl" class="field" required />
-        <select id="erType" class="field" required><option value="lecture">محاضرة / سلايد</option><option value="records">تسجيل صوتي</option><option value="exam">ملخص / سنوات</option><option value="other">أخرى</option></select>
-        <button type="submit" class="primary-btn" style="background:#f59e0b;">حفظ التعديلات</button>
+
+  <div id="editLinkModal" class="modal-bg" style="z-index:2100;">
+    <div class="card modal-card">
+      <div class="card-head">
+        <h3 class="card-title">تعديل الرابط</h3>
+        <button class="modal-close" type="button" data-close="editLinkModal" aria-label="إغلاق"><i data-lucide="x" width="17"></i></button>
+      </div>
+      <form id="editLinkForm">
+        <input type="hidden" id="elId" />
+        <input type="text" id="elTitle" class="field" required />
+        <input type="url" id="elUrl" class="field" required dir="ltr" />
+        <input type="text" id="elDesc" class="field" placeholder="وصف مختصر (اختياري)" />
+        <div class="icon-preview-row">
+          <div class="icon-preview-box" id="elIconPreview"><i data-lucide="external-link" width="18"></i></div>
+          <select id="elIcon" class="field" style="margin-bottom:0;" aria-label="أيقونة الرابط">
+            <option value="external-link">رابط خارجي (external-link)</option>
+            <option value="globe">موقع إلكتروني (globe)</option>
+            <option value="graduation-cap">بوابة أكاديمية (graduation-cap)</option>
+            <option value="book-open">مكتبة / كتاب (book-open)</option>
+            <option value="file-text">ملف / دليل (file-text)</option>
+            <option value="send">تيليجرام / إرسال (send)</option>
+            <option value="youtube">يوتيوب / فيديو (youtube)</option>
+            <option value="instagram">إنستغرام (instagram)</option>
+            <option value="message-circle">واتساب / تواصل (message-circle)</option>
+            <option value="folder-open">جوجل درايف (folder-open)</option>
+            <option value="calendar">تقويم جامعي (calendar)</option>
+            <option value="sparkles">ميزة خاصة (sparkles)</option>
+          </select>
+        </div>
+        <button type="submit" class="primary-btn" style="background:#f59e0b; color:#fff;">حفظ التعديلات</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="editResModal" class="modal-bg" style="z-index:2200;">
+    <div class="card modal-card">
+      <div class="card-head">
+        <h3 class="card-title">تعديل المادة</h3>
+        <button class="modal-close" type="button" data-close="editResModal" aria-label="إغلاق"><i data-lucide="x" width="17"></i></button>
+      </div>
+      <form id="editResForm">
+        <input type="hidden" id="erId" />
+        <input type="hidden" id="erCourseId" />
+        <input type="text" id="erTitle" class="field" required />
+        <input type="url" id="erUrl" class="field" required dir="ltr" />
+        <select id="erType" class="field" required>
+          <option value="lecture">محاضرة / سلايد</option>
+          <option value="records">تسجيل صوتي</option>
+          <option value="exam">ملخص / سنوات</option>
+          <option value="other">أخرى</option>
+        </select>
+        <button type="submit" class="primary-btn" style="background:#f59e0b; color:#fff;">حفظ التعديلات</button>
       </form>
     </div>
   </div>
@@ -389,485 +648,921 @@
 
     const UI = {
       el: id => document.getElementById(id),
+      esc: val => String(val ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]),
+      icons: () => window.lucide && window.lucide.createIcons(),
       toast(msg) {
-        const t = document.createElement("div"); t.className = "toast";
-        t.innerHTML = `<i data-lucide="info" width="18"></i><span>${msg}</span>`;
-        this.el("toastRegion").append(t); lucide.createIcons();
-        setTimeout(() => t.remove(), 4500);
+        const t = document.createElement("div");
+        t.className = "toast";
+        t.innerHTML = `<i data-lucide="info" width="17"></i><span>${this.esc(msg)}</span>`;
+        this.el("toastRegion").append(t);
+        this.icons();
+        setTimeout(() => t.remove(), 4200);
       },
-      bumpMeta() { setDoc(doc(db, "acad_settings", "meta"), { v: Date.now().toString() }, { merge:true }); }
+      async bumpMeta() {
+        try {
+          await setDoc(doc(db, "acad_settings", "meta"), { v: Date.now().toString() }, { merge: true });
+        } catch (e) { console.error("bumpMeta failed:", e); }
+      },
+      openModal(id) { this.el(id)?.classList.add("open"); },
+      closeModal(id) { this.el(id)?.classList.remove("open"); }
     };
 
-    let state = { courses: [], exams: [], anns: [], links: [], currentResources: [] };
+    const state = { courses: [], exams: [], anns: [], links: [], currentResources: [], activeResCourseId: "" };
     const cleanStr = s => String(s || "").replace(/[\s\t\r\n]+/g, " ").trim();
+    const makeCategory = y => (y === "elective" || y === "university") ? y : `year-${y || "1"}`;
+    const yearLabel = y => {
+      const map = { "1": "السنة 1", "2": "السنة 2", "3": "السنة 3", "4": "السنة 4", "5": "السنة 5", "6": "السنة 6", elective: "مواد اختيارية", university: "متطلبات جامعة" };
+      return map[String(y || "1")] || `السنة ${y}`;
+    };
+    const resTypeLabel = t => {
+      const m = { lecture: "محاضرة / سلايد", records: "تسجيل صوتي", exam: "ملخص / سنوات", other: "أخرى" };
+      return m[String(t || "").toLowerCase()] || t || "أخرى";
+    };
 
+    /* ================= المظهر (داكن / فاتح) ================= */
+    function loadTheme() {
+      const isDark = localStorage.getItem("vet_theme") === "dark";
+      document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+      UI.el("themeToggle").innerHTML = isDark ? '<i data-lucide="sun" width="17"></i>' : '<i data-lucide="moon" width="17"></i>';
+      UI.icons();
+    }
+    loadTheme();
+    UI.el("themeToggle").onclick = () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      localStorage.setItem("vet_theme", isDark ? "light" : "dark");
+      loadTheme();
+    };
+
+    /* إغلاق النوافذ بالضغط خارجها أو بزر Escape */
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.onclick = () => UI.closeModal(btn.dataset.close);
+    });
+    document.querySelectorAll(".modal-bg").forEach(bg => {
+      bg.addEventListener("click", e => { if (e.target === bg) bg.classList.remove("open"); });
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") document.querySelectorAll(".modal-bg.open").forEach(m => m.classList.remove("open"));
+    });
+
+    /* معاينة أيقونة الرابط */
+    function bindIconPreview(selId, boxId) {
+      const sel = UI.el(selId), box = UI.el(boxId);
+      const paint = () => { box.innerHTML = `<i data-lucide="${UI.esc(sel.value || "external-link")}" width="18"></i>`; UI.icons(); };
+      sel.addEventListener("change", paint);
+      return paint;
+    }
+    const paintAddIcon = bindIconPreview("lIcon", "lIconPreview");
+    const paintEditIcon = bindIconPreview("elIcon", "elIconPreview");
+
+    /* ================= تسجيل الدخول ================= */
     onAuthStateChanged(auth, user => {
       if (user) {
         UI.el("loginOverlay").style.display = "none";
         UI.el("mainContent").style.display = "block";
         UI.el("logoutBtn").style.display = "inline-flex";
+        UI.el("adminEmailLabel").textContent = user.email || "عضو لجنة";
         loadAll();
       } else {
         UI.el("loginOverlay").style.display = "flex";
         UI.el("mainContent").style.display = "none";
         UI.el("logoutBtn").style.display = "none";
+        UI.el("adminEmailLabel").textContent = "لجنة الطب والجراحة البيطرية";
       }
     });
-    UI.el("loginBtn").onclick = () => { signInWithEmailAndPassword(auth, UI.el("authEmail").value, UI.el("authPass").value).catch(() => UI.el("loginErr").style.display="block"); };
+
+    UI.el("loginForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const btn = UI.el("loginBtn");
+      UI.el("loginErr").style.display = "none";
+      btn.disabled = true; btn.textContent = "جاري التحقق...";
+      try {
+        await signInWithEmailAndPassword(auth, UI.el("authEmail").value.trim(), UI.el("authPass").value);
+      } catch {
+        UI.el("loginErr").style.display = "block";
+      } finally {
+        btn.disabled = false; btn.textContent = "تسجيل الدخول";
+      }
+    });
     UI.el("logoutBtn").onclick = () => signOut(auth);
 
+    /* ================= التبويبات ================= */
     document.querySelectorAll(".tab-btn").forEach(b => {
       b.onclick = () => {
         document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
         document.querySelectorAll(".tab-content").forEach(x => x.classList.remove("active"));
-        b.classList.add("active"); UI.el(b.dataset.tab).classList.add("active");
+        b.classList.add("active");
+        UI.el(b.dataset.tab).classList.add("active");
       };
     });
 
+    /* ================= جلب البيانات وتحديث الإحصائيات ================= */
     async function loadAll() {
       try {
         const [cs, ex, an, lk] = await Promise.all([
-          getDocs(collection(db, "acad_courses")), getDocs(collection(db, "acad_exams")),
-          getDocs(collection(db, "acad_announcements")), getDocs(collection(db, "acad_links"))
+          getDocs(collection(db, "acad_courses")),
+          getDocs(collection(db, "acad_exams")),
+          getDocs(collection(db, "acad_announcements")),
+          getDocs(collection(db, "acad_links"))
         ]);
-        state.courses = cs.docs.map(d => ({id:d.id, ...d.data()}));
-        state.courses.forEach(c => { if(!c.major) c.major = "vet"; });
-        
-        state.exams = ex.docs.map(d => ({id:d.id, ...d.data()}));
-        state.anns = an.docs.map(d => ({id:d.id, ...d.data()}));
-        state.links = lk.docs.map(d => ({id:d.id, ...d.data()}));
-        
-        renderCourses(); renderExams(); renderAnns(); renderLinks();
-        lucide.createIcons();
-      } catch(e) { UI.toast("خطأ في جلب البيانات"); }
+        state.courses = cs.docs.map(d => ({ id: d.id, major: "vet", ...d.data() }));
+        state.exams = ex.docs.map(d => ({ id: d.id, ...d.data() }));
+        state.anns = an.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        state.links = lk.docs.map(d => ({ id: d.id, ...d.data() }));
+
+        updateStats();
+        renderCourses();
+        renderExams();
+        renderAnns();
+        renderLinks();
+        UI.icons();
+      } catch (e) {
+        console.error(e);
+        UI.toast("خطأ في جلب البيانات من Firestore");
+      }
     }
 
-    // ---------------- DYNAMIC COURSE DROPDOWNS ----------------
-    function populateCoursesDropdown(yearSelectId, courseSelectId, currentCourseId = "") {
+    function updateStats() {
+      const vetCnt = state.courses.filter(c => (c.major || "vet") === "vet").length;
+      const nursCnt = state.courses.filter(c => c.major === "nursing").length;
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const upcomingEx = state.exams.filter(e => e.date && e.date >= todayIso).length;
+
+      UI.el("statCourses").textContent = state.courses.length;
+      UI.el("statCoursesSub").textContent = `طب ${vetCnt} · تمريض ${nursCnt}`;
+      UI.el("statExams").textContent = upcomingEx;
+      UI.el("statExamsSub").textContent = `من أصل ${state.exams.length} مجدول`;
+      UI.el("statAnns").textContent = state.anns.length;
+      UI.el("statLinks").textContent = state.links.length;
+    }
+
+    /* ================= ربط قائمة المساقات بالامتحان ================= */
+    function populateCoursesDropdown(majorSelectId, yearSelectId, courseSelectId, currentCourseId = "") {
+      const m = UI.el(majorSelectId).value;
       const y = UI.el(yearSelectId).value;
-      const filtered = state.courses.filter(c => c.year === y);
-      UI.el(courseSelectId).innerHTML = `<option value="">-- غير مرتبط بمساق محدد --</option>` + 
-        filtered.map(c => `<option value="${c.id}">${c.major === 'nursing' ? '[تمريض] ' : ''}${c.name}</option>`).join("");
-      if(currentCourseId) UI.el(courseSelectId).value = currentCourseId;
+      const filtered = state.courses.filter(c => (c.major || "vet") === m && String(c.year) === String(y));
+      UI.el(courseSelectId).innerHTML = `<option value="">-- غير مرتبط بمساق محدد --</option>` +
+        filtered.map(c => `<option value="${UI.esc(c.id)}">${UI.esc(c.name)}${c.code ? ` (${UI.esc(c.code)})` : ""}</option>`).join("");
+      if (currentCourseId) UI.el(courseSelectId).value = currentCourseId;
     }
+    UI.el("exMajor").addEventListener("change", () => populateCoursesDropdown("exMajor", "exYear", "exCourse"));
+    UI.el("exYear").addEventListener("change", () => populateCoursesDropdown("exMajor", "exYear", "exCourse"));
+    UI.el("eeMajor").addEventListener("change", () => populateCoursesDropdown("eeMajor", "eeYear", "eeCourse"));
+    UI.el("eeYear").addEventListener("change", () => populateCoursesDropdown("eeMajor", "eeYear", "eeCourse"));
 
-    UI.el("exYear").addEventListener("change", () => populateCoursesDropdown("exYear", "exCourse"));
-    UI.el("eeYear").addEventListener("change", () => populateCoursesDropdown("eeYear", "eeCourse"));
-
-
-    // ---------------- ADD FORMS ----------------
-    UI.el("courseForm").addEventListener("submit", async (e) => {
+    /* ================= نماذج الإضافة ================= */
+    UI.el("courseForm").addEventListener("submit", async e => {
       e.preventDefault();
-      await addDoc(collection(db, "acad_courses"), { major: UI.el("cMajor").value, name: cleanStr(UI.el("cName").value), code: cleanStr(UI.el("cCode").value), year: UI.el("cYear").value, semester: UI.el("cSem").value, category: `year-${UI.el("cYear").value}`, updatedAt: serverTimestamp() });
-      UI.bumpMeta(); UI.toast("تم الإضافة بنجاح"); UI.el("courseForm").reset(); loadAll();
+      const yr = UI.el("cYear").value;
+      await addDoc(collection(db, "acad_courses"), {
+        major: UI.el("cMajor").value,
+        name: cleanStr(UI.el("cName").value),
+        code: cleanStr(UI.el("cCode").value),
+        year: yr,
+        semester: UI.el("cSem").value,
+        category: makeCategory(yr),
+        updatedAt: serverTimestamp()
+      });
+      await UI.bumpMeta();
+      UI.toast("تمت إضافة المساق بنجاح");
+      UI.el("courseForm").reset();
+      loadAll();
     });
 
-    UI.el("resForm").addEventListener("submit", async (e) => {
+    UI.el("resForm").addEventListener("submit", async e => {
       e.preventDefault();
-      await addDoc(collection(db, "acad_resources"), { courseId: UI.el("rCourseId").value, title: cleanStr(UI.el("rTitle").value), url: UI.el("rUrl").value.trim(), type: UI.el("rType").value, createdAt: serverTimestamp() });
-      UI.bumpMeta(); UI.el("resForm").reset(); window.openRes(UI.el("rCourseId").value, UI.el("resModalTitle").textContent.replace("مواد: ",""));
+      const cId = UI.el("rCourseId").value;
+      await addDoc(collection(db, "acad_resources"), {
+        courseId: cId,
+        title: cleanStr(UI.el("rTitle").value),
+        url: UI.el("rUrl").value.trim(),
+        type: UI.el("rType").value,
+        createdAt: serverTimestamp()
+      });
+      await UI.bumpMeta();
+      UI.el("resForm").reset();
+      UI.el("rCourseId").value = cId;
+      UI.toast("تمت إضافة المادة");
+      openRes(cId);
     });
 
-    UI.el("examForm").addEventListener("submit", async (e) => {
+    UI.el("examForm").addEventListener("submit", async e => {
       e.preventDefault();
-      await addDoc(collection(db, "acad_exams"), { title: cleanStr(UI.el("exTitle").value), date: UI.el("exDate").value, time: UI.el("exTime").value, place: cleanStr(UI.el("exPlace").value), courseId: UI.el("exCourse").value, year: UI.el("exYear").value, updatedAt: serverTimestamp() });
-      UI.bumpMeta(); UI.toast("تم إضافة الامتحان"); UI.el("examForm").reset(); loadAll();
+      await addDoc(collection(db, "acad_exams"), {
+        major: UI.el("exMajor").value,
+        title: cleanStr(UI.el("exTitle").value),
+        date: UI.el("exDate").value,
+        time: cleanStr(UI.el("exTime").value),
+        place: cleanStr(UI.el("exPlace").value),
+        courseId: UI.el("exCourse").value,
+        year: UI.el("exYear").value,
+        updatedAt: serverTimestamp()
+      });
+      await UI.bumpMeta();
+      UI.toast("تمت إضافة الامتحان");
+      UI.el("examForm").reset();
+      loadAll();
     });
 
-    UI.el("annForm").addEventListener("submit", async (e) => {
+    UI.el("annForm").addEventListener("submit", async e => {
       e.preventDefault();
-      await addDoc(collection(db, "acad_announcements"), { title: cleanStr(UI.el("aTitle").value), message: cleanStr(UI.el("aMsg").value), createdAt: serverTimestamp() });
-      UI.bumpMeta(); UI.toast("تم النشر"); UI.el("annForm").reset(); loadAll();
+      await addDoc(collection(db, "acad_announcements"), {
+        title: cleanStr(UI.el("aTitle").value),
+        message: cleanStr(UI.el("aMsg").value),
+        createdAt: serverTimestamp()
+      });
+      await UI.bumpMeta();
+      UI.toast("تم نشر الخبر في الشريط");
+      UI.el("annForm").reset();
+      loadAll();
     });
 
-    UI.el("linkForm").addEventListener("submit", async (e) => {
+    UI.el("linkForm").addEventListener("submit", async e => {
       e.preventDefault();
-      await addDoc(collection(db, "acad_links"), { title: cleanStr(UI.el("lTitle").value), url: UI.el("lUrl").value.trim(), updatedAt: serverTimestamp() });
-      UI.bumpMeta(); UI.toast("تم الإضافة"); UI.el("linkForm").reset(); loadAll();
+      await addDoc(collection(db, "acad_links"), {
+        title: cleanStr(UI.el("lTitle").value),
+        url: UI.el("lUrl").value.trim(),
+        desc: cleanStr(UI.el("lDesc").value),
+        icon: UI.el("lIcon").value || "external-link",
+        updatedAt: serverTimestamp()
+      });
+      await UI.bumpMeta();
+      UI.toast("تمت إضافة الرابط");
+      UI.el("linkForm").reset();
+      paintAddIcon();
+      loadAll();
     });
 
-    // ---------------- BULK EXAM IMPORT (اضافة الجدول الذكي) ----------------
+    /* ================= إضافة جدول امتحانات جماعي ================= */
     UI.el("bulkExamsBtn").onclick = async () => {
       const btn = UI.el("bulkExamsBtn");
       const val = UI.el("bulkExamsInput").value.trim();
-      if(!val) return UI.toast("المربع فارغ!");
-      
-      const lines = val.split('\n').map(l => l.trim()).filter(l => l);
-      if(lines.length === 0) return;
+      if (!val) return UI.toast("المربع فارغ!");
+      const lines = val.split("\n").map(l => l.trim()).filter(Boolean);
+      if (!lines.length) return;
 
-      btn.disabled = true;
-      btn.innerText = "جاري الإضافة...";
-      
+      btn.disabled = true; btn.textContent = "جاري الإضافة...";
       let added = 0;
-      let currentYear = "1"; // سنة افتراضية
+      let currentYear = "1";
+      let currentMajor = UI.el("bulkExamMajor").value || "vet";
 
-      for(let line of lines) {
-        // التقاط وتحديث السنة تلقائياً من النص المكتوب
-        if(line.includes("السنة") || line.includes("سنة")) {
-          if(line.includes("أولى") || line.includes("الاولي") || line.includes("1")) currentYear = "1";
-          else if(line.includes("ثاني") || line.includes("2")) currentYear = "2";
-          else if(line.includes("ثالث") || line.includes("3")) currentYear = "3";
-          else if(line.includes("رابع") || line.includes("4")) currentYear = "4";
-          else if(line.includes("خامس") || line.includes("5")) currentYear = "5";
-          else if(line.includes("سادس") || line.includes("6")) currentYear = "6";
-          continue; // تجاوز هذا السطر بعد التقاط السنة
-        }
-
-        if(!line.includes('/')) continue; // تجاهل أي سطر لا يحتوي على فاصلة
-
-        const parts = line.split('/').map(p => p.trim());
-        if(parts.length < 3) continue;
-
-        const courseName = parts[0];
-        const examType = parts[1];
-        const dateRaw = parts[2];
-        const timeRaw = parts[3] || "";
-        const placeRaw = parts[4] || "";
-
-        let cId = "";
-        const match = state.courses.find(c => String(c.name).trim().toLowerCase() === courseName.toLowerCase());
-        if(match) cId = match.id;
-
-        // استخراج التاريخ
-        let isoDate = dateRaw;
-        const dMatch = dateRaw.match(/(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})/); 
-        if (dMatch) {
-          isoDate = `${dMatch[3]}-${dMatch[2].padStart(2, '0')}-${dMatch[1].padStart(2, '0')}`;
-        } else {
-          const revMatch = dateRaw.match(/(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/); 
-          if(revMatch) isoDate = `${revMatch[1]}-${revMatch[2].padStart(2, '0')}-${revMatch[3].padStart(2, '0')}`;
-        }
-
-        const examData = {
-          title: `${examType} - ${courseName}`,
-          date: isoDate,
-          time: timeRaw,
-          place: placeRaw,
-          courseId: cId,
-          year: currentYear, // حفظ السنة الملتقطة
-          updatedAt: serverTimestamp()
-        };
-
-        await addDoc(collection(db, "acad_exams"), examData);
-        added++;
-      }
-
-      UI.bumpMeta();
-      UI.toast(`تم إضافة ${added} امتحانات بنجاح!`);
-      UI.el("bulkExamsInput").value = "";
-      btn.disabled = false;
-      btn.innerText = "إضافة الجدول";
-      loadAll();
-    };
-
-    // ---------------- DELETE ALL EXAMS ----------------
-    UI.el("delAllExamsBtn").onclick = async () => {
-      if(!confirm("⚠️ تحذير شديد: هل أنت متأكد من حذف (جميع) الامتحانات المجدولة بالكامل؟ لا يمكن التراجع عن هذه الخطوة!")) return;
-      UI.toast("جاري المسح الشامل... الرجاء الانتظار");
       try {
-        for(let ex of state.exams) {
-          await deleteDoc(doc(db, "acad_exams", ex.id));
+        for (const line of lines) {
+          if (!line.includes("/")) {
+            if (line.includes("تمريض")) currentMajor = "nursing";
+            else if (line.includes("طب بيطري") || line.includes("الطب البيطري")) currentMajor = "vet";
+
+            if (line.includes("اختياري")) { currentYear = "elective"; continue; }
+            if (line.includes("متطلب") || line.includes("جامعة")) { currentYear = "university"; continue; }
+            if (line.includes("السنة") || line.includes("سنة")) {
+              if (line.includes("أولى") || line.includes("اولى") || line.includes("الأولي") || line.includes("1")) currentYear = "1";
+              else if (line.includes("ثاني") || line.includes("2")) currentYear = "2";
+              else if (line.includes("ثالث") || line.includes("3")) currentYear = "3";
+              else if (line.includes("رابع") || line.includes("4")) currentYear = "4";
+              else if (line.includes("خامس") || line.includes("5")) currentYear = "5";
+              else if (line.includes("سادس") || line.includes("6")) currentYear = "6";
+              continue;
+            }
+            continue;
+          }
+
+          const parts = line.split("/").map(p => p.trim());
+          if (parts.length < 3) continue;
+
+          const [courseName, examType, dateRaw, timeRaw = "", placeRaw = ""] = parts;
+          const match = state.courses.find(
+            c => String(c.name || "").trim().toLowerCase() === courseName.toLowerCase() && (c.major || "vet") === currentMajor
+          ) || state.courses.find(c => String(c.name || "").trim().toLowerCase() === courseName.toLowerCase());
+
+          let isoDate = dateRaw;
+          const dMatch = dateRaw.match(/(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/);
+          if (dMatch) isoDate = `${dMatch[3]}-${dMatch[2].padStart(2, "0")}-${dMatch[1].padStart(2, "0")}`;
+          else {
+            const rev = dateRaw.match(/(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
+            if (rev) isoDate = `${rev[1]}-${rev[2].padStart(2, "0")}-${rev[3].padStart(2, "0")}`;
+          }
+
+          await addDoc(collection(db, "acad_exams"), {
+            major: currentMajor,
+            title: `${examType} - ${courseName}`,
+            date: isoDate,
+            time: timeRaw,
+            place: placeRaw,
+            courseId: match ? match.id : "",
+            year: currentYear,
+            updatedAt: serverTimestamp()
+          });
+          added++;
         }
-        UI.bumpMeta();
-        UI.toast("تم مسح كافة الامتحانات بنجاح!");
+
+        await UI.bumpMeta();
+        UI.toast(`تمت إضافة ${added} امتحان بنجاح`);
+        UI.el("bulkExamsInput").value = "";
         loadAll();
-      } catch (e) {
-        UI.toast("حدث خطأ أثناء الحذف.");
+      } catch (err) {
+        console.error(err);
+        UI.toast("حدث خطأ أثناء رفع الجدول");
+      } finally {
+        btn.disabled = false; btn.textContent = "إضافة الجدول";
       }
     };
 
-
-    // ---------------- EDIT FORMS ----------------
-    window.openEditCourse = (id) => {
-      const c = state.courses.find(x => x.id === id); if(!c) return;
-      UI.el("ecId").value = c.id; UI.el("ecMajor").value = c.major || "vet"; UI.el("ecName").value = c.name || ""; UI.el("ecCode").value = c.code || ""; UI.el("ecYear").value = c.year || ""; UI.el("ecSem").value = c.semester || "";
-      UI.el("editCourseModal").style.display = "flex";
+    /* ================= حذف الامتحانات (المنتهية / الكل) ================= */
+    UI.el("delPastExamsBtn").onclick = async () => {
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const past = state.exams.filter(e => e.date && e.date < todayIso);
+      if (!past.length) return UI.toast("لا توجد امتحانات منتهية لحذفها.");
+      if (!confirm(`حذف ${past.length} امتحان منتهي التاريخ؟`)) return;
+      try {
+        for (const ex of past) await deleteDoc(doc(db, "acad_exams", ex.id));
+        await UI.bumpMeta();
+        UI.toast(`تم حذف ${past.length} امتحان منتهي`);
+        loadAll();
+      } catch { UI.toast("حدث خطأ أثناء الحذف"); }
     };
-    UI.el("editCourseForm").addEventListener("submit", async (e) => {
+
+    UI.el("delAllExamsBtn").onclick = async () => {
+      if (!confirm("⚠️ تحذير: هل أنت متأكد من حذف جميع الامتحانات المجدولة بالكامل؟")) return;
+      UI.toast("جاري المسح الشامل...");
+      try {
+        for (const ex of state.exams) await deleteDoc(doc(db, "acad_exams", ex.id));
+        await UI.bumpMeta();
+        UI.toast("تم مسح كافة الامتحانات بنجاح");
+        loadAll();
+      } catch { UI.toast("حدث خطأ أثناء الحذف"); }
+    };
+
+    /* ================= التعديل ================= */
+    function openEditCourse(id) {
+      const c = state.courses.find(x => x.id === id); if (!c) return;
+      UI.el("ecId").value = c.id;
+      UI.el("ecMajor").value = c.major || "vet";
+      UI.el("ecName").value = c.name || "";
+      UI.el("ecCode").value = c.code || "";
+      UI.el("ecYear").value = c.year || "1";
+      UI.el("ecSem").value = c.semester || "1";
+      UI.openModal("editCourseModal");
+    }
+    UI.el("editCourseForm").addEventListener("submit", async e => {
       e.preventDefault();
-      await updateDoc(doc(db, "acad_courses", UI.el("ecId").value), { major: UI.el("ecMajor").value, name: cleanStr(UI.el("ecName").value), code: cleanStr(UI.el("ecCode").value), year: UI.el("ecYear").value, semester: UI.el("ecSem").value, category: `year-${UI.el("ecYear").value}`, updatedAt: serverTimestamp() });
-      UI.bumpMeta(); UI.el("editCourseModal").style.display = "none"; UI.toast("تم التعديل بنجاح"); loadAll();
+      const yr = UI.el("ecYear").value;
+      await updateDoc(doc(db, "acad_courses", UI.el("ecId").value), {
+        major: UI.el("ecMajor").value,
+        name: cleanStr(UI.el("ecName").value),
+        code: cleanStr(UI.el("ecCode").value),
+        year: yr,
+        semester: UI.el("ecSem").value,
+        category: makeCategory(yr),
+        updatedAt: serverTimestamp()
+      });
+      await UI.bumpMeta();
+      UI.closeModal("editCourseModal");
+      UI.toast("تم تعديل المساق");
+      loadAll();
     });
 
-    window.openEditExam = (id) => {
-      const x = state.exams.find(i => i.id === id); if(!x) return;
-      UI.el("eeId").value = x.id; UI.el("eeTitle").value = x.title || ""; UI.el("eeDate").value = x.date || ""; UI.el("eeTime").value = x.time || ""; UI.el("eePlace").value = x.place || ""; 
+    function openEditExam(id) {
+      const x = state.exams.find(i => i.id === id); if (!x) return;
+      const linked = x.courseId ? state.courses.find(c => c.id === x.courseId) : null;
+      UI.el("eeId").value = x.id;
+      UI.el("eeTitle").value = x.title || "";
+      UI.el("eeDate").value = x.date || "";
+      UI.el("eeTime").value = x.time || "";
+      UI.el("eePlace").value = x.place || "";
+      UI.el("eeMajor").value = x.major || (linked?.major) || "vet";
       UI.el("eeYear").value = x.year || "1";
-      populateCoursesDropdown("eeYear", "eeCourse", x.courseId);
-      UI.el("editExamModal").style.display = "flex";
-    };
-    UI.el("editExamForm").addEventListener("submit", async (e) => {
+      populateCoursesDropdown("eeMajor", "eeYear", "eeCourse", x.courseId || "");
+      UI.openModal("editExamModal");
+    }
+    UI.el("editExamForm").addEventListener("submit", async e => {
       e.preventDefault();
-      await updateDoc(doc(db, "acad_exams", UI.el("eeId").value), { title: cleanStr(UI.el("eeTitle").value), date: UI.el("eeDate").value, time: UI.el("eeTime").value, place: cleanStr(UI.el("eePlace").value), courseId: UI.el("eeCourse").value, year: UI.el("eeYear").value, updatedAt: serverTimestamp() });
-      UI.bumpMeta(); UI.el("editExamModal").style.display = "none"; UI.toast("تم تعديل الامتحان"); loadAll();
+      await updateDoc(doc(db, "acad_exams", UI.el("eeId").value), {
+        major: UI.el("eeMajor").value,
+        title: cleanStr(UI.el("eeTitle").value),
+        date: UI.el("eeDate").value,
+        time: cleanStr(UI.el("eeTime").value),
+        place: cleanStr(UI.el("eePlace").value),
+        courseId: UI.el("eeCourse").value,
+        year: UI.el("eeYear").value,
+        updatedAt: serverTimestamp()
+      });
+      await UI.bumpMeta();
+      UI.closeModal("editExamModal");
+      UI.toast("تم تعديل الامتحان");
+      loadAll();
     });
 
-    window.openEditAnn = (id) => {
-      const x = state.anns.find(i => i.id === id); if(!x) return;
-      UI.el("eaId").value = x.id; UI.el("eaTitle").value = x.title || ""; UI.el("eaMsg").value = x.message || "";
-      UI.el("editAnnModal").style.display = "flex";
-    };
-    UI.el("editAnnForm").addEventListener("submit", async (e) => {
+    function openEditAnn(id) {
+      const x = state.anns.find(i => i.id === id); if (!x) return;
+      UI.el("eaId").value = x.id;
+      UI.el("eaTitle").value = x.title || "";
+      UI.el("eaMsg").value = x.message || "";
+      UI.openModal("editAnnModal");
+    }
+    UI.el("editAnnForm").addEventListener("submit", async e => {
       e.preventDefault();
-      await updateDoc(doc(db, "acad_announcements", UI.el("eaId").value), { title: cleanStr(UI.el("eaTitle").value), message: cleanStr(UI.el("eaMsg").value), updatedAt: serverTimestamp() });
-      UI.bumpMeta(); UI.el("editAnnModal").style.display = "none"; UI.toast("تم تعديل الإعلان"); loadAll();
+      await updateDoc(doc(db, "acad_announcements", UI.el("eaId").value), {
+        title: cleanStr(UI.el("eaTitle").value),
+        message: cleanStr(UI.el("eaMsg").value),
+        updatedAt: serverTimestamp()
+      });
+      await UI.bumpMeta();
+      UI.closeModal("editAnnModal");
+      UI.toast("تم تعديل الخبر");
+      loadAll();
     });
 
-    window.openEditLink = (id) => {
-      const x = state.links.find(i => i.id === id); if(!x) return;
-      UI.el("elId").value = x.id; UI.el("elTitle").value = x.title || ""; UI.el("elUrl").value = x.url || "";
-      UI.el("editLinkModal").style.display = "flex";
-    };
-    UI.el("editLinkForm").addEventListener("submit", async (e) => {
+    function openEditLink(id) {
+      const x = state.links.find(i => i.id === id); if (!x) return;
+      UI.el("elId").value = x.id;
+      UI.el("elTitle").value = x.title || "";
+      UI.el("elUrl").value = x.url || "";
+      UI.el("elDesc").value = x.desc || "";
+      UI.el("elIcon").value = x.icon || "external-link";
+      paintEditIcon();
+      UI.openModal("editLinkModal");
+    }
+    UI.el("editLinkForm").addEventListener("submit", async e => {
       e.preventDefault();
-      await updateDoc(doc(db, "acad_links", UI.el("elId").value), { title: cleanStr(UI.el("elTitle").value), url: UI.el("elUrl").value.trim(), updatedAt: serverTimestamp() });
-      UI.bumpMeta(); UI.el("editLinkModal").style.display = "none"; UI.toast("تم تعديل الرابط"); loadAll();
+      await updateDoc(doc(db, "acad_links", UI.el("elId").value), {
+        title: cleanStr(UI.el("elTitle").value),
+        url: UI.el("elUrl").value.trim(),
+        desc: cleanStr(UI.el("elDesc").value),
+        icon: UI.el("elIcon").value || "external-link",
+        updatedAt: serverTimestamp()
+      });
+      await UI.bumpMeta();
+      UI.closeModal("editLinkModal");
+      UI.toast("تم تعديل الرابط");
+      loadAll();
     });
 
-    window.openEditRes = (id) => {
-      const x = state.currentResources.find(i => i.id === id); if(!x) return;
-      UI.el("erId").value = x.id; UI.el("erCourseId").value = x.courseId; UI.el("erTitle").value = x.title; UI.el("erUrl").value = x.url; UI.el("erType").value = x.type;
-      UI.el("editResModal").style.display = "flex";
-    };
-    UI.el("editResForm").addEventListener("submit", async (e) => {
+    function openEditRes(id) {
+      const x = state.currentResources.find(i => i.id === id); if (!x) return;
+      UI.el("erId").value = x.id;
+      UI.el("erCourseId").value = x.courseId;
+      UI.el("erTitle").value = x.title || "";
+      UI.el("erUrl").value = x.url || "";
+      UI.el("erType").value = x.type || "other";
+      UI.openModal("editResModal");
+    }
+    UI.el("editResForm").addEventListener("submit", async e => {
       e.preventDefault();
-      await updateDoc(doc(db, "acad_resources", UI.el("erId").value), { title: cleanStr(UI.el("erTitle").value), url: UI.el("erUrl").value.trim(), type: UI.el("erType").value, updatedAt: serverTimestamp() });
-      UI.bumpMeta(); UI.el("editResModal").style.display = "none"; UI.toast("تم التعديل بنجاح");
-      window.openRes(UI.el("erCourseId").value, UI.el("resModalTitle").textContent.replace("مواد: ",""));
+      const cId = UI.el("erCourseId").value;
+      await updateDoc(doc(db, "acad_resources", UI.el("erId").value), {
+        title: cleanStr(UI.el("erTitle").value),
+        url: UI.el("erUrl").value.trim(),
+        type: UI.el("erType").value,
+        updatedAt: serverTimestamp()
+      });
+      await UI.bumpMeta();
+      UI.closeModal("editResModal");
+      UI.toast("تم تعديل المادة");
+      openRes(cId);
     });
 
-
-    // ---------------- RENDER FUNCTIONS ----------------
+    /* ================= العرض + تفويض الأحداث الآمن ================= */
     function renderCourses() {
-      const mF = UI.el("filterMajor").value; const yF = UI.el("filterYear").value; const sF = UI.el("filterSem").value;
-      const filtered = state.courses.filter(c => (mF==="all" || c.major===mF) && (yF==="all" || c.year===yF) && (sF==="all" || c.semester===sF));
+      const mF = UI.el("filterMajor").value;
+      const yF = UI.el("filterYear").value;
+      const sF = UI.el("filterSem").value;
+      const q = UI.el("searchCourse").value.trim().toLowerCase();
+
+      const filtered = state.courses.filter(c => {
+        const major = c.major || "vet";
+        const matchM = mF === "all" || major === mF;
+        const matchY = yF === "all" || String(c.year) === yF || c.category === yF;
+        const matchS = sF === "all" || String(c.semester) === sF;
+        const matchQ = !q || `${c.name || ""} ${c.code || ""}`.toLowerCase().includes(q);
+        return matchM && matchY && matchS && matchQ;
+      });
+
+      UI.el("coursesFilteredCount").textContent = `${filtered.length} مساق`;
       UI.el("coursesList").innerHTML = filtered.length ? filtered.map(c => `
         <div class="data-item">
-          <div style="flex:1;">
-            <div class="data-meta">${c.name} <small style="color:var(--slate)">(${c.code || "بدون رمز"})</small></div>
-            <span class="data-sub">${c.major === 'nursing' ? '<strong style="color:var(--purple)">تمريض بيطري</strong> · ' : '<strong style="color:var(--navy)">طب بيطري</strong> · '}السنة ${c.year} · الفصل ${c.semester==="summer"?"الصيفي":c.semester}</span>
+          <div class="data-main">
+            <div class="data-meta">
+              <span>${UI.esc(c.name)}</span>
+              <small style="color:var(--slate); font-weight:500;">(${UI.esc(c.code || "بدون رمز")})</small>
+            </div>
+            <span class="data-sub">
+              ${c.major === "nursing" ? '<strong style="color:var(--purple)">تمريض بيطري</strong>' : '<strong style="color:var(--navy)">طب بيطري</strong>'}
+              · ${UI.esc(yearLabel(c.year))}
+              · الفصل ${c.semester === "summer" ? "الصيفي" : UI.esc(c.semester)}
+            </span>
           </div>
-          <div style="display:flex; gap:6px;">
-            <button class="danger-btn" style="background:#f59e0b; color:#fff;" onclick="window.openEditCourse('${c.id}')"><i data-lucide="edit-2" width="14"></i></button>
-            <button class="danger-btn" style="background:var(--purple); color:#fff;" onclick="window.openRes('${c.id}', '${c.name}')">المواد</button>
-            <button class="danger-btn" onclick="window.delDoc('acad_courses', '${c.id}')"><i data-lucide="trash" width="14"></i></button>
+          <div class="data-acts">
+            <button class="act-btn edit" type="button" data-act="editCourse" data-id="${UI.esc(c.id)}"><i data-lucide="edit-2" width="13"></i></button>
+            <button class="act-btn res" type="button" data-act="openRes" data-id="${UI.esc(c.id)}"><i data-lucide="files" width="13"></i>المواد</button>
+            <button class="act-btn del" type="button" data-act="delCourse" data-id="${UI.esc(c.id)}"><i data-lucide="trash" width="13"></i></button>
           </div>
-        </div>`).join("") : '<div style="text-align:center; padding:20px; color:var(--slate)">لا توجد مساقات بهذا الفلتر.</div>';
-      lucide.createIcons();
+        </div>`).join("") : '<div style="text-align:center; padding:22px; color:var(--slate);">لا توجد مساقات مطابقة.</div>';
+      UI.icons();
     }
-    UI.el("filterMajor").onchange = renderCourses; UI.el("filterYear").onchange = renderCourses; UI.el("filterSem").onchange = renderCourses;
 
-    window.openRes = async (cId, cName) => {
-      UI.el("rCourseId").value = cId; UI.el("resModalTitle").textContent = "مواد: " + cName;
-      UI.el("resModal").style.display = "flex"; UI.el("resList").innerHTML = "جاري التحميل...";
+    UI.el("filterMajor").onchange = renderCourses;
+    UI.el("filterYear").onchange = renderCourses;
+    UI.el("filterSem").onchange = renderCourses;
+    UI.el("searchCourse").oninput = renderCourses;
+
+    UI.el("coursesList").addEventListener("click", async e => {
+      const btn = e.target.closest("[data-act]"); if (!btn) return;
+      const { act, id } = btn.dataset;
+      if (act === "editCourse") openEditCourse(id);
+      else if (act === "openRes") openRes(id);
+      else if (act === "delCourse") await delDoc("acad_courses", id);
+    });
+
+    async function openRes(cId) {
+      const course = state.courses.find(x => x.id === cId);
+      state.activeResCourseId = cId;
+      UI.el("rCourseId").value = cId;
+      UI.el("resModalTitle").textContent = "مواد: " + (course ? course.name : "مساق");
+      UI.openModal("resModal");
+      UI.el("resList").innerHTML = '<div style="text-align:center; padding:18px; color:var(--slate);">جاري التحميل...</div>';
+
       const snap = await getDocs(query(collection(db, "acad_resources"), where("courseId", "==", cId)));
-      state.currentResources = snap.docs.map(d => ({id:d.id, ...d.data()}));
-      UI.el("resList").innerHTML = state.currentResources.map(r => `
-        <div class="data-item" style="padding:10px;">
-          <div><div class="data-meta">${r.title}</div><a href="${r.url}" target="_blank" class="data-sub">${r.type}</a></div>
-          <div style="display:flex; gap:6px;">
-            <button class="danger-btn" style="background:#f59e0b; color:#fff;" onclick="window.openEditRes('${r.id}')"><i data-lucide="edit-2" width="12"></i></button>
-            <button class="danger-btn" onclick="window.delDoc('acad_resources', '${r.id}'); setTimeout(()=>window.openRes('${cId}', '${cName}'), 500);"><i data-lucide="trash" width="12"></i></button>
+      state.currentResources = snap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+
+      UI.el("resList").innerHTML = state.currentResources.length ? state.currentResources.map(r => `
+        <div class="data-item" style="padding:10px 12px;">
+          <div class="data-main">
+            <div class="data-meta">${UI.esc(r.title)}</div>
+            <a href="${UI.esc(r.url)}" target="_blank" rel="noopener noreferrer" class="data-sub" style="color:var(--purple);">
+              ${UI.esc(resTypeLabel(r.type))} · فتح الرابط ↗
+            </a>
           </div>
-        </div>`).join("");
-      lucide.createIcons();
-    };
+          <div class="data-acts">
+            <button class="act-btn edit" type="button" data-act="editRes" data-id="${UI.esc(r.id)}"><i data-lucide="edit-2" width="12"></i></button>
+            <button class="act-btn del" type="button" data-act="delRes" data-id="${UI.esc(r.id)}"><i data-lucide="trash" width="12"></i></button>
+          </div>
+        </div>`).join("") : '<div style="text-align:center; padding:18px; color:var(--slate);">لا توجد مواد مضافة لهذا المساق بعد.</div>';
+      UI.icons();
+    }
+
+    UI.el("resList").addEventListener("click", async e => {
+      const btn = e.target.closest("[data-act]"); if (!btn) return;
+      const { act, id } = btn.dataset;
+      if (act === "editRes") openEditRes(id);
+      else if (act === "delRes") {
+        if (!confirm("حذف هذه المادة نهائياً؟")) return;
+        await deleteDoc(doc(db, "acad_resources", id));
+        await UI.bumpMeta();
+        UI.toast("تم حذف المادة");
+        openRes(state.activeResCourseId);
+      }
+    });
 
     function renderExams() {
+      const mF = UI.el("filterExamMajor").value;
       const yF = UI.el("filterExamYear").value;
-      const filtered = state.exams.filter(e => yF === "all" || (e.year || "1") === yF);
-      
-      UI.el("examsList").innerHTML = filtered.length ? filtered.map(e => `
-        <div class="data-item">
-          <div>
-            <div class="data-meta">${e.title} <span style="color:var(--purple); font-size:11px; margin-right:5px; background:var(--muted); padding:2px 6px; border-radius:4px;">السنة ${e.year || "1"}</span></div>
-            <span class="data-sub">${e.date} ${e.time?"· "+e.time:""} ${e.place?"· قاعة: "+e.place:""}</span>
+      const q = UI.el("searchExam").value.trim().toLowerCase();
+      const todayIso = new Date().toISOString().slice(0, 10);
+
+      const filtered = state.exams.filter(e => {
+        const linked = e.courseId ? state.courses.find(c => c.id === e.courseId) : null;
+        const major = e.major || linked?.major || "vet";
+        const matchM = mF === "all" || major === mF;
+        const matchY = yF === "all" || String(e.year || "1") === yF;
+        const matchQ = !q || `${e.title || ""} ${e.place || ""} ${e.date || ""}`.toLowerCase().includes(q);
+        return matchM && matchY && matchQ;
+      }).sort((a, b) => {
+        const aPast = a.date && a.date < todayIso ? 1 : 0;
+        const bPast = b.date && b.date < todayIso ? 1 : 0;
+        if (aPast !== bPast) return aPast - bPast;
+        return String(a.date || "9999").localeCompare(String(b.date || "9999"));
+      });
+
+      UI.el("examsList").innerHTML = filtered.length ? filtered.map(e => {
+        const isPast = e.date && e.date < todayIso;
+        const linked = e.courseId ? state.courses.find(c => c.id === e.courseId) : null;
+        const major = e.major || linked?.major || "vet";
+        return `
+        <div class="data-item ${isPast ? "dim" : ""}">
+          <div class="data-main">
+            <div class="data-meta">
+              <span>${UI.esc(e.title)}</span>
+              <span class="badge mute">${UI.esc(yearLabel(e.year || "1"))}</span>
+              ${major === "nursing" ? '<span class="badge gold">تمريض</span>' : ""}
+              ${isPast ? '<span class="badge bad">منتهي</span>' : '<span class="badge ok">قادم</span>'}
+            </div>
+            <span class="data-sub">
+              ${UI.esc(e.date || "بدون تاريخ")}
+              ${e.time ? " · " + UI.esc(e.time) : ""}
+              ${e.place ? " · قاعة: " + UI.esc(e.place) : ""}
+            </span>
           </div>
-          <div style="display:flex; gap:6px;">
-            <button class="danger-btn" style="background:#f59e0b; color:#fff;" onclick="window.openEditExam('${e.id}')"><i data-lucide="edit-2" width="14"></i></button>
-            <button class="danger-btn" onclick="window.delDoc('acad_exams', '${e.id}')"><i data-lucide="trash" width="14"></i></button>
+          <div class="data-acts">
+            <button class="act-btn edit" type="button" data-act="editExam" data-id="${UI.esc(e.id)}"><i data-lucide="edit-2" width="13"></i></button>
+            <button class="act-btn del" type="button" data-act="delExam" data-id="${UI.esc(e.id)}"><i data-lucide="trash" width="13"></i></button>
           </div>
-        </div>`).join("") : '<div style="text-align:center; padding:20px; color:var(--slate)">لا توجد امتحانات مجدولة.</div>';
-      lucide.createIcons();
+        </div>`;
+      }).join("") : '<div style="text-align:center; padding:22px; color:var(--slate);">لا توجد امتحانات مجدولة بهذا الفلتر.</div>';
+      UI.icons();
     }
+
+    UI.el("filterExamMajor").onchange = renderExams;
     UI.el("filterExamYear").onchange = renderExams;
+    UI.el("searchExam").oninput = renderExams;
+
+    UI.el("examsList").addEventListener("click", async e => {
+      const btn = e.target.closest("[data-act]"); if (!btn) return;
+      const { act, id } = btn.dataset;
+      if (act === "editExam") openEditExam(id);
+      else if (act === "delExam") await delDoc("acad_exams", id);
+    });
 
     function renderAnns() {
-      UI.el("annsList").innerHTML = state.anns.map(a => `
-        <div class="data-item">
-          <div style="flex:1;"><div class="data-meta">${a.title}</div><span class="data-sub" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:200px;">${a.message}</span></div>
-          <div style="display:flex; gap:6px;">
-            <button class="danger-btn" style="background:#f59e0b; color:#fff;" onclick="window.openEditAnn('${a.id}')"><i data-lucide="edit-2" width="14"></i></button>
-            <button class="danger-btn" onclick="window.delDoc('acad_announcements', '${a.id}')"><i data-lucide="trash" width="14"></i></button>
+      const dtf = new Intl.DateTimeFormat("ar-JO", { day: "numeric", month: "short", year: "numeric" });
+      UI.el("annsList").innerHTML = state.anns.length ? state.anns.map((a, idx) => {
+        const dt = a.createdAt?.seconds ? dtf.format(new Date(a.createdAt.seconds * 1000)) : "—";
+        const activeBadge = idx < 5
+          ? `<span class="badge gold">نشط في الشريط #${idx + 1}</span>`
+          : `<span class="badge mute">أرشيف</span>`;
+        return `
+        <div class="data-item ${idx >= 5 ? "dim" : ""}">
+          <div class="data-main">
+            <div class="data-meta">${UI.esc(a.title)} ${activeBadge}</div>
+            <span class="data-sub">${UI.esc(a.message)}</span>
+            <span class="data-sub" style="font-size:10.5px;">تاريخ النشر: ${UI.esc(dt)}</span>
           </div>
-        </div>`).join("");
-    }
-    
-    function renderLinks() {
-      UI.el("linksList").innerHTML = state.links.map(l => `
-        <div class="data-item">
-          <div><div class="data-meta">${l.title}</div></div>
-          <div style="display:flex; gap:6px;">
-            <button class="danger-btn" style="background:#f59e0b; color:#fff;" onclick="window.openEditLink('${l.id}')"><i data-lucide="edit-2" width="14"></i></button>
-            <button class="danger-btn" onclick="window.delDoc('acad_links', '${l.id}')"><i data-lucide="trash" width="14"></i></button>
+          <div class="data-acts">
+            <button class="act-btn edit" type="button" data-act="editAnn" data-id="${UI.esc(a.id)}"><i data-lucide="edit-2" width="13"></i></button>
+            <button class="act-btn del" type="button" data-act="delAnn" data-id="${UI.esc(a.id)}"><i data-lucide="trash" width="13"></i></button>
           </div>
-        </div>`).join("");
+        </div>`;
+      }).join("") : '<div style="text-align:center; padding:22px; color:var(--slate);">لا توجد أخبار منشورة حالياً.</div>';
+      UI.icons();
     }
 
-    window.delDoc = async (col, id) => {
-      if(confirm("هل أنت متأكد من الحذف؟")) { await deleteDoc(doc(db, col, id)); UI.bumpMeta(); loadAll(); }
+    UI.el("annsList").addEventListener("click", async e => {
+      const btn = e.target.closest("[data-act]"); if (!btn) return;
+      const { act, id } = btn.dataset;
+      if (act === "editAnn") openEditAnn(id);
+      else if (act === "delAnn") await delDoc("acad_announcements", id);
+    });
+
+    function renderLinks() {
+      UI.el("linksList").innerHTML = state.links.length ? state.links.map(l => `
+        <div class="data-item">
+          <div class="data-main" style="display:flex; align-items:center; gap:11px;">
+            <span class="icon-preview-box" style="width:36px; height:36px;"><i data-lucide="${UI.esc(l.icon || "external-link")}" width="16"></i></span>
+            <div>
+              <div class="data-meta">${UI.esc(l.title || l.name)}</div>
+              <span class="data-sub">${l.desc ? UI.esc(l.desc) + " · " : ""}<a href="${UI.esc(l.url)}" target="_blank" rel="noopener" style="color:var(--purple); direction:ltr; display:inline-block;">${UI.esc(l.url)}</a></span>
+            </div>
+          </div>
+          <div class="data-acts">
+            <button class="act-btn edit" type="button" data-act="editLink" data-id="${UI.esc(l.id)}"><i data-lucide="edit-2" width="13"></i></button>
+            <button class="act-btn del" type="button" data-act="delLink" data-id="${UI.esc(l.id)}"><i data-lucide="trash" width="13"></i></button>
+          </div>
+        </div>`).join("") : '<div style="text-align:center; padding:22px; color:var(--slate);">لا توجد روابط مضافة حالياً.</div>';
+      UI.icons();
+    }
+
+    UI.el("linksList").addEventListener("click", async e => {
+      const btn = e.target.closest("[data-act]"); if (!btn) return;
+      const { act, id } = btn.dataset;
+      if (act === "editLink") openEditLink(id);
+      else if (act === "delLink") await delDoc("acad_links", id);
+    });
+
+    async function delDoc(col, id) {
+      if (!confirm("هل أنت متأكد من الحذف نهائياً؟")) return;
+      await deleteDoc(doc(db, col, id));
+      await UI.bumpMeta();
+      UI.toast("تم الحذف بنجاح");
+      loadAll();
+    }
+
+    /* ================= تبويب بيانات النظام ================= */
+    UI.el("forceCacheBtn").onclick = async () => {
+      await UI.bumpMeta();
+      UI.toast("تم تحديث رقم النسخة — ستتحدّث البيانات عند الطلاب فوراً");
     };
 
-    // ---------------- SYSTEM TAB (Export, Clean, Import) ----------------
     UI.el("exportBtn").onclick = async () => {
       try {
         const resSnap = await getDocs(collection(db, "acad_resources"));
-        const backupData = { courses: state.courses, resources: resSnap.docs.map(d=>({id:d.id, ...d.data()})), exams: state.exams, announcements: state.anns, links: state.links };
-        const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(backupData)], { type: "application/json" }));
+        const courseById = new Map(state.courses.map(c => [c.id, c]));
+        const resources = resSnap.docs.map(d => {
+          const data = d.data();
+          const c = courseById.get(data.courseId);
+          return { id: d.id, ...data, courseName: c?.name || "", major: c?.major || "vet" };
+        });
+        const exams = state.exams.map(ex => {
+          const c = ex.courseId ? courseById.get(ex.courseId) : null;
+          return { ...ex, courseName: c?.name || "", major: ex.major || c?.major || "vet" };
+        });
+        const backupData = {
+          exportedAt: new Date().toISOString(),
+          courses: state.courses,
+          resources,
+          exams,
+          announcements: state.anns,
+          links: state.links
+        };
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(backupData, null, 2)], { type: "application/json" }));
         a.download = `VetCommitto_Backup_${new Date().toISOString().split("T")[0]}.json`;
-        document.body.appendChild(a); a.click(); a.remove(); UI.toast("تم التصدير بنجاح!");
-      } catch (e) { UI.toast("خطأ بالتصدير"); }
+        document.body.appendChild(a); a.click(); a.remove();
+        UI.toast("تم تصدير النسخة الاحتياطية الكاملة بنجاح");
+      } catch (e) {
+        console.error(e);
+        UI.toast("خطأ أثناء التصدير");
+      }
     };
-    
+
     UI.el("cleanBtn").onclick = async () => {
-      if(!confirm("هل أنت متأكد من حذف المواد المكررة؟ سيتم الاحتفاظ بنسخة واحدة من كل مادة.")) return;
-      UI.toast("جاري التنظيف... يرجى الانتظار");
+      if (!confirm("هل أنت متأكد من حذف المساقات المكررة؟ سيتم الاحتفاظ بنسخة واحدة من كل مساق.")) return;
+      UI.toast("جاري التنظيف...");
       try {
         const snap = await getDocs(collection(db, "acad_courses"));
-        const seen = new Set(); 
+        const seen = new Set();
         let deleted = 0;
-        for (let d of snap.docs) {
+        for (const d of snap.docs) {
           const c = d.data();
-          const major = c.major || "vet";
-          const key = major + "_" + String(c.name || "").trim().toLowerCase(); 
-          if (seen.has(key)) { 
-            await deleteDoc(doc(db, "acad_courses", d.id)); 
-            deleted++; 
-          } else { 
-            seen.add(key); 
-          }
+          const key = (c.major || "vet") + "_" + String(c.name || "").trim().toLowerCase();
+          if (seen.has(key)) { await deleteDoc(doc(db, "acad_courses", d.id)); deleted++; }
+          else seen.add(key);
         }
-        UI.bumpMeta();
-        UI.toast(`تم التنظيف بنجاح! تم مسح ${deleted} مساق مكرر.`); 
-        loadAll(); 
-      } catch(e) { 
-        console.error(e); UI.toast("حدث خطأ أثناء التنظيف."); 
-      }
+        await UI.bumpMeta();
+        UI.toast(`تم التنظيف بنجاح — حُذف ${deleted} مساق مكرر`);
+        loadAll();
+      } catch (e) { console.error(e); UI.toast("حدث خطأ أثناء التنظيف"); }
     };
 
     UI.el("importBtn").onclick = async () => {
       const btn = UI.el("importBtn");
       const val = UI.el("jsonInput").value.trim();
-      if(!val) return UI.toast("المربع فارغ!");
-      
+      if (!val) return UI.toast("المربع فارغ!");
+
       try {
         const parsed = JSON.parse(val);
         btn.disabled = true;
-        btn.innerText = "جاري تحضير البيانات... الرجاء الانتظار";
-        UI.toast("بدأت عملية الرفع، الرجاء عدم إغلاق الصفحة أو تحديثها.");
-        
-        let addedCourses = 0, updatedCourses = 0, addedExams = 0, addedResources = 0;
+        btn.textContent = "جاري تحضير البيانات...";
+        UI.toast("بدأت عملية الاستعادة، يُرجى عدم إغلاق الصفحة.");
 
-        // 1. مساقات
+        let addedCourses = 0, updatedCourses = 0, addedExams = 0, addedResources = 0, addedAnns = 0, addedLinks = 0;
+        const oldToNewCourseId = new Map();
+
+        // 1. المساقات
         const courseList = parsed.courses || (Array.isArray(parsed) && parsed[0]?.name ? parsed : []);
-        if(courseList.length > 0) {
-          for (let i = 0; i < courseList.length; i++) {
-            const item = courseList[i];
-            btn.innerText = `جاري رفع المساقات... (${i + 1} من ${courseList.length})`;
+        for (let i = 0; i < courseList.length; i++) {
+          const item = courseList[i];
+          btn.textContent = `جاري رفع المساقات... (${i + 1} / ${courseList.length})`;
+          const major = item.major || "vet";
+          const key = String(item.name || "").trim().toLowerCase();
+          const match = state.courses.find(c => String(c.name || "").trim().toLowerCase() === key && (c.major || "vet") === major);
+
+          if (match) {
+            const yr = String(item.year || match.year || "1");
+            const updateData = {
+              major,
+              name: cleanStr(item.name) || match.name,
+              code: cleanStr(item.code) || match.code || "",
+              year: yr,
+              semester: String(item.semester || match.semester || "1"),
+              category: makeCategory(yr),
+              updatedAt: serverTimestamp()
+            };
+            await updateDoc(doc(db, "acad_courses", match.id), updateData);
+            if (item.id) oldToNewCourseId.set(item.id, match.id);
+            updatedCourses++;
+          } else {
+            const yr = String(item.year || "1");
+            const cleanItem = {
+              major,
+              name: cleanStr(item.name) || "بدون اسم",
+              code: cleanStr(item.code) || "",
+              year: yr,
+              semester: String(item.semester || "1"),
+              category: makeCategory(yr),
+              updatedAt: serverTimestamp()
+            };
+            const newDoc = await addDoc(collection(db, "acad_courses"), cleanItem);
+            state.courses.push({ id: newDoc.id, ...cleanItem });
+            if (item.id) oldToNewCourseId.set(item.id, newDoc.id);
+            addedCourses++;
+          }
+        }
+
+        const resolveCourseId = item => {
+          if (item.courseId && oldToNewCourseId.has(item.courseId)) return oldToNewCourseId.get(item.courseId);
+          if (item.courseId && state.courses.some(c => c.id === item.courseId)) return item.courseId;
+          if (item.courseName) {
             const major = item.major || "vet";
-            const key = String(item.name || "").trim().toLowerCase();
-            const match = state.courses.find(c => String(c.name || "").trim().toLowerCase() === key && (c.major || "vet") === major);
-            
-            if (match) {
-              const updateData = { major: major, name: cleanStr(item.name) || match.name, code: cleanStr(item.code) || match.code || "", year: String(item.year || match.year || "1"), semester: String(item.semester || match.semester || "1"), category: `year-${item.year || match.year || "1"}`, updatedAt: serverTimestamp() };
-              await updateDoc(doc(db, "acad_courses", match.id), updateData);
-              updatedCourses++;
-            } else {
-              const cleanItem = { major: major, name: cleanStr(item.name) || "بدون اسم", code: cleanStr(item.code) || "", year: String(item.year || "1"), semester: String(item.semester || "1"), category: `year-${item.year || "1"}`, updatedAt: serverTimestamp() };
-              const newDoc = await addDoc(collection(db, "acad_courses"), cleanItem);
-              state.courses.push({ id: newDoc.id, ...cleanItem });
-              addedCourses++;
-            }
+            const k = String(item.courseName).trim().toLowerCase();
+            const found = state.courses.find(c => String(c.name || "").trim().toLowerCase() === k && (c.major || "vet") === major)
+              || state.courses.find(c => String(c.name || "").trim().toLowerCase() === k);
+            if (found) return found.id;
           }
-        }
+          return "";
+        };
 
-        // 2. امتحانات
+        // 2. الامتحانات
         const examList = parsed.exams || [];
-        if(examList.length > 0) {
-          for (let i = 0; i < examList.length; i++) {
-            const exam = examList[i];
-            btn.innerText = `جاري رفع الامتحانات... (${i + 1} من ${examList.length})`;
-            let courseId = "";
-            if (exam.courseName) {
-              const major = exam.major || "vet";
-              const courseMatch = state.courses.find(c => String(c.name || "").trim().toLowerCase() === String(exam.courseName || "").trim().toLowerCase() && (c.major || "vet") === major);
-              if (courseMatch) courseId = courseMatch.id;
-            }
-            const examTitle = cleanStr(exam.title);
-            const isExamExist = state.exams.some(e => e.title === examTitle && e.courseId === courseId);
-            
-            if (!isExamExist) {
-              const examData = { title: examTitle, date: exam.date || "", time: exam.time || "", place: cleanStr(exam.place), courseId: courseId, year: String(exam.year || "1"), updatedAt: serverTimestamp() };
-              const newExam = await addDoc(collection(db, "acad_exams"), examData);
-              state.exams.push({ id: newExam.id, ...examData });
-              addedExams++;
-            }
+        for (let i = 0; i < examList.length; i++) {
+          const exam = examList[i];
+          btn.textContent = `جاري رفع الامتحانات... (${i + 1} / ${examList.length})`;
+          const courseId = resolveCourseId(exam);
+          const examTitle = cleanStr(exam.title);
+          const exists = state.exams.some(e => e.title === examTitle && e.date === (exam.date || "") && e.courseId === courseId);
+          if (!exists && examTitle) {
+            const examData = {
+              major: exam.major || "vet",
+              title: examTitle,
+              date: exam.date || "",
+              time: cleanStr(exam.time),
+              place: cleanStr(exam.place),
+              courseId,
+              year: String(exam.year || "1"),
+              updatedAt: serverTimestamp()
+            };
+            const newExam = await addDoc(collection(db, "acad_exams"), examData);
+            state.exams.push({ id: newExam.id, ...examData });
+            addedExams++;
           }
         }
 
-        // 3. مصادر
+        // 3. المواد والمصادر
         const resourceList = parsed.resources || [];
-        if(resourceList.length > 0) {
+        if (resourceList.length) {
           const resSnap = await getDocs(collection(db, "acad_resources"));
-          const allExistingRes = resSnap.docs.map(d => ({id: d.id, ...d.data()}));
-          
+          const existingRes = resSnap.docs.map(d => ({ id: d.id, ...d.data() }));
           for (let i = 0; i < resourceList.length; i++) {
             const res = resourceList[i];
-            btn.innerText = `جاري رفع الروابط... (${i + 1} من ${resourceList.length})`;
-            let courseId = "";
-            if (res.courseName) {
-              const major = res.major || "vet";
-              const courseMatch = state.courses.find(c => String(c.name || "").trim().toLowerCase() === String(res.courseName || "").trim().toLowerCase() && (c.major || "vet") === major);
-              if (courseMatch) courseId = courseMatch.id;
-            }
+            btn.textContent = `جاري رفع المواد... (${i + 1} / ${resourceList.length})`;
+            const courseId = resolveCourseId(res);
             const resTitle = cleanStr(res.title);
-            const isResExist = allExistingRes.some(r => r.title === resTitle && r.courseId === courseId);
-            
-            if (!isResExist && courseId !== "") { 
-              const resData = { courseId: courseId, title: resTitle, url: res.url ? res.url.trim() : "", type: res.type || "other", createdAt: serverTimestamp() };
+            const resUrl = (res.url || "").trim();
+            const exists = existingRes.some(r => r.courseId === courseId && (r.url === resUrl || r.title === resTitle));
+            if (!exists && courseId && resTitle) {
+              const resData = { courseId, title: resTitle, url: resUrl, type: res.type || "other", createdAt: serverTimestamp() };
               await addDoc(collection(db, "acad_resources"), resData);
-              allExistingRes.push(resData); 
+              existingRes.push(resData);
               addedResources++;
             }
           }
         }
-        
-        if(addedCourses === 0 && updatedCourses === 0 && addedExams === 0 && addedResources === 0) {
-           UI.toast("لا يوجد أي بيانات جديدة لإضافتها (الكل موجود مسبقاً)."); 
-           btn.disabled = false;
-           btn.innerText = "مزامنة ورفع البيانات";
-           return;
+
+        // 4. الأخبار والإعلانات
+        const annList = parsed.announcements || [];
+        for (let i = 0; i < annList.length; i++) {
+          const a = annList[i];
+          btn.textContent = `جاري رفع الأخبار... (${i + 1} / ${annList.length})`;
+          const title = cleanStr(a.title), message = cleanStr(a.message || a.body);
+          const exists = state.anns.some(x => x.title === title && x.message === message);
+          if (!exists && title) {
+            await addDoc(collection(db, "acad_announcements"), { title, message, createdAt: serverTimestamp() });
+            addedAnns++;
+          }
         }
 
-        UI.bumpMeta(); 
-        let msg = "تم بنجاح! ";
-        if(addedCourses || updatedCourses) msg += `مساقات: (${addedCourses} جديد، ${updatedCourses} تحديث). `;
-        if(addedExams) msg += `امتحانات: (${addedExams} جديد). `;
-        if(addedResources) msg += `مواد وروابط: (${addedResources} جديد).`;
-        
-        UI.toast(msg); 
-        UI.el("jsonInput").value = ""; 
+        // 5. الروابط المفيدة
+        const linkList = parsed.links || [];
+        for (let i = 0; i < linkList.length; i++) {
+          const l = linkList[i];
+          btn.textContent = `جاري رفع الروابط... (${i + 1} / ${linkList.length})`;
+          const title = cleanStr(l.title || l.name), url = (l.url || "").trim();
+          const exists = state.links.some(x => x.url === url && x.title === title);
+          if (!exists && title && url) {
+            await addDoc(collection(db, "acad_links"), {
+              title, url, desc: cleanStr(l.desc), icon: l.icon || "external-link", updatedAt: serverTimestamp()
+            });
+            addedLinks++;
+          }
+        }
+
+        const totalOps = addedCourses + updatedCourses + addedExams + addedResources + addedAnns + addedLinks;
+        if (!totalOps) {
+          UI.toast("لا توجد بيانات جديدة لإضافتها (الكل موجود مسبقاً).");
+          return;
+        }
+
+        await UI.bumpMeta();
+        const parts = [];
+        if (addedCourses || updatedCourses) parts.push(`مساقات: ${addedCourses} جديد، ${updatedCourses} تحديث`);
+        if (addedExams) parts.push(`امتحانات: ${addedExams}`);
+        if (addedResources) parts.push(`مواد: ${addedResources}`);
+        if (addedAnns) parts.push(`أخبار: ${addedAnns}`);
+        if (addedLinks) parts.push(`روابط: ${addedLinks}`);
+        UI.toast("تمت المزامنة بنجاح — " + parts.join(" · "));
+        UI.el("jsonInput").value = "";
         loadAll();
-      } catch(e) { 
-        console.error(e); 
+      } catch (e) {
+        console.error(e);
         UI.toast("خطأ: تأكد من أن صيغة JSON صحيحة.");
       } finally {
         btn.disabled = false;
-        btn.innerText = "مزامنة ورفع البيانات";
+        btn.textContent = "مزامنة ورفع البيانات";
       }
     };
-    
-    lucide.createIcons();
+
+    UI.icons();
   </script>
 </body>
 </html>
