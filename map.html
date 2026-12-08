@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 :root{
   --navy:#0d1b33;--navy-2:#173461;--ink:#142033;--slate:#5c6b82;
@@ -23,14 +24,13 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;padding:0;overflow:hidden;touch-action:none}
-body{background:#d7e7f5;color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+body{background:#c5e1f5;color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif}
 [data-theme=dark] body{background:#0b1526}
-button,input{font:inherit}
+button,input,select{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 .hid{display:none!important}
 
-/* الهيدر العلوي */
 .top{
   position:fixed;top:0;inset-inline:0;height:var(--h);z-index:25;
   background:var(--nav);border-bottom:1px solid var(--line);
@@ -45,12 +45,13 @@ a{color:inherit;text-decoration:none}
 .ib{
   height:36px;min-width:36px;padding:0 11px;border-radius:11px;border:1px solid var(--line);
   background:var(--card-solid);color:var(--navy);font-size:12px;font-weight:700;
-  display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:.15s;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:.15s;white-space:nowrap;
 }
 .ib:hover{border-color:var(--gold)}
 .ib.vet-pill{background:#0d1b33;color:var(--gold-hi);border-color:var(--gold)}
+.ib.route-pill{background:linear-gradient(135deg,#d1aa5c,#b88c38);color:#0b1526;border-color:#d1aa5c}
+.ib.route-pill:hover{filter:brightness(1.06)}
 
-/* مسرح الـ 3D والليبلات */
 #sceneWrap{position:fixed;top:var(--h);left:0;right:0;bottom:0;overflow:hidden}
 #c3d{display:block;width:100%;height:100%;outline:none}
 #labelsLayer{position:fixed;top:var(--h);left:0;right:0;bottom:0;pointer-events:none;z-index:6;overflow:hidden}
@@ -58,29 +59,26 @@ a{color:inherit;text-decoration:none}
 .lbl3d{
   position:absolute;top:0;left:0;pointer-events:auto;
   display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 5px;
-  border-radius:999px;border:1.5px solid rgba(255,255,255,.92);
+  border-radius:999px;border:1.5px solid rgba(255,255,255,.94);
   background:rgba(255,255,255,.94);color:#0d1b33;
   box-shadow:0 6px 18px rgba(13,27,51,.22);
-  font:700 11px/1.2 "IBM Plex Sans Arabic",sans-serif;white-space:nowrap;
-  transform:translate(-50%,-100%);transition:opacity .2s,transform .15s;
-  will-change:transform;
+  font:700 10.5px/1.2 "IBM Plex Sans Arabic",sans-serif;white-space:nowrap;
+  transform:translate(-50%,-100%);transition:opacity .2s;will-change:transform;
 }
 [data-theme=dark] .lbl3d{
   background:rgba(15,27,48,.92);color:#f1f5f9;border-color:rgba(209,170,92,.45);
 }
 .lbl3d .lc{
   padding:2px 6px;border-radius:999px;background:var(--pc,#0d1b33);color:#fff;
-  font:800 10px/1 Manrope,sans-serif;direction:ltr;
+  font:800 9.5px/1 Manrope,sans-serif;direction:ltr;
 }
 .lbl3d.vet{
   background:#0d1b33;color:#fff;border:2px solid var(--gold);padding:4px 10px 4px 6px;
-  font-size:11.5px;box-shadow:0 8px 24px rgba(13,27,51,.38);z-index:8;
+  font-size:11.5px;box-shadow:0 8px 24px rgba(13,27,51,.4);z-index:8;
 }
 .lbl3d.vet .lc{background:var(--gold);color:#0b1526}
-.lbl3d.sel{transform:translate(-50%,-115%) scale(1.1);border-color:var(--gold);z-index:10}
-.lbl3d.dim{opacity:.22!important;pointer-events:none}
+.lbl3d.sel{border-color:var(--gold);z-index:12;box-shadow:0 10px 26px rgba(209,170,92,.45)}
 
-/* شريط البحث والفلاتر العلوية */
 .hud-top{
   position:fixed;z-index:15;top:calc(var(--h) + 10px);inset-inline:12px;
   display:flex;flex-direction:column;gap:7px;pointer-events:none;max-width:680px;
@@ -125,10 +123,8 @@ a{color:inherit;text-decoration:none}
 .cat-pill.on{background:#0d1b33;color:#fff;border-color:var(--gold)}
 .cat-pill.on small{color:var(--gold-hi);opacity:1}
 
-/* شريط التحكم الجانبي (نفس أسلوب الفيديو: + / - / بوصلة / 2D / ليبلات / توسيط / ملء الشاشة) */
 .ctrl-stack{
-  position:fixed;z-index:15;left:12px;
-  top:50%;transform:translateY(-44%);
+  position:fixed;z-index:15;left:12px;top:50%;transform:translateY(-44%);
   display:flex;flex-direction:column;gap:6px;
 }
 .ctrl-btn{
@@ -142,44 +138,37 @@ a{color:inherit;text-decoration:none}
 .ctrl-btn.on{background:#0d1b33;color:var(--gold-hi);border-color:var(--gold)}
 .ctrl-btn svg{transition:transform .2s}
 
-/* بطاقة تفاصيل المبنى (نفس أسلوب الفيديو: الفئة، الكود، ماذا تجد هنا، توسيط، اتجاهات) */
 .info-card{
   position:fixed;z-index:20;inset-inline:12px;
   bottom:calc(var(--sheet-peek) + 12px + env(safe-area-inset-bottom,0px));
-  max-width:400px;background:var(--card-solid);border:1.5px solid var(--gold);
+  max-width:420px;background:var(--card-solid);border:1.5px solid var(--gold);
   border-radius:22px;padding:16px;box-shadow:0 24px 60px rgba(13,27,51,.34);
   animation:cardIn .22s ease;
 }
 @keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 .ic-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .ic-badges{display:flex;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap}
-.ic-code{
-  padding:3px 9px;border-radius:8px;color:#fff;font:800 12px Manrope,sans-serif;direction:ltr;
-}
-.ic-cat{
-  padding:3px 9px;border-radius:8px;background:var(--btn);color:var(--navy);
-  font-size:11px;font-weight:700;
-}
+.ic-code{padding:3px 9px;border-radius:8px;color:#fff;font:800 12px Manrope,sans-serif;direction:ltr}
+.ic-cat{padding:3px 9px;border-radius:8px;background:var(--btn);color:var(--navy);font-size:11px;font-weight:700}
 .ic-close{
   width:32px;height:32px;border-radius:10px;border:1px solid var(--line);
   background:var(--btn);color:var(--navy);display:grid;place-items:center;font-size:16px;flex:none;
 }
 .info-card h2{margin:0;font-size:17px;color:var(--navy);line-height:1.3}
 .info-card .en{font:600 11.5px Manrope,sans-serif;color:var(--slate);direction:ltr;text-align:start;margin-top:2px}
-.ic-sec{
-  margin-top:11px;padding:10px 12px;border-radius:14px;background:var(--card-2);border:1px solid var(--line);
-}
+.ic-sec{margin-top:11px;padding:10px 12px;border-radius:14px;background:var(--card-2);border:1px solid var(--line)}
 .ic-sec h4{margin:0 0 6px;font-size:11.5px;color:var(--slate);font-weight:700}
 .ic-sec ul{margin:0;padding:0 16px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink)}
-.ic-actions{display:flex;gap:8px;margin-top:12px}
+.ic-actions{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
 .pb{
-  flex:1;border:0;border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:700;
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  flex:1;min-width:110px;border:0;border-radius:12px;padding:9px 11px;font-size:12px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
 }
 .pb.navy{background:#0d1b33;color:#fff}
 .pb.gold{background:var(--gold);color:#0b1526}
+.pb.soft{background:var(--btn);color:var(--navy);border:1px solid var(--line)}
+.pb.soft:hover{border-color:var(--gold)}
 
-/* دليل الأماكن السفلي القابل للفتح */
 .sheet{
   position:fixed;z-index:18;inset-inline:0;bottom:0;
   background:var(--card-solid);border-top:1.5px solid var(--line);border-radius:22px 22px 0 0;
@@ -223,12 +212,80 @@ a{color:inherit;text-decoration:none}
 .dir-info{min-width:0;flex:1}
 .dir-info b{display:block;font-size:12.5px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dir-info small{display:block;font-size:10.5px;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dir-src{
-  margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);
-  font-size:11px;color:var(--slate);text-align:center;
+.dir-src{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:11px;color:var(--slate);text-align:center}
+
+/* ===== نافذة "كيف تصل لقاعتك؟" (خريطة الحرم الحقيقية + مسار المشي المتحرك) ===== */
+.route-overlay{
+  position:fixed;inset:0;z-index:40;
+  background:rgba(6,13,26,.65);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+  display:flex;align-items:center;justify-content:center;padding:14px;
+  touch-action:auto;
+}
+.route-modal{
+  width:min(860px,100%);max-height:92vh;overflow-y:auto;
+  background:var(--card-solid);border:1.5px solid var(--gold);border-radius:24px;
+  box-shadow:0 28px 70px rgba(4,9,20,.48);display:flex;flex-direction:column;
+  animation:cardIn .22s ease;touch-action:pan-y;
+}
+.rm-head{
+  padding:15px 18px;border-bottom:1px solid var(--line);
+  background:linear-gradient(145deg,#0d1b33,#173461);color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;
+}
+.rm-head h3{margin:0;font-size:16px;color:var(--gold-hi);display:flex;align-items:center;gap:8px}
+.rm-head small{display:block;font-size:11.5px;color:#bdd0eb;margin-top:2px}
+.rm-close{
+  width:36px;height:36px;border-radius:11px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1;
+  display:grid;place-items:center;flex:none;
+}
+.rm-close:hover{border-color:var(--gold);color:var(--gold-hi)}
+.rm-body{padding:16px;display:flex;flex-direction:column;gap:11px}
+
+.route-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.route-controls select{
+  flex:1;min-width:150px;height:40px;border-radius:11px;border:1px solid var(--line);
+  background:var(--card-2);color:var(--ink);padding:0 11px;font-size:12.5px;font-weight:700;
+}
+.route-controls select:focus{outline:2px solid var(--gold)}
+.rm-btn{
+  height:40px;padding:0 14px;border-radius:11px;border:1px solid var(--line);
+  background:var(--card-2);color:var(--navy);font-size:12.5px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s;
+}
+.rm-btn:hover{border-color:var(--gold)}
+.rm-btn.gold{background:var(--gold);color:#0b1526;border-color:var(--gold)}
+.rm-btn.navy{background:#0d1b33;color:#fff;border-color:#0d1b33}
+
+.map-layer-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.layer-seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--card-2);border:1px solid var(--line);gap:3px}
+.layer-seg button{
+  border:0;background:transparent;color:var(--slate);padding:5px 12px;border-radius:7px;
+  font-size:11.5px;font-weight:700;transition:.15s;
+}
+.layer-seg button.on{background:#0d1b33;color:var(--gold-hi)}
+
+.real-map-wrap{
+  position:relative;border-radius:16px;overflow:hidden;border:1.5px solid var(--line);
+  height:min(410px,48vh);background:#dfe5ee;direction:ltr;touch-action:none;
+}
+#realRouteMap{width:100%;height:100%;z-index:1}
+.leaflet-popup-content{font-family:"IBM Plex Sans Arabic",sans-serif;direction:rtl;text-align:right;font-size:12.5px}
+.walker-pin{
+  width:24px;height:24px;border-radius:50%;background:#10b981;border:3px solid #fff;
+  box-shadow:0 0 0 6px rgba(16,185,129,.28), 0 4px 12px rgba(0,0,0,.35);
+  display:grid;place-items:center;color:#fff;
+}
+.route-info{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:10px 13px;border-radius:13px;background:var(--card-2);border:1px solid var(--line);
+  font-size:12.5px;color:var(--navy);font-weight:700;
+}
+.ed-bar{
+  display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:9px 11px;border-radius:12px;
+  background:rgba(209,170,92,.14);border:1px dashed var(--gold);font-size:11.5px;
 }
 
-/* شاشة التحميل السريعة */
 .loader{
   position:fixed;inset:0;z-index:50;background:#0d1b33;color:#fff;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
@@ -244,20 +301,22 @@ a{color:inherit;text-decoration:none}
 .loader small{font-size:12px;color:#9eb3cf}
 
 .toast{
-  position:fixed;z-index:45;top:calc(var(--h) + 12px);left:50%;transform:translateX(-50%);
+  position:fixed;z-index:55;top:calc(var(--h) + 12px);left:50%;transform:translateX(-50%);
   background:#0d1b33;color:#fff;border:1px solid rgba(209,170,92,.5);padding:8px 16px;
   border-radius:12px;font-size:12.5px;box-shadow:0 12px 30px rgba(0,0,0,.3);pointer-events:none;
 }
 
 @media(min-width:780px){
-  .info-card{inset-inline-start:16px;inset-inline-end:auto;width:360px}
+  .info-card{inset-inline-start:16px;inset-inline-end:auto;width:390px}
   .sheet{max-width:760px;margin-inline:auto;border-inline:1px solid var(--line)}
 }
-@media(max-width:520px){
+@media(max-width:600px){
   .brand small{display:none}
   .ib.hide-xs{display:none}
+  .ib{padding:0 8px;font-size:11px}
   .ctrl-stack{left:8px;gap:5px}
   .ctrl-btn{width:38px;height:38px;border-radius:11px;font-size:12px}
+  .real-map-wrap{height:300px}
 }
 </style>
 </head>
@@ -265,8 +324,8 @@ a{color:inherit;text-decoration:none}
 
 <div class="loader" id="loader">
   <div class="loader-spin"></div>
-  <b>جاري بناء حرم التكنو ثلاثي الأبعاد...</b>
-  <small>43 مبنى ومعلم جامعي · VetCommitto</small>
+  <b>جاري بناء مجسّم حرم التكنو 3D...</b>
+  <small>مبانٍ مضبوطة المساحات + مسار الوصول لقاعتك · VetCommitto</small>
 </div>
 
 <header class="top">
@@ -275,8 +334,12 @@ a{color:inherit;text-decoration:none}
     <span><b>خريطة حرم التكنو 3D</b><small>جامعة العلوم والتكنولوجيا الأردنية · VetCommitto</small></span>
   </a>
   <div class="tools">
+    <button class="ib route-pill" id="openRouteBtn" type="button" title="كيف تصل لقاعتك — مسار المشي الحقيقي">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+      <span>كيف أوصل؟</span>
+    </button>
     <button class="ib vet-pill" id="jumpG1" type="button" title="كلية الطب البيطري">G1 البيطري</button>
-    <button class="ib vet-pill" id="jumpVH" type="button" title="المستشفى البيطري">V.H المستشفى</button>
+    <button class="ib vet-pill hide-xs" id="jumpVH" type="button" title="المستشفى البيطري">V.H المستشفى</button>
     <a class="ib hide-xs" href="index.html">المنصة</a>
     <button class="ib" id="thBtn" type="button" aria-label="تبديل المظهر">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -288,19 +351,17 @@ a{color:inherit;text-decoration:none}
 <div id="labelsLayer" aria-hidden="true"></div>
 <div id="errBox" class="hid" style="position:fixed;top:74px;left:12px;right:12px;z-index:99;background:#7f1d1d;color:#fff;padding:12px 14px;border-radius:12px;font:12px/1.6 monospace;direction:ltr;white-space:pre-wrap"></div>
 
-<!-- البحث وفلاتر الفئات -->
 <div class="hud-top">
   <div class="sb">
     <span class="sb-ico" aria-hidden="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
     </span>
-    <input id="q" type="search" placeholder="ابحث عن كلية، مدرج، أو كود (G1، V.H، 311، البحيرة)..." autocomplete="off" aria-label="بحث">
+    <input id="q" type="search" placeholder="ابحث عن كلية، مدرج، أو كود (G1، V.H، 410، المسجد)..." autocomplete="off" aria-label="بحث">
     <ul class="res hid" id="res"></ul>
   </div>
   <div class="cat-bar" id="catBar" role="tablist"></div>
 </div>
 
-<!-- شريط التحكم الجانبي -->
 <div class="ctrl-stack" aria-label="أدوات الخريطة">
   <button class="ctrl-btn" id="btnZoomIn" type="button" title="تكبير">+</button>
   <button class="ctrl-btn" id="btnZoomOut" type="button" title="تصغير">−</button>
@@ -321,10 +382,8 @@ a{color:inherit;text-decoration:none}
   </button>
 </div>
 
-<!-- بطاقة معلومات المبنى المختار -->
 <section class="info-card hid" id="infoCard" aria-live="polite"></section>
 
-<!-- دليل الأماكن السفلي -->
 <aside class="sheet" id="dirSheet" aria-label="دليل مباني الجامعة">
   <div class="sheet-head" id="sheetToggle">
     <div class="sheet-handle"></div>
@@ -336,9 +395,95 @@ a{color:inherit;text-decoration:none}
   <div class="sheet-areas" id="areaTabs"></div>
   <div class="sheet-body">
     <div class="dir-grid" id="dirGrid"></div>
-    <div class="dir-src">تصميم مجسّم ثلاثي الأبعاد خاص بمنصة VetCommitto · المرجع للأسماء والأكواد: خريطة جامعة العلوم والتكنولوجيا الأردنية الرسمية</div>
+    <div class="dir-src">مجسّم معماري ثلاثي الأبعاد لحرم جامعة العلوم والتكنولوجيا الأردنية · VetCommitto</div>
   </div>
 </aside>
+
+<!-- ===== نافذة "كيف تصل لقاعتك؟" (خريطة الحرم الحقيقية + مسار المشي المتحرك) ===== -->
+<div class="route-overlay hid" id="routeOverlay" role="dialog" aria-modal="true" aria-label="كيف تصل لقاعتك">
+  <div class="route-modal">
+    <div class="rm-head">
+      <div>
+        <h3>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+          كيف تصل لقاعتك؟ (مسار المشي الحقيقي)
+        </h3>
+        <small>اختر نقطة البداية والوجهة لمشاهدة أقصر مسار مشي عبر ممرات التكنو على القمر الصناعي</small>
+      </div>
+      <button type="button" class="rm-close" id="closeRouteBtn" aria-label="إغلاق">×</button>
+    </div>
+
+    <div class="rm-body">
+      <div class="route-controls">
+        <select id="rtFrom" aria-label="نقطة الانطلاق">
+          <option value="bus" selected>مجمع الباصات (الافتراضي)</option>
+          <option value="gate">بوابة الطلبة الرئيسية (15)</option>
+          <option value="mall">مجمع القاعات التدريسية (المول 410)</option>
+          <option value="g1">كلية الطب البيطري (G1)</option>
+          <option value="vh">المستشفى البيطري التعليمي (V.H)</option>
+          <option value="med">المجمع الطبي (M / PH / P)</option>
+          <option value="kauh">مستشفى الملك عبدالله الجامعي (5A-5D)</option>
+          <option value="lib">المكتبة المركزية (U.L)</option>
+          <option value="mosque">مسجد الجامعة (12)</option>
+          <option value="arch">كلية العمارة والتصميم (A4)</option>
+          <option value="eng">كلية الهندسة (E1)</option>
+          <option value="agri">كلية الزراعة (M1)</option>
+          <option value="cit">كلية الحاسوب و IT (N2)</option>
+          <option value="football">ملعب كرة القدم (F.S)</option>
+          <option value="lake">بحيرة الجامعة</option>
+        </select>
+        <span style="font-weight:800;color:var(--gold)">← إلى →</span>
+        <select id="rtTo" aria-label="الوجهة">
+          <option value="g1" selected>كلية الطب البيطري (G1)</option>
+          <option value="mall">مجمع القاعات التدريسية (المول 410)</option>
+          <option value="vh">المستشفى البيطري التعليمي (V.H)</option>
+          <option value="med">المجمع الطبي (M / PH / P)</option>
+          <option value="kauh">مستشفى الملك عبدالله الجامعي (5A-5D)</option>
+          <option value="lib">المكتبة المركزية (U.L)</option>
+          <option value="mosque">مسجد الجامعة (12)</option>
+          <option value="arch">كلية العمارة والتصميم (A4)</option>
+          <option value="eng">كلية الهندسة (E1)</option>
+          <option value="agri">كلية الزراعة (M1)</option>
+          <option value="cit">كلية الحاسوب و IT (N2)</option>
+          <option value="football">ملعب كرة القدم (F.S)</option>
+          <option value="lake">بحيرة الجامعة</option>
+          <option value="gate">بوابة الطلبة الرئيسية (15)</option>
+          <option value="bus">مجمع الباصات</option>
+        </select>
+        <button type="button" class="rm-btn gold" id="rtPlayBtn">اعرض المسار</button>
+      </div>
+
+      <!-- شريط ضبط المسارات للمطور (?edit=1) -->
+      <div id="routeEditorBar" class="ed-bar hid">
+        <b style="color:var(--navy)">وضع ضبط المسارات (للمطوّر):</b>
+        <button type="button" class="rm-btn" id="edModeRoute" style="height:30px;padding:0 10px;font-size:11.5px">رسم مسار بالنقر</button>
+        <button type="button" class="rm-btn" id="edModePin" style="height:30px;padding:0 10px;font-size:11.5px">تصحيح موقع البداية</button>
+        <button type="button" class="rm-btn" id="edUndo" style="height:30px;padding:0 10px;font-size:11.5px">تراجع</button>
+        <button type="button" class="rm-btn" id="edClear" style="height:30px;padding:0 10px;font-size:11.5px">مسح</button>
+        <button type="button" class="rm-btn gold" id="edCopy" style="height:30px;padding:0 10px;font-size:11.5px">نسخ الكود</button>
+        <span id="edHint" style="color:var(--slate);width:100%">اضغط «رسم مسار بالنقر» ثم انقر نقاط مشي الطالب الحقيقية على الخريطة.</span>
+      </div>
+
+      <div class="map-layer-bar">
+        <div class="layer-seg" id="layerSeg">
+          <button type="button" class="on" data-l="sat">قمر صناعي حقيقي</button>
+          <button type="button" data-l="osm">خريطة طرق وممرات</button>
+        </div>
+        <span style="font-size:11.5px;color:var(--slate)">يُرسم المسار الفعلي عبر ممرات الجامعة تلقائياً</span>
+      </div>
+
+      <div class="real-map-wrap"><div id="realRouteMap"></div></div>
+
+      <div class="route-info">
+        <span id="rtSummary">اختر نقطتين واضغط «اعرض المسار» لعرض مسار المشي...</span>
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <a class="rm-btn gold" id="gmapsWalkBtn" href="#" target="_blank" rel="noopener">فتح في Google Maps</a>
+          <a class="rm-btn navy" href="guide.html#halls">فك رمز قاعة المول (SB13)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div class="toast hid" id="toast" role="status"></div>
 
@@ -357,10 +502,11 @@ window.onerror = function (msg, src, line) {
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" onerror="window.__showErr('تعذّر تحميل محرك Three.js من الإنترنت.')"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js" onerror="window.__showErr('تعذّر تحميل أداة التحكم OrbitControls.')"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 (function () {
   if (!window.THREE || !THREE.OrbitControls) {
-    window.__showErr("تعذّر تشغيل محرك العرض 3D. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.");
+    window.__showErr("تعذّر تشغيل محرك العرض 3D.");
     return;
   }
 
@@ -380,7 +526,51 @@ window.onerror = function (msg, src, line) {
     medical: "المباني الطبية"
   };
 
-  var PLACES = [{"id": "kauh", "code": "5A-5D", "ar": "مستشفى الملك عبدالله الجامعي", "en": "King Abdullah University Hospital", "cat": "health", "area": "medical", "color": "#dc2626", "x": -88, "z": -6, "w": 22, "d": 14, "h": 15.5, "rot": 0.06, "style": "kauh", "prio": 1, "gmaps": [32.5023, 35.9922], "info": ["المستشفى التعليمي الرئيسي في إقليم الشمال", "عيادات خارجية، طوارئ، وأقسام سريرية متكاملة", "يضم أبراج 5A إلى 5D ومهبط طائرات"]}, {"id": "medicine", "code": "M5", "ar": "كلية الطب", "en": "Faculty of Medicine", "cat": "college", "area": "medical", "color": "#b91c1c", "x": -66, "z": -10, "w": 13, "d": 9, "h": 6.4, "rot": -0.28, "style": "spine", "prio": 1, "gmaps": [32.4995, 35.9912], "info": ["مجمع كلية الطب البشري والعلوم الطبية الأساسية", "مختبرات التشريح والأنسجة وقاعات التدريس"]}, {"id": "science-arts", "code": "PH1", "ar": "كلية العلوم والآداب", "en": "Faculty of Science and Arts", "cat": "college", "area": "medical", "color": "#6b5b45", "x": -52, "z": -13, "w": 13, "d": 8.5, "h": 5.8, "rot": 0.25, "style": "spine", "prio": 2, "gmaps": [32.4982, 35.9918], "info": ["أقسام الفيزياء، الكيمياء، الأحياء، الرياضيات واللغات", "مختبرات العلوم الأساسية لطلبة السنوات الأولى"]}, {"id": "nursing", "code": "N1", "ar": "كلية التمريض", "en": "Faculty of Nursing", "cat": "college", "area": "medical", "color": "#64748b", "x": -38, "z": -12, "w": 11.5, "d": 8, "h": 5.4, "rot": -0.24, "style": "spine", "prio": 2, "gmaps": [32.4974, 35.9914], "info": ["مختبرات المحاكاة السريرية والتمريض", "مكاتب أعضاء الهيئة التدريسية وقاعات المحاضرات"]}, {"id": "applied-medical", "code": "414", "ar": "كلية العلوم الطبية التطبيقية", "en": "Faculty of Applied Medical Sciences", "cat": "college", "area": "medical", "color": "#65a30d", "x": -70, "z": 4, "w": 12, "d": 8, "h": 5.2, "rot": 0.24, "style": "spine", "prio": 2, "gmaps": [32.4988, 35.9901], "info": ["العلوم الطبية المخبرية، العلاج الطبيعي، البصريات والأشعة", "مختبرات التحاليل والتدريب التطبيقي"]}, {"id": "dentistry", "code": "D1", "ar": "كلية طب الأسنان", "en": "Faculty of Dentistry", "cat": "college", "area": "medical", "color": "#7e22ce", "x": -57, "z": 5, "w": 12.5, "d": 8.2, "h": 5.6, "rot": -0.24, "style": "spine", "prio": 2, "gmaps": [32.4979, 35.99], "info": ["مختبرات الفانتوم وطب الأسنان التحفظي والتعويضات", "قاعات التدريس ومكاتب العمادة"]}, {"id": "dental-clinics", "code": "10H", "ar": "عيادات الأسنان", "en": "Dental Clinics", "cat": "health", "area": "medical", "color": "#9333ea", "x": -104, "z": 6, "w": 12, "d": 8, "h": 4.4, "rot": 0.05, "style": "clinic", "prio": 3, "gmaps": [32.5015, 35.9896], "info": ["العيادات التعليمية لطلبة طب الأسنان", "استقبال المراجعين والعلاج السني"]}, {"id": "pharmacy", "code": "P1", "ar": "كلية الصيدلة", "en": "Faculty of Pharmacy", "cat": "college", "area": "medical", "color": "#15803d", "x": -43, "z": 4, "w": 12, "d": 8, "h": 5.6, "rot": 0.24, "style": "spine", "prio": 2, "gmaps": [32.4969, 35.9901], "info": ["تخصصي الصيدلة ودكتور الصيدلة (PharmD)", "مختبرات الصيدلانيات والكيمياء الدوائية"]}, {"id": "field-hospital", "code": "F.H", "ar": "المستشفى الميداني الشمالي", "en": "Field Hospital of the North", "cat": "health", "area": "medical", "color": "#d97706", "x": -56, "z": 18, "w": 13, "d": 6.5, "h": 3.0, "rot": 0.0, "style": "low", "prio": 3, "gmaps": [32.4975, 35.9885], "info": ["مرافق صحية مساندة جنوب المجمع الطبي"]}, {"id": "radiotherapy", "code": "S.R.C", "ar": "مركز العلاج الإشعاعي السعودي", "en": "Saudi Radiotherapy Center", "cat": "health", "area": "medical", "color": "#166534", "x": -103, "z": -12, "w": 10.5, "d": 7.5, "h": 4.2, "rot": 0.05, "style": "clinic", "prio": 3, "gmaps": [32.5026, 35.9918], "info": ["مركز متخصص للعلاج الإشعاعي والأورام بجانب مستشفى الملك عبدالله"]}, {"id": "science-hall-1", "code": "411", "ar": "قاعة العلوم 1", "en": "Science Hall 1", "cat": "halls", "area": "medical", "color": "#334155", "x": -33, "z": -23, "w": 8.5, "d": 6.5, "h": 4.4, "rot": 0.0, "style": "hall", "prio": 3, "gmaps": [32.4967, 35.9922], "info": ["قاعة محاضرات رئيسية لمواد العلوم الأساسية والكليات الطبية"]}, {"id": "hijazi-hall", "code": "412", "ar": "مدرج أ.د. سعد الحجازي", "en": "Prof. Sa'ad Hijazi Hall", "cat": "halls", "area": "medical", "color": "#334155", "x": -46, "z": -24, "w": 9.5, "d": 7, "h": 4.8, "rot": 0.0, "style": "hall", "prio": 2, "gmaps": [32.4976, 35.9925], "info": ["مدرج رئيسي للندوات والمؤتمرات والمحاضرات الكبيرة في المجمع الطبي"]}, {"id": "medical-halls", "code": "415", "ar": "القاعات الطبية", "en": "Medical Halls", "cat": "halls", "area": "medical", "color": "#334155", "x": -62, "z": -24, "w": 11, "d": 6.8, "h": 4.6, "rot": 0.0, "style": "hall", "prio": 2, "gmaps": [32.4988, 35.9925], "info": ["مجمع القاعات التدريسية لطلبة الكليات الطبية"]}, {"id": "disabled-parks", "code": "P", "ar": "مواقف ذوي الإعاقة", "en": "Disabled Parks", "cat": "facilities", "area": "medical", "color": "#ea580c", "x": -78, "z": 17, "w": 9.5, "d": 5.5, "h": 0.4, "rot": 0.0, "style": "parking", "prio": 3, "gmaps": [32.4995, 35.9888], "info": ["مواقف مخصصة ومهيأة لذوي الإعاقة قريبة من مداخل المجمع الطبي"]}, {"id": "presidency", "code": "U.P", "ar": "رئاسة الجامعة", "en": "University Presidency", "cat": "admin", "area": "central", "color": "#8b452f", "x": 0, "z": -32, "w": 22, "d": 10, "h": 7.8, "rot": 0.0, "style": "presidency", "prio": 1, "gmaps": [32.495, 35.9935], "info": ["مبنى رئاسة جامعة العلوم والتكنولوجيا الأردنية", "مكاتب رئيس الجامعة ونوابه والوحدات الإدارية العليا"]}, {"id": "library", "code": "U.L", "ar": "المكتبة المركزية", "en": "University Library", "cat": "services", "area": "central", "color": "#9c563a", "x": 0, "z": -12, "w": 22, "d": 15, "h": 8.4, "rot": 0.0, "style": "central_fortress", "prio": 1, "gmaps": [32.495, 35.9912], "info": ["المبنى القرميدي الأيقوني بأبراجه الأسطوانية وسط الحرم", "قاعات الدراسة الهادئة، الكتب والمراجع العلمية، والبحث الإلكتروني"]}, {"id": "ajlouni-halls", "code": "410", "ar": "مجمع قاعات أ.د. كامل العجلوني", "en": "Prof. Kamel Ajlouni Lecture Halls", "cat": "halls", "area": "central", "color": "#9a5338", "x": -24, "z": 1, "w": 16, "d": 7, "h": 5.4, "rot": -0.4, "style": "arc", "prio": 2, "gmaps": [32.4961, 35.9903], "info": ["مجمع القاعات والمدرجات المركزية بين الكليات الطبية والوسط", "يعقد فيه العديد من متطلبات الجامعة والمحاضرات المشتركة"]}, {"id": "student-affairs", "code": "D.S.A", "ar": "عمادة شؤون الطلبة", "en": "Deanship of Students' Affairs", "cat": "admin", "area": "central", "color": "#c2410c", "x": -18, "z": -15, "w": 8, "d": 7, "h": 5.4, "rot": 0.0, "style": "brick", "prio": 2, "gmaps": [32.4956, 35.9914], "info": ["الهويات الجامعية، الأنشطة الطلابية، النوادي، واللجان الطلابية", "المنح والقروض والخدمات الطلابية"]}, {"id": "intl-students", "code": "311", "ar": "مكتب الطلبة الدوليين", "en": "International Students Office", "cat": "admin", "area": "central", "color": "#0d9488", "x": 16, "z": -18, "w": 7, "d": 6, "h": 4.8, "rot": 0.0, "style": "brick", "prio": 3, "gmaps": [32.4945, 35.9915], "info": ["شؤون الطلبة الوافدين والدوليين، الإقامات والمعاملات الرسمية"]}, {"id": "intl-relations", "code": "D1", "ar": "مكتب العلاقات الدولية", "en": "International Relations Office", "cat": "admin", "area": "central", "color": "#4338ca", "x": 16, "z": -8, "w": 7, "d": 6, "h": 4.8, "rot": 0.0, "style": "brick", "prio": 3, "gmaps": [32.4945, 35.9908], "info": ["برامج التبادل الطلابي (Erasmus+) والاتفاقيات الدولية والمنح"]}, {"id": "nano", "code": "334", "ar": "معهد تكنولوجيا النانو", "en": "Nanotechnology Institute", "cat": "college", "area": "central", "color": "#1d4ed8", "x": -18, "z": -28, "w": 9, "d": 7, "h": 5.2, "rot": 0.0, "style": "modern", "prio": 3, "gmaps": [32.4958, 35.993], "info": ["أبحاث وتطبيقات تكنولوجيا النانو والمختبرات البحثية المتقدمة"]}, {"id": "students-gate", "code": "15", "ar": "بوابة الطلبة الرئيسية", "en": "Students Gate", "cat": "facilities", "area": "central", "color": "#6d8b3a", "x": 0, "z": 22, "w": 15, "d": 5, "h": 4.4, "rot": 0.0, "style": "gate", "prio": 1, "gmaps": [32.495, 35.9875], "info": ["المدخل الرئيسي للطلبة من جهة شارع إربد - الرمثا - عمان", "بجانبها مواقف الباصات الرئيسية والساحة الخضراء"]}, {"id": "post-bank", "code": "14", "ar": "البريد / البنك", "en": "Post Office / Bank", "cat": "services", "area": "central", "color": "#78350f", "x": 19, "z": 11, "w": 7.5, "d": 7.5, "h": 3.8, "rot": 0.78, "style": "brick", "prio": 2, "gmaps": [32.4937, 35.9892], "info": ["خدمات الدفع الجامعي، الصراف الآلي (ATM)، والخدمات البريدية"]}, {"id": "mosque", "code": "12", "ar": "مسجد الجامعة", "en": "The Mosque", "cat": "services", "area": "central", "color": "#0284c7", "x": 26, "z": -19, "w": 11, "d": 11, "h": 6.2, "rot": 0.0, "style": "mosque", "prio": 1, "gmaps": [32.4935, 35.9918], "info": ["مسجد جامعة العلوم والتكنولوجيا الرئيسي بقبته ومئذنته", "مصلى للرجال ومصلى مخصص للنساء"]}, {"id": "football", "code": "F.S", "ar": "ملعب كرة القدم", "en": "Football Stadium", "cat": "sport", "area": "central", "color": "#16a34a", "x": 36, "z": -33, "w": 23, "d": 13.5, "h": 0.5, "rot": 0.03, "style": "stadium", "prio": 1, "gmaps": [32.4926, 35.9938], "info": ["الملعب الرئيسي لكرة القدم ومضمار ألعاب القوى", "تُقام فيه البطولات الجامعية والأنشطة الرياضية"]}, {"id": "sport-hall", "code": "S.H", "ar": "الصالة الرياضية", "en": "Sport Hall", "cat": "sport", "area": "central", "color": "#15803d", "x": 19, "z": -42, "w": 13, "d": 9, "h": 5.4, "rot": 0.0, "style": "modern", "prio": 2, "gmaps": [32.4934, 35.9949], "info": ["الصالة الرياضية المغلقة لكرة السلة والطائرة واللياقة"]}, {"id": "engineering", "code": "E1", "ar": "كلية الهندسة", "en": "Faculty of Engineering", "cat": "college", "area": "engineering", "color": "#b91c1c", "x": 35, "z": -5, "w": 13, "d": 9, "h": 6.2, "rot": 0.26, "style": "spine", "prio": 1, "gmaps": [32.4924, 35.9908], "info": ["مجمعات كلية الهندسة ومختبرات الأقسام الهندسية", "قاعات E و M ومكاتب عمادة الهندسة"]}, {"id": "cit", "code": "N2", "ar": "كلية الحاسوب وتكنولوجيا المعلومات", "en": "Faculty of Computer and Information Technology", "cat": "college", "area": "engineering", "color": "#0284c7", "x": 48, "z": -11, "w": 12.5, "d": 8.5, "h": 5.8, "rot": -0.25, "style": "spine", "prio": 2, "gmaps": [32.4915, 35.9916], "info": ["أقسام علم الحاسوب، هندسة البرمجيات، الأمن السيبراني والذكاء الاصطناعي", "مختبرات الحاسوب والامتحانات المحوسبة"]}, {"id": "architecture", "code": "A4", "ar": "كلية العمارة والتصميم", "en": "Faculty of Architecture and Design", "cat": "college", "area": "engineering", "color": "#ca8a04", "x": 40, "z": 7, "w": 12, "d": 8.5, "h": 5.4, "rot": -0.24, "style": "spine", "prio": 2, "gmaps": [32.492, 35.9898], "info": ["مراسم العمارة والتخطيط الحضري والتصميم", "معارض مشاريع الطلبة ومختبرات النمذجة"]}, {"id": "agriculture", "code": "M1", "ar": "كلية الزراعة", "en": "Faculty of Agriculture", "cat": "college", "area": "engineering", "color": "#166534", "x": 60, "z": -9, "w": 12.5, "d": 8.5, "h": 5.6, "rot": 0.25, "style": "spine", "prio": 2, "gmaps": [32.4906, 35.9913], "info": ["الإنتاج الحيواني، الإنتاج النباتي، التغذية وتكنولوجيا الغذاء", "مختبرات زراعية قريبة من مجمع الطب البيطري"]}, {"id": "graduate", "code": "C1", "ar": "كلية الدراسات العليا", "en": "Faculty of Graduate Studies", "cat": "college", "area": "engineering", "color": "#38bdf8", "x": 52, "z": 7, "w": 11.5, "d": 8, "h": 5.4, "rot": 0.24, "style": "spine", "prio": 2, "gmaps": [32.4912, 35.9899], "info": ["برامج الماجستير والدراسات العليا ومناقشات الرسائل"]}, {"id": "research-deanship", "code": "A1", "ar": "عمادة البحث العلمي", "en": "Deanship of Scientific Research", "cat": "admin", "area": "engineering", "color": "#ea580c", "x": 28, "z": 6, "w": 9, "d": 7, "h": 4.8, "rot": 0.14, "style": "spine", "prio": 3, "gmaps": [32.4929, 35.9899], "info": ["دعم الأبحاث العلمية ومشاريع التخرج والمجلات العلمية"]}, {"id": "vet-faculty", "code": "G1", "ar": "كلية الطب البيطري", "en": "Faculty of Veterinary Medicine", "cat": "college", "area": "engineering", "color": "#c99a3e", "x": 73, "z": -5, "w": 15, "d": 10.5, "h": 6.6, "rot": -0.2, "style": "vet_faculty", "prio": 1, "gmaps": [32.4895, 35.9906], "info": ["كلية الطب البيطري والتمريض البيطري — مبنى G1", "مختبرات التشريح، الأنسجة، علم الأمراض، الأحياء الدقيقة والأدوية", "قاعات التدريس، مكاتب الدكاترة، ومقر لجنة الطب والجراحة البيطرية"]}, {"id": "vet-hospital", "code": "V.H", "ar": "المستشفى البيطري التعليمي", "en": "Veterinary Teaching Hospital", "cat": "health", "area": "engineering", "color": "#7c3aed", "x": 98, "z": -25, "w": 19, "d": 14, "h": 5.8, "rot": -0.05, "style": "vet_hospital", "prio": 1, "gmaps": [32.485842, 35.9864621], "info": ["المبنى الرئيسي على شكل L + أجنحة العيادات والحظائر التعليمية", "عيادات الحيوانات الصغيرة، الجراحة، الباطني، والخيول والحيوانات الكبيرة", "التدريب السريري والروتيشنات لطلبة السنة الخامسة"]}, {"id": "karamah", "code": "311", "ar": "مدرج الكرامة", "en": "Al Karamah Auditorium", "cat": "halls", "area": "engineering", "color": "#2563eb", "x": 40, "z": -20, "w": 8.5, "d": 6.5, "h": 4.6, "rot": 0.0, "style": "hall", "prio": 2, "gmaps": [32.4922, 35.9921], "info": ["مدرج رئيسي في المجمع الهندسي للندوات والمحاضرات الكبيرة"]}, {"id": "farouq", "code": "312", "ar": "مدرج الفاروق", "en": "Al Farouq Auditorium", "cat": "halls", "area": "engineering", "color": "#0284c7", "x": 52, "z": -21, "w": 8.5, "d": 6.5, "h": 4.6, "rot": 0.0, "style": "hall", "prio": 2, "gmaps": [32.4912, 35.9922], "info": ["مدرج محاضرات وفعاليات طلابية في المجمع الهندسي"]}, {"id": "cafeteria", "code": "313", "ar": "الكافتيريا", "en": "Cafeteria", "cat": "services", "area": "engineering", "color": "#3b82f6", "x": 64, "z": 9, "w": 10, "d": 7.5, "h": 4.2, "rot": 0.0, "style": "modern", "prio": 2, "gmaps": [32.4902, 35.9896], "info": ["المطعم والكافتيريا الرئيسية للطلبة في المجمع الهندسي"]}, {"id": "salah-eldeen", "code": "314", "ar": "مدرج صلاح الدين", "en": "Salah Eldeen Auditorium", "cat": "halls", "area": "engineering", "color": "#ea580c", "x": 65, "z": -21, "w": 9, "d": 6.8, "h": 4.6, "rot": 0.0, "style": "hall", "prio": 2, "gmaps": [32.4901, 35.9922], "info": ["مدرج صلاح الدين للمحاضرات والمؤتمرات والفعاليات الطلابية"]}, {"id": "excellence-center", "code": "315", "ar": "مركز التميّز للمشاريع الابتكارية", "en": "Center of Excellence for Innovative Projects", "cat": "admin", "area": "engineering", "color": "#dc4a23", "x": 77, "z": 8, "w": 9.5, "d": 7, "h": 4.6, "rot": 0.0, "style": "modern", "prio": 3, "gmaps": [32.4892, 35.9898], "info": ["حاضنة المشاريع الطلابية والريادة والابتكار التكنولوجي"]}, {"id": "female-housing", "code": "F.S.H", "ar": "سكن الطالبات", "en": "Female Students' Housing", "cat": "facilities", "area": "engineering", "color": "#db2777", "x": 68, "z": -42, "w": 22, "d": 13, "h": 5.0, "rot": 0.0, "style": "housing", "prio": 2, "gmaps": [32.4898, 35.9955], "info": ["مجمع السكن الداخلي للطالبات ومرافقه الخدمية"]}, {"id": "student-entrance", "code": "S.E", "ar": "مدخل الطلبة الشرقي", "en": "Student Entrance", "cat": "facilities", "area": "engineering", "color": "#7c3aed", "x": 83, "z": 18, "w": 8, "d": 5.5, "h": 3.6, "rot": 0.0, "style": "gate_small", "prio": 3, "gmaps": [32.4882, 35.9886], "info": ["مدخل ومواقف قريبة من المجمع الهندسي وكلية الطب البيطري"]}, {"id": "cottages", "code": "C.U", "ar": "الكوتجات", "en": "Cottages", "cat": "facilities", "area": "engineering", "color": "#b45309", "x": 45, "z": 19, "w": 11, "d": 8, "h": 3.4, "rot": 0.0, "style": "cottages", "prio": 3, "gmaps": [32.4914, 35.9884], "info": ["سكن ومرافق الكوتجات في الجزء الجنوبي الشرقي من الحرم"]}, {"id": "lake", "code": "U.L", "ar": "بحيرة الجامعة", "en": "The University Lake", "cat": "facilities", "area": "engineering", "color": "#0284c7", "x": 98, "z": 2, "w": 24, "d": 18, "h": 0.4, "rot": 0.0, "style": "lake", "prio": 1, "gmaps": [32.4872, 35.9902], "info": ["أشهر معلم طبيعي في التكنو محاط بالأشجار وممرات المشي", "مكان مميز للاستراحة بين المحاضرات بجانب كلية الطب البيطري"]}];
+  var PLACES = [
+    {"id": "kauh", "code": "5A-5D", "ar": "مستشفى الملك عبدالله الجامعي", "en": "King Abdullah University Hospital", "cat": "health", "area": "medical", "color": "#dc2626", "x": -117, "z": 1, "w": 22, "d": 16, "h": 17.5, "prio": 1, "routeKey": "kauh", "gmaps": [32.5023, 35.9922], "info": ["الأبراج السريرية الأربعة (5A–5D) والقاعدة الطبية المركزية", "المستشفى التعليمي والتحويلي الرئيسي في إقليم الشمال", "الطوارئ، العيادات الخارجية، ومهبط الطائرات (H)"]},
+    {"id": "radiotherapy", "code": "S.R.C", "ar": "مركز العلاج الإشعاعي السعودي", "en": "Saudi Radiotherapy Center", "cat": "health", "area": "medical", "color": "#166534", "x": -138, "z": -2.5, "w": 10, "d": 7.5, "h": 4.2, "prio": 3, "routeKey": "kauh", "gmaps": [32.5028, 35.9918], "info": ["مركز العلاج الإشعاعي والأورام غرب مستشفى الملك عبدالله"]},
+    {"id": "medicine", "code": "M5", "ar": "كلية الطب", "en": "Faculty of Medicine", "cat": "college", "area": "medical", "color": "#b91c1c", "x": -94, "z": -3, "w": 12, "d": 12, "h": 5.2, "prio": 1, "routeKey": "med", "gmaps": [32.4995, 35.9912], "info": ["مجمع كلية الطب البشري (M1–M6) المتصل بالمستشفى", "مختبرات التشريح والأنسجة وقاعات التدريس"]},
+    {"id": "medical-halls", "code": "415", "ar": "القاعات الطبية", "en": "Medical Halls", "cat": "halls", "area": "medical", "color": "#334155", "x": -95, "z": -14.2, "w": 7, "d": 7, "h": 4.8, "prio": 2, "routeKey": "med", "gmaps": [32.4989, 35.9916], "info": ["مدرج وقاعات 415 الدائرية شمال مباني كلية الطب"]},
+    {"id": "applied-medical", "code": "414", "ar": "كلية العلوم الطبية التطبيقية", "en": "Faculty of Applied Medical Sciences", "cat": "college", "area": "medical", "color": "#e11d48", "x": -83.5, "z": -14.2, "w": 7, "d": 7, "h": 4.8, "prio": 2, "routeKey": "med", "gmaps": [32.4986, 35.9912], "info": ["العلوم الطبية المخبرية، العلاج الطبيعي، البصريات والأشعة"]},
+    {"id": "nursing", "code": "N1", "ar": "كلية التمريض", "en": "Faculty of Nursing", "cat": "college", "area": "medical", "color": "#64748b", "x": -80.5, "z": -3, "w": 12, "d": 12, "h": 5.2, "prio": 2, "routeKey": "med", "gmaps": [32.4979, 35.9913], "info": ["مباني كلية التمريض (N1–N4) ومختبرات المحاكاة السريرية"]},
+    {"id": "dental-clinics", "code": "10H", "ar": "عيادات الأسنان", "en": "Dental Clinics", "cat": "health", "area": "medical", "color": "#7c3aed", "x": -73.75, "z": 8.8, "w": 10, "d": 10, "h": 4.4, "prio": 2, "routeKey": "med", "gmaps": [32.4982, 35.9896], "info": ["العيادات التعليمية لطلبة طب الأسنان (أجنحة 10G–10H)"]},
+    {"id": "dentistry", "code": "D1", "ar": "كلية طب الأسنان", "en": "Faculty of Dentistry", "cat": "college", "area": "medical", "color": "#7e22ce", "x": -67, "z": -3, "w": 12, "d": 12, "h": 5.2, "prio": 2, "routeKey": "med", "gmaps": [32.4974, 35.9912], "info": ["مباني كلية طب الأسنان (D1–D4) ومختبرات الفانتوم"]},
+    {"id": "hijazi-hall", "code": "412", "ar": "مدرج أ.د. سعد الحجازي", "en": "Prof. Sa'ad Hijazi Hall", "cat": "halls", "area": "medical", "color": "#334155", "x": -60.5, "z": -14.2, "w": 7, "d": 7, "h": 4.8, "prio": 2, "routeKey": "med", "gmaps": [32.4972, 35.9918], "info": ["مدرج 412 الرئيسي للمؤتمرات والمحاضرات في المجمع الطبي"]},
+    {"id": "pharmacy", "code": "P1", "ar": "كلية الصيدلة", "en": "Faculty of Pharmacy", "cat": "college", "area": "medical", "color": "#15803d", "x": -53.5, "z": -3, "w": 12, "d": 12, "h": 5.2, "prio": 2, "routeKey": "med", "gmaps": [32.4969, 35.9912], "info": ["مباني كلية الصيدلة (P1–P3) وتخصصي الصيدلة و PharmD"]},
+    {"id": "science-arts", "code": "PH1", "ar": "كلية العلوم والآداب", "en": "Faculty of Science and Arts", "cat": "college", "area": "medical", "color": "#2563eb", "x": -53.5, "z": 8.8, "w": 10, "d": 10, "h": 4.8, "prio": 2, "routeKey": "med", "gmaps": [32.4966, 35.9908], "info": ["مباني PH1–PH4 للعلوم الأساسية والآداب واللغات"]},
+    {"id": "science-hall-1", "code": "411", "ar": "قاعة العلوم 1", "en": "Science Hall 1", "cat": "halls", "area": "medical", "color": "#334155", "x": -49, "z": -14.2, "w": 7, "d": 7, "h": 4.6, "prio": 3, "routeKey": "med", "gmaps": [32.4964, 35.9916], "info": ["مدرج 411 الدائري لمساقات العلوم الأساسية"]},
+    {"id": "field-hospital", "code": "F.H", "ar": "المستشفى الميداني الشمالي", "en": "Field Hospital of the North", "cat": "health", "area": "medical", "color": "#d97706", "x": -74, "z": 31.5, "w": 30, "d": 6.5, "h": 2.8, "prio": 3, "routeKey": "med", "gmaps": [32.4976, 35.9882], "info": ["مرافق صحية مساندة جنوب مواقف المجمع الطبي"]},
+    {"id": "disabled-parks", "code": "P", "ar": "مواقف ذوي الإعاقة", "en": "Disabled Parks", "cat": "facilities", "area": "medical", "color": "#ea580c", "x": -99, "z": 15.8, "w": 9.5, "d": 3.6, "h": 0.4, "prio": 3, "routeKey": "med", "gmaps": [32.4992, 35.9888], "info": ["مواقف مخصصة لذوي الإعاقة قريبة من مداخل المجمع الطبي"]},
+    {"id": "ajlouni-halls", "code": "410", "ar": "مجمع قاعات أ.د. كامل العجلوني", "en": "Prof. Kamel Ajlouni Lecture Halls", "cat": "halls", "area": "central", "color": "#b47b38", "x": -28, "z": 1, "w": 24, "d": 18, "h": 6.4, "prio": 1, "routeKey": "mall", "gmaps": [32.49635, 35.99252], "info": ["قوس القاعات الشمالي الزجاجي الأزرق (NG-7a) وجداره الحجري الذهبي", "القوس الجنوبي (مدرج ابن سينا والكافتيريا) مع المدرج نصف الدائري المفتوح", "بوابات حجرية ضخمة مع الفتحات الثلاث الرأسية والساحة الوسطى"]},
+    {"id": "mosque", "code": "12", "ar": "مسجد الجامعة", "en": "The Mosque", "cat": "services", "area": "central", "color": "#0284c7", "x": -32, "z": 33, "w": 15.5, "d": 11.2, "h": 6.2, "prio": 1, "routeKey": "mosque", "gmaps": [32.4962, 35.9888], "info": ["مسجد الجامعة بقبته الرئيسية المضلّعة والقباب المحيطة والمئذنة الرشيقة", "يضم المكتبة الإسلامية ويحيط به بستان أشجار الزيتون"]},
+    {"id": "presidency", "code": "U.P", "ar": "رئاسة الجامعة", "en": "University Presidency", "cat": "admin", "area": "central", "color": "#8b452f", "x": 0, "z": -29.5, "w": 16, "d": 6, "h": 5.6, "prio": 1, "routeKey": "lib", "gmaps": [32.495, 35.9935], "info": ["مبنى رئاسة جامعة العلوم والتكنولوجيا الأردنية شمال المجمع المركزي", "مكاتب الرئيس ونوابه والوحدات الإدارية العليا"]},
+    {"id": "library", "code": "U.L", "ar": "المكتبة المركزية", "en": "University Library", "cat": "services", "area": "central", "color": "#b07d4b", "x": 14, "z": -11.5, "w": 10, "d": 10, "h": 9.8, "prio": 1, "routeKey": "lib", "gmaps": [32.494667, 35.990911], "info": ["المكتبة المركزية الحجرية بأبراجها الأسطوانية المظلّلة شرق الساحة الدائرية", "قاعات الدراسة الهادئة والمراجع العلمية والبحثية"]},
+    {"id": "student-affairs", "code": "D.S.A", "ar": "عمادة شؤون الطلبة", "en": "Deanship of Students' Affairs", "cat": "admin", "area": "central", "color": "#c2410c", "x": 0, "z": -10.5, "w": 17, "d": 17, "h": 5.2, "prio": 2, "routeKey": "lib", "gmaps": [32.4953, 35.9912], "info": ["الساحة الدائرية الأيقونية ذات الحدائق الست الشعاعية والأروقة المقوّسة", "الهويات الجامعية، الأنشطة الطلابية، اللجان، والمنح والقروض"]},
+    {"id": "students-gate", "code": "15", "ar": "بوابة الطلبة الرئيسية", "en": "Students Gate", "cat": "facilities", "area": "central", "color": "#b07d4b", "x": 0.9, "z": 29, "w": 24, "d": 5, "h": 7.6, "prio": 1, "routeKey": "gate", "gmaps": [32.495, 35.9875], "info": ["البوابة الأيقونية بقوسها الحجري العريض وبرجيها الأسطوانيين المظلّلين", "يتفرع أمامها البوليفارد الأخضر ومواقف السيارات ومجمّع الباصات"]},
+    {"id": "post-bank", "code": "14", "ar": "البريد / البنك", "en": "Post Office / Bank", "cat": "services", "area": "central", "color": "#78350f", "x": 31.5, "z": 28.2, "w": 9.6, "d": 5.2, "h": 3.8, "prio": 2, "routeKey": "gate", "gmaps": [32.4934, 35.9888], "info": ["خدمات الدفع الجامعي، الصراف الآلي (ATM)، والبريد جنوب الشارع الأمامي"]},
+    {"id": "football", "code": "F.S", "ar": "ملعب كرة القدم", "en": "Football Stadium", "cat": "sport", "area": "central", "color": "#16a34a", "x": 46, "z": -26.5, "w": 23, "d": 12.6, "h": 3.5, "prio": 1, "routeKey": "football", "gmaps": [32.4922, 35.9936], "info": ["الملعب الرئيسي لكرة القدم ومضمار ألعاب القوى بمدرّجه الخرساني القوسي"]},
+    {"id": "sport-hall", "code": "S.H", "ar": "الصالة الرياضية والمسبح", "en": "JUST Gym & Swimming Pool", "cat": "sport", "area": "central", "color": "#15803d", "x": 41, "z": -47.5, "w": 21, "d": 7, "h": 4.8, "prio": 2, "routeKey": "football", "gmaps": [32.4932, 35.9948], "info": ["الصالة الرياضية المغلقة والمسبح الأولمبي شمال الطريق الدائري الشمالي"]},
+    {"id": "intl-relations", "code": "D1", "ar": "مكتب العلاقات الدولية", "en": "International Relations Office", "cat": "admin", "area": "central", "color": "#7c3aed", "x": 27, "z": -5.5, "w": 8.5, "d": 8.5, "h": 4.8, "prio": 3, "routeKey": "arch", "gmaps": [32.4932, 35.9912], "info": ["مبنى D1 — العلاقات الدولية والعلاقات العامة والتبادل الطلابي"]},
+    {"id": "intl-students", "code": "311", "ar": "مكتب الطلبة الدوليين", "en": "International Students Office", "cat": "admin", "area": "central", "color": "#0284c7", "x": 38.5, "z": -14.2, "w": 7, "d": 7, "h": 4.8, "prio": 3, "routeKey": "arch", "gmaps": [32.4928, 35.9914], "info": ["شؤون الطلبة الدوليين والوافدين ومعاملات الإقامة"]},
+    {"id": "karamah", "code": "311", "ar": "مدرج الكرامة", "en": "Al Karamah Auditorium", "cat": "halls", "area": "engineering", "color": "#2563eb", "x": 34.5, "z": -9.5, "w": 7, "d": 7, "h": 4.8, "prio": 2, "routeKey": "arch", "gmaps": [32.4926, 35.991], "info": ["مدرج الكرامة في بداية المجمع الهندسي للندوات والمحاضرات"]},
+    {"id": "research-deanship", "code": "A1", "ar": "عمادة البحث العلمي", "en": "Deanship of Scientific Research", "cat": "admin", "area": "engineering", "color": "#ea580c", "x": 38.5, "z": -3, "w": 11, "d": 11, "h": 5.0, "prio": 3, "routeKey": "arch", "gmaps": [32.4924, 35.9913], "info": ["مبنى A1 — عمادة البحث العلمي ووحدة الرقابة والتدقيق"]},
+    {"id": "architecture", "code": "A4", "ar": "كلية العمارة والتصميم", "en": "Faculty of Architecture and Design", "cat": "college", "area": "engineering", "color": "#ca8a04", "x": 38.5, "z": 3.5, "w": 11, "d": 10, "h": 4.8, "prio": 2, "routeKey": "arch", "gmaps": [32.4922, 35.9899], "info": ["أجنحة A2–A4 ومراسم كلية العمارة والتصميم"]},
+    {"id": "vet-faculty", "code": "G1", "ar": "كلية الطب البيطري", "en": "Faculty of Veterinary Medicine", "cat": "college", "area": "engineering", "color": "#c99a3e", "x": 52, "z": -3, "w": 12.5, "d": 12.5, "h": 5.8, "prio": 1, "routeKey": "g1", "gmaps": [32.493071, 35.988352], "info": ["كلية الطب البيطري والتمريض البيطري — أجنحة G1 إلى G4", "مختبرات التشريح، الأنسجة، الأمراض، الأحياء الدقيقة والأدوية", "قاعات التدريس ومقر لجنة الطب والجراحة البيطرية (VetCommitto)"]},
+    {"id": "farouq", "code": "312", "ar": "مدرج الفاروق", "en": "Al Farouq Auditorium", "cat": "halls", "area": "engineering", "color": "#0284c7", "x": 52, "z": -14.2, "w": 7, "d": 7, "h": 4.8, "prio": 2, "routeKey": "g1", "gmaps": [32.4911, 35.9915], "info": ["مدرج الفاروق (312) مباشرة شمال كلية الطب البيطري G1"]},
+    {"id": "graduate", "code": "C1", "ar": "كلية الدراسات العليا", "en": "Faculty of Graduate Studies", "cat": "college", "area": "engineering", "color": "#0ea5e9", "x": 65.5, "z": -3, "w": 12, "d": 12, "h": 5.2, "prio": 2, "routeKey": "g1", "gmaps": [32.4908, 35.9911], "info": ["أجنحة C1–C6 للدراسات العليا ومركز الحاسوب وقاعات 332"]},
+    {"id": "cafeteria", "code": "313", "ar": "الكافتيريا", "en": "Cafeteria", "cat": "services", "area": "engineering", "color": "#d97706", "x": 65.5, "z": -14.2, "w": 7.5, "d": 7, "h": 4.6, "prio": 2, "routeKey": "g1", "gmaps": [32.4902, 35.9896], "info": ["المطعم والكافتيريا المركزية في المجمع الهندسي (313)"]},
+    {"id": "agriculture", "code": "M1", "ar": "كلية الزراعة", "en": "Faculty of Agriculture", "cat": "college", "area": "engineering", "color": "#166534", "x": 79, "z": -3, "w": 12, "d": 12, "h": 5.2, "prio": 2, "routeKey": "agri", "gmaps": [32.4899, 35.9912], "info": ["أجنحة M1–M8 لكلية الزراعة والإنتاج الحيواني والنباتي"]},
+    {"id": "salah-eldeen", "code": "314", "ar": "مدرج صلاح الدين", "en": "Salah Eldeen Auditorium", "cat": "halls", "area": "engineering", "color": "#2563eb", "x": 79, "z": -14.2, "w": 7, "d": 7, "h": 4.8, "prio": 2, "routeKey": "agri", "gmaps": [32.4894, 35.9914], "info": ["مدرج صلاح الدين (314) للندوات والمؤتمرات والفعاليات"]},
+    {"id": "engineering", "code": "E1", "ar": "كلية الهندسة", "en": "Faculty of Engineering", "cat": "college", "area": "engineering", "color": "#ca8a04", "x": 92.5, "z": -3, "w": 12, "d": 12, "h": 5.2, "prio": 1, "routeKey": "eng", "gmaps": [32.489, 35.9908], "info": ["أجنحة كلية الهندسة (E1–E4) والعمادة والمختبرات الهندسية"]},
+    {"id": "cit", "code": "N2", "ar": "كلية الحاسوب وتكنولوجيا المعلومات", "en": "Faculty of Computer and Information Technology", "cat": "college", "area": "engineering", "color": "#0284c7", "x": 104.5, "z": -3, "w": 10, "d": 10, "h": 4.8, "prio": 2, "routeKey": "cit", "gmaps": [32.4886, 35.9913], "info": ["أجنحة N1–N2 و CH1–CH2 ومختبرات الحاسوب وتكنولوجيا المعلومات"]},
+    {"id": "excellence-center", "code": "315", "ar": "مركز التميّز للمشاريع الابتكارية", "en": "Center of Excellence for Innovative Projects", "cat": "admin", "area": "engineering", "color": "#ea580c", "x": 92.5, "z": -14.2, "w": 7.5, "d": 7, "h": 4.8, "prio": 3, "routeKey": "eng", "gmaps": [32.4882, 35.9912], "info": ["مركز التميز والابتكار (315) في الطرف الشرقي للمجمع الهندسي"]},
+    {"id": "nano", "code": "334", "ar": "معهد تكنولوجيا النانو", "en": "Nanotechnology Institute", "cat": "college", "area": "central", "color": "#1d4ed8", "x": 109, "z": 7.2, "w": 11, "d": 9, "h": 4.4, "prio": 2, "routeKey": "cit", "gmaps": [32.4876, 35.9902], "info": ["مباني 334–336 ومعهد تكنولوجيا النانو بين الهندسة والبحيرة"]},
+    {"id": "student-entrance", "code": "S.E", "ar": "مدخل الطلبة الشرقي", "en": "Student Entrance", "cat": "facilities", "area": "engineering", "color": "#7c3aed", "x": 48, "z": 28.2, "w": 7.5, "d": 4.2, "h": 3.2, "prio": 3, "routeKey": "g1", "gmaps": [32.4914, 35.9888], "info": ["المدخل الجنوبي للمجمع الهندسي وكلية الطب البيطري"]},
+    {"id": "cottages", "code": "C.U", "ar": "الكوتجات", "en": "Cottages", "cat": "facilities", "area": "engineering", "color": "#b45309", "x": 64, "z": 31.5, "w": 8.5, "d": 7.5, "h": 2.6, "prio": 2, "routeKey": "g1", "gmaps": [32.4915, 35.9878], "info": ["مجموعة الـ 12 بيتاً قرميدياً جنوب المجمع الهندسي"]},
+    {"id": "female-housing", "code": "F.S.H", "ar": "سكن الطالبات", "en": "Female Students' Housing", "cat": "facilities", "area": "engineering", "color": "#db2777", "x": 94, "z": -51.5, "w": 29, "d": 15, "h": 4.8, "prio": 2, "routeKey": "eng", "gmaps": [32.4892, 35.996], "info": ["مجمع السكن الداخلي للطالبات حول الساحة الدائرية شمال الطريق الشمالي"]},
+    {"id": "lake", "code": "U.L", "ar": "بحيرة الجامعة", "en": "The University Lake", "cat": "facilities", "area": "engineering", "color": "#0284c7", "x": 135, "z": 4, "w": 29, "d": 22, "h": 0.6, "prio": 1, "routeKey": "lake", "gmaps": [32.491074, 35.983756], "info": ["بحيرة التكنو الفيروزية الشهيرة أقصى شرق الحرم بشواطئها الحجرية والرصيف", "مكان مميز للاستراحة والمشي بين المحاضرات"]},
+    {"id": "vet-hospital", "code": "V.H", "ar": "المستشفى البيطري التعليمي", "en": "Veterinary Teaching Hospital", "cat": "health", "area": "engineering", "color": "#7c3aed", "x": 146, "z": -24, "w": 28, "d": 20, "h": 5.4, "prio": 1, "routeKey": "vh", "gmaps": [32.485842, 35.986462], "info": ["المبنى الرئيسي المثمّن (شكل U مشطوف) حول الفناء المركزي + جناح العيادات والحظائر", "مواقف مظلّلة بألواح الطاقة الشمسية ودوار مدخل محاط بغابة الصنوبر", "مركز التدريب السريري والروتيشنات لطلبة الطب البيطري"]}
+  ];
 
   function $(id) { return document.getElementById(id); }
   function mk(t, x, c) {
@@ -409,7 +599,7 @@ window.onerror = function (msg, src, line) {
   }
 
   /* =====================================================
-     1. إعداد مشهد Three.js والإضاءة والخامات المعمارية
+     1. إعداد المشهد والإضاءة والسماء
      ===================================================== */
   var canvas = $("c3d");
   var wrap = $("sceneWrap");
@@ -417,7 +607,7 @@ window.onerror = function (msg, src, line) {
   try {
     renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: "high-performance" });
   } catch (e) {
-    window.__showErr("المتصفح لا يدعم WebGL لعرض الخريطة ثلاثية الأبعاد.");
+    window.__showErr("المتصفح لا يدعم WebGL.");
     return;
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -426,15 +616,29 @@ window.onerror = function (msg, src, line) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = 1.04;
 
+  function makeSkyTex(dark) {
+    var c = document.createElement("canvas"); c.width = 4; c.height = 256;
+    var g = c.getContext("2d");
+    var grd = g.createLinearGradient(0, 0, 0, 256);
+    if (dark) {
+      grd.addColorStop(0, "#081224"); grd.addColorStop(0.55, "#11223d"); grd.addColorStop(1, "#182d4d");
+    } else {
+      grd.addColorStop(0, "#7ebee6"); grd.addColorStop(0.45, "#c2e0f4"); grd.addColorStop(0.78, "#e6ece7"); grd.addColorStop(1, "#e5dac5");
+    }
+    g.fillStyle = grd; g.fillRect(0, 0, 4, 256);
+    var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
+  }
+
+  var skyDay = makeSkyTex(false), skyNight = makeSkyTex(true);
   var scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xdbeaf7);
-  scene.fog = new THREE.FogExp2(0xdbeaf7, 0.0021);
+  scene.background = skyDay;
+  scene.fog = new THREE.FogExp2(0xe3e4dc, 0.0008);
 
-  var camera = new THREE.PerspectiveCamera(40, wrap.clientWidth / wrap.clientHeight, 1, 650);
-  var DEFAULT_POS = new THREE.Vector3(24, 92, 128);
-  var DEFAULT_TGT = new THREE.Vector3(10, 0, -4);
+  var camera = new THREE.PerspectiveCamera(35, wrap.clientWidth / wrap.clientHeight, 1, 1000);
+  var DEFAULT_POS = new THREE.Vector3(8, 142, 206);
+  var DEFAULT_TGT = new THREE.Vector3(8, 0, -2);
   camera.position.copy(DEFAULT_POS);
 
   var controls = new THREE.OrbitControls(camera, renderer.domElement);
@@ -443,827 +647,1026 @@ window.onerror = function (msg, src, line) {
   controls.dampingFactor = 0.075;
   controls.maxPolarAngle = Math.PI * 0.455;
   controls.minPolarAngle = 0.08;
-  controls.minDistance = 22;
-  controls.maxDistance = 240;
+  controls.minDistance = 14;
+  controls.maxDistance = 450;
   controls.rotateSpeed = 0.72;
-  controls.panSpeed = 0.85;
-  controls.zoomSpeed = 0.9;
+  controls.panSpeed = 0.9;
+  controls.zoomSpeed = 0.92;
   controls.update();
 
-  // إضاءة شمسية دافئة + إضاءة سماوية متوازنة
-  var hemiLight = new THREE.HemisphereLight(0xf6fbff, 0xcab999, 0.88);
+  var hemiLight = new THREE.HemisphereLight(0xf6fbff, 0xc8b28e, 0.9);
   scene.add(hemiLight);
 
-  var sunLight = new THREE.DirectionalLight(0xfff6e5, 1.25);
-  sunLight.position.set(85, 130, 75);
+  var sunLight = new THREE.DirectionalLight(0xfff4de, 1.32);
+  sunLight.position.set(82, 180, 120);
   sunLight.castShadow = true;
   sunLight.shadow.mapSize.width = 2048;
   sunLight.shadow.mapSize.height = 2048;
-  sunLight.shadow.camera.near = 20;
-  sunLight.shadow.camera.far = 340;
-  var sc = 135;
-  sunLight.shadow.camera.left = -sc;
-  sunLight.shadow.camera.right = sc;
-  sunLight.shadow.camera.top = sc * 0.7;
-  sunLight.shadow.camera.bottom = -sc * 0.7;
-  sunLight.shadow.bias = -0.0005;
+  sunLight.shadow.camera.near = 25;
+  sunLight.shadow.camera.far = 620;
+  var sc = 225;
+  sunLight.shadow.camera.left = -sc; sunLight.shadow.camera.right = sc;
+  sunLight.shadow.camera.top = sc * 0.65; sunLight.shadow.camera.bottom = -sc * 0.65;
+  sunLight.shadow.bias = -0.00045;
   scene.add(sunLight);
 
-  var fillLight = new THREE.DirectionalLight(0xc2dcff, 0.35);
-  fillLight.position.set(-90, 50, -70);
+  var fillLight = new THREE.DirectionalLight(0xc2dfff, 0.35);
+  fillLight.position.set(-115, 65, -85);
   scene.add(fillLight);
 
-  /* ===== توليد خامات الواجهات المعمارية (شبابيك، حجر، طوب، ملعب، ألواح شمسية) ===== */
-  function makeFacadeTex(baseHex, bandHex, winHex, rows, cols, arched) {
-    var c = document.createElement("canvas");
-    c.width = 256; c.height = 256;
-    var g = c.getContext("2d");
-    g.fillStyle = baseHex;
-    g.fillRect(0, 0, 256, 256);
-
-    // تموّج حجري خفيف
-    g.fillStyle = "rgba(0,0,0,0.03)";
-    for (var y = 0; y < 256; y += 16) {
-      g.fillRect(0, y, 256, 1.5);
-    }
-
-    var rowH = 256 / rows;
-    var colW = 256 / cols;
-    for (var r = 0; r < rows; r++) {
-      // شريط إسمنتي/حجري بين الطوابق
-      g.fillStyle = bandHex;
-      g.fillRect(0, r * rowH, 256, rowH * 0.22);
-
-      for (var k = 0; k < cols; k++) {
-        var wx = k * colW + colW * 0.16;
-        var wy = r * rowH + rowH * 0.3;
-        var ww = colW * 0.68;
-        var wh = rowH * 0.54;
-        // إطار غائر للنافذة
-        g.fillStyle = "rgba(0,0,0,0.22)";
-        g.fillRect(wx - 1.5, wy - 1.5, ww + 3, wh + 3);
-        // زجاج النافذة مع انعكاس خفيف
-        var grd = g.createLinearGradient(wx, wy, wx, wy + wh);
-        grd.addColorStop(0, winHex);
-        grd.addColorStop(1, "#102138");
-        g.fillStyle = grd;
-        if (arched) {
-          g.beginPath();
-          g.arc(wx + ww / 2, wy + ww / 2, ww / 2, Math.PI, 0);
-          g.lineTo(wx + ww, wy + wh);
-          g.lineTo(wx, wy + wh);
-          g.closePath();
-          g.fill();
-        } else {
-          g.fillRect(wx, wy, ww, wh);
+  /* =====================================================
+     2. الخامات الواقعية
+     ===================================================== */
+  var seed = 2026;
+  function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  function ctex(w, h, fn, rx, ry) {
+    var c = document.createElement("canvas"); c.width = w; c.height = h;
+    fn(c.getContext("2d"), w, h);
+    var t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
+    if (rx) t.repeat.set(rx, ry || rx);
+    return t;
+  }
+  function makeRibbonFacade(wallHex, bandHex, winHex, floors, cols) {
+    return ctex(256, 256, function (g) {
+      g.fillStyle = wallHex; g.fillRect(0, 0, 256, 256);
+      var fh = 256 / floors;
+      for (var r = 0; r < floors; r++) {
+        g.fillStyle = bandHex; g.fillRect(0, r * fh, 256, fh * 0.36);
+        g.fillStyle = "rgba(0,0,0,0.16)"; g.fillRect(0, r * fh + fh * 0.36, 256, fh * 0.08);
+        g.fillStyle = winHex; g.fillRect(0, r * fh + fh * 0.44, 256, fh * 0.44);
+        var cw = 256 / cols;
+        for (var k = 0; k < cols; k++) {
+          g.fillStyle = wallHex; g.fillRect(k * cw, r * fh + fh * 0.36, cw * 0.22, fh * 0.56);
+          g.fillStyle = "rgba(255,255,255,0.12)"; g.fillRect(k * cw + cw * 0.28, r * fh + fh * 0.48, cw * 0.28, fh * 0.32);
         }
-        // لمعة زجاج مائلة
-        g.fillStyle = "rgba(255,255,255,0.14)";
-        g.fillRect(wx + 2, wy + 2, ww * 0.35, wh - 4);
       }
-    }
-    var tex = new THREE.CanvasTexture(c);
-    tex.wrapS = THREE.RepeatWrapping;
-    tex.wrapT = THREE.RepeatWrapping;
-    tex.encoding = THREE.sRGBEncoding;
-    tex.anisotropy = 4;
-    return tex;
+    });
   }
 
-  function makeSolarTex() {
-    var c = document.createElement("canvas");
-    c.width = 128; c.height = 128;
-    var g = c.getContext("2d");
-    g.fillStyle = "#162d54";
-    g.fillRect(0, 0, 128, 128);
-    g.strokeStyle = "#4c7bc4";
-    g.lineWidth = 2;
+  var texJordanStone = ctex(256, 256, function (g) {
+    g.fillStyle = "#c89e66"; g.fillRect(0, 0, 256, 256);
+    var rows = 16, rh = 256 / rows;
+    for (var r = 0; r < rows; r++) {
+      var off = (r % 2) * 24;
+      for (var x = -32; x < 288; x += 48) {
+        var sh = 0.88 + rand() * 0.22;
+        g.fillStyle = "rgb(" + Math.min(255, Math.round(202 * sh)) + "," + Math.min(255, Math.round(160 * sh)) + "," + Math.min(255, Math.round(104 * sh)) + ")";
+        g.fillRect(x + off, r * rh + 1, 46, rh - 2);
+      }
+    }
+  }, 1.5, 1.5);
+
+  var texCitadelArch = ctex(256, 256, function (g) {
+    g.fillStyle = "#d2be9e"; g.fillRect(0, 0, 256, 256);
+    for (var y = 0; y < 256; y += 16) { g.fillStyle = "rgba(90,65,35,0.08)"; g.fillRect(0, y, 256, 2); }
+    for (var k = 0; k < 4; k++) {
+      var x = 10 + k * 62;
+      g.fillStyle = "#3f3225"; g.fillRect(x, 86, 40, 154);
+      g.beginPath(); g.arc(x + 20, 86, 20, Math.PI, 0); g.fill();
+      g.fillStyle = "#1b3147"; g.fillRect(x + 5, 102, 30, 138);
+      g.fillStyle = "rgba(180,220,255,0.16)"; g.fillRect(x + 8, 106, 9, 128);
+    }
+  });
+
+  var texBlueCurtain = ctex(256, 256, function (g) {
+    var grd = g.createLinearGradient(0, 0, 256, 256);
+    grd.addColorStop(0, "#102e47"); grd.addColorStop(0.45, "#1b5578");
+    grd.addColorStop(0.55, "#2f78a1"); grd.addColorStop(1, "#0b2236");
+    g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
+    g.fillStyle = "#0a1724";
+    for (var y = 0; y < 256; y += 32) g.fillRect(0, y, 256, 4);
+    for (var x = 0; x < 256; x += 24) g.fillRect(x, 0, 3, 256);
+    g.fillStyle = "rgba(210,240,255,0.13)";
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(140, 0); g.lineTo(40, 256); g.lineTo(0, 256); g.fill();
+  }, 2, 1);
+
+  var texKauhGlass = ctex(256, 256, function (g) {
+    g.fillStyle = "#62788d"; g.fillRect(0, 0, 256, 256);
+    var floors = 14, fh = 256 / floors;
+    for (var r = 0; r < floors; r++) {
+      g.fillStyle = "#b5ac98"; g.fillRect(0, r * fh, 256, fh * 0.34);
+      g.fillStyle = "#264059"; g.fillRect(0, r * fh + fh * 0.34, 256, fh * 0.66);
+      for (var x = 0; x < 256; x += 18) {
+        g.fillStyle = "rgba(255,255,255,0.14)"; g.fillRect(x + 3, r * fh + fh * 0.4, 5, fh * 0.5);
+        g.fillStyle = "#8a8272"; g.fillRect(x, r * fh + fh * 0.34, 2, fh * 0.66);
+      }
+    }
+  });
+
+  var texSolar = ctex(128, 128, function (g) {
+    g.fillStyle = "#173056"; g.fillRect(0, 0, 128, 128);
+    g.strokeStyle = "#5382c9"; g.lineWidth = 2;
     for (var i = 0; i <= 128; i += 16) {
       g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 128); g.stroke();
       g.beginPath(); g.moveTo(0, i); g.lineTo(128, i); g.stroke();
     }
-    var tex = new THREE.CanvasTexture(c);
-    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-    tex.encoding = THREE.sRGBEncoding;
-    return tex;
-  }
+  }, 2, 1);
 
-  function makeStadiumTex() {
-    var c = document.createElement("canvas");
-    c.width = 512; c.height = 320;
-    var g = c.getContext("2d");
-    // مضمار الجري القرميدي
-    g.fillStyle = "#b45a3c";
-    g.fillRect(0, 0, 512, 320);
-    g.strokeStyle = "rgba(255,255,255,0.35)";
-    g.lineWidth = 2;
-    for (var tr = 10; tr <= 28; tr += 6) {
-      g.strokeRect(tr, tr, 512 - tr * 2, 320 - tr * 2);
+  var texSpine = makeRibbonFacade("#bfb49d", "#d1c7b2", "#2a3846", 4, 8);
+  var texVetSpine = makeRibbonFacade("#efe7d4", "#dfc999", "#172d50", 4, 8);
+  var texWhiteStone = makeRibbonFacade("#ece6d9", "#dad3c2", "#34495e", 3, 8);
+
+  var texEarth = ctex(256, 256, function (g, w, h) {
+    g.fillStyle = "#c8a783"; g.fillRect(0, 0, w, h);
+    for (var i = 0; i < 1600; i++) {
+      g.fillStyle = i % 2 ? "rgba(176,128,88,0.35)" : "rgba(222,196,158,0.38)";
+      g.fillRect(rand() * w, rand() * h, 3, 2);
     }
-    // عشب الملعب المخطط
-    var px = 42, py = 36, pw = 428, ph = 248;
-    for (var s = 0; s < 12; s++) {
-      g.fillStyle = s % 2 === 0 ? "#43943c" : "#3a8534";
-      g.fillRect(px + (pw / 12) * s, py, pw / 12 + 1, ph);
+  }, 0.04, 0.04);
+
+  var texGrass = ctex(128, 128, function (g, w, h) {
+    g.fillStyle = "#4c8f43"; g.fillRect(0, 0, w, h);
+    for (var i = 0; i < 500; i++) {
+      g.fillStyle = i % 2 ? "rgba(104,174,84,0.42)" : "rgba(44,108,46,0.38)";
+      g.fillRect(rand() * w, rand() * h, 2, 3);
     }
-    // الخطوط البيضاء
-    g.strokeStyle = "#ffffff";
-    g.lineWidth = 3;
-    g.strokeRect(px + 8, py + 8, pw - 16, ph - 16);
-    g.beginPath();
-    g.moveTo(256, py + 8); g.lineTo(256, py + ph - 8); g.stroke();
-    g.beginPath();
-    g.arc(256, 160, 34, 0, Math.PI * 2); g.stroke();
-    g.strokeRect(px + 8, 102, 54, 116);
-    g.strokeRect(px + pw - 62, 102, 54, 116);
-    var tex = new THREE.CanvasTexture(c);
-    tex.encoding = THREE.sRGBEncoding;
-    return tex;
-  }
+  }, 0.16, 0.16);
 
-  function makeHelipadTex() {
-    var c = document.createElement("canvas");
-    c.width = 128; c.height = 128;
-    var g = c.getContext("2d");
-    g.fillStyle = "#5b6472";
-    g.fillRect(0, 0, 128, 128);
-    g.strokeStyle = "#facc15";
-    g.lineWidth = 7;
-    g.beginPath(); g.arc(64, 64, 48, 0, Math.PI * 2); g.stroke();
-    g.fillStyle = "#ffffff";
-    g.fillRect(42, 34, 11, 60);
-    g.fillRect(75, 34, 11, 60);
-    g.fillRect(42, 58, 44, 12);
-    var tex = new THREE.CanvasTexture(c);
-    tex.encoding = THREE.sRGBEncoding;
-    return tex;
-  }
+  var texWater = ctex(256, 256, function (g) {
+    var grd = g.createLinearGradient(0, 0, 256, 256);
+    grd.addColorStop(0, "#0b5c63"); grd.addColorStop(0.45, "#19a98b");
+    grd.addColorStop(0.75, "#36d19c"); grd.addColorStop(1, "#22b899");
+    g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
+    g.strokeStyle = "rgba(255,255,255,0.18)"; g.lineWidth = 2;
+    for (var y = 14; y < 256; y += 20) {
+      g.beginPath();
+      for (var x = 0; x <= 256; x += 28) { g.moveTo(x + (y % 40 ? 0 : 12), y); g.lineTo(x + (y % 40 ? 15 : 27), y); }
+      g.stroke();
+    }
+  }, 0.05, 0.06);
 
-  var texStone = makeFacadeTex("#dfd6be", "#cfc3a4", "#2a4569", 4, 6, false);
-  var texKauh = makeFacadeTex("#d9d0b8", "#c2b79c", "#213c5e", 8, 8, false);
-  var texBrick = makeFacadeTex("#a4593d", "#89452d", "#20334d", 4, 5, true);
-  var texVet = makeFacadeTex("#efe9da", "#d8c498", "#1a355b", 4, 6, false);
-  var texModern = makeFacadeTex("#e7ebf2", "#cdd6e4", "#274973", 4, 6, false);
-  var texSolar = makeSolarTex();
-  var texStadium = makeStadiumTex();
-  var texHelipad = makeHelipadTex();
-
-  // خامات مشتركة
-  var matStoneRoof = new THREE.MeshStandardMaterial({ color: 0xd9d1bc, roughness: 0.88 });
-  var matBrickRoof = new THREE.MeshStandardMaterial({ color: 0x8d4a32, roughness: 0.85 });
-  var matBrickWall = new THREE.MeshStandardMaterial({ map: texBrick, roughness: 0.82 });
-  var matStoneWall = new THREE.MeshStandardMaterial({ map: texStone, roughness: 0.78 });
-  var matModernWall = new THREE.MeshStandardMaterial({ map: texModern, roughness: 0.68 });
-  var matVetWall = new THREE.MeshStandardMaterial({ map: texVet, roughness: 0.65 });
-  var matKauhWall = new THREE.MeshStandardMaterial({ map: texKauh, roughness: 0.72 });
-  var matGold = new THREE.MeshStandardMaterial({ color: 0xd9b05b, roughness: 0.32, metalness: 0.45 });
-  var matNavy = new THREE.MeshStandardMaterial({ color: 0x0d1b33, roughness: 0.55, metalness: 0.15 });
-  var matSolar = new THREE.MeshStandardMaterial({ map: texSolar, roughness: 0.25, metalness: 0.4 });
-  var matHvac = new THREE.MeshStandardMaterial({ color: 0xbac4d1, roughness: 0.6 });
-  var matPillar = new THREE.MeshStandardMaterial({ color: 0xede6d5, roughness: 0.7 });
-
-  /* =====================================================
-     2. الأرضية، الشوارع، الساحات الخضراء، الدوّار والمواقف
-     ===================================================== */
-  var envGroup = new THREE.Group();
-  scene.add(envGroup);
-
-  // أرضية الحرم الواسعة
-  var ground = new THREE.Mesh(
-    new THREE.BoxGeometry(290, 2, 165),
-    new THREE.MeshStandardMaterial({ color: 0xe6dec8, roughness: 0.95 })
-  );
-  ground.position.set(0, -1, -4);
-  ground.receiveShadow = true;
-  envGroup.add(ground);
-
-  // قاعدة خفيفة تحت الحرم تعطي إحساس المجسّم المعماري النظيف
-  var plinth = new THREE.Mesh(
-    new THREE.BoxGeometry(296, 3.2, 171),
-    new THREE.MeshStandardMaterial({ color: 0xc8bfa6, roughness: 0.9 })
-  );
-  plinth.position.set(0, -3.5, -4);
-  envGroup.add(plinth);
-
-  function addLawn(x, z, w, d, col) {
-    var m = new THREE.Mesh(
-      new THREE.BoxGeometry(w, 0.22, d),
-      new THREE.MeshStandardMaterial({ color: col || 0x6b9e4b, roughness: 0.92 })
-    );
-    m.position.set(x, 0.11, z);
-    m.receiveShadow = true;
-    envGroup.add(m);
-  }
-
-  // المسطحات الخضراء المميزة لخريطة التكنو (أمام المكتبة، المجمع الطبي، والهندسي، والبحيرة)
-  addLawn(-12, 8, 22, 18, 0x5c9442);
-  addLawn(14, 8, 24, 18, 0x558c3c);
-  addLawn(-56, -5, 76, 34, 0x79a45a);
-  addLawn(54, -4, 62, 34, 0x76a257);
-  addLawn(97, 2, 34, 28, 0x629644);
-  addLawn(-35, 31, 46, 12, 0x6a9d4a);
-  addLawn(35, 31, 46, 12, 0x6a9d4a);
-  addLawn(0, -38, 175, 16, 0x7ba159);
-
-  // الشوارع الإسفلتية الرئيسية والداخلية
-  var matRoad = new THREE.MeshStandardMaterial({ color: 0x4b5563, roughness: 0.88 });
-  var matWalk = new THREE.MeshStandardMaterial({ color: 0xd9cfba, roughness: 0.9 });
-
-  function addRoad(x, z, w, d) {
-    var r = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, d), matRoad);
-    r.position.set(x, 0.08, z);
-    r.receiveShadow = true;
-    envGroup.add(r);
-  }
-  function addWalk(x, z, w, d) {
-    var m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.2, d), matWalk);
-    m.position.set(x, 0.1, z);
-    m.receiveShadow = true;
-    envGroup.add(m);
-  }
-
-  // الشارع الرئيسي الخارجي (إربد - الرمثا - عمان) جنوب الحرم
-  addRoad(0, 44, 280, 9);
-  // بوليفارد المدخل الرئيسي من الدوار لبوابة الطلبة
-  addRoad(0, 32, 8.5, 22);
-  // الطريق الدائري الداخلي للحرم
-  addRoad(0, 23, 215, 4.2);
-  addRoad(0, -37, 215, 4.2);
-  addRoad(-112, -7, 4.5, 64);
-  addRoad(110, -7, 4.5, 64);
-  // الطريق المؤدي للمستشفى البيطري (V.H) شمال شرق الحرم
-  addRoad(92, -26, 32, 3.6);
-  // محور المشاة الأوسط (Spine Walkway) من الطبي للهندسي
-  addWalk(0, -4, 186, 5.2);
-  addWalk(0, 7, 14, 26);
-
-  // دوّار المدخل الرئيسي
-  var rOuter = new THREE.Mesh(new THREE.CylinderGeometry(8.2, 8.2, 0.2, 32), matRoad);
-  rOuter.position.set(0, 0.1, 44);
-  envGroup.add(rOuter);
-  var rInner = new THREE.Mesh(new THREE.CylinderGeometry(4.4, 4.4, 0.42, 28), new THREE.MeshStandardMaterial({ color: 0x5d9543, roughness: 0.9 }));
-  rInner.position.set(0, 0.21, 44);
-  envGroup.add(rInner);
-
-  // مواقف السيارات أمام بوابة الطلبة (يسار ويمين) وبجانب المستشفيات
-  var matPark = new THREE.MeshStandardMaterial({ color: 0x626c7b, roughness: 0.9 });
-  var parkingZones = [
-    { x: -34, z: 32, w: 30, d: 9 },
-    { x: 34, z: 32, w: 30, d: 9 },
-    { x: -88, z: 16, w: 22, d: 8 },
-    { x: 95, z: -14, w: 14, d: 6 }
-  ];
-  parkingZones.forEach(function (pz) {
-    var m = new THREE.Mesh(new THREE.BoxGeometry(pz.w, 0.18, pz.d), matPark);
-    m.position.set(pz.x, 0.09, pz.z);
-    m.receiveShadow = true;
-    envGroup.add(m);
+  var texStad = ctex(512, 300, function (g) {
+    g.fillStyle = "#c9c4b6"; g.fillRect(0, 0, 512, 300);
+    g.fillStyle = "#7e3b32"; g.beginPath(); g.ellipse(256, 150, 246, 138, 0, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = "rgba(255,255,255,0.4)"; g.lineWidth = 2;
+    g.beginPath(); g.ellipse(256, 150, 232, 125, 0, 0, Math.PI * 2); g.stroke();
+    for (var s = 0; s < 10; s++) { g.fillStyle = s % 2 ? "#398849" : "#317a40"; g.fillRect(72 + s * 36.8, 48, 36.8, 204); }
+    g.strokeStyle = "#ffffff"; g.lineWidth = 3; g.strokeRect(82, 56, 348, 188);
+    g.beginPath(); g.moveTo(256, 56); g.lineTo(256, 244); g.stroke();
+    g.beginPath(); g.arc(256, 150, 28, 0, Math.PI * 2); g.stroke();
+    g.strokeRect(82, 102, 46, 96); g.strokeRect(384, 102, 46, 96);
   });
 
-  /* =====================================================
-     3. بناء كل مبنى ومعلم من الـ 43 بتفاصيل معمارية حقيقية
-     ===================================================== */
-  var clickableMeshes = [];
-  var placeGroups = {};
-  var placeBaseMaterials = {};
-  var beacons = [];
-  var waterMesh = null;
+  var texHeli = ctex(128, 128, function (g) {
+    g.fillStyle = "#dcd9cf"; g.fillRect(0, 0, 128, 128);
+    g.strokeStyle = "#52606d"; g.lineWidth = 5;
+    g.beginPath(); g.ellipse(64, 64, 52, 38, 0, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = "#334155";
+    g.fillRect(46, 40, 8, 48); g.fillRect(74, 40, 8, 48); g.fillRect(46, 60, 36, 8);
+  });
 
-  function tagMesh(mesh, placeId) {
-    mesh.userData.placeId = placeId;
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    clickableMeshes.push(mesh);
-    if (!placeBaseMaterials[placeId]) placeBaseMaterials[placeId] = [];
-    placeBaseMaterials[placeId].push(mesh);
-    return mesh;
-  }
+  function M(c, r, m) { return new THREE.MeshStandardMaterial({ color: c, roughness: r != null ? r : 0.88, metalness: m || 0 }); }
+  var matGround = M(0xd9d2c1, 0.96);
+  var matPlaza = M(0xe3ddd0, 0.93);
+  var matRoad = M(0x525861, 0.9);
+  var matCurb = M(0xd8d2c3, 0.92);
+  var matMedian = M(0x417d3e, 0.92);
+  var matLawn = M(0xffffff, 0.94); matLawn.map = texGrass;
+  var matEarth = M(0xffffff, 0.96); matEarth.map = texEarth;
+  var matAsph = M(0x666d78, 0.9);
+  var matRoof = M(0xc8beaa, 0.88);
+  var matCap = M(0xa99e89, 0.86);
+  var matTrim = M(0x968b76, 0.86);
+  var matStone = new THREE.MeshStandardMaterial({ map: texJordanStone, roughness: 0.8 });
+  var matStoneDark = M(0x9e7849, 0.84);
+  var matStoneLight = M(0xe7dec9, 0.82);
+  var matBlueGlass = new THREE.MeshStandardMaterial({ map: texBlueCurtain, roughness: 0.16, metalness: 0.55 });
+  var matCitadel = new THREE.MeshStandardMaterial({ map: texCitadelArch, roughness: 0.82 });
+  var matSolar = new THREE.MeshStandardMaterial({ map: texSolar, roughness: 0.24, metalness: 0.4 });
+  var matGold = M(0xd6ae58, 0.28, 0.52);
+  var matNavy = M(0x0d1b33, 0.52, 0.15);
+  var matCreamStone = M(0xece6d8, 0.8);
+  var matMosqueDome = M(0x9ea88e, 0.62, 0.12);
+  var matSpire = M(0x2e4654, 0.45, 0.25);
+  var matPool = M(0x2eb2d4, 0.16, 0.25);
+  var matDarkDoor = M(0x523624, 0.85);
+  var matConcrete = M(0xc5c0b4, 0.84);
+  var matHvac = M(0xa5aeb8, 0.7);
 
-  function addRoofDetails(grp, w, d, h, accentColor, addSolar, pid) {
-    // حافة السطح (Parapet)
-    var pMat = new THREE.MeshStandardMaterial({ color: 0xeae2ce, roughness: 0.8 });
-    var t = 0.35;
-    var pN = new THREE.Mesh(new THREE.BoxGeometry(w + 0.2, 0.55, t), pMat);
-    pN.position.set(0, h + 0.25, -d / 2); grp.add(pN);
-    var pS = new THREE.Mesh(new THREE.BoxGeometry(w + 0.2, 0.55, t), pMat);
-    pS.position.set(0, h + 0.25, d / 2); grp.add(pS);
-    var pE = new THREE.Mesh(new THREE.BoxGeometry(t, 0.55, d), pMat);
-    pE.position.set(w / 2, h + 0.25, 0); grp.add(pE);
-    var pW = new THREE.Mesh(new THREE.BoxGeometry(t, 0.55, d), pMat);
-    pW.position.set(-w / 2, h + 0.25, 0); grp.add(pW);
-
-    // شريط لوني علوي أنيق يربط المبنى بلون مفتاح خريطة 2022
-    var stripe = new THREE.Mesh(
-      new THREE.BoxGeometry(w + 0.32, 0.34, d + 0.32),
-      new THREE.MeshStandardMaterial({ color: accentColor, roughness: 0.5 })
-    );
-    stripe.position.set(0, h - 0.16, 0);
-    tagMesh(stripe, pid);
-    grp.add(stripe);
-
-    // غرفة خدمات/تكييف على السطح (HVAC)
-    var hvac = new THREE.Mesh(new THREE.BoxGeometry(w * 0.26, 0.9, d * 0.28), matHvac);
-    hvac.position.set(-w * 0.2, h + 0.45, -d * 0.1);
-    hvac.castShadow = true;
-    grp.add(hvac);
-
-    // ألواح طاقة شمسية مائلة (لمسة واقعية لجامعة التكنو والفيديو)
-    if (addSolar) {
-      for (var s = 0; s < 2; s++) {
-        var pan = new THREE.Mesh(new THREE.BoxGeometry(w * 0.36, 0.14, d * 0.22), matSolar);
-        pan.position.set(w * 0.18, h + 0.55, -d * 0.16 + s * (d * 0.34));
-        pan.rotation.x = 0.24;
-        pan.castShadow = true;
-        grp.add(pan);
-      }
+  var facCache = {};
+  function facadeMat(tex, len, key, hh) {
+    var rx = Math.max(1, Math.round(len / 8)), ry = hh ? Math.max(1, Math.round(hh / 12)) : 1, k = key + rx + "_" + ry;
+    if (!facCache[k]) {
+      var t = tex.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.encoding = THREE.sRGBEncoding;
+      facCache[k] = new THREE.MeshStandardMaterial({ map: t, roughness: 0.84 });
     }
+    return facCache[k];
   }
-
-  function addEntranceColonnade(grp, w, d, h) {
-    var canopy = new THREE.Mesh(new THREE.BoxGeometry(w * 0.42, 0.3, 1.8), matPillar);
-    canopy.position.set(0, Math.min(2.4, h * 0.55), d / 2 + 0.75);
-    canopy.castShadow = true;
-    grp.add(canopy);
-    for (var i = -1; i <= 1; i++) {
-      var col = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.2, Math.min(2.4, h * 0.55), 8), matPillar);
-      col.position.set(i * (w * 0.16), Math.min(2.4, h * 0.55) / 2, d / 2 + 1.4);
-      col.castShadow = true;
-      grp.add(col);
-    }
-  }
-
-  function buildPlace(p, idx) {
-    var grp = new THREE.Group();
-    grp.position.set(p.x, 0, p.z);
-    grp.rotation.y = p.rot || 0;
-    var pid = p.id;
-    var w = p.w, d = p.d, h = p.h;
-    var ac = new THREE.Color(p.color || "#1e40af");
-
-    if (p.style === "kauh") {
-      // مستشفى الملك عبدالله الجامعي: قاعدة عريضة + 3 أبراج شاهقة متدرجة + مهبط طائرات
-      var podium = tagMesh(new THREE.Mesh(new THREE.BoxGeometry(w, 3.6, d), matKauhWall), pid);
-      podium.position.set(0, 1.8, 0);
-      grp.add(podium);
-
-      var t1 = tagMesh(new THREE.Mesh(new THREE.BoxGeometry(w * 0.46, h, d * 0.56), matKauhWall), pid);
-      t1.position.set(0, h / 2, -0.8);
-      grp.add(t1);
-
-      var t2 = tagMesh(new THREE.Mesh(new THREE.BoxGeometry(w * 0.3, h * 0.84, d * 0.48), matKauhWall), pid);
-      t2.position.set(-w * 0.32, (h * 0.84) / 2, 1.4);
-      t2.rotation.y = 0.24;
-      grp.add(t2);
-
-      var t3 = tagMesh(new THREE.Mesh(new THREE.BoxGeometry(w * 0.3, h * 0.76, d * 0.48), matKauhWall), pid);
-      t3.position.set(w * 0.32, (h * 0.76) / 2, 1.4);
-      t3.rotation.y = -0.24;
-      grp.add(t3);
-
-      // مهبط مروحيات (Helipad)
-      var heli = new THREE.Mesh(
-        new THREE.CylinderGeometry(2.6, 2.8, 0.35, 24),
-        new THREE.MeshStandardMaterial({ map: texHelipad, roughness: 0.7 })
-      );
-      heli.position.set(0, h + 0.18, -0.8);
-      grp.add(heli);
-
-      // إشارة طوارئ حمراء بارزة
-      var crossMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, emissive: 0x7f1d1d, emissiveIntensity: 0.4 });
-      var c1 = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.8, 0.4), crossMat);
-      c1.position.set(0, h - 1.6, d * 0.28 - 0.5);
-      var c2 = new THREE.Mesh(new THREE.BoxGeometry(0.8, 2.6, 0.4), crossMat);
-      c2.position.set(0, h - 1.6, d * 0.28 - 0.5);
-      grp.add(c1, c2);
-
-    } else if (p.style === "central_fortress") {
-      // المكتبة المركزية والمجمع القرميدي الأيقوني بأبراجه الـ 4 الأسطوانية
-      var base = tagMesh(new THREE.Mesh(new THREE.BoxGeometry(w, h * 0.72, d), matBrickWall), pid);
-      base.position.set(0, (h * 0.72) / 2, 0);
-      grp.add(base);
-
-      // الفناء الدائري الأيقوني وسط المجمع
-      var ring = tagMesh(new THREE.Mesh(new THREE.CylinderGeometry(5.8, 6.2, h * 0.85, 24, 1, true), matBrickWall), pid);
-      ring.position.set(0, (h * 0.85) / 2, 0);
-      grp.add(ring);
-      var ringCap = new THREE.Mesh(new THREE.TorusGeometry(5.8, 0.45, 10, 28), matBrickRoof);
-      ringCap.rotation.x = Math.PI / 2;
-      ringCap.position.set(0, h * 0.85, 0);
-      grp.add(ringCap);
-
-      // الأبراج الأسطوانية الأربعة المميزة للتكنو
-      var corners = [[-w / 2 + 1, -d / 2 + 1], [w / 2 - 1, -d / 2 + 1], [-w / 2 + 1, d / 2 - 1], [w / 2 - 1, d / 2 - 1]];
-      corners.forEach(function (cc) {
-        var tw = tagMesh(new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.95, h * 1.32, 16), matBrickWall), pid);
-        tw.position.set(cc[0], (h * 1.32) / 2, cc[1]);
-        grp.add(tw);
-        var cap = new THREE.Mesh(new THREE.CylinderGeometry(2.05, 1.8, 0.7, 16), matGold);
-        cap.position.set(cc[0], h * 1.32 + 0.3, cc[1]);
-        grp.add(cap);
-      });
-
-    } else if (p.style === "presidency") {
-      // رئاسة الجامعة بواجهة رسمية وأعمدة وسارية علم
-      var main = tagMesh(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), matBrickWall), pid);
-      main.position.set(0, h / 2, 0);
-      grp.add(main);
-      var crown = new THREE.Mesh(new THREE.BoxGeometry(w + 0.6, 0.55, d + 0.6), matGold);
-      crown.position.set(0, h + 0.25, 0);
-      grp.add(crown);
-      addEntranceColonnade(grp, w * 0.85, d, h);
-      var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 12, 8), matHvac);
-      pole.position.set(0, 6, d / 2 + 2.8);
-      grp.add(pole);
-
-    } else if (p.style === "mosque") {
-      // المسجد بقبته ومئذنته الرفيعة
-      var hall = tagMesh(new THREE.Mesh(new THREE.BoxGeometry(w, 4.4, d), matVetWall), pid);
-      hall.position.set(0, 2.2, 0);
-      grp.add(hall);
-      var drum = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.6, 1.4, 12), matPillar);
-      drum.position.set(0, 5.0, 0);
-      grp.add(drum);
-      var dome = tagMesh(new THREE.Mesh(
-        new THREE.SphereGeometry(3.35, 22, 14, 0, Math.PI * 2, 0, Math.PI * 0.55),
-        new THREE.MeshStandardMaterial({ color: 0x1680b8, roughness: 0.3, metalness: 0.35 })
-      ), pid);
-      dome.position.set(0, 5.5, 0);
-      grp.add(dome);
-      var finial = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 1.4, 8), matGold);
-      finial.position.set(0, 9.2, 0);
-      grp.add(finial);
-      // المئذنة
-      var minBase = tagMesh(new THREE.Mesh(new THREE.CylinderGeometry(0.8, 1.05, 13.5, 12), matPillar), pid);
-      minBase.position.set(w / 2 - 1.2, 6.75, d / 2 - 1.2);
-      grp.add(minBase);
-      var balc = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.0, 0.6, 12), matGold);
-      balc.position.set(w / 2 - 1.2, 11.2, d / 2 - 1.2);
-      grp.add(balc);
-      var spire = new THREE.Mesh(new THREE.ConeGeometry(0.85, 2.8, 12), new THREE.MeshStandardMaterial({ color: 0x1680b8, roughness: 0.35 }));
-      spire.position.set(w / 2 - 1.2, 14.8, d / 2 - 1.2);
-      grp.add(spire);
-
-    } else if (p.style === "vet_faculty") {
-      // ⭐ كلية الطب البيطري G1 — تصميم مميز بهوية VetCommitto (كحلي + حجر أبيض + ذهبي)
-      var basePlinth = new THREE.Mesh(new THREE.BoxGeometry(w + 2.4, 0.45, d + 2.4), matNavy);
-      basePlinth.position.set(0, 0.22, 0);
-      grp.add(basePlinth);
-
-      var wingA = tagMesh(new THREE.Mesh(new THREE.BoxGeometry(w, h, d * 0.56), matVetWall), pid);
-      wingA.position.set(0, h / 2 + 0.3, -d * 0.2);
-      grp.add(wingA);
-
-      var wingB = tagMesh(new THREE.Mesh(new THREE.BoxGeometry(w * 0.56, h * 0.85, d * 0.5), matVetWall), pid);
-      wingB.position.set(-w * 0.22, (h * 0.85) / 2 + 0.3, d * 0.24);
-      grp.add(wingB);
-
-      // إطار ذهبي وكحلي فاخر حول السطح
-      var trimA = new THREE.Mesh(new THREE.BoxGeometry(w + 0.4, 0.48, d * 0.56 + 0.4), matGold);
-      trimA.position.set(0, h + 0.4, -d * 0.2);
-      grp.add(trimA);
-      var trimB = new THREE.Mesh(new THREE.BoxGeometry(w * 0.56 + 0.4, 0.44, d * 0.5 + 0.4), matGold);
-      trimB.position.set(-w * 0.22, h * 0.85 + 0.4, d * 0.24);
-      grp.add(trimB);
-
-      addEntranceColonnade(grp, w * 0.55, d * 0.96, h);
-
-      // ألواح شمسية + منارة ذهبية عائمة خفيفة لتمييز G1
-      var pan = new THREE.Mesh(new THREE.BoxGeometry(w * 0.42, 0.16, d * 0.22), matSolar);
-      pan.position.set(w * 0.16, h + 0.95, -d * 0.2);
-      pan.rotation.x = 0.22;
-      grp.add(pan);
-
-      var bcn = new THREE.Mesh(new THREE.OctahedronGeometry(1.15, 0), matGold);
-      bcn.position.set(0, h + 4.0, 0);
-      grp.add(bcn);
-      beacons.push({ mesh: bcn, baseY: h + 4.0, phase: 0 });
-
-    } else if (p.style === "vet_hospital") {
-      // ⭐ المستشفى البيطري التعليمي V.H — مبنى رئيسي على شكل L + جناحين مجاورين للعيادات والحظائر
-      var pad = new THREE.Mesh(new THREE.BoxGeometry(w + 5, 0.35, d + 5), new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.9 }));
-      pad.position.set(-2, 0.17, 0);
-      grp.add(pad);
-
-      // المبنى الرئيسي (شكل L مقلوب مطابق لصورة القمر الصناعي)
-      var vhEast = tagMesh(new THREE.Mesh(new THREE.BoxGeometry(5.6, h, 11.5), matVetWall), pid);
-      vhEast.position.set(5.2, h / 2 + 0.2, 0);
-      grp.add(vhEast);
-
-      var vhSouth = tagMesh(new THREE.Mesh(new THREE.BoxGeometry(11.5, h, 5.4), matVetWall), pid);
-      vhSouth.position.set(-0.5, h / 2 + 0.2, 3.05);
-      grp.add(vhSouth);
-
-      // شريط بنفسجي-ذهبي طبي حول سطح الـ L
-      var vhTrimMat = new THREE.MeshStandardMaterial({ color: 0x7c3aed, roughness: 0.45 });
-      var vt1 = new THREE.Mesh(new THREE.BoxGeometry(6.0, 0.45, 11.9), vhTrimMat);
-      vt1.position.set(5.2, h + 0.25, 0); grp.add(vt1);
-      var vt2 = new THREE.Mesh(new THREE.BoxGeometry(11.9, 0.45, 5.8), vhTrimMat);
-      vt2.position.set(-0.5, h + 0.25, 3.05); grp.add(vt2);
-
-      // الجناح الغربي (عيادات وحظائر الحيوانات الكبيرة) بسقف مائل
-      var wingW = tagMesh(new THREE.Mesh(new THREE.BoxGeometry(6.4, h * 0.78, 7.6), matModernWall), pid);
-      wingW.position.set(-9.4, (h * 0.78) / 2 + 0.2, 2.2);
-      grp.add(wingW);
-      var roofW = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.4, 8.0), matGold);
-      roofW.position.set(-9.4, h * 0.78 + 0.3, 2.2);
-      grp.add(roofW);
-
-      // الجناح الشمالي الغربي
-      var wingNW = tagMesh(new THREE.Mesh(new THREE.BoxGeometry(6.8, h * 0.56, 4.4), matModernWall), pid);
-      wingNW.position.set(-8.6, (h * 0.56) / 2 + 0.2, -5.2);
-      grp.add(wingNW);
-
-      // منارة بنفسجية-ذهبية عائمة
-      var bcn2 = new THREE.Mesh(
-        new THREE.OctahedronGeometry(1.15, 0),
-        new THREE.MeshStandardMaterial({ color: 0x8b5cf6, emissive: 0x4c1d95, emissiveIntensity: 0.35, roughness: 0.3, metalness: 0.4 })
-      );
-      bcn2.position.set(2, h + 3.8, 1);
-      grp.add(bcn2);
-      beacons.push({ mesh: bcn2, baseY: h + 3.8, phase: 2.1 });
-
-    } else if (p.style === "lake") {
-      // بحيرة التكنو الزرقاء بحواف طبيعية وجسر خشبي صغير
-      var shore = new THREE.Mesh(
-        new THREE.CylinderGeometry(w * 0.52, w * 0.55, 0.36, 28),
-        new THREE.MeshStandardMaterial({ color: 0xc9be9f, roughness: 0.9 })
-      );
-      shore.scale.set(1, 1, d / w);
-      shore.position.set(0, 0.18, 0);
-      grp.add(shore);
-
-      var waterMat = new THREE.MeshStandardMaterial({
-        color: 0x2c8fd6, roughness: 0.14, metalness: 0.22,
-        emissive: 0x0b3963, emissiveIntensity: 0.18
-      });
-      var water = tagMesh(new THREE.Mesh(new THREE.CylinderGeometry(w * 0.46, w * 0.46, 0.44, 28), waterMat), pid);
-      water.scale.set(1, 1, d / w);
-      water.position.set(0, 0.24, 0);
-      water.castShadow = false;
-      grp.add(water);
-      waterMesh = water;
-
-      // رصيف خشبي صغير على حافة البحيرة
-      var deck = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.32, 2.2), new THREE.MeshStandardMaterial({ color: 0x8c5a32, roughness: 0.85 }));
-      deck.position.set(-w * 0.42, 0.42, 0);
-      grp.add(deck);
-
-    } else if (p.style === "stadium") {
-      // ملعب كرة القدم ومضمار ألعاب القوى ومدرج صغير
-      var pitch = tagMesh(new THREE.Mesh(
-        new THREE.BoxGeometry(w, 0.35, d),
-        new THREE.MeshStandardMaterial({ map: texStadium, roughness: 0.85 })
-      ), pid);
-      pitch.position.set(0, 0.22, 0);
-      pitch.castShadow = false;
-      grp.add(pitch);
-      // مدرج متفرجين
-      for (var st = 0; st < 3; st++) {
-        var step = new THREE.Mesh(new THREE.BoxGeometry(w * 0.66, 0.7, 1.1), matPillar);
-        step.position.set(0, 0.5 + st * 0.7, -d / 2 - 1.1 - st * 1.0);
-        step.castShadow = true;
-        grp.add(step);
-      }
-
-    } else if (p.style === "gate" || p.style === "gate_small") {
-      // بوابة الطلبة الرئيسية بقوس معماري وكشكين
-      var colH = h;
-      var p1 = tagMesh(new THREE.Mesh(new THREE.BoxGeometry(1.6, colH, 2.2), matBrickWall), pid);
-      p1.position.set(-w / 2 + 1.2, colH / 2, 0); grp.add(p1);
-      var p2 = tagMesh(new THREE.Mesh(new THREE.BoxGeometry(1.6, colH, 2.2), matBrickWall), pid);
-      p2.position.set(w / 2 - 1.2, colH / 2, 0); grp.add(p2);
-      var beam = tagMesh(new THREE.Mesh(new THREE.BoxGeometry(w, 1.3, 2.6), matBrickWall), pid);
-      beam.position.set(0, colH + 0.5, 0); grp.add(beam);
-      var gTrim = new THREE.Mesh(new THREE.BoxGeometry(w + 0.4, 0.35, 2.9), matGold);
-      gTrim.position.set(0, colH + 1.25, 0); grp.add(gTrim);
-
-    } else if (p.style === "housing") {
-      // مجمع سكن الطالبات (4 عمارات سكنية مرتبة)
-      var offs = [[-6, -3], [6, -3], [-6, 3.5], [6, 3.5]];
-      offs.forEach(function (o) {
-        var b = tagMesh(new THREE.Mesh(new THREE.BoxGeometry(8.5, h, 4.6), matStoneWall), pid);
-        b.position.set(o[0], h / 2, o[1]);
-        grp.add(b);
-        var rf = new THREE.Mesh(new THREE.BoxGeometry(8.8, 0.35, 4.9), new THREE.MeshStandardMaterial({ color: ac, roughness: 0.6 }));
-        rf.position.set(o[0], h + 0.15, o[1]);
-        grp.add(rf);
-      });
-
-    } else if (p.style === "cottages") {
-      // الكوتجات: 4 بيوت صغيرة بأسقف قرميدية هرمية
-      var co = [[-3.2, -2.2], [3.2, -2.2], [-3.2, 2.2], [3.2, 2.2]];
-      var roofMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.75 });
-      co.forEach(function (o) {
-        var cb = tagMesh(new THREE.Mesh(new THREE.BoxGeometry(4.2, 2.2, 3.2), matVetWall), pid);
-        cb.position.set(o[0], 1.1, o[1]); grp.add(cb);
-        var cr = new THREE.Mesh(new THREE.ConeGeometry(3.2, 1.5, 4), roofMat);
-        cr.rotation.y = Math.PI / 4;
-        cr.position.set(o[0], 2.95, o[1]); grp.add(cr);
-      });
-
-    } else if (p.style === "arc") {
-      // مجمع العجلوني القوسي المميز بين الطبي والوسط
-      var segs = 3;
-      for (var sg = -1; sg <= 1; sg++) {
-        var sb = tagMesh(new THREE.Mesh(new THREE.BoxGeometry(w * 0.38, h, d * 0.85), matBrickWall), pid);
-        sb.position.set(sg * (w * 0.32), h / 2, Math.abs(sg) * 1.4);
-        sb.rotation.y = -sg * 0.22;
-        grp.add(sb);
-        var stp = new THREE.Mesh(new THREE.BoxGeometry(w * 0.4, 0.35, d * 0.9), matGold);
-        stp.position.set(sg * (w * 0.32), h + 0.15, Math.abs(sg) * 1.4);
-        stp.rotation.y = -sg * 0.22;
-        grp.add(stp);
-      }
-
-    } else if (p.style === "parking") {
-      var pk = tagMesh(new THREE.Mesh(
-        new THREE.BoxGeometry(w, 0.26, d),
-        new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.85 })
-      ), pid);
-      pk.position.set(0, 0.16, 0);
-      pk.castShadow = false;
-      grp.add(pk);
-
-    } else if (p.style === "hall") {
-      // المدرجات: شكل متدرج مع واجهة زجاجية ومدخل
-      var hb = tagMesh(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), matModernWall), pid);
-      hb.position.set(0, h / 2, 0); grp.add(hb);
-      var htop = new THREE.Mesh(new THREE.BoxGeometry(w * 0.82, 0.9, d * 0.72), matStoneRoof);
-      htop.position.set(0, h + 0.45, -0.3); grp.add(htop);
-      addRoofDetails(grp, w, d, h, ac, false, pid);
-      addEntranceColonnade(grp, w * 0.75, d, h);
-
-    } else {
-      // الكليات والمباني الأكاديمية (spine / brick / modern / clinic / low)
-      var matW = p.style === "brick" ? matBrickWall : (p.style === "modern" || p.style === "clinic" ? matModernWall : matStoneWall);
-      var body = tagMesh(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), matW), pid);
-      body.position.set(0, h / 2, 0);
-      grp.add(body);
-
-      // جناح فرعي متقاطع يعطي شكل كليات التكنو المركّب بدل مكعب واحد
-      if (p.style === "spine") {
-        var wing = tagMesh(new THREE.Mesh(new THREE.BoxGeometry(w * 0.48, h * 0.82, d * 0.64), matW), pid);
-        wing.position.set(w * 0.26, (h * 0.82) / 2, d * 0.32);
-        grp.add(wing);
-      }
-      addRoofDetails(grp, w, d, h, ac, p.style === "spine" && (idx % 2 === 0), pid);
-      if (p.style !== "low") addEntranceColonnade(grp, w * 0.7, d, h);
-    }
-
-    scene.add(grp);
-    placeGroups[pid] = grp;
-  }
-
-  PLACES.forEach(buildPlace);
 
   /* =====================================================
-     4. الأشجار والسيارات والباصات والغيوم (InstancedMesh لأداء 60fps)
+     3. دوال البناء النظيفة + مسجّل حدود المباني لمنع تداخل الأشجار
      ===================================================== */
-  // دالة مساعدة للتأكد أن الشجرة لا تنبت فوق مبنى أو شارع
+  var env = new THREE.Group(); scene.add(env);
+  var clickableMeshes = [], waterMesh = null, placePos = {};
+  var blockedZones = []; // مناطق المباني والطرق والبحيرة لمنع ظهور أي شجرة بداخلها
+
+  function blockBox(cx, cz, w, d) {
+    blockedZones.push({ x0: cx - w / 2, x1: cx + w / 2, z0: cz - d / 2, z1: cz + d / 2 });
+  }
   function isClearForTree(x, z) {
-    if (Math.abs(z - 44) < 7 || Math.abs(z - 23) < 4 || Math.abs(z + 37) < 4) return false;
-    if (Math.abs(x) < 6 && z > 18) return false;
-    if (Math.abs(z + 4) < 3.6 && Math.abs(x) < 92) return false;
-    for (var i = 0; i < PLACES.length; i++) {
-      var p = PLACES[i];
-      if (Math.abs(x - p.x) < p.w * 0.62 + 1.8 && Math.abs(z - p.z) < p.d * 0.62 + 1.8) return false;
-    }
-    for (var k = 0; k < parkingZones.length; k++) {
-      var pz = parkingZones[k];
-      if (Math.abs(x - pz.x) < pz.w * 0.55 && Math.abs(z - pz.z) < pz.d * 0.55) return false;
+    for (var i = 0; i < blockedZones.length; i++) {
+      var b = blockedZones[i];
+      if (x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1) return false;
     }
     return true;
   }
 
-  // توليد مواقع الشجر بشكل منظم وجميل (بذرة ثابتة لضمان نفس التوزيع الأنيق)
-  var seed = 1337;
-  function rand() {
-    seed = (seed * 16807) % 2147483647;
-    return (seed - 1) / 2147483646;
+  function tag(mesh, pid) {
+    mesh.castShadow = true; mesh.receiveShadow = true;
+    if (pid) { mesh.userData.placeId = pid; clickableMeshes.push(mesh); }
+    return mesh;
   }
-
-  var treeCoords = [];
-  // أشجار على جانبي البوليفارد والحدائق
-  for (var bz = 26; bz <= 39; bz += 4.2) {
-    treeCoords.push([-6.5, bz], [6.5, bz]);
+  function slab(w, d, x, z, mat, y, h) {
+    h = h || 0.1;
+    var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, (y || 0) + h / 2, z); m.receiveShadow = true; env.add(m); return m;
   }
-  // أشجار حول البحيرة
-  for (var ang = 0; ang < Math.PI * 2; ang += 0.34) {
-    var lx = 98 + Math.cos(ang) * (14.5 + rand() * 3.5);
-    var lz = 2 + Math.sin(ang) * (11.5 + rand() * 3.2);
-    if (isClearForTree(lx, lz)) treeCoords.push([lx, lz]);
-  }
-  // توزيع أشجار عبر أرجاء الحرم
-  for (var t = 0; t < 420; t++) {
-    var tx = (rand() - 0.5) * 240;
-    var tz = (rand() - 0.5) * 116 - 4;
-    if (isClearForTree(tx, tz)) treeCoords.push([tx, tz]);
-    if (treeCoords.length >= 240) break;
-  }
-
-  var trunkGeo = new THREE.CylinderGeometry(0.18, 0.26, 1.6, 6);
-  var crownGeo = new THREE.DodecahedronGeometry(1.35, 1);
-  var trunkMat = new THREE.MeshStandardMaterial({ color: 0x6b4c35, roughness: 0.9 });
-  var crownMat = new THREE.MeshStandardMaterial({ color: 0x3f7f38, roughness: 0.85 });
-
-  var trunks = new THREE.InstancedMesh(trunkGeo, trunkMat, treeCoords.length);
-  var crowns = new THREE.InstancedMesh(crownGeo, crownMat, treeCoords.length);
-  trunks.castShadow = true;
-  crowns.castShadow = true;
-  crowns.receiveShadow = true;
-
-  var dummy = new THREE.Object3D();
-  var tmpCol = new THREE.Color();
-  var greens = [0x3d7d36, 0x4b8f3f, 0x2f6b32, 0x589844];
-  for (var ti = 0; ti < treeCoords.length; ti++) {
-    var scT = 0.78 + rand() * 0.55;
-    dummy.position.set(treeCoords[ti][0], 0.8 * scT, treeCoords[ti][1]);
-    dummy.scale.set(scT, scT, scT);
-    dummy.rotation.set(0, rand() * Math.PI, 0);
-    dummy.updateMatrix();
-    trunks.setMatrixAt(ti, dummy.matrix);
-
-    dummy.position.set(treeCoords[ti][0], 2.25 * scT, treeCoords[ti][1]);
-    dummy.scale.set(scT, scT * (0.9 + rand() * 0.35), scT);
-    dummy.updateMatrix();
-    crowns.setMatrixAt(ti, dummy.matrix);
-    tmpCol.setHex(greens[ti % greens.length]);
-    crowns.setColorAt(ti, tmpCol);
-  }
-  scene.add(trunks, crowns);
-
-  // سيارات في المواقف + باصات جامعية
-  var carCoords = [];
-  parkingZones.forEach(function (pz) {
-    for (var cx = pz.x - pz.w * 0.42; cx <= pz.x + pz.w * 0.42; cx += 3.2) {
-      if (rand() > 0.25) carCoords.push([cx, pz.z - pz.d * 0.24, 0]);
-      if (rand() > 0.3) carCoords.push([cx, pz.z + pz.d * 0.24, Math.PI]);
+  function roadSeg(x1, z1, x2, z2, w, hasMedian) {
+    var dx = x2 - x1, dz = z2 - z1, len = Math.sqrt(dx * dx + dz * dz);
+    var cx = (x1 + x2) / 2, cz = (z1 + z2) / 2, ang = -Math.atan2(dz, dx);
+    var curb = new THREE.Mesh(new THREE.BoxGeometry(len + 0.4, 0.1, w + 0.9), matCurb);
+    curb.position.set(cx, 0.05, cz); curb.rotation.y = ang; curb.receiveShadow = true; env.add(curb);
+    var asp = new THREE.Mesh(new THREE.BoxGeometry(len, 0.13, w), matRoad);
+    asp.position.set(cx, 0.065, cz); asp.rotation.y = ang; asp.receiveShadow = true; env.add(asp);
+    if (hasMedian) {
+      var med = new THREE.Mesh(new THREE.BoxGeometry(len - 2, 0.18, 0.9), matMedian);
+      med.position.set(cx, 0.09, cz); med.rotation.y = ang; env.add(med);
     }
-  });
-  var carGeo = new THREE.BoxGeometry(1.5, 0.75, 2.8);
-  var carMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4, metalness: 0.25 });
-  var cars = new THREE.InstancedMesh(carGeo, carMat, carCoords.length);
-  cars.castShadow = true;
-  var carColors = [0xf8fafc, 0x334155, 0x94a3b8, 0x1e3a8a, 0x991b1b, 0xd4a94f];
-  for (var ci = 0; ci < carCoords.length; ci++) {
-    dummy.position.set(carCoords[ci][0], 0.55, carCoords[ci][1]);
-    dummy.rotation.set(0, carCoords[ci][2], 0);
-    dummy.scale.set(1, 1, 1);
-    dummy.updateMatrix();
-    cars.setMatrixAt(ci, dummy.matrix);
-    tmpCol.setHex(carColors[ci % carColors.length]);
-    cars.setColorAt(ci, tmpCol);
   }
-  scene.add(cars);
+  function shapeOf(pts) {
+    var sh = new THREE.Shape();
+    pts.forEach(function (p, i) { if (i === 0) sh.moveTo(p[0], -p[1]); else sh.lineTo(p[0], -p[1]); });
+    return sh;
+  }
+  function polyFlat(pts, mat, y) {
+    var g = new THREE.ShapeGeometry(shapeOf(pts)); g.rotateX(-Math.PI / 2);
+    var m = new THREE.Mesh(g, mat); m.position.y = y; m.receiveShadow = true; env.add(m); return m;
+  }
+  function polyExtrude(pts, h, mats, y, pid, parent) {
+    var g = new THREE.ExtrudeGeometry(shapeOf(pts), { depth: h, bevelEnabled: false, curveSegments: 10 }); g.rotateX(-Math.PI / 2);
+    var m = tag(new THREE.Mesh(g, mats), pid); m.position.y = y || 0; (parent || env).add(m); return m;
+  }
 
-  // 3 باصات جامعة بجانب بوابة الطلبة
-  var busMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.4 });
-  var busStripeMat = new THREE.MeshStandardMaterial({ color: 0x0d1b33, roughness: 0.5 });
-  [-14, -22, 14].forEach(function (bx) {
-    var bGrp = new THREE.Group();
-    var bb = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.85, 2.0), busMat);
-    bb.position.y = 1.05; bb.castShadow = true; bGrp.add(bb);
-    var bs = new THREE.Mesh(new THREE.BoxGeometry(5.65, 0.45, 2.04), busStripeMat);
-    bs.position.y = 1.25; bGrp.add(bs);
-    bGrp.position.set(bx, 0.1, 25.5);
-    scene.add(bGrp);
-  });
+  /* مبنى فناء معماري مترابط ونظيف — أبعاد مضبوطة هندسياً لمنع أي تداخل مع المباني المجاورة */
+  function buildCourtyardBlock(parent, cx, cz, W, D, wallT, H, rotY, pid, opts) {
+    opts = opts || {};
+    var g = new THREE.Group();
+    g.position.set(cx, 0, cz);
+    g.rotation.y = rotY || 0;
 
-  // حلقة التحديد الذهبية المتوهجة على الأرض حول المبنى المختار
-  var selRing = new THREE.Mesh(
-    new THREE.RingGeometry(1, 1.18, 40),
-    new THREE.MeshBasicMaterial({ color: 0xf2d079, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })
-  );
-  selRing.rotation.x = -Math.PI / 2;
-  selRing.position.y = 0.45;
-  selRing.visible = false;
-  scene.add(selRing);
+    var span = rotY ? (Math.max(W, D) * 1.44) : Math.max(W, D);
+    blockBox(cx, cz, span + 1.4, span + 1.4);
 
-  // غيوم ناعمة عالية تتحرك بهدوء
-  var clouds = [];
-  var cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, transparent: true, opacity: 0.72 });
-  for (var cl = 0; cl < 7; cl++) {
-    var cg = new THREE.Group();
-    for (var cp = 0; cp < 3; cp++) {
-      var puff = new THREE.Mesh(new THREE.SphereGeometry(5 + rand() * 3, 10, 8), cloudMat);
-      puff.position.set((cp - 1) * 5.2, rand() * 1.5, (rand() - 0.5) * 3);
-      puff.scale.set(1.4, 0.55, 1);
-      cg.add(puff);
+    var vet = pid === "vet-faculty";
+    var tex = vet ? texVetSpine : (opts.tex || texSpine);
+    var key = vet ? "v" : "s";
+    var roofM = vet ? matStoneLight : matRoof;
+    var capM = vet ? matNavy : matCap;
+
+    var inW = W - wallT * 2, inD = D - wallT * 2;
+    if (inW > 1.6 && inD > 1.6) {
+      var court = new THREE.Mesh(new THREE.BoxGeometry(inW + 0.3, 0.16, inD + 0.3), matPlaza);
+      court.position.y = 0.12; court.receiveShadow = true; g.add(court);
+      var gr = new THREE.Mesh(new THREE.BoxGeometry(inW * 0.72, 0.2, inD * 0.72), matLawn);
+      gr.position.y = 0.14; gr.receiveShadow = true; g.add(gr);
+      var w1 = new THREE.Mesh(new THREE.BoxGeometry(inW * 0.76, 0.23, 0.75), matPlaza); w1.position.y = 0.15; g.add(w1);
+      var w2 = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.23, inD * 0.76), matPlaza); w2.position.y = 0.15; g.add(w2);
+      if (opts.pool) {
+        var rim = new THREE.Mesh(new THREE.CylinderGeometry(0.92, 0.96, 0.28, 8), matStoneLight); rim.position.y = 0.22; g.add(rim);
+        var pl = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.32, 8), matPool); pl.position.y = 0.24; g.add(pl);
+      }
     }
-    cg.position.set(-140 + cl * 48, 56 + rand() * 14, -75 + rand() * 45);
-    scene.add(cg);
-    clouds.push(cg);
+
+    var sides = [
+      { x: 0, z: -D / 2 + wallT / 2, w: W, d: wallT, h: H },
+      { x: 0, z:  D / 2 - wallT / 2, w: W, d: wallT, h: H - 0.15 },
+      { x: -W / 2 + wallT / 2, z: 0, w: wallT, d: inD, h: H - 0.08 },
+      { x:  W / 2 - wallT / 2, z: 0, w: wallT, d: inD, h: H - 0.08 }
+    ];
+    sides.forEach(function (s, idx) {
+      if (opts.openSouth && idx === 1) return;
+      if (opts.openNorth && idx === 0) return;
+      var wm = facadeMat(tex, Math.max(s.w, s.d), key);
+      var b = tag(new THREE.Mesh(new THREE.BoxGeometry(s.w, s.h, s.d), [wm, wm, roofM, matTrim, wm, wm]), pid);
+      b.position.set(s.x, s.h / 2, s.z); g.add(b);
+
+      var cp = new THREE.Mesh(new THREE.BoxGeometry(s.w + 0.1, 0.22, s.d + 0.1), capM);
+      cp.position.set(s.x, s.h + 0.11, s.z); g.add(cp);
+      if (vet) {
+        var gt = new THREE.Mesh(new THREE.BoxGeometry(s.w * 0.7, 0.2, s.d * 0.44), matGold);
+        gt.position.set(s.x, s.h + 0.3, s.z); g.add(gt);
+      } else if (idx % 2 === 0) {
+        var hv = new THREE.Mesh(new THREE.BoxGeometry(s.w * 0.2, 0.4, s.d * 0.4), matHvac);
+        hv.position.set(s.x, s.h + 0.3, s.z); g.add(hv);
+      }
+    });
+
+    [[-W / 2 + wallT / 2, -D / 2 + wallT / 2], [W / 2 - wallT / 2, -D / 2 + wallT / 2],
+     [-W / 2 + wallT / 2,  D / 2 - wallT / 2], [W / 2 - wallT / 2,  D / 2 - wallT / 2]].forEach(function (c) {
+      var cr = tag(new THREE.Mesh(new THREE.CylinderGeometry(wallT * 0.52, wallT * 0.54, H + 0.5, 8), vet ? matStoneLight : matTrim), pid);
+      cr.position.set(c[0], (H + 0.5) / 2, c[1]); g.add(cr);
+      var crc = new THREE.Mesh(new THREE.CylinderGeometry(wallT * 0.58, wallT * 0.58, 0.22, 8), vet ? matGold : capM);
+      crc.position.set(c[0], H + 0.6, c[1]); g.add(crc);
+    });
+
+    parent.add(g);
+    return g;
+  }
+
+  /* جسر مشاة علوي نظيف يربط بين مبنيين دون اختراق الأفنية */
+  function addBridge(parent, x, z, w, d, h, pid) {
+    var b = tag(new THREE.Mesh(new THREE.BoxGeometry(w, h * 0.45, d), facadeMat(texSpine, Math.max(w, d), "s")), pid);
+    b.position.set(x, h * 0.68, z); parent.add(b);
+    var c = new THREE.Mesh(new THREE.BoxGeometry(w + 0.1, 0.2, d + 0.1), matCap);
+    c.position.set(x, h * 0.91, z); parent.add(c);
+  }
+
+  function addJustTower(parent, x, z, r, h, pid) {
+    var body = tag(new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.04, h, 20), matStone), pid);
+    body.position.set(x, h / 2, z); parent.add(body);
+    var ring = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.09, r * 1.03, 0.3, 20), matStoneDark);
+    ring.position.set(x, h - 0.14, z); parent.add(ring);
+    var pH = 0.68;
+    for (var i = 0; i < 8; i++) {
+      var a = (i / 8) * Math.PI * 2;
+      var col = new THREE.Mesh(new THREE.BoxGeometry(0.18, pH, 0.18), matStoneDark);
+      col.position.set(x + Math.cos(a) * (r * 0.84), h + pH / 2, z + Math.sin(a) * (r * 0.84));
+      parent.add(col);
+    }
+    var cap = tag(new THREE.Mesh(new THREE.CylinderGeometry(r * 1.22, r * 1.16, 0.38, 20), matStoneLight), pid);
+    cap.position.set(x, h + pH + 0.19, z); parent.add(cap);
+  }
+
+  function addCircularAuditorium(parent, x, z, pid) {
+    blockBox(x, z, 8.2, 8.2);
+    var g = new THREE.Group(); g.position.set(x, 0, z);
+    var cyl = tag(new THREE.Mesh(new THREE.CylinderGeometry(3.0, 3.2, 4.3, 20), facadeMat(texSpine, 10, "s")), pid);
+    cyl.position.y = 2.15; g.add(cyl);
+    var top = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 3.1, 0.6, 20), matCap);
+    top.position.y = 4.6; g.add(top);
+    var ringWalk = new THREE.Mesh(new THREE.RingGeometry(3.25, 3.9, 24), matPlaza);
+    ringWalk.rotation.x = -Math.PI / 2; ringWalk.position.y = 0.13; g.add(ringWalk);
+    parent.add(g);
   }
 
   /* =====================================================
-     5. نظام الليبلات العائمة الذكي (مع منع التداخل)
+     4. الأرضية، التربة، الطرق الإسفلتية والمواقف (كلها متباعدة بنظافة)
+     ===================================================== */
+  slab(400, 176, 10, -4, matGround, -1.2, 1.2);
+  slab(440, 90, 10, -118, M(0xe3d9c3, 0.98), -1.2, 1.2);
+  slab(440, 80, 10, 112, M(0xd8c8ae, 0.98), -1.2, 1.2);
+
+  // أراضي التربة الأردنية حول الحقول والمسجد
+  slab(100, 20, -78, -28, matEarth, 0, 0.08);
+  slab(78, 20, 104, -28, matEarth, 0, 0.08);
+  slab(48, 20, -32, 33, matEarth, 0, 0.07);
+  slab(68, 24, 146, -24, matEarth, 0, 0.07);
+
+  // ساحات المشاة الحجرية النظيفة تحت المجمعات
+  slab(112, 36, -86, -1, matPlaza, 0, 0.09);
+  slab(94, 36, 70, -1, matPlaza, 0, 0.09);
+  slab(44, 34, 0, -10.5, matPlaza, 0, 0.09);
+
+  // الشبكة الطرقية الإسفلتية الدقيقة (مسافات واضحة عن كافة المباني!)
+  roadSeg(-152, -39.0, 172, -39.0, 4.0, true);  // الطريق الدائري الشمالي
+  blockBox(10, -39.0, 326, 7.0);
+  roadSeg(-152, 21.8, 172, 21.8, 4.4, false);   // الشارع الأمامي
+  blockBox(10, 21.8, 326, 7.2);
+
+  // الجزيرة الوسطية الخضراء أمام البوابة بين الدوارين
+  slab(22, 1.9, 0.9, 21.8, matMedian, 0.11, 0.09);
+  [-12.5, 14.5].forEach(function (rx) {
+    var ro = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 0.15, 24), matRoad); ro.position.set(rx, 0.08, 21.8); env.add(ro);
+    var ri = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.75, 0.25, 20), matMedian); ri.position.set(rx, 0.13, 21.8); env.add(ri);
+  });
+
+  roadSeg(0.9, 22, 0.9, 54, 8.8, false);
+  blockBox(0.9, 38, 11.5, 34);
+  roadSeg(-152, 54, 172, 54, 7.4, false);
+  blockBox(10, 54, 326, 10);
+  roadSeg(-152, -39, -152, 54, 3.6, false);
+  roadSeg(172, -39, 172, 54, 3.6, false);
+  roadSeg(126, -39, 134, -35.5, 3.0, false); // تفرّع طريق المستشفى البيطري
+
+  // الجزيرة الدمعية الخضراء أمام البوابة الرئيسية
+  var dropShape = new THREE.Shape();
+  dropShape.moveTo(0, -3.2);
+  dropShape.bezierCurveTo(2.2, -3.2, 2.0, 1.8, 0, 5.6);
+  dropShape.bezierCurveTo(-2.0, 1.8, -2.2, -3.2, 0, -3.2);
+  var dropGeo = new THREE.ExtrudeGeometry(dropShape, { depth: 0.24, bevelEnabled: false }); dropGeo.rotateX(-Math.PI / 2);
+  var dropMesh = new THREE.Mesh(dropGeo, matLawn); dropMesh.position.set(0.9, 0.1, 40.2); env.add(dropMesh);
+
+  function addParkingLot(x, z, w, d, solarCanopies) {
+    blockBox(x, z, w + 1.5, d + 1.5);
+    slab(w, d, x, z, matAsph, 0, 0.11);
+    if (solarCanopies) {
+      for (var px = x - w * 0.36; px <= x + w * 0.36; px += 5.2) {
+        var pan = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.12, d * 0.72), matSolar);
+        pan.position.set(px, 1.45, z); pan.rotation.z = 0.12; pan.castShadow = true; env.add(pan);
+      }
+    }
+  }
+  addParkingLot(-15.5, 42.5, 19, 7.2, false);
+  addParkingLot(17.5, 42.5, 21, 7.2, false);
+  addParkingLot(-80.5, 16.5, 24, 4.2, true);
+  addParkingLot(-53.5, 16.5, 16, 4.2, false);
+  addParkingLot(-13.5, -29.5, 7.5, 4.4, false);
+  addParkingLot(13.5, -29.5, 7.5, 4.4, false);
+
+  // الساحات الخضراء الأيقونية أمام القلعة الوسطى + الملاعب السداسية بين الوسط والهندسي
+  slab(24, 15, 0, 9.0, M(0xd6d7cb, 0.94), 0, 0.11);
+  slab(11, 15, 19.5, 9.0, matLawn, 0, 0.12);
+  slab(7.5, 4.6, 22.8, -22.5, M(0x41914e, 0.85), 0.08, 0.12);
+  blockBox(22.8, -22.5, 9, 6);
+  slab(4.8, 4.6, 22.8, -16.2, M(0x3a6f8f, 0.85), 0.08, 0.12);
+  blockBox(22.8, -16.2, 6.2, 6);
+
+  /* =====================================================
+     5. المجمع الطبي (كل مبنى ضمن مساحته بدون أي تداخل!)
+     ===================================================== */
+  var medGroup = new THREE.Group(); scene.add(medGroup);
+  (function buildMedicalReal() {
+    var cols = [
+      { x: -94.0, id: "medicine" },
+      { x: -80.5, id: "nursing" },
+      { x: -67.0, id: "dentistry" },
+      { x: -53.5, id: "pharmacy" }
+    ];
+    cols.forEach(function (c, i) {
+      buildCourtyardBlock(medGroup, c.x, -3.0, 8.4, 8.4, 2.05, 5.0, Math.PI / 4, c.id, { pool: true });
+      if (i > 0) addBridge(medGroup, c.x - 6.75, -3.0, 2.6, 2.0, 4.2, c.id);
+    });
+
+    // الصف الجنوبي متباعد بنظافة تامة عن الصف الرئيسي (z=8.8، المسافة 1.05 وحدة نظيفة)
+    buildCourtyardBlock(medGroup, -87.25, 8.8, 6.8, 6.8, 1.85, 4.3, Math.PI / 4, "medicine", { openSouth: true });
+    buildCourtyardBlock(medGroup, -73.75, 8.8, 6.8, 6.8, 1.85, 4.4, Math.PI / 4, "dental-clinics", { pool: false });
+    buildCourtyardBlock(medGroup, -53.5,  8.8, 6.8, 6.8, 1.85, 4.5, Math.PI / 4, "science-arts", { pool: false });
+
+    // المدرجات الدائرية الخمسة شمال المجمع الطبي (z=-14.2 — فجوة واضحة عن المجمع)
+    [
+      { x: -95.0, id: "medical-halls" },
+      { x: -83.5, id: "applied-medical" },
+      { x: -72.0, id: "nursing" },
+      { x: -60.5, id: "hijazi-hall" },
+      { x: -49.0, id: "science-hall-1" }
+    ].forEach(function (a) { addCircularAuditorium(medGroup, a.x, -14.2, a.id); });
+
+    placePos["medicine"] = [-94.0, -3.0, 12, 12, 5.4];
+    placePos["medical-halls"] = [-95.0, -14.2, 7, 7, 5.0];
+    placePos["applied-medical"] = [-83.5, -14.2, 7, 7, 5.0];
+    placePos["nursing"] = [-80.5, -3.0, 12, 12, 5.4];
+    placePos["dentistry"] = [-67.0, -3.0, 12, 12, 5.4];
+    placePos["hijazi-hall"] = [-60.5, -14.2, 7, 7, 5.0];
+    placePos["pharmacy"] = [-53.5, -3.0, 12, 12, 5.4];
+    placePos["science-arts"] = [-53.5, 8.8, 10, 10, 4.8];
+    placePos["science-hall-1"] = [-49.0, -14.2, 7, 7, 4.8];
+    placePos["dental-clinics"] = [-73.75, 8.8, 10, 10, 4.6];
+  })();
+
+  // مستشفى الملك عبدالله الجامعي (5A–5D) بمساحته المستقلة غرب كلية الطب
+  (function buildKAUHReal() {
+    var kg = new THREE.Group(); kg.position.set(-117, 0, 1.0);
+    blockBox(-117, 1.0, 24, 18);
+
+    var pod = tag(new THREE.Mesh(new THREE.BoxGeometry(19, 3.2, 12.2), [facadeMat(texSpine, 19, "s"), facadeMat(texSpine, 19, "s"), M(0x3f4752, 0.85), matTrim, facadeMat(texSpine, 19, "s"), facadeMat(texSpine, 19, "s")]), "kauh");
+    pod.position.y = 1.6; kg.add(pod);
+
+    var coreC = tag(new THREE.Mesh(new THREE.BoxGeometry(5.2, 17.8, 5.2), matCreamStone), "kauh");
+    coreC.position.set(0, 8.9, 0); kg.add(coreC);
+    var coreTop = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.45, 5.5), matCap);
+    coreTop.position.set(0, 17.9, 0); kg.add(coreTop);
+
+    var kauhMat = new THREE.MeshStandardMaterial({ map: texKauhGlass, roughness: 0.25, metalness: 0.42 });
+    [
+      { angle:  0.55, len: 8.2, H: 15.2 },
+      { angle:  2.55, len: 8.2, H: 16.2 },
+      { angle: -0.55, len: 8.4, H: 16.5 },
+      { angle: -2.55, len: 8.6, H: 17.2 }
+    ].forEach(function (w) {
+      var wg = new THREE.Group(); wg.rotation.y = w.angle;
+      var body = tag(new THREE.Mesh(new THREE.BoxGeometry(w.len, w.H, 3.1), [kauhMat, kauhMat, matRoof, matTrim, kauhMat, kauhMat]), "kauh");
+      body.position.set(2.5 + w.len / 2, w.H / 2, 0); wg.add(body);
+      var endPier = new THREE.Mesh(new THREE.BoxGeometry(0.7, w.H + 0.3, 3.35), matCreamStone);
+      endPier.position.set(2.5 + w.len, (w.H + 0.3) / 2, 0); wg.add(endPier);
+      var cap = new THREE.Mesh(new THREE.BoxGeometry(w.len + 0.28, 0.34, 3.4), matCap);
+      cap.position.set(2.5 + w.len / 2, w.H + 0.17, 0); wg.add(cap);
+      kg.add(wg);
+    });
+    scene.add(kg);
+    placePos["kauh"] = [-117, 1.0, 22, 16, 18.0];
+
+    // S.R.C + مهبط الهليكوبتر (مفصولان تماماً عن بعضهما وعن الشارع الأمامي)
+    buildCourtyardBlock(medGroup, -138, -2.5, 8.8, 6.4, 2.1, 3.8, 0.08, "radiotherapy", { openSouth: true });
+    placePos["radiotherapy"] = [-138, -2.5, 10, 7.5, 4.0];
+
+    blockBox(-138, 10.2, 12.5, 12.5);
+    var hLawn = new THREE.Mesh(new THREE.CylinderGeometry(5.4, 5.4, 0.2, 24), matLawn); hLawn.position.set(-138, 0.1, 10.2); env.add(hLawn);
+    var hPad = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 0.28, 24), new THREE.MeshStandardMaterial({ map: texHeli, roughness: 0.75 }));
+    hPad.position.set(-138, 0.16, 10.2); env.add(hPad);
+
+    // المستشفى الميداني (F.H) جنوب الشارع الأمامي + مواقف ذوي الإعاقة شمال الشارع الأمامي
+    blockBox(-74, 31.5, 32, 8);
+    var fg = new THREE.Group(); fg.position.set(-74, 0, 31.5);
+    var mf = M(0xd6d9dc, 0.72);
+    var base = tag(new THREE.Mesh(new THREE.BoxGeometry(30, 1.0, 6.0), mf), "field-hospital"); base.position.y = 0.5; fg.add(base);
+    var tri = new THREE.Shape(); tri.moveTo(0, 0); tri.lineTo(2.4, 0); tri.lineTo(2.4, 1.5); tri.lineTo(0, 0);
+    for (var i = 0; i < 12; i++) {
+      var tm = tag(new THREE.Mesh(new THREE.ExtrudeGeometry(tri, { depth: 5.6, bevelEnabled: false }), mf), "field-hospital");
+      tm.position.set(-14.4 + i * 2.4, 1.0, -2.8); fg.add(tm);
+    }
+    scene.add(fg);
+    placePos["field-hospital"] = [-74, 31.5, 30, 6, 2.8];
+
+    blockBox(-99, 15.8, 11, 5);
+    var dp = tag(new THREE.Mesh(new THREE.BoxGeometry(9.0, 0.22, 3.4), M(0x3b82f6, 0.85)), "disabled-parks");
+    dp.position.set(-99, 0.15, 15.8); dp.castShadow = false; scene.add(dp);
+    placePos["disabled-parks"] = [-99, 15.8, 9.0, 3.6, 0.4];
+  })();
+
+  /* =====================================================
+     6. مجمع قاعات كامل العجلوني (410) — القوسان والمدرج مفصولون بوضوح تام
+     ===================================================== */
+  function smoothArcRibbon(ctrl, width, height, capMat, sideMat, pid, yBase) {
+    var curve = new THREE.CatmullRomCurve3(ctrl.map(function (p) { return new THREE.Vector3(p[0], 0, p[1]); }));
+    var N = 40, L = [], R = [];
+    for (var i = 0; i <= N; i++) {
+      var t = i / N, p = curve.getPoint(t), tg = curve.getTangent(t), nx = -tg.z, nz = tg.x;
+      var hw = width / 2;
+      L.push([p.x + nx * hw, p.z + nz * hw]); R.push([p.x - nx * hw, p.z - nz * hw]);
+    }
+    return polyExtrude(L.concat(R.reverse()), height, [capMat, sideMat], yBase || 0, pid);
+  }
+
+  function addAjlouniPortal(parent, x, z, rotY, h) {
+    var pg = new THREE.Group(); pg.position.set(x, 0, z); pg.rotation.y = rotY;
+    var W = 4.6, T = 0.95, openW = 1.9, openH = h * 0.56, sideW = (W - openW) / 2;
+    var lP = tag(new THREE.Mesh(new THREE.BoxGeometry(sideW, h, T), matStone), "ajlouni-halls"); lP.position.set(-W / 2 + sideW / 2, h / 2, 0); pg.add(lP);
+    var rP = tag(new THREE.Mesh(new THREE.BoxGeometry(sideW, h, T), matStone), "ajlouni-halls"); rP.position.set(W / 2 - sideW / 2, h / 2, 0); pg.add(rP);
+    var topH = h - openH;
+    var lin = tag(new THREE.Mesh(new THREE.BoxGeometry(openW, topH, T), matStone), "ajlouni-halls"); lin.position.set(0, openH + topH / 2, 0); pg.add(lin);
+    for (var s = -1; s <= 1; s++) {
+      var sl = new THREE.Mesh(new THREE.BoxGeometry(0.22, topH * 0.52, T + 0.08), matDarkDoor);
+      sl.position.set(s * 0.45, openH + topH * 0.54, 0); pg.add(sl);
+    }
+    parent.add(pg);
+  }
+
+  (function buildAjlouniReal() {
+    var ag = new THREE.Group(); scene.add(ag);
+    blockBox(-28, 2, 29, 26);
+    polyFlat([[-43, -11], [-14, -11], [-12, 16], [-42, 16]], matPlaza, 0.11);
+
+    // 1) القوس الشمالي (زجاج أزرق + جدار حجري ذهبي بمحاذاة خلفية دقيقة)
+    var northGlass = [[-39.0, -9.0], [-32.5, -5.8], [-26.2, -1.8], [-20.5, 3.0], [-16.2, 7.4]];
+    var northStone = [[-37.5, -10.5], [-31.0, -7.2], [-24.6, -3.2], [-19.0, 1.6], [-14.8, 6.0]];
+    smoothArcRibbon(northGlass, 2.8, 5.2, M(0x13263b, 0.35, 0.3), matBlueGlass, "ajlouni-halls", 0);
+    smoothArcRibbon(northStone, 1.0, 6.0, matStoneDark, matStone, "ajlouni-halls", 0);
+    addAjlouniPortal(ag, -39.0, -9.8, -0.72, 6.6);
+    addAjlouniPortal(ag, -15.2, 7.0, -0.72, 6.6);
+
+    // 2) القوس الجنوبي الموازي مفصول بساحة داخلية نظيفة بعرض ~5 وحدات
+    var southArc = [[-40.0, 1.0], [-35.2, 4.2], [-30.6, 7.8], [-26.2, 11.4]];
+    smoothArcRibbon(southArc, 2.6, 4.2, matCreamStone, matBlueGlass, "ajlouni-halls", 0);
+
+    // جسر ربط رشيق بين القوسين
+    var br = tag(new THREE.Mesh(new THREE.BoxGeometry(5.2, 2.2, 2.0), matBlueGlass), "ajlouni-halls");
+    br.position.set(-32.2, 2.8, 0.2); br.rotation.y = 0.72; ag.add(br);
+
+    // 3) المدرّج نصف الدائري المفتوح في الجهة الجنوبية الغربية بدون تلامس مع القوس الجنوبي
+    [3.6, 2.9, 2.2, 1.5].forEach(function (rr, idx) {
+      var amp = tag(new THREE.Mesh(
+        new THREE.CylinderGeometry(rr, rr, 0.24 + idx * 0.2, 22, 1, false, 0.2, Math.PI - 0.4),
+        idx % 2 === 0 ? matStoneLight : matConcrete
+      ), "ajlouni-halls");
+      amp.position.set(-37.8, 0.18 + idx * 0.1, 12.2);
+      amp.rotation.y = -0.65;
+      ag.add(amp);
+    });
+
+    placePos["ajlouni-halls"] = [-28.0, 1.0, 24, 18, 6.6];
+  })();
+
+  /* =====================================================
+     7. القلعة الوسطى (الحلقة الدائرية + المكتبة شرقها + شؤون الطلبة غربها + الرئاسة شمالها)
+        كل كتلة منفصلة بوضوح وتتصل بجسور مشاة نظيفة بدون اختراق!
+     ===================================================== */
+  (function buildCentralReal() {
+    var cg = new THREE.Group(); cg.position.set(0, 0, -10.5);
+    blockBox(0, -10.5, 40, 21);
+
+    var pod = new THREE.Mesh(new THREE.BoxGeometry(40, 0.4, 21), matPlaza); pod.position.y = 0.2; pod.receiveShadow = true; cg.add(pod);
+
+    // 1) الحلقة الدائرية الكبيرة بحدائقها الست الشعاعية (R_OUT = 8.4)
+    var R_OUT = 8.4, R_IN = 5.8;
+    var ringShape = new THREE.Shape();
+    ringShape.absarc(0, 0, R_OUT, 0, Math.PI * 2, false);
+    var hole = new THREE.Path();
+    hole.absarc(0, 0, R_IN, 0, Math.PI * 2, true);
+    ringShape.holes.push(hole);
+
+    var ringGeo = new THREE.ExtrudeGeometry(ringShape, { depth: 4.8, bevelEnabled: false, curveSegments: 42 });
+    ringGeo.rotateX(-Math.PI / 2);
+    var ringMesh = tag(new THREE.Mesh(ringGeo, [matRoof, matCitadel]), "student-affairs");
+    ringMesh.position.set(0, 0.4, 0); cg.add(ringMesh);
+
+    var rimOut = new THREE.Mesh(new THREE.TorusGeometry(R_OUT, 0.26, 8, 44), matStoneDark);
+    rimOut.rotation.x = Math.PI / 2; rimOut.position.set(0, 5.25, 0); cg.add(rimOut);
+    var rimIn = new THREE.Mesh(new THREE.TorusGeometry(R_IN, 0.24, 8, 44), matStoneDark);
+    rimIn.rotation.x = Math.PI / 2; rimIn.position.set(0, 5.25, 0); cg.add(rimIn);
+
+    var cFloor = tag(new THREE.Mesh(new THREE.CylinderGeometry(R_IN - 0.1, R_IN - 0.1, 0.22, 36), matStoneLight), "student-affairs");
+    cFloor.position.set(0, 0.5, 0); cg.add(cFloor);
+    for (var w = 0; w < 6; w++) {
+      var a1 = (w / 6) * Math.PI * 2 + 0.15, a2 = ((w + 1) / 6) * Math.PI * 2 - 0.15;
+      var ws = new THREE.Shape();
+      ws.absarc(0, 0, R_IN - 0.65, a1, a2, false);
+      ws.absarc(0, 0, 2.4, a2, a1, true);
+      var wg = new THREE.ShapeGeometry(ws, 10); wg.rotateX(-Math.PI / 2);
+      var wm = new THREE.Mesh(wg, matLawn); wm.position.set(0, 0.65, 0); cg.add(wm);
+    }
+
+    // 2) مبنى المكتبة المركزية شرق الحلقة بمساحة مستقلة وجسر رابط نظيف
+    var libMain = tag(new THREE.Mesh(new THREE.BoxGeometry(8.2, 6.6, 9.2), [matCitadel, matCitadel, matRoof, matTrim, matCitadel, matCitadel]), "library");
+    libMain.position.set(14.0, 3.7, -1.0); cg.add(libMain);
+    var libCap = new THREE.Mesh(new THREE.BoxGeometry(8.6, 0.34, 9.6), matStoneDark);
+    libCap.position.set(14.0, 7.1, -1.0); cg.add(libCap);
+    // جسر رابط بين الحلقة والمكتبة
+    var libBridge = tag(new THREE.Mesh(new THREE.BoxGeometry(2.2, 3.4, 3.0), matStone), "library");
+    libBridge.position.set(9.1, 2.8, -1.0); cg.add(libBridge);
+
+    // 3) جناح عمادة شؤون الطلبة غرب الحلقة بمساحة مستقلة وجسر رابط نظيف
+    var dsaWing = tag(new THREE.Mesh(new THREE.BoxGeometry(8.0, 5.6, 6.6), [matCitadel, matCitadel, matRoof, matTrim, matCitadel, matCitadel]), "student-affairs");
+    dsaWing.position.set(-13.8, 3.2, -4.5); cg.add(dsaWing);
+    var dsaCap = new THREE.Mesh(new THREE.BoxGeometry(8.4, 0.3, 7.0), matStoneDark);
+    dsaCap.position.set(-13.8, 6.1, -4.5); cg.add(dsaCap);
+    var dsaBridge = tag(new THREE.Mesh(new THREE.BoxGeometry(2.2, 3.0, 2.6), matStone), "student-affairs");
+    dsaBridge.position.set(-9.0, 2.5, -3.5); cg.add(dsaBridge);
+
+    // 4) الأبراج الأسطوانية الستة موضوعة بدقة عند الزوايا الخارجية بدون تداخل مع الجدران
+    [[19.4, -6.2, 9.6], [19.4, 4.2, 9.6], [9.2, 5.2, 9.2], [-19.0, -8.2, 9.2], [-19.0, -0.8, 9.0], [0, -9.8, 9.4]].forEach(function (t) {
+      addJustTower(cg, t[0], t[1], 1.15, t[2], "library");
+    });
+
+    scene.add(cg);
+    placePos["library"] = [14.0, -11.5, 11, 11, 9.8];
+    placePos["student-affairs"] = [0.0, -10.5, 17, 17, 5.4];
+
+    // رئاسة الجامعة (U.P) شمال الحلقة بمسافة نظيفة عن الطريق الشمالي
+    blockBox(0, -29.5, 18, 7.5);
+    var pg = new THREE.Group(); pg.position.set(0, 0, -29.5);
+    [[-5.2, 4.8, 5.2], [5.2, 4.8, 5.2], [0, 5.2, 4.4]].forEach(function (b) {
+      var m = tag(new THREE.Mesh(new THREE.BoxGeometry(b[1], b[2], 5.0), facadeMat(texWhiteStone, b[1], "ws")), "presidency");
+      m.position.set(b[0], b[2] / 2, 0); pg.add(m);
+      var c = new THREE.Mesh(new THREE.BoxGeometry(b[1] + 0.28, 0.28, 5.28), matStoneDark);
+      c.position.set(b[0], b[2] + 0.14, 0); pg.add(c);
+    });
+    scene.add(pg);
+    placePos["presidency"] = [0, -29.5, 16, 6, 5.6];
+  })();
+
+  /* =====================================================
+     8. بوابة الطلبة الرئيسية (15) — جنوب الشارع الأمامي بمسافة مريحة
+     ===================================================== */
+  (function buildRealMainGate() {
+    var gg = new THREE.Group(); gg.position.set(0.9, 0, 29.0);
+    blockBox(0.9, 29.0, 29, 6);
+    [-6.6, 6.6].forEach(function (gx) {
+      var base = tag(new THREE.Mesh(new THREE.BoxGeometry(4.4, 3.6, 3.6), matStoneLight), "students-gate"); base.position.set(gx, 1.8, 0); gg.add(base);
+      var cor = new THREE.Mesh(new THREE.BoxGeometry(4.7, 0.34, 3.9), matStoneDark); cor.position.set(gx, 3.7, 0); gg.add(cor);
+      var door = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.9, 3.72), matDarkDoor); door.position.set(gx, 0.95, 0); gg.add(door);
+      var plaque = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.55, 3.72), matNavy); plaque.position.set(gx, 2.75, 0); gg.add(plaque);
+      var tw = new THREE.Group(); tw.position.set(gx, 3.8, 0); addJustTower(tw, 0, 0, 1.5, 2.8, "students-gate"); gg.add(tw);
+    });
+
+    var archShape = new THREE.Shape();
+    archShape.moveTo(-4.5, 0); archShape.lineTo(-4.5, 4.4); archShape.lineTo(4.5, 4.4);
+    archShape.lineTo(4.5, 0); archShape.lineTo(3.9, 0);
+    archShape.absellipse(0, 0, 3.9, 2.75, 0, Math.PI, false, 0); archShape.lineTo(-4.5, 0);
+    var archGeo = new THREE.ExtrudeGeometry(archShape, { depth: 2.3, bevelEnabled: false, curveSegments: 24 });
+    archGeo.translate(0, 0, -1.15);
+    gg.add(tag(new THREE.Mesh(archGeo, matStone), "students-gate"));
+
+    var archTop = new THREE.Mesh(new THREE.BoxGeometry(9.2, 0.3, 2.55), matStoneDark); archTop.position.set(0, 4.5, 0); gg.add(archTop);
+    [-11.5, 11.5].forEach(function (wx) {
+      var w = tag(new THREE.Mesh(new THREE.BoxGeometry(5.4, 2.0, 2.0), matStone), "students-gate"); w.position.set(wx, 1.0, 0); gg.add(w);
+    });
+    var kiosk = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.8, 2.6), matCreamStone); kiosk.position.set(0, 0.9, 0); gg.add(kiosk);
+    var kRoof = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.25, 3.0), matNavy); kRoof.position.set(0, 1.9, 0); gg.add(kRoof);
+
+    scene.add(gg);
+    placePos["students-gate"] = [0.9, 29.0, 24, 5, 7.6];
+  })();
+
+  /* =====================================================
+     9. مسجد الجامعة (12) + البريد/البنك (14) + المدخل الشرقي (S.E)
+     ===================================================== */
+  (function buildMosqueReal() {
+    var mg = new THREE.Group(); mg.position.set(-32.0, 0, 33.0);
+    blockBox(-32.0, 33.0, 17.5, 13.5);
+    var pod = tag(new THREE.Mesh(new THREE.BoxGeometry(15.5, 0.5, 11.2), matStoneLight), "mosque"); pod.position.y = 0.25; mg.add(pod);
+
+    var hall = tag(new THREE.Mesh(new THREE.BoxGeometry(9.2, 3.6, 8.4), matCreamStone), "mosque"); hall.position.set(1.2, 2.3, 0); mg.add(hall);
+    var ilib = tag(new THREE.Mesh(new THREE.BoxGeometry(4.6, 2.8, 5.2), matCreamStone), "mosque"); ilib.position.set(-5.7, 1.9, 1.0); mg.add(ilib);
+
+    var drum = new THREE.Mesh(new THREE.CylinderGeometry(2.55, 2.7, 0.85, 16), matCreamStone); drum.position.set(1.2, 4.5, 0); mg.add(drum);
+    var dome = tag(new THREE.Mesh(new THREE.SphereGeometry(2.5, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.56), matMosqueDome), "mosque");
+    dome.position.set(1.2, 4.9, 0); mg.add(dome);
+    var fin = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.1, 1.2, 8), matGold); fin.position.set(1.2, 7.9, 0); mg.add(fin);
+
+    [[-2.2, -2.7], [1.2, -2.7], [4.5, -2.7], [-2.2, 2.7], [1.2, 2.7], [4.5, 2.7]].forEach(function (dp) {
+      var sd = new THREE.Mesh(new THREE.SphereGeometry(0.9, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.55), matMosqueDome);
+      sd.position.set(dp[0], 4.1, dp[1]); mg.add(sd);
+    });
+
+    var mBase = tag(new THREE.Mesh(new THREE.BoxGeometry(1.7, 3.6, 1.7), matCreamStone), "mosque"); mBase.position.set(6.2, 2.3, -4.0); mg.add(mBase);
+    var mShaft = tag(new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.66, 7.6, 12), matCreamStone), "mosque"); mShaft.position.set(6.2, 7.6, -4.0); mg.add(mShaft);
+    var mBalc = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 0.65, 0.5, 12), matStoneDark); mBalc.position.set(6.2, 10.6, -4.0); mg.add(mBalc);
+    var mTop = new THREE.Mesh(new THREE.ConeGeometry(0.55, 2.8, 12), matSpire); mTop.position.set(6.2, 12.8, -4.0); mg.add(mTop);
+
+    scene.add(mg);
+    placePos["mosque"] = [-32.0, 33.0, 15.5, 11.2, 7.2];
+
+    blockBox(31.5, 28.2, 11.5, 7);
+    var pb = tag(new THREE.Mesh(new THREE.BoxGeometry(9.2, 3.4, 4.8), matStone), "post-bank"); pb.position.set(31.5, 1.7, 28.2); scene.add(pb);
+    var pbc = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.3, 5.2), matStoneDark); pbc.position.set(31.5, 3.55, 28.2); scene.add(pbc);
+    addParkingLot(31.5, 34.5, 9.5, 4.2, false);
+    placePos["post-bank"] = [31.5, 28.2, 9.6, 5.2, 3.8];
+
+    blockBox(48, 28.2, 9.2, 6);
+    var se = tag(new THREE.Mesh(new THREE.BoxGeometry(7.2, 3.0, 4.0), facadeMat(texSpine, 7, "s")), "student-entrance"); se.position.set(48, 1.5, 28.2); scene.add(se);
+    placePos["student-entrance"] = [48, 28.2, 7.5, 4.2, 3.2];
+  })();
+
+  /* =====================================================
+     10. الملعب (F.S) والصالة الرياضية والمسبح (S.H) — مفصولان عن الطرق والمدرجات
+     ===================================================== */
+  (function buildSportsReal() {
+    blockBox(46, -26.5, 26, 15.5);
+    var fg = new THREE.Group(); fg.position.set(46, 0, -26.5); fg.rotation.y = 0.06;
+    var pitch = tag(new THREE.Mesh(new THREE.BoxGeometry(23, 0.35, 12.4), new THREE.MeshStandardMaterial({ map: texStad, roughness: 0.86 })), "football");
+    pitch.position.y = 0.2; pitch.castShadow = false; fg.add(pitch);
+    var stand = tag(new THREE.Mesh(new THREE.CylinderGeometry(11.4, 12.0, 3.2, 24, 1, false, -0.56, 1.12), matConcrete), "football");
+    stand.scale.set(1.02, 1, 0.54); stand.rotation.y = Math.PI / 2; stand.position.set(0, 1.6, 0.6); fg.add(stand);
+    scene.add(fg);
+    placePos["football"] = [46, -26.5, 23, 12.6, 3.5];
+
+    // الصالة الرياضية والمسبح شمال الطريق الشمالي (z = -47.5)
+    blockBox(41, -47.5, 24, 9);
+    var sg = new THREE.Group(); sg.position.set(41, 0, -47.5);
+    var gym = tag(new THREE.Mesh(new THREE.BoxGeometry(10, 4.6, 6.2), matCreamStone), "sport-hall"); gym.position.set(-6.0, 2.3, 0); sg.add(gym);
+    var poolH = tag(new THREE.Mesh(new THREE.BoxGeometry(8.5, 4.0, 5.6), matCreamStone), "sport-hall"); poolH.position.set(5.5, 2.0, 0); sg.add(poolH);
+    var grf = new THREE.Mesh(new THREE.BoxGeometry(10.4, 0.35, 6.6), matConcrete); grf.position.set(-6.0, 4.7, 0); sg.add(grf);
+    var prf = new THREE.Mesh(new THREE.BoxGeometry(8.9, 0.35, 6.0), M(0x7d98b2, 0.6)); prf.position.set(5.5, 4.1, 0); sg.add(prf);
+    scene.add(sg);
+    placePos["sport-hall"] = [41, -47.5, 21, 7, 4.8];
+  })();
+
+  /* =====================================================
+     11. المجمع الهندسي وكلية الطب البيطري (G1) — كل مبنى ضمن حدوده بالضبط!
+     ===================================================== */
+  var engGroup = new THREE.Group(); scene.add(engGroup);
+  (function buildEngineeringReal() {
+    var cols = [
+      { x: 38.5, id: "architecture" },
+      { x: 52.0, id: "vet-faculty" },
+      { x: 65.5, id: "graduate" },
+      { x: 79.0, id: "agriculture" },
+      { x: 92.5, id: "engineering" }
+    ];
+    cols.forEach(function (c, i) {
+      buildCourtyardBlock(engGroup, c.x, -3.0, 8.4, 8.4, 2.05, c.id === "vet-faculty" ? 5.5 : 5.0, Math.PI / 4, c.id, { pool: true });
+      if (i > 0) addBridge(engGroup, c.x - 6.75, -3.0, 2.6, 2.0, 4.2, c.id);
+    });
+
+    // D1 في الغرب + CIT في الشرق (بدون تلامس مع العمارة أو الهندسة أو النانو!)
+    buildCourtyardBlock(engGroup, 27.0, -5.5, 6.0, 6.0, 1.75, 4.6, Math.PI / 4, "intl-relations", { openSouth: true });
+    buildCourtyardBlock(engGroup, 104.5, -3.0, 6.8, 6.8, 1.85, 4.7, Math.PI / 4, "cit", { openSouth: true });
+    addBridge(engGroup, 99.0, -3.0, 2.0, 1.8, 4.0, "cit");
+
+    // الصف الجنوبي المتباعد بوضوح عن الصف الرئيسي وعن القاعات الجنوبية
+    buildCourtyardBlock(engGroup, 45.25, 8.8, 6.8, 6.8, 1.85, 4.6, Math.PI / 4, "vet-faculty", { pool: false });
+    buildCourtyardBlock(engGroup, 58.75, 8.8, 6.8, 6.8, 1.85, 4.4, Math.PI / 4, "graduate", { pool: false });
+    buildCourtyardBlock(engGroup, 72.25, 8.8, 6.8, 6.8, 1.85, 4.4, Math.PI / 4, "agriculture", { pool: false });
+    buildCourtyardBlock(engGroup, 85.75, 8.8, 6.8, 6.8, 1.85, 4.4, Math.PI / 4, "engineering", { pool: false });
+
+    // مباني القاعات الجنوبية الثلاثة (342، 341، 344) محصورة بدقة قبل الشارع الأمامي (z=21.8)
+    [58.75, 72.25, 85.75].forEach(function (hx) {
+      blockBox(hx, 16.4, 9.2, 5.2);
+      var hb = tag(new THREE.Mesh(new THREE.BoxGeometry(7.6, 3.6, 3.6), facadeMat(texSpine, 8, "s")), null); hb.position.set(hx, 1.8, 16.4); engGroup.add(hb);
+      var hc = new THREE.Mesh(new THREE.BoxGeometry(8.0, 0.26, 4.0), matCap); hc.position.set(hx, 3.7, 16.4); engGroup.add(hc);
+    });
+
+    // المدرجات الدائرية الخمسة شمال المجمع الهندسي (z = -14.2)
+    [
+      { x: 38.5, id: "intl-students" },
+      { x: 52.0, id: "farouq" },
+      { x: 65.5, id: "cafeteria" },
+      { x: 79.0, id: "salah-eldeen" },
+      { x: 92.5, id: "excellence-center" }
+    ].forEach(function (a) { addCircularAuditorium(engGroup, a.x, -14.2, a.id); });
+
+    placePos["intl-relations"] = [27.0, -5.5, 8.5, 8.5, 4.8];
+    placePos["intl-students"] = [38.5, -14.2, 7, 7, 5.0];
+    placePos["karamah"] = [34.5, -9.5, 7, 7, 5.0];
+    placePos["research-deanship"] = [38.5, -3.0, 11, 11, 5.0];
+    placePos["architecture"] = [38.5, 3.5, 11, 10, 5.0];
+    placePos["vet-faculty"] = [52.0, -3.0, 12.5, 12.5, 6.0];
+    placePos["farouq"] = [52.0, -14.2, 7, 7, 5.0];
+    placePos["graduate"] = [65.5, -3.0, 12, 12, 5.4];
+    placePos["cafeteria"] = [65.5, -14.2, 7.5, 7, 5.0];
+    placePos["agriculture"] = [79.0, -3.0, 12, 12, 5.4];
+    placePos["salah-eldeen"] = [79.0, -14.2, 7, 7, 5.0];
+    placePos["engineering"] = [92.5, -3.0, 12, 12, 5.4];
+    placePos["cit"] = [104.5, -3.0, 10, 10, 5.0];
+    placePos["excellence-center"] = [92.5, -14.2, 7.5, 7, 5.0];
+  })();
+
+  // معهد النانو (334–336) مفصول تماماً عن CIT وعن البحيرة + الكوتجات + سكن الطالبات شمال الطريق
+  (function buildEastAndHousing() {
+    [
+      { x: 104.5, z: 6.8, w: 6.2, d: 4.2, h: 4.4, r: 0.45 },
+      { x: 111.5, z: 11.8, w: 5.6, d: 3.8, h: 3.6, r: 0.45 },
+      { x: 114.2, z: 1.5, w: 5.4, d: 3.8, h: 3.4, r: 0.45 }
+    ].forEach(function (b) {
+      blockBox(b.x, b.z, b.w + 2.2, b.d + 2.2);
+      var m = tag(new THREE.Mesh(new THREE.BoxGeometry(b.w, b.h, b.d), facadeMat(texSpine, b.w, "s")), "nano");
+      m.position.set(b.x, b.h / 2, b.z); m.rotation.y = b.r; scene.add(m);
+      var c = new THREE.Mesh(new THREE.BoxGeometry(b.w + 0.26, 0.26, b.d + 0.26), matCap);
+      c.position.set(b.x, b.h + 0.13, b.z); c.rotation.y = b.r; scene.add(c);
+    });
+    placePos["nano"] = [109, 7.2, 11, 9, 4.6];
+
+    blockBox(64, 31.5, 10.5, 9.5);
+    var cg = new THREE.Group(); cg.position.set(64, 0, 31.5);
+    var rm = M(0xb23a28, 0.72), wm = M(0xeae2cf, 0.85);
+    for (var r = 0; r < 4; r++) for (var c = 0; c < 3; c++) {
+      var x = (c - 1) * 2.6, z = (r - 1.5) * 1.8;
+      var w = tag(new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.1, 1.4), wm), "cottages"); w.position.set(x, 0.55, z); cg.add(w);
+      var rf = tag(new THREE.Mesh(new THREE.ConeGeometry(1.4, 0.9, 4), rm), "cottages"); rf.rotation.y = Math.PI / 4; rf.position.set(x, 1.55, z); cg.add(rf);
+    }
+    scene.add(cg);
+    placePos["cottages"] = [64, 31.5, 8.5, 7.5, 2.6];
+
+    // سكن الطالبات شمال الطريق الدائري الشمالي (z = -51.5)
+    blockBox(94, -51.5, 31, 18);
+    var hg = new THREE.Group(); hg.position.set(94, 0, -51.5);
+    var hPlaza = new THREE.Mesh(new THREE.CylinderGeometry(4.0, 4.0, 0.18, 24), matPlaza); hPlaza.position.y = 0.09; hg.add(hPlaza);
+    var hDot = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.7, 0.25, 20), matLawn); hDot.position.y = 0.13; hg.add(hDot);
+    [[-10,-4.2,6.2,3.2,4.2],[0,-7.0,6.8,3.2,4.4],[10,-4.2,6.2,3.2,4.2],[-10.5,3.2,6.0,3.2,4.0],[10.5,3.2,6.0,3.2,4.0],[-3.8,6.8,6.0,3.0,3.8],[4.2,6.8,6.0,3.0,3.8]].forEach(function (b) {
+      var m = tag(new THREE.Mesh(new THREE.BoxGeometry(b[2], b[4], b[3]), facadeMat(texWhiteStone, b[2], "ws")), "female-housing");
+      m.position.set(b[0], b[4] / 2, b[1]); m.rotation.y = Math.atan2(-b[1], b[0]) * 0.14; hg.add(m);
+      var rf = new THREE.Mesh(new THREE.BoxGeometry(b[2] + 0.2, 0.24, b[3] + 0.2), matCap);
+      rf.position.set(b[0], b[4] + 0.12, b[1]); rf.rotation.y = m.rotation.y; hg.add(rf);
+    });
+    scene.add(hg);
+    placePos["female-housing"] = [94, -51.5, 29, 15, 4.8];
+  })();
+
+  /* =====================================================
+     12. البحيرة الزمردية (U.L) + المستشفى البيطري التعليمي (V.H) — بمساحات منفصلة تماماً
+     ===================================================== */
+  (function buildLakeAndRealVH() {
+    blockBox(136, 4.0, 34, 26);
+    polyFlat([[120, -8.5], [154, -8.5], [154, 16.5], [120, 16.5]], matLawn, 0.05);
+    var bankPts = [[126,-7.5],[146,-7.5],[147,3.5],[143,5],[143,10],[150,11],[150.5,15.5],[121,15.5],[124,7.5],[125,1.5]];
+    polyFlat(bankPts, M(0xd8d0bd, 0.92), 0.09);
+
+    var lakePts = [[127.2,-6.5],[144.8,-6.5],[145.8,3],[142,4.6],[142,10.4],[148.8,11.4],[149,14.5],[123,14.5],[125.2,7.5],[126.2,1.5]];
+    var lg = new THREE.ExtrudeGeometry(shapeOf(lakePts), { depth: 0.34, bevelEnabled: false, curveSegments: 8 }); lg.rotateX(-Math.PI / 2);
+    var lakeMat = new THREE.MeshStandardMaterial({ map: texWater, color: 0xffffff, roughness: 0.14, metalness: 0.22, emissive: 0x064c45, emissiveIntensity: 0.14 });
+    var lm = tag(new THREE.Mesh(lg, lakeMat), "lake"); lm.position.y = 0.12; lm.castShadow = false; scene.add(lm); waterMesh = lm;
+    slab(6.4, 5.0, 146, 7.2, matPlaza, 0.12, 0.3);
+    placePos["lake"] = [135, 4.0, 29, 22, 0.8];
+
+    // المستشفى البيطري التعليمي (V.H) بترتيب داخلي نظيف 100% بدون أي تداخل بين الأجنحة والدوار والمظلات
+    var vg = new THREE.Group(); vg.position.set(146, 0, -24);
+    blockBox(150, -24, 34, 24);
+
+    slab(34, 22, 150, -24, matPlaza, 0.04, 0.12);
+    var vhDrive = new THREE.Mesh(new THREE.CylinderGeometry(3.6, 3.6, 0.16, 22), matAsph); vhDrive.position.set(8.8, 0.14, 1.5); vg.add(vhDrive);
+    var vhDot = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 1.8, 0.24, 18), matEarth); vhDot.position.set(8.8, 0.18, 1.5); vg.add(vhDot);
+
+    var uOuter = [
+      [-10.5, -5.5], [-6.5, -9.2], [3.5, -9.2], [3.5, -5.8],
+      [-5.2, -5.8], [-7.0, -4.0], [-7.0, 3.8], [-5.2, 5.6],
+      [3.5, 5.6], [3.5, 9.0], [-6.5, 9.0], [-10.5, 5.2]
+    ];
+    var vhWallM = facadeMat(texVetSpine, 16, "v");
+    polyExtrude(uOuter, 5.0, [matCreamStone, vhWallM], 0.15, "vet-hospital", vg);
+    polyExtrude(uOuter, 0.34, [matNavy, M(0x7c3aed, 0.45)], 5.15, "vet-hospital", vg);
+
+    var innerBlock = tag(new THREE.Mesh(new THREE.BoxGeometry(4.6, 4.2, 5.2), [vhWallM, vhWallM, matCreamStone, matTrim, vhWallM, vhWallM]), "vet-hospital");
+    innerBlock.position.set(-1.5, 2.25, -0.1); vg.add(innerBlock);
+    var hvac1 = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.65, 2.0), matHvac); hvac1.position.set(-8.6, 5.55, 0); vg.add(hvac1);
+    var hvac2 = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.65, 1.6), matHvac); hvac2.position.set(-1.8, 5.55, -7.4); vg.add(hvac2);
+
+    var neWing = tag(new THREE.Mesh(new THREE.BoxGeometry(11.0, 3.8, 3.8), facadeMat(texWhiteStone, 11, "ws")), "vet-hospital");
+    neWing.position.set(10.8, 2.05, -7.2); vg.add(neWing);
+    var neCap = new THREE.Mesh(new THREE.BoxGeometry(11.3, 0.28, 4.1), matGold);
+    neCap.position.set(10.8, 4.05, -7.2); vg.add(neCap);
+
+    var seBox = tag(new THREE.Mesh(new THREE.BoxGeometry(4.4, 3.2, 4.0), facadeMat(texWhiteStone, 4, "ws")), "vet-hospital");
+    seBox.position.set(8.8, 1.75, 8.8); vg.add(seBox);
+
+    for (var s = 0; s < 4; s++) {
+      var sp = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.12, 2.1), matSolar);
+      sp.position.set(15.2, 1.4, 0.8 + s * 2.6); sp.rotation.z = 0.14; sp.castShadow = true; vg.add(sp);
+    }
+
+    scene.add(vg);
+    placePos["vet-hospital"] = [146, -24, 28, 20, 5.6];
+  })();
+
+  /* =====================================================
+     13. الأشجار الواقعية (مع فلتر ذكي يمنع أي شجرة من دخول مبنى أو شارع أو بحيرة!)
+     ===================================================== */
+  var pineCoords = [], oliveCoords = [], leafCoords = [];
+  function pushSafe(arr, x, z) { if (isClearForTree(x, z)) arr.push([x, z]); }
+  function pRow(x0, x1, z, st) { for (var x = x0; x <= x1; x += st) pushSafe(pineCoords, x + (rand() - 0.5) * 0.8, z + (rand() - 0.5) * 0.8); }
+  function pCl(cx, cz, n, r) { for (var i = 0; i < n; i++) pushSafe(pineCoords, cx + (rand() - 0.5) * 2 * r, cz + (rand() - 0.5) * r); }
+  function lRow(x0, x1, z, st) { for (var x = x0; x <= x1; x += st) pushSafe(leafCoords, x, z); }
+
+  pRow(-98, -46, -20.5, 3.4);
+  pRow(64, 106, -20.5, 3.6);
+  pRow(-10, 12, 25.0, 2.4);
+  pCl(126, -25, 22, 8.5);
+  pCl(72, -50, 8, 5); pCl(116, -50, 9, 5);
+
+  for (var oz = 27; oz <= 43; oz += 3.8) {
+    for (var ox = -48; ox <= -20; ox += 4.2) pushSafe(oliveCoords, ox, oz);
+  }
+  for (var oz2 = 3.0; oz2 <= 14.5; oz2 += 3.5) {
+    for (var ox2 = -10; ox2 <= 10; ox2 += 3.4) pushSafe(oliveCoords, ox2, oz2);
+  }
+  for (var oz3 = 3.0; oz3 <= 14.5; oz3 += 3.5) {
+    for (var ox3 = 16; ox3 <= 23; ox3 += 3.4) pushSafe(oliveCoords, ox3, oz3);
+  }
+
+  lRow(-44, -18, 25.5, 4.8);
+  lRow(18, 42, 25.5, 4.8);
+  lRow(74, 148, 18.2, 4.6);
+  for (var w = 0; w < 10; w++) pushSafe(leafCoords, -128 + (rand() - 0.5) * 10, -10 + (rand() - 0.5) * 6);
+
+  var trunkMat = M(0x5c422c, 0.92);
+  var dummy = new THREE.Object3D(), colTmp = new THREE.Color();
+
+  var pineTrunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.14, 0.22, 1.2, 5), trunkMat, pineCoords.length);
+  var pineCones = new THREE.InstancedMesh(new THREE.ConeGeometry(0.92, 4.8, 7), M(0x26582a, 0.88), pineCoords.length);
+  pineCones.castShadow = true;
+  for (var i = 0; i < pineCoords.length; i++) {
+    var sP = 0.8 + rand() * 0.42;
+    dummy.position.set(pineCoords[i][0], 0.6 * sP, pineCoords[i][1]); dummy.scale.set(sP, sP, sP); dummy.rotation.set(0, rand() * 3, 0); dummy.updateMatrix(); pineTrunks.setMatrixAt(i, dummy.matrix);
+    dummy.position.set(pineCoords[i][0], 3.0 * sP, pineCoords[i][1]); dummy.updateMatrix(); pineCones.setMatrixAt(i, dummy.matrix);
+    colTmp.setHex(i % 2 ? 0x225126 : 0x306732); pineCones.setColorAt(i, colTmp);
+  }
+  scene.add(pineTrunks, pineCones);
+
+  var olTrunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.14, 0.2, 1.2, 5), trunkMat, oliveCoords.length);
+  var olCrowns = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.1, 1), M(0x526b42, 0.88), oliveCoords.length);
+  olCrowns.castShadow = true;
+  for (var oi = 0; oi < oliveCoords.length; oi++) {
+    var sO = 0.78 + rand() * 0.3;
+    dummy.position.set(oliveCoords[oi][0], 0.6 * sO, oliveCoords[oi][1]); dummy.scale.set(sO, sO, sO); dummy.rotation.set(0, rand() * 3, 0); dummy.updateMatrix(); olTrunks.setMatrixAt(oi, dummy.matrix);
+    dummy.position.set(oliveCoords[oi][0], 1.85 * sO, oliveCoords[oi][1]); dummy.scale.set(sO * 1.12, sO * 0.85, sO * 1.12); dummy.updateMatrix(); olCrowns.setMatrixAt(oi, dummy.matrix);
+    colTmp.setHex(oi % 2 ? 0x4b633c : 0x5c774a); olCrowns.setColorAt(oi, colTmp);
+  }
+  scene.add(olTrunks, olCrowns);
+
+  var leafTrunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.16, 0.24, 1.5, 6), trunkMat, leafCoords.length);
+  var leafCrowns = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.25, 1), M(0x3f823a, 0.85), leafCoords.length);
+  leafCrowns.castShadow = true;
+  var leafCols = [0x357633, 0x44893d, 0x4e9444, 0x2f6a2e];
+  for (var li = 0; li < leafCoords.length; li++) {
+    var sL = 0.8 + rand() * 0.32;
+    dummy.position.set(leafCoords[li][0], 0.75 * sL, leafCoords[li][1]); dummy.scale.set(sL, sL, sL); dummy.rotation.set(0, rand() * 3, 0); dummy.updateMatrix(); leafTrunks.setMatrixAt(li, dummy.matrix);
+    dummy.position.set(leafCoords[li][0], 2.2 * sL, leafCoords[li][1]); dummy.scale.set(sL * 1.06, sL * 0.92, sL * 1.06); dummy.updateMatrix(); leafCrowns.setMatrixAt(li, dummy.matrix);
+    colTmp.setHex(leafCols[li % 4]); leafCrowns.setColorAt(li, colTmp);
+  }
+  scene.add(leafTrunks, leafCrowns);
+
+  /* ---- مزامنة إحداثيات الليبلات مع المجسمات ---- */
+  var LH = { "intl-relations": 7.2, "intl-students": 10.5, "research-deanship": 7.5, "farouq": 10.5, "graduate": 7.5, "library": 12.6, "student-affairs": 6.8, "vet-faculty": 11.2, "dentistry": 7.2, "hijazi-hall": 10.5, "science-arts": 7.0, "pharmacy": 10.5, "science-hall-1": 7.2, "medicine": 8.0 };
+  PLACES.forEach(function (p) {
+    var q = placePos[p.id];
+    if (!q) return;
+    p.x = q[0]; p.z = q[1]; p.w = q[2]; p.d = q[3]; p.h = q[4];
+    if (LH[p.id]) p.lh = LH[p.id];
+  });
+
+  var selRing = new THREE.Mesh(
+    new THREE.RingGeometry(1, 1.15, 44),
+    new THREE.MeshBasicMaterial({ color: 0xf2d079, side: THREE.DoubleSide, transparent: true, opacity: 0.92 })
+  );
+  selRing.rotation.x = -Math.PI / 2; selRing.position.y = 0.52; selRing.visible = false;
+  scene.add(selRing);
+
+  /* =====================================================
+     14. الليبلات العائمة + البطاقة + البحث + الفلاتر + التحكم
      ===================================================== */
   var labelsLayer = $("labelsLayer");
   var labelNodes = {};
-  var labelMode = 1; // 1 = ذكي (أهم المعالم + حسب التقريب)، 2 = الكل، 0 = مخفي
-  var activeCat = "all";
-  var activeArea = "all";
-  var selectedId = null;
+  var labelMode = 1, activeCat = "all", activeArea = "all", selectedId = null;
 
   PLACES.forEach(function (p) {
     var isVet = p.id === "vet-faculty" || p.id === "vet-hospital";
@@ -1272,22 +1675,17 @@ window.onerror = function (msg, src, line) {
     var codeSpan = mk("span", p.code, "lc");
     codeSpan.style.setProperty("--pc", p.color);
     btn.append(codeSpan, mk("span", p.ar));
-    btn.onclick = function (e) {
-      e.stopPropagation();
-      selectPlace(p.id, true);
-    };
+    btn.onclick = function (e) { e.stopPropagation(); selectPlace(p.id, true); };
     labelsLayer.append(btn);
     labelNodes[p.id] = { el: btn, place: p };
   });
 
   var projVec = new THREE.Vector3();
   function updateLabels() {
-    var w = wrap.clientWidth;
-    var h = wrap.clientHeight;
+    var w = wrap.clientWidth, h = wrap.clientHeight;
     var camDist = camera.position.distanceTo(controls.target);
-    var placedBoxes = [];
+    var placed = [];
 
-    // ترتيب حسب الأولوية (البيطري والمختار أولاً)
     var ordered = PLACES.slice().sort(function (a, b) {
       var sa = (a.id === selectedId ? 0 : (a.id === "vet-faculty" || a.id === "vet-hospital" ? 1 : a.prio + 1));
       var sb = (b.id === selectedId ? 0 : (b.id === "vet-faculty" || b.id === "vet-hospital" ? 1 : b.prio + 1));
@@ -1295,71 +1693,43 @@ window.onerror = function (msg, src, line) {
     });
 
     for (var i = 0; i < ordered.length; i++) {
-      var p = ordered[i];
-      var node = labelNodes[p.id];
-      var el = node.el;
+      var p = ordered[i], el = labelNodes[p.id].el;
       var matchesCat = activeCat === "all" || p.cat === activeCat;
 
-      if (labelMode === 0 && p.id !== selectedId) {
-        el.style.display = "none";
-        continue;
-      }
-      if (!matchesCat && p.id !== selectedId) {
-        el.style.display = "none";
-        continue;
-      }
+      if ((labelMode === 0 || !matchesCat) && p.id !== selectedId) { el.style.display = "none"; continue; }
       if (labelMode === 1 && activeCat === "all" && p.id !== selectedId) {
-        if (p.prio === 3 && camDist > 92) { el.style.display = "none"; continue; }
-        if (p.prio === 2 && camDist > 142) { el.style.display = "none"; continue; }
+        if (p.prio === 3 && camDist > 105) { el.style.display = "none"; continue; }
+        if (p.prio === 2 && camDist > 158) { el.style.display = "none"; continue; }
       }
 
-      projVec.set(p.x, Math.max(p.h, 2) + 2.6, p.z);
+      projVec.set(p.x, (p.lh || Math.max(p.h, 2)) + 2.4, p.z);
       projVec.project(camera);
-      if (projVec.z > 1) {
-        el.style.display = "none";
-        continue;
-      }
-      var sx = (projVec.x * 0.5 + 0.5) * w;
-      var sy = (-projVec.y * 0.5 + 0.5) * h;
-      if (sx < -40 || sx > w + 40 || sy < 15 || sy > h - 60) {
-        el.style.display = "none";
-        continue;
-      }
+      if (projVec.z > 1) { el.style.display = "none"; continue; }
 
-      // منع تداخل الليبلات مع بعضها
-      var bw = 112, bh = 28;
+      var sx = (projVec.x * 0.5 + 0.5) * w, sy = (-projVec.y * 0.5 + 0.5) * h;
+      if (sx < -40 || sx > w + 40 || sy < 15 || sy > h - 58) { el.style.display = "none"; continue; }
+
       var collide = false;
       if (p.id !== selectedId && p.id !== "vet-faculty" && p.id !== "vet-hospital") {
-        for (var b = 0; b < placedBoxes.length; b++) {
-          var bx = placedBoxes[b];
-          if (Math.abs(sx - bx[0]) < bw && Math.abs(sy - bx[1]) < bh) {
-            collide = true; break;
-          }
+        for (var b = 0; b < placed.length; b++) {
+          if (Math.abs(sx - placed[b][0]) < 108 && Math.abs(sy - placed[b][1]) < 26) { collide = true; break; }
         }
       }
-      if (collide) {
-        el.style.display = "none";
-        continue;
-      }
-      placedBoxes.push([sx, sy]);
+      if (collide) { el.style.display = "none"; continue; }
+
+      placed.push([sx, sy]);
       el.style.display = "inline-flex";
       el.style.transform = "translate(" + sx.toFixed(1) + "px," + sy.toFixed(1) + "px) translate(-50%,-100%)" + (p.id === selectedId ? " scale(1.08)" : "");
       el.classList.toggle("sel", p.id === selectedId);
     }
   }
 
-  /* =====================================================
-     6. حركة الكاميرا الناعمة + التفاعل بالنقر (Raycasting)
-     ===================================================== */
   var camAnim = null;
   function flyTo(targetPos, targetLook, dur) {
     camAnim = {
-      t0: performance.now(),
-      dur: dur || 850,
-      p0: camera.position.clone(),
-      p1: targetPos.clone(),
-      l0: controls.target.clone(),
-      l1: targetLook.clone()
+      t0: performance.now(), dur: dur || 820,
+      p0: camera.position.clone(), p1: targetPos.clone(),
+      l0: controls.target.clone(), l1: targetLook.clone()
     };
   }
   controls.addEventListener("start", function () { camAnim = null; });
@@ -1370,153 +1740,86 @@ window.onerror = function (msg, src, line) {
   }
 
   function showInfoCard(p) {
-    var card = $("infoCard");
-    card.textContent = "";
-    card.classList.remove("hid");
-
+    var card = $("infoCard"); card.textContent = ""; card.classList.remove("hid");
     var head = mk("div", null, "ic-head");
-    var left = mk("div");
-    var badges = mk("div", null, "ic-badges");
-    var bc = mk("span", p.code, "ic-code");
-    bc.style.background = p.color;
+    var left = mk("div"), badges = mk("div", null, "ic-badges");
+    var bc = mk("span", p.code, "ic-code"); bc.style.background = p.color;
     badges.append(bc, mk("span", catObj(p.cat).ar, "ic-cat"), mk("span", AREAS[p.area] || "", "ic-cat"));
     left.append(badges, mk("h2", p.ar), mk("div", p.en, "en"));
-
-    var closeBtn = mk("button", "×", "ic-close");
-    closeBtn.type = "button";
-    closeBtn.onclick = clearSelection;
-    head.append(left, closeBtn);
-    card.append(head);
+    var closeBtn = mk("button", "×", "ic-close"); closeBtn.type = "button"; closeBtn.onclick = clearSelection;
+    head.append(left, closeBtn); card.append(head);
 
     if (p.info && p.info.length) {
-      var sec = mk("div", null, "ic-sec");
-      sec.append(mk("h4", "ماذا تجد هنا"));
-      var ul = mk("ul");
-      p.info.forEach(function (line) { ul.append(mk("li", line)); });
-      sec.append(ul);
-      card.append(sec);
+      var sec = mk("div", null, "ic-sec"); sec.append(mk("h4", "ماذا تجد هنا"));
+      var ul = mk("ul"); p.info.forEach(function (line) { ul.append(mk("li", line)); });
+      sec.append(ul); card.append(sec);
     }
-
     var acts = mk("div", null, "ic-actions");
-    var centerBtn = mk("button", "توسيط وتقريب 3D", "pb navy");
-    centerBtn.type = "button";
-    centerBtn.onclick = function () { focusPlace(p, true); };
-    acts.append(centerBtn);
+    var routeBtn = mk("button", "كيف أوصل لهنا؟", "pb gold"); routeBtn.type = "button";
+    routeBtn.onclick = function () { openRouteFinder(p.routeKey || "g1"); };
+    acts.append(routeBtn);
+
+    var centerBtn = mk("button", "تقريب 3D", "pb navy"); centerBtn.type = "button";
+    centerBtn.onclick = function () { focusPlace(p, true); }; acts.append(centerBtn);
 
     if (p.gmaps && p.gmaps.length === 2) {
-      var dirA = mk("a", "اتجاهات Google Maps", "pb gold");
-      dirA.href = "https://www.google.com/maps/dir/?api=1&destination=" + p.gmaps[0] + "," + p.gmaps[1];
-      dirA.target = "_blank";
-      dirA.rel = "noopener";
-      acts.append(dirA);
+      var dirA = mk("a", "Google Maps", "pb soft");
+      dirA.href = "https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=" + p.gmaps[0] + "," + p.gmaps[1];
+      dirA.target = "_blank"; dirA.rel = "noopener"; acts.append(dirA);
     }
     card.append(acts);
   }
 
+  var is2D = false;
   function focusPlace(p, closer) {
     var rad = Math.max(p.w, p.d);
-    var dist = closer ? Math.max(24, rad * 1.65) : Math.max(36, rad * 2.3);
-    var h = is2D ? dist * 1.45 : dist * 0.78;
-    var offZ = is2D ? 2 : dist * 0.85;
-    var offX = is2D ? 0 : dist * 0.42;
-    flyTo(
-      new THREE.Vector3(p.x + offX, h, p.z + offZ),
-      new THREE.Vector3(p.x, Math.min(p.h * 0.35, 3), p.z),
-      850
-    );
+    var dist = closer ? Math.max(22, rad * 1.4) : Math.max(32, rad * 1.95);
+    var h = is2D ? dist * 1.38 : dist * 0.65;
+    var offZ = is2D ? 2 : dist * 0.88;
+    var offX = is2D ? 0 : dist * 0.3;
+    flyTo(new THREE.Vector3(p.x + offX, h, p.z + offZ), new THREE.Vector3(p.x, Math.min(p.h * 0.35, 3), p.z), 820);
   }
 
   function selectPlace(id, doFly) {
-    var p = findPlace(id);
-    if (!p) return;
-    selectedId = id;
-    $("dirSheet").classList.remove("open");
-    showInfoCard(p);
-
-    var r = Math.max(p.w, p.d) * 0.62 + 1.8;
-    selRing.position.set(p.x, 0.45, p.z);
-    selRing.scale.set(r, r, 1);
-    selRing.visible = true;
-
+    var p = findPlace(id); if (!p) return;
+    selectedId = id; $("dirSheet").classList.remove("open"); showInfoCard(p);
+    var r = Math.max(p.w, p.d) * 0.56 + 1.6;
+    selRing.position.set(p.x, 0.52, p.z); selRing.scale.set(r, r, 1); selRing.visible = true;
     if (doFly) focusPlace(p, false);
   }
 
-  function clearSelection() {
-    selectedId = null;
-    selRing.visible = false;
-    $("infoCard").classList.add("hid");
-  }
+  function clearSelection() { selectedId = null; selRing.visible = false; $("infoCard").classList.add("hid"); }
 
-  // النقر على أي مبنى في المشهد (تمييز النقرة عن السحب)
-  var raycaster = new THREE.Raycaster();
-  var ptrDown = null;
-  canvas.addEventListener("pointerdown", function (e) {
-    ptrDown = { x: e.clientX, y: e.clientY, t: performance.now() };
-  });
+  var raycaster = new THREE.Raycaster(), ptrDown = null;
+  canvas.addEventListener("pointerdown", function (e) { ptrDown = { x: e.clientX, y: e.clientY, t: performance.now() }; });
   canvas.addEventListener("pointerup", function (e) {
     if (!ptrDown) return;
-    var dx = e.clientX - ptrDown.x, dy = e.clientY - ptrDown.y;
-    var dt = performance.now() - ptrDown.t;
-    ptrDown = null;
+    var dx = e.clientX - ptrDown.x, dy = e.clientY - ptrDown.y, dt = performance.now() - ptrDown.t; ptrDown = null;
     if (dx * dx + dy * dy > 64 || dt > 450) return;
     var rect = canvas.getBoundingClientRect();
-    var mouse = new THREE.Vector2(
-      ((e.clientX - rect.left) / rect.width) * 2 - 1,
-      -((e.clientY - rect.top) / rect.height) * 2 + 1
-    );
+    var mouse = new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
     raycaster.setFromCamera(mouse, camera);
     var hits = raycaster.intersectObjects(clickableMeshes, false);
-    if (hits.length) {
-      var pid = hits[0].object.userData.placeId;
-      if (pid) selectPlace(pid, true);
-    } else {
-      clearSelection();
-    }
+    if (hits.length && hits[0].object.userData.placeId) selectPlace(hits[0].object.userData.placeId, true);
+    else clearSelection();
   });
 
-  /* =====================================================
-     7. الفلاتر والبحث ودليل الأماكن وأزرار التحكم
-     ===================================================== */
-  function applyCategoryHighlight() {
-    PLACES.forEach(function (p) {
-      var g = placeGroups[p.id];
-      if (!g) return;
-      var match = activeCat === "all" || p.cat === activeCat;
-      g.scale.y = match ? 1 : 0.72;
-      g.traverse(function (ch) {
-        if (ch.isMesh && ch.material && ch.material.opacity !== undefined) {
-          // نبقي شفافية الغيوم والماء كما هي
-        }
-      });
-    });
-  }
-
   function renderCats() {
-    var bar = $("catBar");
-    bar.textContent = "";
-    var allBtn = mk("button", null, "cat-pill" + (activeCat === "all" ? " on" : ""));
-    allBtn.type = "button";
+    var bar = $("catBar"); bar.textContent = "";
+    var allBtn = mk("button", null, "cat-pill" + (activeCat === "all" ? " on" : "")); allBtn.type = "button";
     allBtn.append(mk("span", "الكل"), mk("small", String(PLACES.length)));
-    allBtn.onclick = function () { activeCat = "all"; updateUI(); };
-    bar.append(allBtn);
-
+    allBtn.onclick = function () { activeCat = "all"; updateUI(); }; bar.append(allBtn);
     CATS.forEach(function (c) {
       var cnt = PLACES.filter(function (p) { return p.cat === c.id; }).length;
-      var b = mk("button", null, "cat-pill" + (activeCat === c.id ? " on" : ""));
-      b.type = "button";
-      var d = mk("span", null, "cd");
-      d.style.background = c.color;
+      var b = mk("button", null, "cat-pill" + (activeCat === c.id ? " on" : "")); b.type = "button";
+      var d = mk("span", null, "cd"); d.style.background = c.color;
       b.append(d, mk("span", c.ar), mk("small", String(cnt)));
       b.onclick = function () {
-        activeCat = c.id;
-        updateUI();
-        // تحريك الكاميرا نحو مركز الفئة المختارة
+        activeCat = c.id; updateUI();
         var list = PLACES.filter(function (p) { return p.cat === c.id; });
         if (list.length) {
-          var sx = 0, sz = 0;
-          list.forEach(function (p) { sx += p.x; sz += p.z; });
-          var cx = sx / list.length, cz = sz / list.length;
-          flyTo(new THREE.Vector3(cx + 12, 82, cz + 92), new THREE.Vector3(cx, 0, cz), 800);
+          var sx = 0, sz = 0; list.forEach(function (p) { sx += p.x; sz += p.z; });
+          flyTo(new THREE.Vector3(sx / list.length + 8, 86, sz / list.length + 104), new THREE.Vector3(sx / list.length, 0, sz / list.length), 800);
         }
       };
       bar.append(b);
@@ -1524,19 +1827,15 @@ window.onerror = function (msg, src, line) {
   }
 
   function renderAreas() {
-    var tabs = $("areaTabs");
-    tabs.textContent = "";
+    var tabs = $("areaTabs"); tabs.textContent = "";
     ["all", "engineering", "central", "medical"].forEach(function (k) {
-      var b = mk("button", AREAS[k], "area-tab" + (activeArea === k ? " on" : ""));
-      b.type = "button";
-      b.onclick = function () { activeArea = k; renderDirectory(); renderAreas(); };
-      tabs.append(b);
+      var b = mk("button", AREAS[k], "area-tab" + (activeArea === k ? " on" : "")); b.type = "button";
+      b.onclick = function () { activeArea = k; renderDirectory(); renderAreas(); }; tabs.append(b);
     });
   }
 
   function renderDirectory() {
-    var grid = $("dirGrid");
-    grid.textContent = "";
+    var grid = $("dirGrid"); grid.textContent = "";
     var list = PLACES.filter(function (p) {
       if (activeCat !== "all" && p.cat !== activeCat) return false;
       if (activeArea !== "all" && p.area !== activeArea) return false;
@@ -1548,35 +1847,22 @@ window.onerror = function (msg, src, line) {
       return av - bv;
     });
     $("dirCount").textContent = list.length + " معلم";
-
     list.forEach(function (p) {
-      var b = mk("button", null, "dir-item");
-      b.type = "button";
-      var code = mk("span", p.code, "dir-code");
-      code.style.background = p.color;
+      var b = mk("button", null, "dir-item"); b.type = "button";
+      var code = mk("span", p.code, "dir-code"); code.style.background = p.color;
       var info = mk("div", null, "dir-info");
       info.append(mk("b", p.ar), mk("small", (AREAS[p.area] || "") + " · " + catObj(p.cat).ar));
-      b.append(code, info);
-      b.onclick = function () { selectPlace(p.id, true); };
-      grid.append(b);
+      b.append(code, info); b.onclick = function () { selectPlace(p.id, true); }; grid.append(b);
     });
   }
 
-  function updateUI() {
-    renderCats();
-    renderDirectory();
-    applyCategoryHighlight();
-  }
-
+  function updateUI() { renderCats(); renderDirectory(); }
   $("sheetToggle").onclick = function () { $("dirSheet").classList.toggle("open"); };
-  renderAreas();
-  updateUI();
+  renderAreas(); updateUI();
 
-  // البحث
   var q = $("q"), res = $("res");
   q.oninput = function () {
-    var t = norm(q.value.trim());
-    res.textContent = "";
+    var t = norm(q.value.trim()); res.textContent = "";
     if (!t) { res.classList.add("hid"); return; }
     var hits = PLACES.filter(function (p) {
       return norm(p.code + " " + p.ar + " " + p.en + " " + catObj(p.cat).ar + " " + (AREAS[p.area] || "")).indexOf(t) !== -1;
@@ -1586,27 +1872,21 @@ window.onerror = function (msg, src, line) {
       res.classList.remove("hid"); return;
     }
     hits.slice(0, 12).forEach(function (p) {
-      var li = mk("li");
-      var b = mk("button"); b.type = "button";
+      var li = mk("li"), b = mk("button"); b.type = "button";
       var rc = mk("span", p.code, "rc"); rc.style.background = p.color;
       var rm = mk("span", null, "rm");
       rm.append(mk("b", p.ar), mk("span", (AREAS[p.area] || "") + " · " + catObj(p.cat).ar));
       b.append(rc, rm);
-      b.onclick = function () {
-        res.classList.add("hid"); q.value = p.ar; selectPlace(p.id, true);
-      };
+      b.onclick = function () { res.classList.add("hid"); q.value = p.ar; selectPlace(p.id, true); };
       li.append(b); res.append(li);
     });
     res.classList.remove("hid");
   };
   document.addEventListener("click", function (e) { if (!e.target.closest(".sb")) res.classList.add("hid"); });
 
-  // أزرار الانتقال السريع للبيطري والمستشفى
   $("jumpG1").onclick = function () { selectPlace("vet-faculty", true); };
   $("jumpVH").onclick = function () { selectPlace("vet-hospital", true); };
 
-  // أزرار الشريط الجانبي (+ / - / بوصلة / 2D / أسماء / إعادة توسيط / ملء الشاشة)
-  var is2D = false;
   $("btnZoomIn").onclick = function () {
     var dir = camera.position.clone().sub(controls.target).multiplyScalar(0.75);
     if (dir.length() < controls.minDistance) dir.setLength(controls.minDistance);
@@ -1619,83 +1899,305 @@ window.onerror = function (msg, src, line) {
   };
   $("btnCompass").onclick = function () {
     var dist = camera.position.distanceTo(controls.target);
-    var h = is2D ? dist : dist * 0.62;
-    var z = is2D ? 2 : dist * 0.78;
-    flyTo(new THREE.Vector3(controls.target.x, h, controls.target.z + z), controls.target.clone(), 650);
+    flyTo(new THREE.Vector3(controls.target.x, is2D ? dist : dist * 0.58, controls.target.z + (is2D ? 2 : dist * 0.82)), controls.target.clone(), 650);
   };
   $("btn2D").onclick = function () {
-    is2D = !is2D;
-    $("btn2D").textContent = is2D ? "3D" : "2D";
-    $("btn2D").classList.toggle("on", is2D);
-    var dist = Math.max(55, camera.position.distanceTo(controls.target));
-    if (is2D) {
-      flyTo(new THREE.Vector3(controls.target.x, dist * 1.18, controls.target.z + 2), controls.target.clone(), 750);
-    } else {
-      flyTo(new THREE.Vector3(controls.target.x + 14, dist * 0.62, controls.target.z + dist * 0.78), controls.target.clone(), 750);
-    }
+    is2D = !is2D; $("btn2D").textContent = is2D ? "3D" : "2D"; $("btn2D").classList.toggle("on", is2D);
+    var dist = Math.max(58, camera.position.distanceTo(controls.target));
+    if (is2D) flyTo(new THREE.Vector3(controls.target.x, dist * 1.18, controls.target.z + 2), controls.target.clone(), 750);
+    else flyTo(new THREE.Vector3(controls.target.x + 8, dist * 0.58, controls.target.z + dist * 0.82), controls.target.clone(), 750);
   };
   $("btnLbl").onclick = function () {
-    labelMode = (labelMode + 1) % 3;
-    $("btnLbl").classList.toggle("on", labelMode !== 0);
+    labelMode = (labelMode + 1) % 3; $("btnLbl").classList.toggle("on", labelMode !== 0);
     toast(labelMode === 1 ? "عرض الأسماء: ذكي (أهم المعالم)" : (labelMode === 2 ? "عرض الأسماء: كل المباني" : "إخفاء الأسماء"));
   };
   $("btnReset").onclick = function () {
-    is2D = false;
-    $("btn2D").textContent = "2D";
-    $("btn2D").classList.remove("on");
-    clearSelection();
-    flyTo(DEFAULT_POS, DEFAULT_TGT, 850);
+    is2D = false; $("btn2D").textContent = "2D"; $("btn2D").classList.remove("on");
+    clearSelection(); flyTo(DEFAULT_POS, DEFAULT_TGT, 850);
   };
   $("btnFull").onclick = function () {
-    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-      document.documentElement.requestFullscreen().catch(function () {});
-    } else if (document.fullscreenElement && document.exitFullscreen) {
-      document.exitFullscreen().catch(function () {});
-    }
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
+    else if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
   };
 
-  // تبديل المظهر النهاري / الليلي (يغيّر واجهة الموقع + سماء وإضاءة المشهد 3D معاً!)
   function applyTheme(dark) {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     if (dark) {
-      scene.background.setHex(0x0c172a);
-      scene.fog.color.setHex(0x0c172a);
-      sunLight.intensity = 0.75;
-      sunLight.color.setHex(0xb8d0f8);
-      hemiLight.intensity = 0.55;
-      cloudMat.opacity = 0.16;
+      scene.background = skyNight; scene.fog.color.setHex(0x10203a);
+      sunLight.intensity = 0.72; sunLight.color.setHex(0xb8d2f8); hemiLight.intensity = 0.55;
     } else {
-      scene.background.setHex(0xdbeaf7);
-      scene.fog.color.setHex(0xdbeaf7);
-      sunLight.intensity = 1.25;
-      sunLight.color.setHex(0xfff6e5);
-      hemiLight.intensity = 0.88;
-      cloudMat.opacity = 0.72;
+      scene.background = skyDay; scene.fog.color.setHex(0xe3e4dc);
+      sunLight.intensity = 1.32; sunLight.color.setHex(0xfff4de); hemiLight.intensity = 0.9;
     }
   }
   applyTheme(localStorage.getItem("vet_theme") === "dark");
   $("thBtn").onclick = function () {
     var nextDark = document.documentElement.dataset.theme !== "dark";
-    localStorage.setItem("vet_theme", nextDark ? "dark" : "light");
-    applyTheme(nextDark);
+    localStorage.setItem("vet_theme", nextDark ? "dark" : "light"); applyTheme(nextDark);
   };
 
-  // تحديث الأبعاد عند تدوير الآيباد أو تغيير حجم الشاشة
+  /* =====================================================
+     15. أداة «كيف تصل لقاعتك؟» — خريطة الحرم الحقيقية (Leaflet + قمر صناعي + مسارات المشي)
+     ===================================================== */
+  var PTS = {
+    bus:      { name: "مجمع الباصات", lat: 32.494224, lng: 35.986271 },
+    gate:     { name: "بوابة الطلبة الرئيسية (15)", lat: 32.4950, lng: 35.9875 },
+    mall:     { name: "مجمع القاعات التدريسية (410)", lat: 32.49635, lng: 35.99252 },
+    med:      { name: "المجمع الطبي", lat: 32.4986, lng: 35.9912 },
+    kauh:     { name: "مستشفى الملك عبدالله الجامعي", lat: 32.5023, lng: 35.9922 },
+    lib:      { name: "المكتبة المركزية (U.L)", lat: 32.494667, lng: 35.990911 },
+    mosque:   { name: "مسجد الجامعة (12)", lat: 32.4962, lng: 35.9888 },
+    g1:       { name: "كلية الطب البيطري (G1)", lat: 32.493071, lng: 35.988352 },
+    arch:     { name: "كلية العمارة والتصميم (A4)", lat: 32.4922, lng: 35.9899 },
+    eng:      { name: "كلية الهندسة (E1)", lat: 32.4890, lng: 35.9908 },
+    agri:     { name: "كلية الزراعة (M1)", lat: 32.4899, lng: 35.9912 },
+    cit:      { name: "كلية الحاسوب و IT (N2)", lat: 32.4886, lng: 35.9913 },
+    football: { name: "ملعب كرة القدم (F.S)", lat: 32.4922, lng: 35.9936 },
+    lake:     { name: "بحيرة الجامعة", lat: 32.491074, lng: 35.983756 },
+    vh:       { name: "المستشفى البيطري التعليمي (V.H)", lat: 32.485842, lng: 35.986462 }
+  };
+
+  // مسارات المشي المختصرة الخاصة بطلبة التكنو (تُقرأ بالاتجاهين تلقائياً!)
+  var CUSTOM_ROUTES = {
+    "bus->g1": [[32.494224,35.986271],[32.493071,35.988352]],
+    "bus->lib": [[32.494251,35.986224],[32.494106,35.986502],[32.495742,35.987832],[32.494251,35.990589],[32.494667,35.990911]],
+    "bus->lake": [[32.493596,35.985688],[32.491128,35.983779],[32.491074,35.983756]]
+  };
+
+  var routeMap = null, routeLineBg = null, routeLine = null, walkerMarker = null, walkRaf = null, pinMarkers = {};
+
+  function haversine(a, b) {
+    var R = 6371000, dLat = (b[0] - a[0]) * Math.PI / 180, dLng = (b[1] - a[1]) * Math.PI / 180;
+    var s = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(a[0] * Math.PI / 180) * Math.cos(b[0] * Math.PI / 180) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.atan2(Math.sqrt(s), Math.sqrt(1 - s));
+  }
+  function pathLength(coords) {
+    var sum = 0;
+    for (var i = 1; i < coords.length; i++) sum += haversine(coords[i - 1], coords[i]);
+    return sum;
+  }
+
+  function initRouteMapOnce() {
+    if (routeMap) return true;
+    var mapEl = $("realRouteMap");
+    if (!window.L) {
+      mapEl.innerHTML = '<div style="display:grid;place-items:center;height:100%;padding:20px;text-align:center;color:#475569;direction:rtl">تعذّر تحميل الخريطة الحقيقية (تأكد من الاتصال بالإنترنت) — يمكنك فتح المسار مباشرة في Google Maps أدناه.</div>';
+      return false;
+    }
+
+    routeMap = L.map("realRouteMap", { zoomControl: true, attributionControl: false }).setView([32.4935, 35.9895], 16);
+    var satLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 });
+    var satLabels = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 });
+    var osmLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 });
+    var satGroup = L.layerGroup([satLayer, satLabels]).addTo(routeMap);
+
+    document.querySelectorAll("#layerSeg button").forEach(function (b) {
+      b.onclick = function () {
+        document.querySelectorAll("#layerSeg button").forEach(function (x) { x.classList.remove("on"); });
+        b.classList.add("on");
+        if (b.dataset.l === "sat") {
+          if (routeMap.hasLayer(osmLayer)) routeMap.removeLayer(osmLayer);
+          if (!routeMap.hasLayer(satGroup)) satGroup.addTo(routeMap);
+        } else {
+          if (routeMap.hasLayer(satGroup)) routeMap.removeLayer(satGroup);
+          if (!routeMap.hasLayer(osmLayer)) osmLayer.addTo(routeMap);
+        }
+      };
+    });
+
+    Object.keys(PTS).forEach(function (k) {
+      var p = PTS[k];
+      pinMarkers[k] = L.circleMarker([p.lat, p.lng], {
+        radius: (k === "bus" || k === "g1" || k === "vh") ? 7 : 5.5,
+        color: k === "bus" ? "#10b981" : "#d1aa5c",
+        weight: 2.5, fillColor: "#0f1f38", fillOpacity: 1
+      }).addTo(routeMap).bindTooltip(p.name, { direction: "top", offset: [0, -6] });
+    });
+
+    // وضع المطوّر لضبط المسارات والإحداثيات (?edit=1)
+    if (location.href.indexOf("edit=1") !== -1) {
+      $("routeEditorBar").classList.remove("hid");
+      var edMode = "route", draftPts = [], draftDots = L.layerGroup().addTo(routeMap);
+      function setEdMode(m) {
+        edMode = m;
+        $("edModeRoute").classList.toggle("gold", m === "route");
+        $("edModePin").classList.toggle("gold", m === "pin");
+        $("edHint").textContent = m === "route"
+          ? ("انقر نقاط المسار بالترتيب من «" + PTS[$("rtFrom").value].name + "» إلى «" + PTS[$("rtTo").value].name + "» ثم اضغط «نسخ الكود».")
+          : ("انقر على الموقع الحقيقي لـ «" + PTS[$("rtFrom").value].name + "» لتحديث إحداثياته ونسخها.");
+      }
+      function redrawDraft() {
+        draftDots.clearLayers();
+        draftPts.forEach(function (pt, i) {
+          L.circleMarker(pt, { radius: 5, color: "#fff", weight: 2, fillColor: i === 0 ? "#10b981" : "#f59e0b", fillOpacity: 1 }).addTo(draftDots);
+        });
+        if (draftPts.length >= 2) drawRoute(draftPts, pathLength(draftPts), "مسار قيد الرسم (" + draftPts.length + " نقطة)");
+      }
+      $("edModeRoute").onclick = function () { setEdMode("route"); };
+      $("edModePin").onclick = function () { setEdMode("pin"); };
+      $("edUndo").onclick = function () { draftPts.pop(); redrawDraft(); };
+      $("edClear").onclick = function () { draftPts = []; draftDots.clearLayers(); updateRoute(); };
+      $("edCopy").onclick = function () {
+        var fk = $("rtFrom").value, tk = $("rtTo").value, txt = "";
+        if (edMode === "pin") {
+          var p = PTS[fk];
+          txt = fk + ': { name: "' + p.name + '", lat: ' + p.lat.toFixed(6) + ', lng: ' + p.lng.toFixed(6) + ' },';
+        } else {
+          if (draftPts.length < 2) { toast("انقر نقطتين على الأقل لرسم المسار"); return; }
+          var arr = draftPts.map(function (pt) { return "[" + pt[0].toFixed(6) + "," + pt[1].toFixed(6) + "]"; }).join(",");
+          txt = '"' + fk + "->" + tk + '": [' + arr + "],";
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { toast("تم نسخ الكود ✓ ألصقه في map.html"); });
+        } else { prompt("انسخ الكود:", txt); }
+      };
+      routeMap.on("click", function (e) {
+        var lat = Number(e.latlng.lat.toFixed(6)), lng = Number(e.latlng.lng.toFixed(6));
+        if (edMode === "pin") {
+          var fk = $("rtFrom").value;
+          PTS[fk].lat = lat; PTS[fk].lng = lng;
+          if (pinMarkers[fk]) pinMarkers[fk].setLatLng([lat, lng]);
+          $("edHint").textContent = "تم تحديث «" + PTS[fk].name + "» إلى: " + lat + ", " + lng + " — اضغط «نسخ الكود».";
+          updateRoute();
+        } else { draftPts.push([lat, lng]); redrawDraft(); }
+      });
+      setEdMode("route");
+    }
+
+    $("rtPlayBtn").onclick = updateRoute;
+    $("rtFrom").onchange = updateRoute;
+    $("rtTo").onchange = updateRoute;
+    return true;
+  }
+
+  var walkerIcon = window.L ? L.divIcon({
+    className: "",
+    html: '<div class="walker-pin"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><path d="M9 20l2-6 3 2v4M13 10l-3 4M10 10l4 1 3-2"/></svg></div>',
+    iconSize: [24, 24],
+    iconAnchor: [12, 12]
+  }) : null;
+
+  function animateWalker(latlngs) {
+    if (walkRaf) { cancelAnimationFrame(walkRaf); walkRaf = null; }
+    if (!routeMap) return;
+    if (walkerMarker) routeMap.removeLayer(walkerMarker);
+    if (!latlngs || !latlngs.length || !walkerIcon) return;
+    walkerMarker = L.marker(latlngs[0], { icon: walkerIcon, zIndexOffset: 1000 }).addTo(routeMap);
+    if (latlngs.length < 2) return;
+
+    var cum = [0], total = 0;
+    for (var i = 1; i < latlngs.length; i++) { total += haversine(latlngs[i - 1], latlngs[i]); cum.push(total); }
+    if (total < 1) return;
+
+    var dur = Math.min(6200, Math.max(2600, total * 4.5));
+    var t0 = performance.now();
+    function step(now) {
+      if ($("routeOverlay").classList.contains("hid") || !routeMap) return;
+      var p = ((now - t0) % dur) / dur;
+      var targetD = p * total, seg = 0;
+      while (seg < cum.length - 2 && cum[seg + 1] < targetD) seg++;
+      var segLen = cum[seg + 1] - cum[seg] || 1;
+      var f = (targetD - cum[seg]) / segLen;
+      var lat = latlngs[seg][0] + (latlngs[seg + 1][0] - latlngs[seg][0]) * f;
+      var lng = latlngs[seg][1] + (latlngs[seg + 1][1] - latlngs[seg][1]) * f;
+      walkerMarker.setLatLng([lat, lng]);
+      walkRaf = requestAnimationFrame(step);
+    }
+    walkRaf = requestAnimationFrame(step);
+  }
+
+  function drawRoute(coords, distMeters, labelTag) {
+    if (!routeMap) return;
+    if (routeLineBg) routeMap.removeLayer(routeLineBg);
+    if (routeLine) routeMap.removeLayer(routeLine);
+    routeLineBg = L.polyline(coords, { color: "#0f1f38", weight: 8, opacity: 0.48 }).addTo(routeMap);
+    routeLine = L.polyline(coords, { color: "#f4dca4", weight: 4.5, dashArray: "10 8", opacity: 0.98 }).addTo(routeMap);
+    routeMap.fitBounds(routeLine.getBounds(), { padding: [36, 36], maxZoom: 17 });
+    animateWalker(coords);
+    var mins = Math.max(1, Math.round(distMeters / 75));
+    var a = PTS[$("rtFrom").value], b = PTS[$("rtTo").value];
+    $("rtSummary").textContent = a.name + " ← " + b.name + " · " + Math.round(distMeters) + " م (~" + mins + " دقيقة مشياً)" + (labelTag ? (" · " + labelTag) : "");
+  }
+
+  function getCustomRoute(fk, tk) {
+    if (CUSTOM_ROUTES[fk + "->" + tk]) return CUSTOM_ROUTES[fk + "->" + tk].slice();
+    if (CUSTOM_ROUTES[tk + "->" + fk]) return CUSTOM_ROUTES[tk + "->" + fk].slice().reverse();
+    return null;
+  }
+
+  function updateRoute() {
+    var fk = $("rtFrom").value, tk = $("rtTo").value;
+    var a = PTS[fk], b = PTS[tk];
+    if (!a || !b) return;
+    $("gmapsWalkBtn").href = "https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=" + a.lat + "," + a.lng + "&destination=" + b.lat + "," + b.lng;
+    if (!routeMap) return;
+
+    if (fk === tk) {
+      $("rtSummary").textContent = "اختر نقطتين مختلفتين لعرض مسار المشي داخل الجامعة";
+      routeMap.setView([a.lat, a.lng], 17);
+      if (routeLineBg) routeMap.removeLayer(routeLineBg);
+      if (routeLine) routeMap.removeLayer(routeLine);
+      animateWalker([[a.lat, a.lng]]);
+      return;
+    }
+
+    var custom = getCustomRoute(fk, tk);
+    if (custom && custom.length >= 2) {
+      drawRoute(custom, pathLength(custom), "مسار مشاة مختصر");
+      return;
+    }
+
+    $("rtSummary").textContent = "جاري حساب أقصر مسار مشي عبر ممرات التكنو...";
+    var url = "https://routing.openstreetmap.de/routed-foot/route/v1/foot/" + a.lng + "," + a.lat + ";" + b.lng + "," + b.lat + "?overview=full&geometries=geojson";
+    fetch(url).then(function (r) { return r.json(); }).then(function (data) {
+      if (!routeMap) return;
+      if (data && data.routes && data.routes[0] && data.routes[0].geometry && data.routes[0].geometry.coordinates.length) {
+        var coords = data.routes[0].geometry.coordinates.map(function (c) { return [c[1], c[0]]; });
+        drawRoute(coords, data.routes[0].distance, "ممرات المشاة");
+      } else {
+        var fb = [[a.lat, a.lng], [b.lat, b.lng]];
+        drawRoute(fb, haversine(fb[0], fb[1]), "مسار مباشر");
+      }
+    }).catch(function () {
+      if (!routeMap) return;
+      var fb = [[a.lat, a.lng], [b.lat, b.lng]];
+      drawRoute(fb, haversine(fb[0], fb[1]), "مسار مباشر");
+    });
+  }
+
+  function openRouteFinder(destKey) {
+    $("routeOverlay").classList.remove("hid");
+    if (destKey && PTS[destKey]) {
+      $("rtTo").value = destKey;
+      if ($("rtFrom").value === destKey) $("rtFrom").value = destKey === "bus" ? "g1" : "bus";
+    }
+    if (initRouteMapOnce()) {
+      setTimeout(function () {
+        if (routeMap) { routeMap.invalidateSize(); updateRoute(); }
+      }, 120);
+    }
+  }
+  function closeRouteFinder() {
+    $("routeOverlay").classList.add("hid");
+    if (walkRaf) { cancelAnimationFrame(walkRaf); walkRaf = null; }
+  }
+
+  $("openRouteBtn").onclick = function () { openRouteFinder(); };
+  $("closeRouteBtn").onclick = closeRouteFinder;
+  $("routeOverlay").addEventListener("click", function (e) { if (e.target === $("routeOverlay")) closeRouteFinder(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("routeOverlay").classList.contains("hid")) closeRouteFinder(); });
+
   window.addEventListener("resize", function () {
     var w = wrap.clientWidth, h = wrap.clientHeight;
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
+    camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h);
+    if (routeMap && !$("routeOverlay").classList.contains("hid")) routeMap.invalidateSize();
   });
 
-  /* =====================================================
-     8. حلقة الرسم والتحريك (60fps)
-     ===================================================== */
   var compassNeedle = $("compassNeedle");
   function animate(now) {
     requestAnimationFrame(animate);
     var t = now * 0.001;
-
     if (camAnim) {
       var p = Math.min((now - camAnim.t0) / camAnim.dur, 1);
       var ease = 1 - Math.pow(1 - p, 3);
@@ -1705,28 +2207,10 @@ window.onerror = function (msg, src, line) {
     }
     controls.update();
 
-    // تدوير إبرة البوصلة حسب زاوية الكاميرا
     var az = controls.getAzimuthalAngle ? controls.getAzimuthalAngle() : 0;
     compassNeedle.style.transform = "rotate(" + (az * 180 / Math.PI).toFixed(1) + "deg)";
-
-    // حركة لطيفة لمنارتي كلية الطب البيطري والمستشفى
-    for (var i = 0; i < beacons.length; i++) {
-      beacons[i].mesh.rotation.y = t * 1.2;
-      beacons[i].mesh.position.y = beacons[i].baseY + Math.sin(t * 2.2 + beacons[i].phase) * 0.55;
-    }
-    // نبضة حلقة التحديد الذهبية
-    if (selRing.visible) {
-      selRing.material.opacity = 0.62 + Math.sin(t * 4) * 0.28;
-    }
-    // لمعة خفيفة لمياه البحيرة
-    if (waterMesh) {
-      waterMesh.material.emissiveIntensity = 0.14 + Math.sin(t * 1.8) * 0.06;
-    }
-    // حركة هادئة للغيوم
-    for (var c = 0; c < clouds.length; c++) {
-      clouds[c].position.x += 0.025;
-      if (clouds[c].position.x > 165) clouds[c].position.x = -165;
-    }
+    if (selRing.visible) selRing.material.opacity = 0.62 + Math.sin(t * 4) * 0.28;
+    if (waterMesh) waterMesh.material.emissiveIntensity = 0.13 + Math.sin(t * 1.8) * 0.05;
 
     renderer.render(scene, camera);
     updateLabels();
@@ -1735,8 +2219,12 @@ window.onerror = function (msg, src, line) {
   requestAnimationFrame(animate);
   setTimeout(function () {
     $("loader").classList.add("done");
-    toast("اسحب بإصبعك للتدوير 360° واضغط على أي مبنى للتفاصيل", 4200);
-  }, 350);
+    if (location.href.indexOf("edit=1") !== -1 || location.hash === "#route") {
+      openRouteFinder();
+    } else {
+      toast("تم ضبط مساحات كل المباني وإضافة مسار الوصول لقاعتك ✓", 3800);
+    }
+  }, 320);
 })();
 </script>
 </body>
