@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0d1b33">
+<meta name="theme-color" content="#fbfbfd">
 <title>مساحتي | VetCommitto</title>
 <link rel="icon" href="logo.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -800,6 +800,88 @@ a{color:inherit;text-decoration:none}
   }
   .dm-note,.dm-course-card:first-child,.dm-pl-s.s3{opacity:1!important;transform:none!important}
 }
+/* =========================================================
+   الوضع العادي (Light): أبيض بنفس هوية المنصة
+   الوضع الداكن ما بتأثر فيه
+   ========================================================= */
+html[data-theme="light"]{
+  --cream:#ffffff;
+  --cream-2:#f5f7fa;
+  --rule:rgba(30,63,112,.08);
+  --cork-1:#ead9ba;
+  --cork-2:#ddc7a0;
+  --wood-edge:#c9ad7d;
+  --shadow-obj:0 12px 28px rgba(13,27,51,.12), 0 3px 8px rgba(13,27,51,.07);
+  --shadow-lift:0 26px 56px rgba(13,27,51,.20), 0 8px 18px rgba(13,27,51,.10);
+  --gold-ink:#8a6a25; /* ذهبي أغمق للنصوص عشان تنقرا على الأبيض */
+}
+
+/* الخلفية */
+html[data-theme="light"] body{
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse 68% 44% at 50% 80%, rgba(209,170,92,.20), transparent 68%),
+    radial-gradient(ellipse 90% 56% at 50% 6%, rgba(43,86,150,.08), transparent 64%),
+    linear-gradient(180deg,#fbfbfd 0%,#f5f7fa 55%,#edf0f5 100%);
+  background-attachment:fixed;
+}
+
+/* الهيدر */
+html[data-theme="light"] .topbar{background:rgba(251,251,253,.88);border-bottom:1px solid var(--line)}
+html[data-theme="light"] .brand-txt b{color:var(--navy)}
+html[data-theme="light"] .brand-txt small{color:var(--slate)}
+html[data-theme="light"] .u-chip{background:#fff;border-color:var(--card-border);color:var(--navy)}
+html[data-theme="light"] .u-chip:hover{border-color:var(--gold);color:var(--gold-ink)}
+html[data-theme="light"] .u-chip.rank{background:rgba(209,170,92,.14);border-color:rgba(209,170,92,.55);color:var(--gold-ink)}
+html[data-theme="light"] .top-pill{background:#fff;border-color:var(--card-border);color:var(--navy)}
+html[data-theme="light"] .top-pill:hover{background:rgba(209,170,92,.14);border-color:var(--gold);color:var(--gold-ink)}
+html[data-theme="light"] .top-pill.live-timer{background:rgba(209,170,92,.18);border-color:var(--gold);color:var(--gold-ink)}
+
+/* شريط الاسم */
+html[data-theme="light"] .name-bar{background:#fff;border-color:rgba(209,170,92,.65)}
+html[data-theme="light"] .name-bar label{color:var(--gold-ink)}
+html[data-theme="light"] .name-bar input{background:var(--btn-bg);border-color:var(--card-border);color:var(--ink)}
+html[data-theme="light"] .name-bar input::placeholder{color:var(--text-muted)}
+html[data-theme="light"] .nb-skip{background:var(--btn-bg);color:var(--slate)}
+
+/* المنتصف: العنوان والشعار */
+html[data-theme="light"] .hr-title{color:var(--navy);text-shadow:none}
+html[data-theme="light"] .hr-subtitle{color:var(--gold-ink);text-shadow:none}
+html[data-theme="light"] .hr-tagline{color:var(--slate);text-shadow:none}
+/* الشعار أبيض، فبحطه بدائرة كحلية بإطار ذهبي (نفس شعار هيدر المنصة) عشان ما يختفي على الأبيض */
+html[data-theme="light"] .hr-floating-logo{
+  width:124px;aspect-ratio:1/1;object-fit:contain;padding:18px;border-radius:50%;
+  background:linear-gradient(145deg,#0d1b33,#1e3f70);
+  border:2px solid var(--gold);
+  box-shadow:0 14px 34px rgba(13,27,51,.26), 0 0 0 7px rgba(209,170,92,.14);
+  filter:none;
+}
+
+/* التوهج الذهبي تحت الحلقة */
+html[data-theme="light"] .hr-aura{background:radial-gradient(ellipse at center, rgba(209,170,92,.26) 0%, rgba(209,170,92,.08) 44%, transparent 72%)}
+html[data-theme="light"] .hr-aura::after{border-color:rgba(209,170,92,.38);box-shadow:0 0 30px rgba(209,170,92,.22), inset 0 0 22px rgba(209,170,92,.12)}
+
+/* الشاشات الخلفية: أخفّها بالشفافية والتمويه بدل ما تصير رمادية */
+html[data-theme="light"] .hr-screen{filter:blur(var(--hr-bl,0px))}
+
+/* بطاقة الوصف والتحكم */
+html[data-theme="light"] .hr-detail-bar{background:#fff;border-color:rgba(209,170,92,.6)}
+html[data-theme="light"] .hr-detail-text strong{color:var(--navy)}
+html[data-theme="light"] .hr-detail-text p{color:var(--slate)}
+html[data-theme="light"] .hr-close-btn{background:var(--btn-bg);border-color:var(--card-border);color:var(--navy)}
+html[data-theme="light"] .hr-close-btn:hover{border-color:var(--gold);color:var(--gold-ink)}
+html[data-theme="light"] .hr-arrow{background:#fff;border-color:rgba(209,170,92,.55);color:var(--gold-ink)}
+html[data-theme="light"] .hr-arrow:hover{background:var(--gold);color:#0d1b33}
+html[data-theme="light"] .hr-dot{background:rgba(13,27,51,.18)}
+html[data-theme="light"] .hr-dot.on{background:var(--gold)}
+html[data-theme="light"] .hr-hint{color:var(--text-muted)}
+
+/* نافذة الأداة */
+html[data-theme="light"] .sheet-backdrop{background:rgba(13,27,51,.45)}
+html[data-theme="light"] .ts-body{background:var(--paper)}
+@media (max-width: 767px){
+  html[data-theme="light"] .hr-floating-logo{ width: 96px; padding: 14px; }
+}
 </style>
 </head>
 <body>
@@ -1450,7 +1532,7 @@ a{color:inherit;text-decoration:none}
     document.documentElement.setAttribute("data-theme", dk ? "dark" : "light");
     $("themeToggle").innerHTML = dk ? '<i data-lucide="sun" width="17"></i>' : '<i data-lucide="moon" width="17"></i>';
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", dk ? "#050912" : "#0d1b33");
+    if (meta) meta.setAttribute("content", dk ? "#050912" : "#fbfbfd");
     refreshIcons();
   }
   applyTheme(store.getStr("vet_theme", "light"));
