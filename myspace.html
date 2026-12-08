@@ -734,6 +734,21 @@ a{color:inherit;text-decoration:none}
 .empty-state{padding:22px 14px;border-radius:14px;text-align:center;background:var(--card-bg);border:1px dashed var(--card-border);color:var(--slate);font-size:12.5px;line-height:1.7}
 .empty-state b{display:block;color:var(--navy);margin-bottom:2px}
 
+
+/* ---------- النافذة العائمة للمؤقّت (Picture-in-Picture) ---------- */
+.pip-placeholder{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  text-align:center;padding:38px 20px;border-radius:18px;
+  background:var(--surface-soft);border:1.5px dashed var(--gold);color:var(--slate);
+  font-size:13.5px;line-height:1.7;
+}
+.pip-placeholder b{color:var(--navy);font-size:15px}
+.tool-panel.in-pip{display:block!important;padding:0}
+.tool-panel.in-pip .timer-main-grid{grid-template-columns:1fr;justify-items:center;gap:14px}
+.tool-panel.in-pip #pipTimerBtn{display:none!important}
+.top-pill.pip-on{background:rgba(209,170,92,.22)!important;border-color:var(--gold)!important;color:var(--gold-hi)!important}
+html[data-theme="light"] .top-pill.pip-on{color:var(--gold-ink)!important}
+
 /* شاشة التركيز الكاملة (متوافقة مع pet-timer.js عبر .big) */
 .focus-overlay{
   position:fixed;inset:0;z-index:220;
@@ -1197,6 +1212,9 @@ html[data-theme="light"] .ts-body{background:var(--paper)}
       </div>
     </div>
     <div class="ts-head-acts">
+      <button type="button" class="top-pill icon hid" id="sheetPipBtn" aria-label="نافذة عائمة (PiP)" title="نافذة عائمة فوق التطبيقات (PiP)">
+        <i data-lucide="picture-in-picture-2" width="16"></i>
+      </button>
       <button type="button" class="top-pill icon hid" id="sheetExpandFsBtn" aria-label="وضع التركيز بملء الشاشة" title="ملء الشاشة">
         <i data-lucide="maximize-2" width="16"></i>
       </button>
@@ -1243,6 +1261,9 @@ html[data-theme="light"] .ts-body{background:var(--paper)}
             </button>
             <button type="button" class="btn btn-ghost" id="resetTimerBtn">
               <i data-lucide="rotate-ccw" width="15"></i><span>إعادة ضبط</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="pipTimerBtn" title="تشغيل المؤقّت في نافذة عائمة فوق التطبيقات">
+              <i data-lucide="picture-in-picture-2" width="15"></i><span>عائم (PiP)</span>
             </button>
           </div>
 
@@ -1437,7 +1458,8 @@ html[data-theme="light"] .ts-body{background:var(--paper)}
   /* =========================================================
      1. أدوات مساعدة وتخزين محلي آمن (بنفس مفاتيح المنصة)
      ========================================================= */
-  const $ = (id) => document.getElementById(id);
+  let pipWin = null;
+  const $ = (id) => document.getElementById(id) || (pipWin ? pipWin.document.getElementById(id) : null);
   const BASE_TITLE = document.title;
   const reducedMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -1534,6 +1556,7 @@ html[data-theme="light"] .ts-body{background:var(--paper)}
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", dk ? "#050912" : "#fbfbfd");
     refreshIcons();
+      if (pipWin) pipWin.document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
   }
   applyTheme(store.getStr("vet_theme", "light"));
   $("themeToggle").addEventListener("click", () => {
@@ -1685,8 +1708,12 @@ html[data-theme="light"] .ts-body{background:var(--paper)}
     $("sheetTitle").textContent = meta.title;
     $("sheetSub").textContent = meta.sub;
     $("sheetExpandFsBtn").classList.toggle("hid", toolId !== "timer");
+    if ($("sheetPipBtn")) $("sheetPipBtn").classList.toggle("hid", toolId !== "timer" || !pipSupported);
 
-    document.querySelectorAll(".tool-panel").forEach((p) => p.classList.toggle("on", p.id === "panel-" + toolId));
+    document.querySelectorAll(".tool-panel").forEach((p) => {
+      const isActive = p.id === "panel-" + toolId || (toolId === "timer" && !!pipWin && p.id === "pipPlaceholder");
+      p.classList.toggle("on", isActive);
+    });
     $("sheetBackdrop").classList.add("on");
     $("toolSheet").classList.add("open");
     document.body.style.overflow = "hidden";
@@ -1694,7 +1721,7 @@ html[data-theme="light"] .ts-body{background:var(--paper)}
 
     /* إعادة ضبط مقاس كانفاس الحيوان 3D بعد ظهور النافذة */
     if (toolId === "timer") {
-      setTimeout(() => { window.petResize?.(); window.petTick?.(); }, 70);
+      setTimeout(() => { window.petResize?.(); window.petTick?.(); if (!hasDocPiP && hasVidPiP) prepVidPiP(); }, 70);
       setTimeout(() => { window.petResize?.(); }, 340);
     }
   }
@@ -1843,21 +1870,21 @@ html[data-theme="light"] .ts-body{background:var(--paper)}
     $("headerTimerBtn").textContent = mmss;
     $("headerTimerBtn").classList.toggle("hid", !T.running);
 
-    /* تحديث نص الزر بدون مسح عنصر data-t="toggle" الذي يقرأه pet-timer.js */
-    const lbl = T.running ? "إيقاف" : "ابدأ", ico = T.running ? "pause" : "play";
+    /* تحديث نص الزر بأيقونة SVG مباشرة لتعمل بسلاسة داخل النافذة العائمة PiP أيضاً */
+    const lbl = T.running ? "إيقاف" : "ابدأ";
+    const svgIcon = T.running
+      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="4" width="4" height="16" rx="1"></rect><rect x="6" y="4" width="4" height="16" rx="1"></rect></svg>'
+      : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>';
     $("startPauseTxt").textContent = lbl;
     const oldIco = $("startPauseBtn").querySelector("svg,i");
-    if (oldIco) {
-      const ni = document.createElement("i");
-      ni.setAttribute("data-lucide", ico); ni.setAttribute("width", "16");
-      oldIco.replaceWith(ni);
-    }
-    $("foToggleBtn").innerHTML = `<i data-lucide="${ico}" width="17"></i><span>${lbl}</span>`;
-    refreshIcons();
+    if (oldIco) oldIco.outerHTML = svgIcon;
+    $("foToggleBtn").innerHTML = svgIcon + `<span>${lbl}</span>`;
 
     document.title = T.running ? `${mmss} · ${BASE_TITLE}` : BASE_TITLE;
-    document.querySelectorAll("#presetChips .chip").forEach((c) => c.classList.toggle("on", c.dataset.preset === T.preset));
+    const chipsBox = $("presetChips");
+    if (chipsBox) chipsBox.querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c.dataset.preset === T.preset));
     $("customRow").classList.toggle("hid", T.preset !== "custom");
+    if (typeof drawVidPiP === "function" && inVidPiP()) drawVidPiP();
   }
 
   function syncTimer() {
@@ -1936,6 +1963,222 @@ html[data-theme="light"] .ts-body{background:var(--paper)}
     }
   });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && T.running) { syncTimer(); reqWL(); } });
+
+  /* ---------- النافذة العائمة للمؤقّت (Picture-in-Picture: كمبيوتر + آيباد/Safari) ---------- */
+  const hasDocPiP = "documentPictureInPicture" in window;
+  const _vidProbe = document.createElement("video");
+  const _hasWkPiP = typeof _vidProbe.webkitSetPresentationMode === "function";
+  const hasVidPiP = (!!document.pictureInPictureEnabled || _hasWkPiP) && typeof HTMLCanvasElement.prototype.captureStream === "function";
+  const pipSupported = hasDocPiP || hasVidPiP;
+
+  if (!pipSupported) {
+    $("pipTimerBtn")?.classList.add("hid");
+    $("sheetPipBtn")?.classList.add("hid");
+  }
+
+  let pipPanel = null, pipHold = null, pipInterval = null;
+  let vCv = null, vVid = null, vWorker = null, vGuard = false;
+
+  const inVidPiP = () => !!vVid && (document.pictureInPictureElement === vVid || vVid.webkitPresentationMode === "picture-in-picture");
+  const syncPipButtonState = () => {
+    const active = !!pipWin || inVidPiP();
+    $("sheetPipBtn")?.classList.toggle("pip-on", active);
+  };
+
+  /* 1) Document PiP للكمبيوتر (Chrome / Edge): ينقل لوح المؤقّت والرفيق 3D وكل الأزرار فعلياً */
+  async function openDocPiP() {
+    const panel = $("panel-timer");
+    if (!panel) return;
+    let w;
+    try {
+      w = await documentPictureInPicture.requestWindow({ width: 420, height: 670 });
+    } catch (e) {
+      showToast("تعذّر فتح النافذة العائمة: " + (e?.message || e));
+      return;
+    }
+    try {
+      pipWin = w;
+      pipPanel = panel;
+      const d = w.document;
+      [...document.styleSheets].forEach((ss) => {
+        try {
+          const st = d.createElement("style");
+          st.textContent = [...ss.cssRules].map((r) => r.cssText).join("");
+          d.head.appendChild(st);
+        } catch {
+          if (ss.href) {
+            const l = d.createElement("link");
+            l.rel = "stylesheet"; l.href = ss.href;
+            d.head.appendChild(l);
+          }
+        }
+      });
+      d.documentElement.lang = "ar";
+      d.documentElement.dir = "rtl";
+      const th = document.documentElement.getAttribute("data-theme") || "dark";
+      d.documentElement.setAttribute("data-theme", th);
+      d.body.style.cssText = "margin:0;padding:14px;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',sans-serif;overflow-y:auto";
+
+      pipHold = document.createElement("div");
+      pipHold.id = "pipPlaceholder";
+      pipHold.className = "tool-panel on";
+      pipHold.innerHTML = `<div class="pip-placeholder">
+        <b>المؤقّت يعمل الآن في النافذة العائمة</b>
+        <span>يمكنك تصغير المتصفح أو فتح محاضراتك وسيبقى المؤقّت والرفيق 3D أمامك.</span>
+        <button type="button" class="btn btn-gold" id="restorePipBtn">أعد المؤقّت هنا</button>
+      </div>`;
+      panel.replaceWith(pipHold);
+      panel.classList.add("on", "in-pip");
+      d.body.appendChild(panel);
+
+      pipHold.querySelector("#restorePipBtn")?.addEventListener("click", () => { try { pipWin?.close(); } catch {} });
+      pipInterval = w.setInterval(syncTimer, 400);
+      w.addEventListener("pagehide", restoreDocPiP);
+
+      paintTimer();
+      syncPipButtonState();
+      window.petKick?.();
+      setTimeout(() => window.petResize?.(), 140);
+    } catch (e) {
+      showToast("تعذّر تجهيز النافذة العائمة");
+      try { restoreDocPiP(); w.close(); } catch {}
+    }
+  }
+
+  function restoreDocPiP() {
+    if (!pipPanel) return;
+    try { if (pipWin && pipInterval) pipWin.clearInterval(pipInterval); } catch {}
+    pipInterval = null;
+    pipPanel.classList.remove("in-pip");
+    pipPanel.classList.toggle("on", openToolId === "timer");
+    if (pipHold && pipHold.parentNode) pipHold.replaceWith(pipPanel);
+    pipPanel = null; pipHold = null; pipWin = null;
+    paintTimer();
+    syncPipButtonState();
+    window.petKick?.();
+    setTimeout(() => window.petResize?.(), 150);
+  }
+
+  /* 2) Video PiP للآيباد وSafari: فيديو عائم حي يعرض الرفيق 3D والوقت مع التحكم بالتشغيل والإيقاف */
+  function drawVidPiP() {
+    if (!vCv) return;
+    const x = vCv.getContext("2d");
+    const total = (T.mode === "focus" ? T.focus : T.brk) * 60;
+    const prog = total > 0 ? Math.min(1, Math.max(0, (total - T.left) / total)) : 0;
+
+    x.fillStyle = "#0b1120";
+    x.fillRect(0, 0, 480, 270);
+
+    /* رسم كانفاس الحيوان 3D على اليسار */
+    const pc = $("ptCv");
+    if (pc && pc.width && pc.height) {
+      const side = Math.min(pc.width, pc.height);
+      try { x.drawImage(pc, (pc.width - side) / 2, 0, side, side, 6, 6, 258, 258); } catch {}
+    }
+
+    /* خط فاصل ذهبي خفيف */
+    x.fillStyle = "rgba(209, 170, 92, 0.28)";
+    x.fillRect(272, 28, 1.5, 214);
+
+    /* الوقت والحالة وشريط التقدّم على اليمين */
+    const tStr = fmtMMSS(T.left);
+    x.fillStyle = "#f1f5f9";
+    x.textAlign = "center";
+    x.direction = "ltr";
+    let fs = 64;
+    x.font = `800 ${fs}px Manrope, sans-serif`;
+    const tw = x.measureText(tStr).width;
+    if (tw > 184) { fs = Math.floor(fs * 184 / tw); x.font = `800 ${fs}px Manrope, sans-serif`; }
+    x.fillText(tStr, 376, 134);
+
+    x.fillStyle = "#f4dca4";
+    x.font = "700 20px 'IBM Plex Sans Arabic', sans-serif";
+    x.fillText(T.mode === "focus" ? "جلسة تركيز" : "استراحة", 376, 174);
+
+    /* شريط تقدّم ذهبي */
+    x.fillStyle = "rgba(255, 255, 255, 0.14)";
+    x.fillRect(298, 198, 156, 8);
+    x.fillStyle = "#d1aa5c";
+    x.fillRect(298, 198, Math.round(156 * prog), 8);
+
+    x.fillStyle = "#94a3b8";
+    x.font = "600 13px 'IBM Plex Sans Arabic', sans-serif";
+    x.fillText(T.running ? "يعمل الآن" : "متوقف مؤقتاً", 376, 232);
+  }
+
+  function vidPiPTick(on) {
+    if (on && !vWorker) {
+      vWorker = new Worker(URL.createObjectURL(new Blob(["setInterval(()=>postMessage(0),400)"])));
+      vWorker.onmessage = () => {
+        window.petTick?.();
+        if (T.running) syncTimer();
+        drawVidPiP();
+      };
+    } else if (!on && vWorker) {
+      vWorker.terminate();
+      vWorker = null;
+    }
+  }
+
+  function prepVidPiP() {
+    if (vVid || !hasVidPiP) return;
+    vCv = document.createElement("canvas");
+    vCv.width = 480; vCv.height = 270;
+    vVid = document.createElement("video");
+    vVid.muted = true; vVid.playsInline = true;
+    vVid.setAttribute("playsinline", ""); vVid.setAttribute("muted", "");
+    vVid.style.cssText = "position:fixed;right:8px;bottom:8px;width:64px;height:36px;opacity:.01;pointer-events:none;z-index:-1";
+    document.body.appendChild(vVid);
+    const onLeft = () => { if (!inVidPiP()) { vidPiPTick(false); syncPipButtonState(); } };
+    vVid.addEventListener("leavepictureinpicture", onLeft);
+    vVid.addEventListener("webkitpresentationmodechanged", onLeft);
+    vVid.addEventListener("pause", () => { if (!vGuard && inVidPiP() && T.running) pauseTimer(); });
+    vVid.addEventListener("play", () => { if (!vGuard && inVidPiP() && !T.running) startTimer(); });
+    drawVidPiP();
+    vVid.srcObject = vCv.captureStream(8);
+    vGuard = true;
+    vVid.play().catch(() => {}).finally(() => { vGuard = false; });
+  }
+
+  function openVidPiP() {
+    prepVidPiP();
+    if (!vVid) return showToast("المتصفح لا يدعم النافذة العائمة");
+    if (inVidPiP()) {
+      document.exitPictureInPicture ? document.exitPictureInPicture().catch(() => {}) : vVid.webkitSetPresentationMode("inline");
+      return;
+    }
+    drawVidPiP();
+    vGuard = true;
+    try {
+      if (vVid.paused) vVid.play().catch(() => {});
+      if (vVid.requestPictureInPicture) {
+        vVid.requestPictureInPicture()
+          .then(() => { vGuard = false; vidPiPTick(true); syncPipButtonState(); })
+          .catch((e) => { vGuard = false; showToast("تعذّر فتح PiP: " + (e?.message || e)); });
+      } else {
+        vVid.webkitSetPresentationMode("picture-in-picture");
+        vGuard = false; vidPiPTick(true); syncPipButtonState();
+      }
+    } catch (e) {
+      vGuard = false;
+      showToast("تعذّر فتح PiP: " + (e?.message || e));
+    }
+  }
+
+  function togglePiP() {
+    if (hasDocPiP) {
+      pipWin ? pipWin.close() : openDocPiP();
+    } else if (hasVidPiP) {
+      openVidPiP();
+    } else {
+      showToast("متصفحك الحالي لا يدعم النافذة العائمة (PiP)");
+    }
+  }
+
+  $("pipTimerBtn")?.addEventListener("click", togglePiP);
+  $("sheetPipBtn")?.addEventListener("click", togglePiP);
+  if (!hasDocPiP && hasVidPiP) prepVidPiP();
+
 
   /* =========================================================
      7. ملاحظات المكتب (just-vet-todos)
@@ -2584,7 +2827,7 @@ html[data-theme="light"] .ts-body{background:var(--paper)}
     if ('IntersectionObserver' in window) new IntersectionObserver((e) => { vis = stage.ownerDocument !== document || e[0].isIntersecting; if (vis) resize(); }).observe(stage);
 
     let bt; function say(m, ms = 1800) { bub.textContent = m; bub.classList.add('on'); clearTimeout(bt); bt = setTimeout(() => bub.classList.remove('on'), ms); }
-    function fl(e) { const s = document.createElement('span'); s.className = 'pt-fl'; s.textContent = e; s.style.left = (38 + Math.random() * 24) + '%'; stage.appendChild(s); setTimeout(() => s.remove(), 1600); }
+    function fl(e) { const s = (stage.ownerDocument || document).createElement('span'); s.className = 'pt-fl'; s.textContent = e; s.style.left = (38 + Math.random() * 24) + '%'; stage.appendChild(s); setTimeout(() => s.remove(), 1600); }
     function jump(h = 7) { if (jy <= 0) vy = h; }
     function wake() { sleepy = false; }
     const save = () => { store[kind] = { sessions, h: hunger, w: thirst, ts: Date.now() }; try { localStorage.setItem('vet_pet', JSON.stringify({ kind, pets: store })); } catch (e) {} };
