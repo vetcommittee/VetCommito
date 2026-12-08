@@ -446,64 +446,106 @@ a{color:inherit;text-decoration:none}
 .chk-item span{font-size:13px;font-weight:600;color:var(--navy)}
 .chk-item.done span{text-decoration:line-through;opacity:.75}
 
-/* المفكك التفاعلي لقاعات المول */
+/* المفكك التفاعلي الاحترافي ومجسم مجمع القاعات (المول) */
 .decoder-card{
-  background:linear-gradient(155deg,#0f1f38,#193663);color:#fff;
-  border-radius:20px;padding:20px;border:1.5px solid var(--gold);margin-bottom:16px;
+  background:linear-gradient(160deg,#0c1a30 0%,#152e55 58%,#102240 100%);
+  color:#fff;border-radius:22px;padding:20px;border:1.5px solid rgba(209,170,92,.65);
+  margin-bottom:18px;box-shadow:0 18px 42px rgba(10,22,42,.22);overflow:hidden;
 }
-.dec-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.dec-top h3{margin:0;font-size:17px;color:var(--gold-hi)}
-.dec-top p{margin:3px 0 0;font-size:12px;color:#c3d3ec}
-.dec-input-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dec-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.dec-top h3{margin:0;font-size:17px;color:var(--gold-hi);display:flex;align-items:center;gap:7px}
+.dec-top p{margin:4px 0 0;font-size:12px;color:#bdd0eb;line-height:1.6}
+.dec-input-box{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .dec-input{
-  width:155px;height:44px;border-radius:12px;border:2px solid var(--gold);
-  background:rgba(255,255,255,.1);color:#fff;padding:0 14px;
-  font:800 18px Manrope,sans-serif;text-align:center;text-transform:uppercase;direction:ltr;
+  width:142px;height:44px;border-radius:12px;border:2px solid var(--gold);
+  background:rgba(255,255,255,.1);color:#fff;padding:0 12px;
+  font:800 19px Manrope,sans-serif;text-align:center;text-transform:uppercase;direction:ltr;
+  letter-spacing:.08em;transition:.2s;
 }
-.dec-input::placeholder{color:rgba(255,255,255,.45);font-size:13px}
+.dec-input:focus{outline:none;background:rgba(255,255,255,.16);box-shadow:0 0 0 4px rgba(209,170,92,.28)}
+.dec-input::placeholder{color:rgba(255,255,255,.4);font-size:13px;letter-spacing:0}
 .dec-ex{display:flex;gap:5px;flex-wrap:wrap}
 .dec-ex button{
-  padding:6px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.22);
-  background:rgba(255,255,255,.08);color:#fff;font:700 12px Manrope,sans-serif;direction:ltr;
+  padding:6px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.07);color:#e2ecfa;font:700 11.5px Manrope,sans-serif;direction:ltr;transition:.15s;
 }
-.dec-ex button:hover{background:var(--gold);color:#0f1f38;border-color:var(--gold)}
-.dec-parts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
-.dec-part{
-  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
-  border-radius:14px;padding:12px;text-align:center;
-}
-.dec-part .dp-big{font:800 22px Manrope,sans-serif;color:var(--gold-hi);direction:ltr;line-height:1.2}
-.dec-part b{display:block;font-size:13px;margin-top:4px;color:#fff}
-.dec-part small{display:block;font-size:11px;color:#b8cae6;margin-top:2px}
-.dec-result{
-  padding:11px 14px;border-radius:12px;background:rgba(209,170,92,.18);
-  border:1px solid rgba(209,170,92,.5);font-size:13.5px;font-weight:700;color:#fff;text-align:center;
-}
-.mall-diagram{
-  display:grid;grid-template-columns:1fr 80px 1fr;gap:10px;align-items:end;
-  margin-top:16px;padding:16px;border-radius:16px;
-  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);direction:ltr;
-}
-.mall-wing{display:flex;flex-direction:column;gap:6px}
-.mw-label{text-align:center;font:800 12px Manrope,sans-serif;color:var(--gold-hi);letter-spacing:.08em;margin-bottom:2px}
-.mw-floor{
-  display:flex;align-items:center;justify-content:space-between;padding:9px 12px;
-  border-radius:11px;border:1.5px solid rgba(255,255,255,.18);
-  background:rgba(20,55,95,.55);color:#fff;font-size:12px;font-weight:700;transition:.2s;
-}
-.mw-floor:hover{border-color:var(--gold-hi);background:rgba(209,170,92,.22)}
-.mw-floor.lit{
-  background:var(--gold);color:#0f1f38;border-color:#fff;
-  box-shadow:0 0 0 3px rgba(244,220,164,.45);transform:scale(1.03);
-}
-.mw-floor span.fc{font:800 13px Manrope,sans-serif}
-.mw-floor small{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:11px;opacity:.9}
-.mall-center{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;color:#b8cae6;font-size:10.5px;text-align:center;padding-bottom:6px}
-.mall-plaza{
-  width:100%;height:54px;border-radius:10px;background:rgba(209,170,92,.24);
-  border:1px dashed var(--gold);display:grid;place-items:center;font-weight:700;color:var(--gold-hi);
-}
+.dec-ex button:hover,.dec-ex button.on{background:var(--gold);color:#0f1f38;border-color:var(--gold)}
 
+/* أزرار البناء السريع (جناح + طابق + رقم قاعة) */
+.dec-builder{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);margin-bottom:14px;
+}
+.db-grp{display:inline-flex;align-items:center;gap:4px;background:rgba(9,19,36,.45);padding:3px;border-radius:10px}
+.db-grp span.gl{font-size:10.5px;color:#9eb7da;padding:0 6px;font-weight:700}
+.db-btn{
+  border:0;background:transparent;color:#d6e3f5;padding:5px 10px;border-radius:7px;
+  font-size:11.5px;font-weight:700;transition:.15s;
+}
+.db-btn:hover{background:rgba(255,255,255,.1)}
+.db-btn.on{background:var(--gold);color:#0f1f38}
+.db-num-wrap{display:inline-flex;align-items:center;gap:4px;margin-inline-start:auto}
+.db-step{
+  width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.08);color:#fff;font:800 15px Manrope,sans-serif;
+  display:grid;place-items:center;
+}
+.db-step:hover{background:var(--gold);color:#0f1f38;border-color:var(--gold)}
+
+/* تفكيك الرمز البصري (3 بطاقات متصلة بالألوان) */
+.dec-tokens{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.dec-tok{
+  position:relative;border-radius:14px;padding:12px 10px;text-align:center;
+  background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14);transition:.25s;
+}
+.dec-tok.t-dir{border-top:3px solid #38bdf8}
+.dec-tok.t-flr{border-top:3px solid #f4dca4}
+.dec-tok.t-num{border-top:3px solid #34d399}
+.dec-tok .dt-char{font:800 26px Manrope,sans-serif;line-height:1.15;direction:ltr}
+.dec-tok.t-dir .dt-char{color:#7dd3fc}
+.dec-tok.t-flr .dt-char{color:#f4dca4}
+.dec-tok.t-num .dt-char{color:#6ee7b7}
+.dec-tok b{display:block;font-size:13px;color:#fff;margin-top:4px}
+.dec-tok small{display:block;font-size:10.5px;color:#a9c0e0;margin-top:2px}
+
+/* مجسم المول المعماري التفاعلي SVG */
+.mall-stage{
+  position:relative;border-radius:18px;overflow:hidden;
+  border:1.5px solid rgba(255,255,255,.16);
+  background:linear-gradient(180deg,#1b3b68 0%,#2b5a8e 48%,#c9b798 48.5%,#b59f7d 100%);
+  box-shadow:inset 0 0 36px rgba(0,0,0,.22);
+}
+.mall-stage svg{display:block;width:100%;height:auto}
+.mall-floor{cursor:pointer;transition:filter .2s, opacity .25s}
+.mall-floor .fl-glass{transition:fill .25s, stroke .25s, stroke-width .25s}
+.mall-floor:hover .fl-glass{fill:rgba(244,220,164,.42);stroke:#f4dca4;stroke-width:2}
+.mall-floor.dim{opacity:.52}
+.mall-floor.lit{opacity:1}
+.mall-floor.lit .fl-glass{fill:url(#goldGlowGrad);stroke:#fff6d6;stroke-width:2.6}
+.mall-floor .fl-badge rect{transition:fill .25s, stroke .25s}
+.mall-floor.lit .fl-badge rect{fill:#f4dca4;stroke:#0f1f38;stroke-width:2}
+.mall-floor.lit .fl-badge text{fill:#0f1f38}
+.wing-hdr{transition:opacity .25s, fill .25s}
+.wing-hdr.lit{fill:#f4dca4;opacity:1}
+.wing-hdr.dim{opacity:.45}
+
+/* بطاقة النتيجة وإرشاد الوصول للطابق */
+.dec-guide{
+  margin-top:14px;padding:12px 15px;border-radius:14px;
+  background:rgba(209,170,92,.16);border:1px solid rgba(209,170,92,.48);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.dec-guide strong{display:block;font-size:13.5px;color:#fff;margin-bottom:2px}
+.dec-guide span{display:block;font-size:12px;color:#dce7f7;line-height:1.6}
+.dec-pill-room{
+  padding:5px 12px;border-radius:999px;background:var(--gold);color:#0f1f38;
+  font:800 13px Manrope,sans-serif;direction:ltr;flex:none;
+}
+@media(max-width:640px){
+  .dec-tokens{grid-template-columns:1fr}
+  .db-num-wrap{margin-inline-start:0}
+}
 /* ===== خريطة المسار الحقيقية (Leaflet + قمر صناعي + OSRM Routing) ===== */
 .route-box{background:var(--card-2);border:1px solid var(--border);border-radius:18px;padding:16px;margin-top:14px}
 .route-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
@@ -950,16 +992,16 @@ a{color:inherit;text-decoration:none}
       short: "فك رمز قاعتك في مجمع القاعات التدريسية (المول) فوراً وشاهد مسار الوصول الحقيقي على القمر الصناعي.",
       render: function () {
         return (
-          '<div class="decoder-card">' +
+'<div class="decoder-card">' +
             '<div class="dec-top">' +
               '<div>' +
-                '<h3>المفكّك التفاعلي لرموز القاعات — مجمع القاعات التدريسية (المول / 410)</h3>' +
-                '<p>اكتب رمز قاعتك كما يظهر في جدولك (مثلاً SB13 أو NG7) أو اضغط على أي طابق بالمخطط أدناه:</p>' +
+                '<h3><i data-lucide="scan-search" width="18"></i>دليل تفكيك رموز القاعات — مجمع القاعات التدريسية (المول / 410)</h3>' +
+                '<p>اكتب رمز قاعتك أو اضغط مباشرة على أي طابق في مجسم المول التفاعلي أدناه لتحديد موقعها فوراً:</p>' +
               '</div>' +
-              '<div class="dec-input-row">' +
+              '<div class="dec-input-box">' +
                 '<input id="roomInput" class="dec-input" type="text" maxlength="6" value="SB13" placeholder="SB13" aria-label="رمز القاعة">' +
                 '<div class="dec-ex">' +
-                  '<button type="button" data-r="SB13">SB13</button>' +
+                  '<button type="button" data-r="SB13" class="on">SB13</button>' +
                   '<button type="button" data-r="SG04">SG04</button>' +
                   '<button type="button" data-r="SF11">SF11</button>' +
                   '<button type="button" data-r="NB08">NB08</button>' +
@@ -969,31 +1011,160 @@ a{color:inherit;text-decoration:none}
               '</div>' +
             '</div>' +
 
-            '<div class="dec-parts">' +
-              '<div class="dec-part"><div class="dp-big" id="dpDir">S</div><b id="dpDirTxt">الجهة الجنوبية (South)</b><small>الحرف الأول = اتجاه الجناح</small></div>' +
-              '<div class="dec-part"><div class="dp-big" id="dpFlr">B</div><b id="dpFlrTxt">الطابق الأول (1)</b><small>الحرف الثاني = رقم الطابق</small></div>' +
-              '<div class="dec-part"><div class="dp-big" id="dpNum">13</div><b id="dpNumTxt">القاعة رقم 13</b><small>الرقم = رقم القاعة</small></div>' +
+            '<div class="dec-builder">' +
+              '<div class="db-grp"><span class="gl">الجناح</span>' +
+                '<button type="button" class="db-btn on" data-dir="S">S · جنوب</button>' +
+                '<button type="button" class="db-btn" data-dir="N">N · شمال</button>' +
+              '</div>' +
+              '<div class="db-grp"><span class="gl">الطابق</span>' +
+                '<button type="button" class="db-btn on" data-flr="B">B · أول (1)</button>' +
+                '<button type="button" class="db-btn" data-flr="G">G · ثاني (2)</button>' +
+                '<button type="button" class="db-btn" data-flr="F">F · ثالث (3)</button>' +
+              '</div>' +
+              '<div class="db-num-wrap">' +
+                '<span style="font-size:11px;color:#9eb7da;font-weight:700">رقم القاعة:</span>' +
+                '<button type="button" class="db-step" id="rmMinus" aria-label="إنقاص رقم القاعة">−</button>' +
+                '<button type="button" class="db-step" id="rmPlus" aria-label="زيادة رقم القاعة">+</button>' +
+              '</div>' +
             '</div>' +
 
-            '<div class="dec-result" id="decSummary">قاعتك SB13 تقع في الجناح الجنوبي (South) · الطابق الأول (B) · قاعة رقم 13</div>' +
+            '<div class="dec-tokens">' +
+              '<div class="dec-tok t-dir"><div class="dt-char" id="dpDir">S</div><b id="dpDirTxt">الجهة الجنوبية (South)</b><small>الحرف الأول = اتجاه الجناح</small></div>' +
+              '<div class="dec-tok t-flr"><div class="dt-char" id="dpFlr">B</div><b id="dpFlrTxt">الطابق الأول (1)</b><small>الحرف الثاني = رقم الطابق</small></div>' +
+              '<div class="dec-tok t-num"><div class="dt-char" id="dpNum">13</div><b id="dpNumTxt">القاعة رقم 13</b><small>الرقم = رقم القاعة داخل الطابق</small></div>' +
+            '</div>' +
 
-            '<div class="mall-diagram">' +
-              '<div class="mall-wing">' +
-                '<div class="mw-label">SOUTH · الجناح الجنوبي</div>' +
-                '<button type="button" class="mw-floor" data-code="SF"><span class="fc">SF</span><small>الطابق الثالث (3)</small></button>' +
-                '<button type="button" class="mw-floor" data-code="SG"><span class="fc">SG</span><small>الطابق الثاني (2)</small></button>' +
-                '<button type="button" class="mw-floor lit" data-code="SB"><span class="fc">SB</span><small>الطابق الأول (1)</small></button>' +
+            '<div class="mall-stage">' +
+              '<svg id="mallSvg" viewBox="0 0 820 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="مجسم تفاعلي لمجمع القاعات التدريسية">' +
+                '<defs>' +
+                  '<linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">' +
+                    '<stop offset="0%" stop-color="#0f2547"/><stop offset="65%" stop-color="#295282"/><stop offset="100%" stop-color="#6089b5"/>' +
+                  '</linearGradient>' +
+                  '<linearGradient id="glassBlue" x1="0" y1="0" x2="1" y2="1">' +
+                    '<stop offset="0%" stop-color="#0c2d4a"/><stop offset="45%" stop-color="#19527a"/><stop offset="100%" stop-color="#0a2238"/>' +
+                  '</linearGradient>' +
+                  '<linearGradient id="stoneWall" x1="0" y1="0" x2="0" y2="1">' +
+                    '<stop offset="0%" stop-color="#dfbf8b"/><stop offset="55%" stop-color="#c9a067"/><stop offset="100%" stop-color="#a87e46"/>' +
+                  '</linearGradient>' +
+                  '<linearGradient id="stoneSide" x1="0" y1="0" x2="1" y2="0">' +
+                    '<stop offset="0%" stop-color="#9e7642"/><stop offset="100%" stop-color="#be955d"/>' +
+                  '</linearGradient>' +
+                  '<linearGradient id="goldGlowGrad" x1="0" y1="0" x2="1" y2="0">' +
+                    '<stop offset="0%" stop-color="#f5d07a" stop-opacity=".95"/><stop offset="50%" stop-color="#ffe7a8" stop-opacity=".98"/><stop offset="100%" stop-color="#d1aa5c" stop-opacity=".92"/>' +
+                  '</linearGradient>' +
+                  '<linearGradient id="plazaG" x1="0" y1="0" x2="0" y2="1">' +
+                    '<stop offset="0%" stop-color="#d7ccb8"/><stop offset="100%" stop-color="#bfb094"/>' +
+                  '</linearGradient>' +
+                '</defs>' +
+
+                /* السماء والأرضية والساحة */
+                '<rect x="0" y="0" width="820" height="246" fill="url(#skyG)"/>' +
+                '<polygon points="0,246 820,246 820,355 0,355" fill="url(#plazaG)"/>' +
+                '<line x1="255" y1="246" x2="170" y2="355" stroke="rgba(15,31,56,.12)" stroke-width="1.5"/>' +
+                '<line x1="410" y1="246" x2="410" y2="355" stroke="rgba(15,31,56,.12)" stroke-width="1.5"/>' +
+                '<line x1="565" y1="246" x2="650" y2="355" stroke="rgba(15,31,56,.12)" stroke-width="1.5"/>' +
+                '<g opacity=".35" stroke="#dbeafe" stroke-width="1.5">' +
+                  '<line x1="395" y1="138" x2="395" y2="180"/><line x1="422" y1="142" x2="422" y2="180"/>' +
+                  '<line x1="390" y1="150" x2="400" y2="150"/><line x1="417" y1="154" x2="427" y2="154"/>' +
+                '</g>' +
+
+                /* جسر الربط الزجاجي الأوسط */
+                '<rect x="295" y="178" width="230" height="68" fill="url(#glassBlue)" stroke="#0b1f33" stroke-width="1.5"/>' +
+                '<line x1="295" y1="201" x2="525" y2="201" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/>' +
+                '<line x1="295" y1="224" x2="525" y2="224" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/>' +
+                '<line x1="340" y1="178" x2="340" y2="246" stroke="rgba(255,255,255,.16)" stroke-width="1"/>' +
+                '<line x1="385" y1="178" x2="385" y2="246" stroke="rgba(255,255,255,.16)" stroke-width="1"/>' +
+                '<line x1="435" y1="178" x2="435" y2="246" stroke="rgba(255,255,255,.16)" stroke-width="1"/>' +
+                '<line x1="480" y1="178" x2="480" y2="246" stroke="rgba(255,255,255,.16)" stroke-width="1"/>' +
+
+                /* الجناح الجنوبي (SOUTH - يسار) */
+                '<text id="hdrS" class="wing-hdr lit" x="182" y="42" fill="#f4dca4" font-family="Manrope,sans-serif" font-size="20" font-weight="800" text-anchor="middle" letter-spacing="2">SOUTH</text>' +
+                '<text x="182" y="60" fill="#cbdcf5" font-size="11.5" font-weight="700" text-anchor="middle">الجناح الجنوبي</text>' +
+
+                '<g class="mall-floor" data-code="SF">' +
+                  '<path class="fl-glass" d="M 88,82 Q 200,98 312,158 L 312,188 Q 200,136 88,128 Z" fill="url(#glassBlue)" stroke="rgba(255,255,255,.32)" stroke-width="1.3"/>' +
+                  '<line x1="145" y1="91" x2="145" y2="134" stroke="rgba(255,255,255,.18)"/>' +
+                  '<line x1="205" y1="106" x2="205" y2="148" stroke="rgba(255,255,255,.18)"/>' +
+                  '<line x1="262" y1="130" x2="262" y2="167" stroke="rgba(255,255,255,.18)"/>' +
+                  '<g class="fl-badge"><rect x="150" y="99" width="66" height="25" rx="7" fill="#0f1f38" stroke="#d1aa5c" stroke-width="1.4"/><text x="183" y="116" fill="#fff" font-family="Manrope,sans-serif" font-size="12" font-weight="800" text-anchor="middle">SF · 3</text></g>' +
+                '</g>' +
+                '<g class="mall-floor" data-code="SG">' +
+                  '<path class="fl-glass" d="M 88,131 Q 200,139 312,190 L 312,218 Q 200,178 88,176 Z" fill="url(#glassBlue)" stroke="rgba(255,255,255,.32)" stroke-width="1.3"/>' +
+                  '<line x1="145" y1="137" x2="145" y2="179" stroke="rgba(255,255,255,.18)"/>' +
+                  '<line x1="205" y1="150" x2="205" y2="189" stroke="rgba(255,255,255,.18)"/>' +
+                  '<line x1="262" y1="169" x2="262" y2="204" stroke="rgba(255,255,255,.18)"/>' +
+                  '<g class="fl-badge"><rect x="150" y="146" width="66" height="25" rx="7" fill="#0f1f38" stroke="#d1aa5c" stroke-width="1.4"/><text x="183" y="163" fill="#fff" font-family="Manrope,sans-serif" font-size="12" font-weight="800" text-anchor="middle">SG · 2</text></g>' +
+                '</g>' +
+                '<g class="mall-floor lit" data-code="SB">' +
+                  '<path class="fl-glass" d="M 88,179 Q 200,181 312,220 L 312,250 Q 200,248 88,256 Z" fill="url(#glassBlue)" stroke="rgba(255,255,255,.32)" stroke-width="1.3"/>' +
+                  '<line x1="145" y1="181" x2="145" y2="253" stroke="rgba(255,255,255,.18)"/>' +
+                  '<line x1="205" y1="191" x2="205" y2="251" stroke="rgba(255,255,255,.18)"/>' +
+                  '<line x1="262" y1="206" x2="262" y2="250" stroke="rgba(255,255,255,.18)"/>' +
+                  '<g class="fl-badge"><rect x="150" y="203" width="66" height="25" rx="7" fill="#0f1f38" stroke="#d1aa5c" stroke-width="1.4"/><text x="183" y="220" fill="#fff" font-family="Manrope,sans-serif" font-size="12" font-weight="800" text-anchor="middle">SB · 1</text></g>' +
+                '</g>' +
+
+                /* بوابة الحجر الأردني اليسرى */
+                '<polygon points="22,64 88,78 88,266 22,276" fill="url(#stoneWall)" stroke="#8c6635" stroke-width="1.4"/>' +
+                '<polygon points="88,78 100,82 100,262 88,266" fill="url(#stoneSide)"/>' +
+                '<rect x="38" y="182" width="32" height="86" fill="#0d1e33" opacity=".82"/>' +
+                '<rect x="42" y="102" width="5" height="26" fill="#5e4321"/><rect x="52" y="104" width="5" height="26" fill="#5e4321"/><rect x="62" y="106" width="5" height="26" fill="#5e4321"/>' +
+
+                /* الجناح الشمالي (NORTH - يمين) */
+                '<text id="hdrN" class="wing-hdr dim" x="638" y="42" fill="#f4dca4" font-family="Manrope,sans-serif" font-size="20" font-weight="800" text-anchor="middle" letter-spacing="2">NORTH</text>' +
+                '<text x="638" y="60" fill="#cbdcf5" font-size="11.5" font-weight="700" text-anchor="middle">الجناح الشمالي</text>' +
+
+                '<g class="mall-floor" data-code="NF">' +
+                  '<path class="fl-glass" d="M 732,82 Q 620,98 508,158 L 508,188 Q 620,136 732,128 Z" fill="url(#glassBlue)" stroke="rgba(255,255,255,.32)" stroke-width="1.3"/>' +
+                  '<line x1="675" y1="91" x2="675" y2="134" stroke="rgba(255,255,255,.18)"/>' +
+                  '<line x1="615" y1="106" x2="615" y2="148" stroke="rgba(255,255,255,.18)"/>' +
+                  '<line x1="558" y1="130" x2="558" y2="167" stroke="rgba(255,255,255,.18)"/>' +
+                  '<g class="fl-badge"><rect x="604" y="99" width="66" height="25" rx="7" fill="#0f1f38" stroke="#d1aa5c" stroke-width="1.4"/><text x="637" y="116" fill="#fff" font-family="Manrope,sans-serif" font-size="12" font-weight="800" text-anchor="middle">NF · 3</text></g>' +
+                '</g>' +
+                '<g class="mall-floor" data-code="NG">' +
+                  '<path class="fl-glass" d="M 732,131 Q 620,139 508,190 L 508,218 Q 620,178 732,176 Z" fill="url(#glassBlue)" stroke="rgba(255,255,255,.32)" stroke-width="1.3"/>' +
+                  '<line x1="675" y1="137" x2="675" y2="179" stroke="rgba(255,255,255,.18)"/>' +
+                  '<line x1="615" y1="150" x2="615" y2="189" stroke="rgba(255,255,255,.18)"/>' +
+                  '<line x1="558" y1="169" x2="558" y2="204" stroke="rgba(255,255,255,.18)"/>' +
+                  '<g class="fl-badge"><rect x="604" y="146" width="66" height="25" rx="7" fill="#0f1f38" stroke="#d1aa5c" stroke-width="1.4"/><text x="637" y="163" fill="#fff" font-family="Manrope,sans-serif" font-size="12" font-weight="800" text-anchor="middle">NG · 2</text></g>' +
+                '</g>' +
+                '<g class="mall-floor" data-code="NB">' +
+                  '<path class="fl-glass" d="M 732,179 Q 620,181 508,220 L 508,250 Q 620,248 732,256 Z" fill="url(#glassBlue)" stroke="rgba(255,255,255,.32)" stroke-width="1.3"/>' +
+                  '<line x1="675" y1="181" x2="675" y2="253" stroke="rgba(255,255,255,.18)"/>' +
+                  '<line x1="615" y1="191" x2="615" y2="251" stroke="rgba(255,255,255,.18)"/>' +
+                  '<line x1="558" y1="206" x2="558" y2="250" stroke="rgba(255,255,255,.18)"/>' +
+                  '<g class="fl-badge"><rect x="604" y="203" width="66" height="25" rx="7" fill="#0f1f38" stroke="#d1aa5c" stroke-width="1.4"/><text x="637" y="220" fill="#fff" font-family="Manrope,sans-serif" font-size="12" font-weight="800" text-anchor="middle">NB · 1</text></g>' +
+                '</g>' +
+
+                /* بوابة الحجر الأردني اليمنى */
+                '<polygon points="798,64 732,78 732,266 798,276" fill="url(#stoneWall)" stroke="#8c6635" stroke-width="1.4"/>' +
+                '<polygon points="732,78 720,82 720,262 732,266" fill="url(#stoneSide)"/>' +
+                '<rect x="750" y="182" width="32" height="86" fill="#0d1e33" opacity=".82"/>' +
+                '<rect x="753" y="106" width="5" height="26" fill="#5e4321"/><rect x="763" y="104" width="5" height="26" fill="#5e4321"/><rect x="773" y="102" width="5" height="26" fill="#5e4321"/>' +
+
+                /* الكتلة الحجرية الوسطى المنخفضة بالساحة + الأشجار */
+                '<polygon points="318,224 440,224 452,232 452,292 318,292" fill="url(#stoneWall)" stroke="#8c6635" stroke-width="1.2"/>' +
+                '<polygon points="440,224 452,232 452,292 440,286" fill="url(#stoneSide)"/>' +
+                '<g fill="#2e6b34" opacity=".9">' +
+                  '<circle cx="486" cy="264" r="11"/><circle cx="498" cy="269" r="9"/><circle cx="290" cy="272" r="10"/><circle cx="534" cy="274" r="9"/>' +
+                '</g>' +
+                '<text x="410" y="332" fill="#2c3a4f" font-size="12" font-weight="700" text-anchor="middle">الساحة الوسطى لمجمع القاعات التدريسية (410) — اضغط على أي طابق لاستكشافه</text>' +
+
+                /* دبوس الموقع النابض الذي ينتقل تلقائياً للطابق المختار */
+                '<g id="mallPin" transform="translate(242,222)">' +
+                  '<circle r="15" fill="#10b981" opacity=".32"><animate attributeName="r" values="10;21;10" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".45;.08;.45" dur="1.6s" repeatCount="indefinite"/></circle>' +
+                  '<circle r="8" fill="#10b981" stroke="#fff" stroke-width="2.4"/>' +
+                  '<rect x="-32" y="-36" width="64" height="22" rx="11" fill="#0f1f38" stroke="#f4dca4" stroke-width="1.5"/>' +
+                  '<text id="mallPinTxt" x="0" y="-21" fill="#f4dca4" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">SB13</text>' +
+                '</g>' +
+              '</svg>' +
+            '</div>' +
+
+            '<div class="dec-guide">' +
+              '<div>' +
+                '<strong id="decSummary">القاعة SB13: الجناح الجنوبي (South) · الطابق الأول (B) · قاعة 13</strong>' +
+                '<span id="decTip">ادخل الساحة الوسطى واتجه للجناح الجنوبي (يسارك وأنت مقابل للمجمع) — الطابق الأول مباشرة على مستوى الساحة السفلية.</span>' +
               '</div>' +
-              '<div class="mall-center">' +
-                '<div class="mall-plaza">الساحة<br>الوسطى</div>' +
-                '<span>مجمع 410</span>' +
-              '</div>' +
-              '<div class="mall-wing">' +
-                '<div class="mw-label">NORTH · الجناح الشمالي</div>' +
-                '<button type="button" class="mw-floor" data-code="NF"><span class="fc">NF</span><small>الطابق الثالث (3)</small></button>' +
-                '<button type="button" class="mw-floor" data-code="NG"><span class="fc">NG</span><small>الطابق الثاني (2)</small></button>' +
-                '<button type="button" class="mw-floor" data-code="NB"><span class="fc">NB</span><small>الطابق الأول (1)</small></button>' +
-              '</div>' +
+              '<span class="dec-pill-room" id="decRoomPill">SB13</span>' +
             '</div>' +
           '</div>' +
 
@@ -1055,35 +1226,108 @@ a{color:inherit;text-decoration:none}
         );
       },
       init: function () {
-        /* 1. المفكّك التفاعلي لرموز المول */
+      /* 1. المفكّك التفاعلي الاحترافي ومجسم المول */
         var inp = $("roomInput");
+        var pinCoords = {
+          SF: [242, 134], SG: [242, 174], SB: [242, 222],
+          NF: [578, 134], NG: [578, 174], NB: [578, 222]
+        };
+        var floorNames = { B: "الطابق الأول (1)", G: "الطابق الثاني (2)", F: "الطابق الثالث (3)" };
+        var floorTips = {
+          B: "الطابق الأول (B) — على مستوى الساحة السفلية مباشرة دون الحاجة لصعود الأدراج.",
+          G: "الطابق الثاني (G) — اصعد درجاً واحداً من الساحة الوسطى أو استخدم المصعد.",
+          F: "الطابق الثالث (F) — الطابق العلوي الأخير؛ اصعد عبر الدرج أو المصعد الجانبي."
+        };
+        var curDir = "S", curFlr = "B", curNum = 13;
+
+        function syncBuilderUI(d, f, rawCode) {
+          document.querySelectorAll(".db-btn[data-dir]").forEach(function (b) { b.classList.toggle("on", b.dataset.dir === d); });
+          document.querySelectorAll(".db-btn[data-flr]").forEach(function (b) { b.classList.toggle("on", b.dataset.flr === f); });
+          document.querySelectorAll(".dec-ex button").forEach(function (b) { b.classList.toggle("on", b.dataset.r === rawCode); });
+        }
+
         function decode(raw) {
-          var s = String(raw || "").trim().toUpperCase().replace(/\s+/g, "");
+          var s = String(raw || "").trim().toUpperCase().replace(/[\s\-]+/g, "");
           var m = s.match(/^([SN])([BGF])(\d{1,3})?$/);
-          document.querySelectorAll(".mw-floor").forEach(function (f) { f.classList.remove("lit"); });
+          var floors = document.querySelectorAll(".mall-floor");
+          var pin = $("mallPin");
+
           if (!m) {
+            floors.forEach(function (el) { el.classList.remove("lit", "dim"); });
+            $("hdrS").classList.remove("dim"); $("hdrN").classList.remove("dim");
+            pin.style.display = "none";
             $("dpDir").textContent = "?"; $("dpDirTxt").textContent = "أدخل S أو N";
             $("dpFlr").textContent = "?"; $("dpFlrTxt").textContent = "أدخل B أو G أو F";
             $("dpNum").textContent = "—"; $("dpNumTxt").textContent = "رقم القاعة";
-            $("decSummary").textContent = "اكتب رمز قاعة من مجمع القاعات التدريسية مثل: SB13 أو NG7 أو SF04";
+            $("decRoomPill").textContent = s || "—";
+            if (/^(G|M|N|C|D|P|PH|A|E|CH)\d/i.test(s) || /^(31[1-5]|41[1-5])$/.test(s)) {
+              $("decSummary").textContent = "الرمز " + s + " يتبع مباني الكليات أو المدرجات (ليس داخل المول 410)";
+              $("decTip").textContent = "ابحث عن هذا الرمز مباشرة في الخريطة 3D أو خريطة الحرم الحقيقية بالأسفل لمعرفة موقعه.";
+            } else {
+              $("decSummary").textContent = "اكتب رمز قاعة من مجمع القاعات (المول) مثل: SB13 أو NG07 أو SF11";
+              $("decTip").textContent = "أو اضغط مباشرة على أي طابق داخل مجسم المول بالأعلى.";
+            }
             return;
           }
-          var d = m[1], f = m[2], n = m[3] || "—";
+
+          var d = m[1], f = m[2], n = m[3] || "";
+          curDir = d; curFlr = f;
+          if (n) curNum = parseInt(n, 10) || 1;
+          var code2 = d + f;
           var dirAr = d === "S" ? "الجهة الجنوبية (South)" : "الجهة الشمالية (North)";
-          var flrMap = { B: "الطابق الأول (1)", G: "الطابق الثاني (2)", F: "الطابق الثالث (3)" };
+          var sideTip = d === "S"
+            ? "ادخل الساحة الوسطى واتجه للجناح الجنوبي (يسارك وأنت مقابل للمجمع) — "
+            : "ادخل الساحة الوسطى واتجه للجناح الشمالي (يمينك وأنت مقابل للمجمع) — ";
+
           $("dpDir").textContent = d; $("dpDirTxt").textContent = dirAr;
-          $("dpFlr").textContent = f; $("dpFlrTxt").textContent = flrMap[f];
-          $("dpNum").textContent = n; $("dpNumTxt").textContent = n === "—" ? "اختر رقم القاعة" : ("القاعة رقم " + n);
-          $("decSummary").textContent = "القاعة " + s + " تقع في " + dirAr + " · " + flrMap[f] + (n !== "—" ? (" · رقم القاعة " + n) : "");
-          var target = document.querySelector('.mw-floor[data-code="' + d + f + '"]');
-          if (target) target.classList.add("lit");
+          $("dpFlr").textContent = f; $("dpFlrTxt").textContent = floorNames[f];
+          $("dpNum").textContent = n || "—";
+          $("dpNumTxt").textContent = n ? ("القاعة رقم " + n) : "اختر رقم القاعة";
+          $("decRoomPill").textContent = s;
+          $("decSummary").textContent = "القاعة " + s + ": " + dirAr + " · " + floorNames[f] + (n ? (" · قاعة " + n) : "");
+          $("decTip").textContent = sideTip + floorTips[f];
+
+          floors.forEach(function (el) {
+            var isHit = el.dataset.code === code2;
+            el.classList.toggle("lit", isHit);
+            el.classList.toggle("dim", !isHit);
+          });
+          $("hdrS").classList.toggle("lit", d === "S"); $("hdrS").classList.toggle("dim", d !== "S");
+          $("hdrN").classList.toggle("lit", d === "N"); $("hdrN").classList.toggle("dim", d !== "N");
+
+          var xy = pinCoords[code2];
+          if (xy) {
+            pin.style.display = "block";
+            pin.setAttribute("transform", "translate(" + xy[0] + "," + xy[1] + ")");
+            $("mallPinTxt").textContent = s;
+          }
+          syncBuilderUI(d, f, s);
         }
+
+        function setFromBuilder() {
+          var numStr = curNum < 10 ? ("0" + curNum) : String(curNum);
+          inp.value = curDir + curFlr + numStr;
+          decode(inp.value);
+        }
+
         inp.oninput = function () { decode(inp.value); };
         document.querySelectorAll(".dec-ex button").forEach(function (b) {
           b.onclick = function () { inp.value = b.dataset.r; decode(inp.value); };
         });
-        document.querySelectorAll(".mw-floor").forEach(function (b) {
-          b.onclick = function () { inp.value = b.dataset.code + "12"; decode(inp.value); };
+        document.querySelectorAll(".db-btn[data-dir]").forEach(function (b) {
+          b.onclick = function () { curDir = b.dataset.dir; setFromBuilder(); };
+        });
+        document.querySelectorAll(".db-btn[data-flr]").forEach(function (b) {
+          b.onclick = function () { curFlr = b.dataset.flr; setFromBuilder(); };
+        });
+        $("rmMinus").onclick = function () { curNum = Math.max(1, curNum - 1); setFromBuilder(); };
+        $("rmPlus").onclick = function () { curNum = Math.min(40, curNum + 1); setFromBuilder(); };
+        document.querySelectorAll(".mall-floor").forEach(function (el) {
+          el.onclick = function () {
+            curDir = el.dataset.code[0];
+            curFlr = el.dataset.code[1];
+            setFromBuilder();
+          };
         });
         decode(inp.value);
 
