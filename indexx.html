@@ -66,52 +66,72 @@
       
       .topbar { height: 74px; background: var(--nav-bg); border-bottom: 1px solid var(--nav-border); display: flex; align-items: center; position: sticky; top: 0; z-index: 60; transition: 0.3s; }
       .navrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-      .brand { display: flex; align-items: center; gap: 13px; min-width: 0; flex: 0 1 auto; }
+      .brand { display: flex; align-items: center; gap: 13px; min-width: 0; flex: 0 0 auto; }
       .brand-logo { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); box-shadow: 0 3px 10px rgba(13, 27, 51, 0.15); background: #0d1b33; flex: none; }
       .brand-name { font-size: 14px; line-height: 1.45; font-weight: 700; color: var(--navy); }
       .brand-name small { display: block; color: var(--slate); font-size: 10px; font-weight: 500; }
 
-      /* شريط التنقل والقوائم المنسدلة للّابتوب والآيباد (>= 860px) */
-      .desktop-nav { display: flex; align-items: center; gap: 6px; margin-inline-start: auto; }
+      /* شريط التنقل بالمنتصف للّابتوب والآيباد (>= 900px) — بدون أي إطار غريب */
+      .desktop-nav { display: flex; align-items: center; justify-content: center; gap: 4px; margin-inline: auto; }
       .nav-link, .dd-trigger {
-        height: 40px; padding: 0 14px; border-radius: 11px; border: 1px solid transparent;
-        background: transparent; color: var(--navy); font-size: 13px; font-weight: 600;
-        display: inline-flex; align-items: center; gap: 7px; transition: 0.2s; white-space: nowrap;
+        height: 40px; padding: 0 14px; border-radius: 10px; border: 0;
+        background: transparent; color: var(--navy); font-size: 13.5px; font-weight: 600;
+        display: inline-flex; align-items: center; gap: 6px; transition: color 0.18s, background-color 0.18s; white-space: nowrap;
       }
-      .nav-link:hover, .dd-trigger:hover, .nav-dd.open .dd-trigger { background: var(--btn-bg); color: var(--purple); }
-      .nav-link.myspace-pill {
-        background: rgba(209, 170, 92, 0.14); border-color: rgba(209, 170, 92, 0.55); color: var(--navy);
+      .nav-link:hover, .dd-trigger:hover, .nav-dd.open .dd-trigger {
+        background: var(--btn-bg); color: var(--purple);
       }
-      .nav-link.myspace-pill i { color: var(--gold); }
-      .nav-link.myspace-pill:hover { background: var(--gold); color: #0d1b33; border-color: var(--gold); }
-      .nav-link.myspace-pill:hover i { color: #0d1b33; }
 
       .nav-dd { position: relative; }
-      .dd-trigger .dd-chev { transition: transform 0.22s ease; color: var(--slate); }
+      .dd-trigger .dd-chev { transition: transform 0.22s ease; color: var(--slate); margin-top: 1px; }
       .nav-dd.open .dd-trigger .dd-chev { transform: rotate(180deg); color: var(--purple); }
+
+      /* جسر غير مرئي لمنع إغلاق القائمة أثناء تحريك الماوس من الزر للبطاقة */
+      .dd-menu::after { content: ""; position: absolute; top: -14px; left: 0; right: 0; height: 14px; }
+      /* سهم علوي صغير يشير للزر */
+      .dd-menu::before {
+        content: ""; position: absolute; top: -6px; right: 50%;
+        width: 11px; height: 11px; background: var(--card-bg);
+        border-top: 1px solid var(--card-border); border-right: 1px solid var(--card-border);
+        transform: translateX(50%) rotate(-45deg);
+      }
       .dd-menu {
-        position: absolute; top: calc(100% + 10px); left: 0; min-width: 245px;
-        background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px;
-        padding: 8px; box-shadow: 0 20px 50px rgba(13, 27, 51, 0.16);
-        opacity: 0; visibility: hidden; transform: translateY(8px);
+        position: absolute; top: calc(100% + 10px); right: 50%;
+        width: 286px; background: var(--card-bg); border: 1px solid var(--card-border);
+        border-radius: 16px; padding: 8px;
+        box-shadow: 0 20px 48px rgba(13, 27, 51, 0.13), 0 4px 12px rgba(13, 27, 51, 0.05);
+        opacity: 0; visibility: hidden;
+        transform: translateX(50%) translateY(8px);
         transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s; z-index: 80;
       }
-      .nav-dd.open .dd-menu { opacity: 1; visibility: visible; transform: translateY(0); }
-      .dd-menu a {
-        display: flex; align-items: center; gap: 11px; padding: 10px 12px; border-radius: 10px;
-        color: var(--navy); font-size: 13px; font-weight: 500; transition: 0.18s;
-      }
-      .dd-menu a:hover { background: var(--btn-bg); color: var(--purple); }
-      .dd-menu a i { color: var(--purple); flex: none; }
-      .dd-sep { height: 1px; background: var(--line); margin: 6px 8px; }
-      .dd-label { font-size: 10.5px; font-weight: 700; color: var(--text-muted); padding: 6px 12px 4px; }
+      .nav-dd.open .dd-menu { opacity: 1; visibility: visible; transform: translateX(50%) translateY(0); }
 
-      .theme-icon-btn {
+      .dd-item {
+        display: flex; align-items: center; gap: 12px; padding: 10px 11px; border-radius: 12px;
+        text-align: right; transition: background-color 0.18s;
+      }
+      .dd-item:hover { background: var(--btn-bg); }
+      .dd-ico {
+        width: 36px; height: 36px; border-radius: 10px; flex: none;
+        background: var(--btn-bg); color: var(--purple);
+        display: grid; place-items: center; transition: 0.18s;
+      }
+      .dd-item:hover .dd-ico { background: var(--purple); color: #fff; }
+      .dd-txt { min-width: 0; flex: 1; }
+      .dd-txt b { display: block; font-size: 13px; font-weight: 700; color: var(--navy); line-height: 1.35; }
+      .dd-item:hover .dd-txt b { color: var(--purple); }
+      .dd-txt small { display: block; font-size: 11px; color: var(--slate); margin-top: 2px; line-height: 1.4; }
+
+      .dd-sep { height: 1px; background: var(--line); margin: 6px 10px; }
+      .dd-label { font-size: 10.5px; font-weight: 700; color: var(--text-muted); padding: 4px 12px 2px; }
+
+      .nav-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+      .nav-icon-btn {
         width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--line);
         background: var(--card-bg); color: var(--navy); display: grid; place-items: center;
-        flex: none; transition: 0.2s; margin-inline-start: 4px;
+        flex: none; transition: 0.2s;
       }
-      .theme-icon-btn:hover { background: var(--btn-bg); border-color: var(--gold); color: var(--purple); }
+      .nav-icon-btn:hover { background: var(--btn-bg); border-color: var(--purple); color: var(--purple); }
 
       /* زر الدراور يظهر على الموبايل فقط (< 860px) */
       .menu-btn { width: 44px; height: 44px; border: 1px solid var(--line); background: var(--card-bg); border-radius: 12px; display: none; place-items: center; color: var(--navy); flex: none; transition: 0.2s; }
@@ -320,11 +340,11 @@
       .footer-logo { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.1); }
       
       /* على الشاشات الكبيرة والآيباد (>= 860px): إلغاء الدراور تماماً والاعتماد على القائمة المنسدلة */
-      @media (min-width: 860px) {
+      @media (min-width: 900px) {
         .drawer, .drawer-overlay { display: none !important; }
       }
-      @media (max-width: 859px) {
-        .desktop-nav { display: none; }
+      @media (max-width: 899px) {
+        .desktop-nav, .desktop-only-btn { display: none; }
         .menu-btn { display: grid; }
         .course-shell { grid-template-columns: 100%; gap: 24px; }
         .category-list { flex-direction: row; overflow-x: auto; padding-bottom: 10px; }
@@ -354,36 +374,58 @@
           <span class="brand-name">المنصة الأكاديمية - VetCommitto<small>لجنة الطب والجراحة البيطرية</small></span>
         </a>
 
-        <!-- قائمة اللابتوب والآيباد (بديل الدراور) -->
+        <!-- روابط وقوائم المنتصف للّابتوب والآيباد -->
         <nav class="desktop-nav" aria-label="التنقل الرئيسي">
-          <a href="myspace.html" class="nav-link myspace-pill">
-            <i data-lucide="sparkles" width="16"></i>مساحتي
-          </a>
+          <a href="myspace.html" class="nav-link">مساحتي</a>
+          <a href="Qsbank.html" class="nav-link">بنك الأسئلة</a>
 
           <div class="nav-dd">
             <button type="button" class="dd-trigger" aria-expanded="false" aria-haspopup="true">
-              <i data-lucide="book-open" width="16"></i>الأدوات الدراسية
+              أدوات الطالب
               <i data-lucide="chevron-down" width="14" class="dd-chev"></i>
             </button>
             <div class="dd-menu" role="menu">
-              <a href="Qsbank.html"><i data-lucide="database" width="16"></i>بنك الأسئلة</a>
-              <a href="tree.html"><i data-lucide="git-branch" width="16"></i>الخطة الشجرية</a>
-              <a href="exams.html"><i data-lucide="calendar" width="16"></i>جدول الامتحانات</a>
-              <a href="gpa.html"><i data-lucide="calculator" width="16"></i>حاسبة المعدل</a>
+              <a href="tree.html" class="dd-item">
+                <span class="dd-ico"><i data-lucide="git-branch" width="17"></i></span>
+                <span class="dd-txt"><b>الخطة الشجرية</b><small>تصفّح خطتك الدراسية والمواد المتاحة</small></span>
+              </a>
+              <a href="gpa.html" class="dd-item">
+                <span class="dd-ico"><i data-lucide="calculator" width="17"></i></span>
+                <span class="dd-txt"><b>حاسبة المعدل</b><small>احسب معدلك الفصلي والتراكمي</small></span>
+              </a>
+              <a href="exams.html" class="dd-item">
+                <span class="dd-ico"><i data-lucide="calendar" width="17"></i></span>
+                <span class="dd-txt"><b>جدول الامتحانات</b><small>مواعيد الامتحانات الأكاديمية القادمة</small></span>
+              </a>
+              <a href="rules.html" class="dd-item">
+                <span class="dd-ico"><i data-lucide="shield-alert" width="17"></i></span>
+                <span class="dd-txt"><b>نظام الـ 87 ساعة</b><small>ضوابط وشروط الساعات المقطوعة</small></span>
+              </a>
             </div>
           </div>
 
           <div class="nav-dd">
             <button type="button" class="dd-trigger" aria-expanded="false" aria-haspopup="true">
-              <i data-lucide="compass" width="16"></i>الكلية واللجنة
+              اللجنة والكلية
               <i data-lucide="chevron-down" width="14" class="dd-chev"></i>
             </button>
             <div class="dd-menu" role="menu">
-              <a href="rules.html"><i data-lucide="shield-alert" width="16"></i>نظام الـ 87 ساعة</a>
-              <a href="doctors.html"><i data-lucide="users" width="16"></i>إيميلات الدكاترة</a>
-              <a href="honor.html"><i data-lucide="trophy" width="16"></i>لوحة الشرف</a>
-              <a href="guide.html"><i data-lucide="help-circle" width="16"></i>كيف تستخدم المنصة</a>
-              <a href="about.html"><i data-lucide="info" width="16"></i>عن اللجنة</a>
+              <a href="about.html" class="dd-item">
+                <span class="dd-ico"><i data-lucide="info" width="17"></i></span>
+                <span class="dd-txt"><b>عن اللجنة</b><small>تعرّف على لجنة الطب والجراحة البيطرية</small></span>
+              </a>
+              <a href="doctors.html" class="dd-item">
+                <span class="dd-ico"><i data-lucide="users" width="17"></i></span>
+                <span class="dd-txt"><b>إيميلات الدكاترة</b><small>التواصل الرسمي مع أعضاء الهيئة التدريسية</small></span>
+              </a>
+              <a href="honor.html" class="dd-item">
+                <span class="dd-ico"><i data-lucide="trophy" width="17"></i></span>
+                <span class="dd-txt"><b>لوحة الشرف</b><small>الطلبة المتفوقون والمتميزون</small></span>
+              </a>
+              <a href="guide.html" class="dd-item">
+                <span class="dd-ico"><i data-lucide="help-circle" width="17"></i></span>
+                <span class="dd-txt"><b>كيف تستخدم المنصة</b><small>دليل سريع للاستفادة من خدمات المنصة</small></span>
+              </a>
               <div id="desktopLinksWrap" hidden>
                 <div class="dd-sep"></div>
                 <div class="dd-label">روابط مفيدة</div>
@@ -391,20 +433,24 @@
               </div>
             </div>
           </div>
-
-          <button class="theme-icon-btn" id="desktopThemeToggle" type="button" aria-label="تبديل المظهر" title="تبديل الوضع الداكن">
-            <i data-lucide="moon" width="18"></i>
-          </button>
         </nav>
 
-        <!-- زر الدراور للموبايل فقط -->
-        <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="drawer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
-        </button>
+        <!-- أزرار اليسار -->
+        <div class="nav-actions">
+          <button class="nav-icon-btn desktop-only-btn" id="navSearchBtn" type="button" aria-label="البحث عن مساق" title="البحث عن مساق">
+            <i data-lucide="search" width="17"></i>
+          </button>
+          <button class="nav-icon-btn desktop-only-btn" id="desktopThemeToggle" type="button" aria-label="تبديل المظهر" title="تبديل الوضع الداكن">
+            <i data-lucide="moon" width="17"></i>
+          </button>
+          <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="drawer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -716,22 +762,50 @@
           this.el("themeToggle")?.addEventListener("click", () => this.toggleTheme());
           this.el("desktopThemeToggle")?.addEventListener("click", () => this.toggleTheme());
 
-          /* تفعيل القوائم المنسدلة بالضغط (يعمل بسلاسة على الآيباد واللابتوب) */
+          this.el("navSearchBtn")?.addEventListener("click", () => {
+            const s = this.el("courseSearch");
+            if (!s) return;
+            s.scrollIntoView({ behavior: "smooth", block: "center" });
+            setTimeout(() => s.focus(), 260);
+          });
+
+          /* تفعيل القوائم المنسدلة بالمرور (hover) على اللابتوب وبالضغط على الآيباد */
           const dds = Array.from(document.querySelectorAll(".nav-dd"));
+          const canHover = () => window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+          const openDD = (dd) => {
+            dds.forEach(other => {
+              if (other !== dd) {
+                other.classList.remove("open");
+                other.querySelector(".dd-trigger")?.setAttribute("aria-expanded", "false");
+              }
+            });
+            dd.classList.add("open");
+            dd.querySelector(".dd-trigger")?.setAttribute("aria-expanded", "true");
+          };
           const closeAllDD = () => dds.forEach(dd => {
             dd.classList.remove("open");
             dd.querySelector(".dd-trigger")?.setAttribute("aria-expanded", "false");
           });
           dds.forEach(dd => {
+            let hoverTm = null;
             const btn = dd.querySelector(".dd-trigger");
+            dd.addEventListener("mouseenter", () => {
+              if (!canHover()) return;
+              clearTimeout(hoverTm);
+              openDD(dd);
+            });
+            dd.addEventListener("mouseleave", () => {
+              if (!canHover()) return;
+              hoverTm = setTimeout(() => {
+                dd.classList.remove("open");
+                btn?.setAttribute("aria-expanded", "false");
+              }, 140);
+            });
             btn?.addEventListener("click", (e) => {
               e.stopPropagation();
               const wasOpen = dd.classList.contains("open");
               closeAllDD();
-              if (!wasOpen) {
-                dd.classList.add("open");
-                btn.setAttribute("aria-expanded", "true");
-              }
+              if (!wasOpen) openDD(dd);
             });
           });
           document.addEventListener("click", (e) => { if (!e.target.closest(".nav-dd")) closeAllDD(); });
@@ -1022,7 +1096,11 @@
           const desktopTarget = this.el("desktopDropdownLinks");
           if (desktopTarget) {
             this.el("desktopLinksWrap").hidden = false;
-            desktopTarget.innerHTML = markup;
+            desktopTarget.innerHTML = links.map(l => `
+              <a href="${this.esc(l.url)}" target="_blank" rel="noopener noreferrer" class="dd-item">
+                <span class="dd-ico"><i data-lucide="${this.esc(l.icon || "external-link")}" width="17"></i></span>
+                <span class="dd-txt"><b>${this.esc(l.title || l.name)}</b><small>رابط خارجي مفيد</small></span>
+              </a>`).join("");
           }
           this.icons();
         },
