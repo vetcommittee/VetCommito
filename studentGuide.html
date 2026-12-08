@@ -200,23 +200,30 @@ a{color:inherit;text-decoration:none}
 [data-theme="dark"] .folder-front{
   background:linear-gradient(155deg, #274a80 0%, #193763 52%, #12284a 100%);
 }
+/* أثناء نزول الأوراق أول الدخول: الجيب يكون مفتوحاً للأمام لاستقبال الأوراق (مثل video_1 00:07.25) */
+.desk-stage.is-dropping .folder-front{
+  transform:rotateX(34deg) scaleY(.88);
+  box-shadow:
+    0 18px 34px rgba(10,22,42,.24),
+    inset 0 2px 0 rgba(255,255,255,.16);
+}
 /* لمسة حيوية ناعمة عند تمرير الماوس على الملف وهو مغلق */
-.folder-front:hover{
-  transform:rotateX(14deg);
+.desk-stage:not(.is-dropping) .folder-front:hover{
+  transform:rotateX(16deg);
   filter:brightness(1.05);
 }
-/* عند الفتح: الجيب يميل للأمام وينكمش ظهر الملف بأناقة أسفل الشبكة */
+/* عند الفتح: الجيب يميل للأمام ويبقى خلف الصف السفلي بأناقة كما بالفيديو */
 .desk-stage.is-open .folder-front{
-  transform:rotateX(40deg) scaleY(.82);
+  transform:rotateX(38deg) scaleY(.84);
   box-shadow:
     0 18px 34px rgba(10,22,42,.24),
     inset 0 2px 0 rgba(255,255,255,.14);
 }
 .desk-stage.is-open .folder-front:hover{
-  transform:rotateX(32deg) scaleY(.86);
+  transform:rotateX(30deg) scaleY(.88);
 }
 .desk-stage.is-open .folder-back-wrap{
-  height:218px;
+  height:252px;
 }
 @media(max-width:520px){
   .folder-tab-label{font-size:12.5px;top:11px}
@@ -230,39 +237,75 @@ a{color:inherit;text-decoration:none}
   pointer-events:none;
 }
 
-/* ===== بطاقات الأوراق البيضاء النقية ===== */
+/* ===== بطاقات الأوراق البيضاء النقية (حاوية خارجية للموضع + داخلية لحركة الرفع الناعم عند الهوفر) ===== */
 .paper-card{
   position:absolute;top:0;left:0;
+  cursor:grab;
+  touch-action:none;
+  will-change:transform, opacity;
+  transition:
+    transform .66s cubic-bezier(.22,1.06,.36,1),
+    opacity .36s ease;
+}
+.paper-card.drop-fall{
+  transition:
+    transform .52s cubic-bezier(.22,1,.32,1),
+    opacity .26s ease;
+}
+.paper-card.dragging{
+  cursor:grabbing;
+  transition:none !important;
+}
+.paper-card.pre-drop{
+  opacity:0;
+  pointer-events:none;
+}
+/* طبقة الورقة الداخلية: تعطي حركة الرفع والطفو الناعم عند المرور عليها بدون تعارض مع السحب أو التوزيع */
+.paper-inner{
+  width:100%;height:100%;
   background:var(--paper);
   border:1px solid var(--border);
   border-radius:14px;
   box-shadow:var(--paper-shadow);
   padding:18px 16px 14px;
   display:flex;flex-direction:column;justify-content:space-between;
-  text-align:right;cursor:grab;
-  touch-action:none;
-  will-change:transform, opacity;
+  text-align:right;
+  will-change:transform, box-shadow;
   transition:
-    transform .68s cubic-bezier(.22,1.05,.36,1),
-    opacity .45s ease,
-    box-shadow .22s ease,
+    transform .36s cubic-bezier(.22,1.28,.36,1),
+    box-shadow .28s ease,
     border-color .22s ease;
 }
-.paper-card:hover{
-  border-color:rgba(28,53,94,.28);
-  box-shadow:0 18px 38px rgba(15,31,56,.14);
+/* حركة الرفع الواضحة والناعمة للأوراق في الشبكة المفتوحة (مطابقة للفيديو 00:00–00:03 و 00:10–00:13) */
+.desk-stage.is-open .paper-card:not(.dragging):hover{
+  z-index:55 !important;
 }
-[data-theme="dark"] .paper-card:hover{border-color:var(--gold)}
-.paper-card.dragging{
-  cursor:grabbing;
-  transition:box-shadow .15s ease, border-color .15s ease !important;
-  box-shadow:0 26px 56px rgba(15,31,56,.26) !important;
-  border-color:var(--gold) !important;
+.desk-stage.is-open .paper-card:not(.dragging):hover .paper-inner{
+  transform:translate3d(0,-16px,0) scale(1.03);
+  border-color:rgba(28,53,94,.26);
+  box-shadow:0 22px 44px rgba(15,31,56,.16), 0 6px 14px rgba(15,31,56,.07);
 }
-.paper-card.pre-drop{
-  opacity:0;
-  pointer-events:none;
+/* لمسة بروز لطيفة عند تمرير الماوس على أي ورقة وهي داخل الملف المغلق */
+.desk-stage:not(.is-open):not(.is-dropping) .paper-card:not(.dragging):hover .paper-inner{
+  transform:translate3d(0,-18px,0) scale(1.02);
+  border-color:rgba(28,53,94,.26);
+  box-shadow:0 18px 36px rgba(15,31,56,.15);
 }
+[data-theme="dark"] .paper-card:not(.dragging):hover .paper-inner{
+  border-color:var(--gold);
+  box-shadow:0 22px 44px rgba(0,0,0,.55);
+}
+.paper-card.dragging .paper-inner{
+  box-shadow:0 26px 56px rgba(15,31,56,.26);
+  border-color:var(--gold);
+  transform:scale(1.04);
+}
+/* تمييز طفيف لـ "اقرأ القسم ←" عند المرور على الورقة */
+.paper-card:hover .pc-read i,
+.paper-card:hover .pc-read svg{
+  transform:translateX(-3px);
+}
+.pc-read i, .pc-read svg{transition:transform .22s ease}
 .pc-top{display:flex;flex-direction:column;gap:6px}
 .pc-head{display:flex;align-items:baseline;gap:6px}
 .pc-num{
@@ -471,7 +514,6 @@ a{color:inherit;text-decoration:none}
 }
 .dec-ex button:hover,.dec-ex button.on{background:var(--gold);color:#0f1f38;border-color:var(--gold)}
 
-/* أزرار البناء السريع (جناح + طابق + رقم قاعة) */
 .dec-builder{
   display:flex;align-items:center;gap:8px;flex-wrap:wrap;
   padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);
@@ -493,7 +535,6 @@ a{color:inherit;text-decoration:none}
 }
 .db-step:hover{background:var(--gold);color:#0f1f38;border-color:var(--gold)}
 
-/* تفكيك الرمز البصري (3 بطاقات متصلة بالألوان) */
 .dec-tokens{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
 .dec-tok{
   position:relative;border-radius:14px;padding:12px 10px;text-align:center;
@@ -509,7 +550,6 @@ a{color:inherit;text-decoration:none}
 .dec-tok b{display:block;font-size:13px;color:#fff;margin-top:4px}
 .dec-tok small{display:block;font-size:10.5px;color:#a9c0e0;margin-top:2px}
 
-/* مجسم المول المعماري التفاعلي SVG */
 .mall-stage{
   position:relative;border-radius:18px;overflow:hidden;
   border:1.5px solid rgba(255,255,255,.16);
@@ -530,7 +570,6 @@ a{color:inherit;text-decoration:none}
 .wing-hdr.lit{fill:#f4dca4;opacity:1}
 .wing-hdr.dim{opacity:.45}
 
-/* بطاقة النتيجة وإرشاد الوصول للطابق */
 .dec-guide{
   margin-top:14px;padding:12px 15px;border-radius:14px;
   background:rgba(209,170,92,.16);border:1px solid rgba(209,170,92,.48);
@@ -546,6 +585,7 @@ a{color:inherit;text-decoration:none}
   .dec-tokens{grid-template-columns:1fr}
   .db-num-wrap{margin-inline-start:0}
 }
+
 /* ===== خريطة المسار الحقيقية (Leaflet + قمر صناعي + OSRM Routing) ===== */
 .route-box{background:var(--card-2);border:1px solid var(--border);border-radius:18px;padding:16px;margin-top:14px}
 .route-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
@@ -992,7 +1032,7 @@ a{color:inherit;text-decoration:none}
       short: "فك رمز قاعتك في مجمع القاعات التدريسية (المول) فوراً وشاهد مسار الوصول الحقيقي على القمر الصناعي.",
       render: function () {
         return (
-'<div class="decoder-card">' +
+          '<div class="decoder-card">' +
             '<div class="dec-top">' +
               '<div>' +
                 '<h3><i data-lucide="scan-search" width="18"></i>دليل تفكيك رموز القاعات — مجمع القاعات التدريسية (المول / 410)</h3>' +
@@ -1057,7 +1097,6 @@ a{color:inherit;text-decoration:none}
                   '</linearGradient>' +
                 '</defs>' +
 
-                /* السماء والأرضية والساحة */
                 '<rect x="0" y="0" width="820" height="246" fill="url(#skyG)"/>' +
                 '<polygon points="0,246 820,246 820,355 0,355" fill="url(#plazaG)"/>' +
                 '<line x1="255" y1="246" x2="170" y2="355" stroke="rgba(15,31,56,.12)" stroke-width="1.5"/>' +
@@ -1068,7 +1107,6 @@ a{color:inherit;text-decoration:none}
                   '<line x1="390" y1="150" x2="400" y2="150"/><line x1="417" y1="154" x2="427" y2="154"/>' +
                 '</g>' +
 
-                /* جسر الربط الزجاجي الأوسط */
                 '<rect x="295" y="178" width="230" height="68" fill="url(#glassBlue)" stroke="#0b1f33" stroke-width="1.5"/>' +
                 '<line x1="295" y1="201" x2="525" y2="201" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/>' +
                 '<line x1="295" y1="224" x2="525" y2="224" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/>' +
@@ -1077,7 +1115,6 @@ a{color:inherit;text-decoration:none}
                 '<line x1="435" y1="178" x2="435" y2="246" stroke="rgba(255,255,255,.16)" stroke-width="1"/>' +
                 '<line x1="480" y1="178" x2="480" y2="246" stroke="rgba(255,255,255,.16)" stroke-width="1"/>' +
 
-                /* الجناح الجنوبي (SOUTH - يسار) */
                 '<text id="hdrS" class="wing-hdr lit" x="182" y="42" fill="#f4dca4" font-family="Manrope,sans-serif" font-size="20" font-weight="800" text-anchor="middle" letter-spacing="2">SOUTH</text>' +
                 '<text x="182" y="60" fill="#cbdcf5" font-size="11.5" font-weight="700" text-anchor="middle">الجناح الجنوبي</text>' +
 
@@ -1103,13 +1140,11 @@ a{color:inherit;text-decoration:none}
                   '<g class="fl-badge"><rect x="150" y="203" width="66" height="25" rx="7" fill="#0f1f38" stroke="#d1aa5c" stroke-width="1.4"/><text x="183" y="220" fill="#fff" font-family="Manrope,sans-serif" font-size="12" font-weight="800" text-anchor="middle">SB · 1</text></g>' +
                 '</g>' +
 
-                /* بوابة الحجر الأردني اليسرى */
                 '<polygon points="22,64 88,78 88,266 22,276" fill="url(#stoneWall)" stroke="#8c6635" stroke-width="1.4"/>' +
                 '<polygon points="88,78 100,82 100,262 88,266" fill="url(#stoneSide)"/>' +
                 '<rect x="38" y="182" width="32" height="86" fill="#0d1e33" opacity=".82"/>' +
                 '<rect x="42" y="102" width="5" height="26" fill="#5e4321"/><rect x="52" y="104" width="5" height="26" fill="#5e4321"/><rect x="62" y="106" width="5" height="26" fill="#5e4321"/>' +
 
-                /* الجناح الشمالي (NORTH - يمين) */
                 '<text id="hdrN" class="wing-hdr dim" x="638" y="42" fill="#f4dca4" font-family="Manrope,sans-serif" font-size="20" font-weight="800" text-anchor="middle" letter-spacing="2">NORTH</text>' +
                 '<text x="638" y="60" fill="#cbdcf5" font-size="11.5" font-weight="700" text-anchor="middle">الجناح الشمالي</text>' +
 
@@ -1135,13 +1170,11 @@ a{color:inherit;text-decoration:none}
                   '<g class="fl-badge"><rect x="604" y="203" width="66" height="25" rx="7" fill="#0f1f38" stroke="#d1aa5c" stroke-width="1.4"/><text x="637" y="220" fill="#fff" font-family="Manrope,sans-serif" font-size="12" font-weight="800" text-anchor="middle">NB · 1</text></g>' +
                 '</g>' +
 
-                /* بوابة الحجر الأردني اليمنى */
                 '<polygon points="798,64 732,78 732,266 798,276" fill="url(#stoneWall)" stroke="#8c6635" stroke-width="1.4"/>' +
                 '<polygon points="732,78 720,82 720,262 732,266" fill="url(#stoneSide)"/>' +
                 '<rect x="750" y="182" width="32" height="86" fill="#0d1e33" opacity=".82"/>' +
                 '<rect x="753" y="106" width="5" height="26" fill="#5e4321"/><rect x="763" y="104" width="5" height="26" fill="#5e4321"/><rect x="773" y="102" width="5" height="26" fill="#5e4321"/>' +
 
-                /* الكتلة الحجرية الوسطى المنخفضة بالساحة + الأشجار */
                 '<polygon points="318,224 440,224 452,232 452,292 318,292" fill="url(#stoneWall)" stroke="#8c6635" stroke-width="1.2"/>' +
                 '<polygon points="440,224 452,232 452,292 440,286" fill="url(#stoneSide)"/>' +
                 '<g fill="#2e6b34" opacity=".9">' +
@@ -1149,7 +1182,6 @@ a{color:inherit;text-decoration:none}
                 '</g>' +
                 '<text x="410" y="332" fill="#2c3a4f" font-size="12" font-weight="700" text-anchor="middle">الساحة الوسطى لمجمع القاعات التدريسية (410) — اضغط على أي طابق لاستكشافه</text>' +
 
-                /* دبوس الموقع النابض الذي ينتقل تلقائياً للطابق المختار */
                 '<g id="mallPin" transform="translate(242,222)">' +
                   '<circle r="15" fill="#10b981" opacity=".32"><animate attributeName="r" values="10;21;10" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".45;.08;.45" dur="1.6s" repeatCount="indefinite"/></circle>' +
                   '<circle r="8" fill="#10b981" stroke="#fff" stroke-width="2.4"/>' +
@@ -1224,7 +1256,7 @@ a{color:inherit;text-decoration:none}
         );
       },
       init: function () {
-      /* 1. المفكّك التفاعلي الاحترافي ومجسم المول */
+        /* 1. المفكّك التفاعلي الاحترافي ومجسم المول */
         var inp = $("roomInput");
         var pinCoords = {
           SF: [242, 134], SG: [242, 174], SB: [242, 222],
@@ -1899,13 +1931,15 @@ a{color:inherit;text-decoration:none}
     card.className = "paper-card pre-drop";
     card.dataset.idx = idx;
     card.innerHTML =
-      '<div class="pc-top">' +
-        '<div class="pc-head"><span class="pc-num">' + p.num + '</span><h3 class="pc-title">' + p.title + '</h3></div>' +
-        '<p class="pc-desc">' + p.short + '</p>' +
-      '</div>' +
-      '<div class="pc-foot">' +
-        '<span class="pc-ico"><i data-lucide="' + p.icon + '" width="15"></i></span>' +
-        '<span class="pc-read">اقرأ القسم <i data-lucide="arrow-left" width="13"></i></span>' +
+      '<div class="paper-inner">' +
+        '<div class="pc-top">' +
+          '<div class="pc-head"><span class="pc-num">' + p.num + '</span><h3 class="pc-title">' + p.title + '</h3></div>' +
+          '<p class="pc-desc">' + p.short + '</p>' +
+        '</div>' +
+        '<div class="pc-foot">' +
+          '<span class="pc-ico"><i data-lucide="' + p.icon + '" width="15"></i></span>' +
+          '<span class="pc-read">اقرأ القسم <i data-lucide="arrow-left" width="13"></i></span>' +
+        '</div>' +
       '</div>';
     cardsMount.appendChild(card);
 
@@ -1944,14 +1978,29 @@ a{color:inherit;text-decoration:none}
     var gridH = rows * cardH + (rows - 1) * gap;
     var closedFrontTop = 166;
     var closedBackTop = closedFrontTop - 140; // ظهر الملف يرتفع بلسان «دليل الطالب» خلف الأوراق
-    var openFolderTop = gridH + 18;
+    var openFrontTop = sw >= 660 ? (gridH - 96) : (gridH + 14);
+    var openBackTop = sw >= 660 ? (gridH - 134) : (gridH + 2);
     return {
       sw: sw, cols: cols, rows: rows,
       cardW: cardW, cardH: cardH, gap: gap,
       gridH: gridH,
       closedFrontTop: closedFrontTop,
       closedBackTop: closedBackTop,
-      openFolderTop: openFolderTop
+      openFrontTop: openFrontTop,
+      openBackTop: openBackTop
+    };
+  }
+
+  /* الموضع الوسطي للأوراق لحظة سقوطها داخل جيب الملف المفتوح قبل أن تتوزع بمروحة */
+  function getPocketDropPose(idx, m) {
+    var centerX = m.sw / 2 - m.cardW / 2;
+    var jitterX = [18, -8, 12, -14, 8, -10, 14, -6, 4];
+    var jitterR = [1.2, -1.6, 2.0, -2.2, 1.4, -1.8, 2.4, -1.2, 0.8];
+    return {
+      x: centerX + (jitterX[idx] || 0),
+      y: m.closedFrontTop - 84 + (idx % 3) * 4,
+      rot: jitterR[idx] || 0,
+      z: 28 - idx
     };
   }
 
@@ -1982,21 +2031,30 @@ a{color:inherit;text-decoration:none}
     var rtlCol = (itemsInRow - 1) - c;
     return {
       x: rowStartLeft + rtlCol * (m.cardW + m.gap),
-      y: 12 + r * (m.cardH + m.gap),
+      y: 18 + r * (m.cardH + m.gap),
       rot: 0,
       z: 36 + idx
     };
   }
 
+  var dropTimers = [];
+  function clearDropTimers() {
+    dropTimers.forEach(clearTimeout);
+    dropTimers = [];
+    deskStage.classList.remove("is-dropping");
+    cardStates.forEach(function (st) { st.el.classList.remove("drop-fall", "pre-drop"); });
+  }
+
   function applyLayout(opts) {
     opts = opts || {};
+    clearDropTimers();
     var m = computeMetrics();
     deskStage.classList.toggle("is-open", isOpen);
 
     if (isOpen) {
-      deskStage.style.height = (m.openFolderTop + 230) + "px";
-      folderBackWrap.style.top = m.openFolderTop + "px";
-      folderFrontWrap.style.top = (m.openFolderTop + 8) + "px";
+      deskStage.style.height = (m.openFrontTop + 236) + "px";
+      folderBackWrap.style.top = m.openBackTop + "px";
+      folderFrontWrap.style.top = m.openFrontTop + "px";
       folderFrontWrap.style.zIndex = 22;
     } else {
       deskStage.style.height = (m.closedFrontTop + 244) + "px";
@@ -2019,51 +2077,78 @@ a{color:inherit;text-decoration:none}
       st.y = pose.y;
       st.rot = pose.rot;
       st.el.style.zIndex = pose.z;
-      st.el.style.transitionDelay = opts.stagger ? ((isOpen ? idx : (PAPERS.length - 1 - idx)) * 24) + "ms" : "0ms";
+      st.el.style.transition = "";
+      st.el.style.transitionDelay = opts.stagger ? ((isOpen ? idx : (PAPERS.length - 1 - idx)) * 28) + "ms" : "0ms";
       st.el.style.transform = "translate3d(" + st.x.toFixed(1) + "px," + st.y.toFixed(1) + "px,0) rotate(" + st.rot.toFixed(1) + "deg)";
     });
 
     $("tidyBtn").classList.toggle("hid", !anyDragged);
   }
 
-  // حركة سقوط الأوراق داخل الملف عند الفتح
+  /* حركة دخول الأوراق المطابقة للفيديو (00:07.25 → 00:08.50):
+     1) الملف يبدأ مفتوح الجيب
+     2) الأوراق تسقط عمودياً واحدة تلو الأخرى داخل الجيب (من 09 حتى 01)
+     3) بعد استقرارها: يُغلق الجيب الأمامي وتتفرّد الأوراق بمروحة ناعمة لليسار */
   function playIntroDrop() {
+    clearDropTimers();
+    isOpen = false;
     var m = computeMetrics();
+    deskStage.classList.remove("is-open");
+    deskStage.classList.add("is-dropping");
     deskStage.style.height = (m.closedFrontTop + 244) + "px";
     folderBackWrap.style.top = m.closedBackTop + "px";
     folderFrontWrap.style.top = m.closedFrontTop + "px";
     folderFrontWrap.style.zIndex = 30;
+    $("tuckBtn").classList.add("hid");
+    $("tidyBtn").classList.add("hid");
 
     cardStates.forEach(function (st, idx) {
-      var pose = getStackedPose(idx, m);
+      st.dragged = false;
+      var dropPose = getPocketDropPose(idx, m);
       st.el.style.width = m.cardW + "px";
       st.el.style.height = m.cardH + "px";
-      st.el.style.zIndex = pose.z;
+      st.el.style.zIndex = dropPose.z;
       st.el.style.transition = "none";
-      st.el.style.transform = "translate3d(" + pose.x.toFixed(1) + "px," + (pose.y - 210).toFixed(1) + "px,0) rotate(" + (pose.rot * 1.35).toFixed(1) + "deg)";
+      st.el.style.transform = "translate3d(" + dropPose.x.toFixed(1) + "px," + (dropPose.y - 250).toFixed(1) + "px,0) rotate(" + (dropPose.rot * 1.6).toFixed(1) + "deg)";
       st.el.classList.add("pre-drop");
     });
 
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
+        var stepMs = 88;
         cardStates.forEach(function (st, idx) {
-          var pose = getStackedPose(idx, m);
-          st.x = pose.x; st.y = pose.y; st.rot = pose.rot;
-          var order = (PAPERS.length - 1) - idx;
-          setTimeout(function () {
+          var dropPose = getPocketDropPose(idx, m);
+          var order = (PAPERS.length - 1) - idx; // 09 أولاً ثم ... ثم 01 أخيراً
+          dropTimers.push(setTimeout(function () {
+            st.x = dropPose.x; st.y = dropPose.y; st.rot = dropPose.rot;
             st.el.style.transition = "";
             st.el.style.transitionDelay = "0ms";
+            st.el.classList.add("drop-fall");
             st.el.classList.remove("pre-drop");
-            st.el.style.transform = "translate3d(" + st.x.toFixed(1) + "px," + st.y.toFixed(1) + "px,0) rotate(" + st.rot.toFixed(1) + "deg)";
-          }, 70 + order * 80);
+            st.el.style.transform = "translate3d(" + dropPose.x.toFixed(1) + "px," + dropPose.y.toFixed(1) + "px,0) rotate(" + dropPose.rot.toFixed(1) + "deg)";
+          }, 90 + order * stepMs));
         });
+
+        // بعد هبوط الورقة 01: إغلاق الجيب الأمامي وتفريد الأوراق بمروحة ناعمة كما في 00:08.50
+        var settleAt = 90 + PAPERS.length * stepMs + 220;
+        dropTimers.push(setTimeout(function () {
+          deskStage.classList.remove("is-dropping");
+          cardStates.forEach(function (st, idx) {
+            st.el.classList.remove("drop-fall");
+            var fanPose = getStackedPose(idx, m);
+            st.x = fanPose.x; st.y = fanPose.y; st.rot = fanPose.rot;
+            st.el.style.zIndex = fanPose.z;
+            st.el.style.transitionDelay = (idx * 18) + "ms";
+            st.el.style.transform = "translate3d(" + st.x.toFixed(1) + "px," + st.y.toFixed(1) + "px,0) rotate(" + st.rot.toFixed(1) + "deg)";
+          });
+        }, settleAt));
       });
     });
   }
 
   // تمرير الماوس على الجيب الأمامي (وهو مغلق) يرفع الأوراق قليلاً بلمسة حيوية مثل ثانية 00:03 بالفيديو!
   $("folderFront").addEventListener("mouseenter", function () {
-    if (isOpen) return;
+    if (isOpen || deskStage.classList.contains("is-dropping")) return;
     cardStates.forEach(function (st, idx) {
       if (st.dragged) return;
       var lift = idx === 0 ? -16 : -10;
@@ -2072,7 +2157,7 @@ a{color:inherit;text-decoration:none}
     });
   });
   $("folderFront").addEventListener("mouseleave", function () {
-    if (isOpen) return;
+    if (isOpen || deskStage.classList.contains("is-dropping")) return;
     cardStates.forEach(function (st) {
       if (st.dragged) return;
       st.el.style.transitionDelay = "0ms";
@@ -2106,7 +2191,7 @@ a{color:inherit;text-decoration:none}
         st.x = down.ox + dx;
         st.y = down.oy + dy;
         st.rot = Math.max(-8, Math.min(8, dx * 0.03));
-        el.style.transform = "translate3d(" + st.x.toFixed(1) + "px," + st.y.toFixed(1) + "px,0) rotate(" + st.rot.toFixed(1) + "deg) scale(1.04)";
+        el.style.transform = "translate3d(" + st.x.toFixed(1) + "px," + st.y.toFixed(1) + "px,0) rotate(" + st.rot.toFixed(1) + "deg)";
       }
     });
 
@@ -2147,8 +2232,8 @@ a{color:inherit;text-decoration:none}
     $("homeView").classList.remove("hid");
     $("readerStage").classList.add("hid");
     $("toFolderBtn").classList.add("hid");
-    history.replaceState(null, "", location.pathname);
-    requestAnimationFrame(function () { applyLayout({ stagger: false }); });
+    history.replaceState(null, "", location.pathname + location.search);
+    requestAnimationFrame(function () { playIntroDrop(); });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
