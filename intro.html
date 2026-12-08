@@ -1883,7 +1883,7 @@
       splashEl.classList.add("out");
       setTimeout(function () { splashEl.remove(); }, 700);
     };
-    var splashDur = matchMedia("(prefers-reduced-motion:reduce)").matches ? 450 : 1500;
+    var splashDur = matchMedia("(prefers-reduced-motion:reduce)").matches ? 450 : 2500;
     var splashTm = setTimeout(hideSplash, splashDur);
     splashEl.addEventListener("click", function () { clearTimeout(splashTm); hideSplash(); });
   }
