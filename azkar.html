@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1b33">
+<title>كُتيّب أذكار الطالب | VetCommitto</title>
+<meta name="description" content="كُتيّب أذكار الطالب المخطوط — أذكار الصباح والمساء، النوم والاستيقاظ، وأدعية المذاكرة والامتحانات لطلبة VetCommitto." />
+<link rel="icon" href="logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{
+  /* ألوان المخطوط الكريمي الدافئ (الوضع النهاري) */
+  --desk:#ece4d4;
+  --desk-2:#e4dac6;
+  --page-1:#fdf9ef;
+  --page-2:#f7f0de;
+  --page-edge:#e5d9be;
+  --ink:#1b2434;
+  --ink-strong:#0e1b30;
+  --slate:#635c4e;
+  --slate-soft:#857b6a;
+  --gold:#c29542;
+  --gold-hi:#f2d794;
+  --gold-line:rgba(194,149,66,.46);
+  --gold-hair:rgba(194,149,66,.26);
+  --gold-wash:rgba(194,149,66,.11);
+  --nav-bg:rgba(252,248,238,.92);
+  --rule:rgba(150,122,70,.22);
+  --spine-shadow:rgba(98,74,36,.15);
+  --page-shadow:0 24px 60px rgba(45,33,15,.13), 0 4px 14px rgba(45,33,15,.07);
+  --done-wash:rgba(34,139,94,.08);
+  --done-line:rgba(34,139,94,.42);
+  --done-ink:#1c6b48;
+  --accent:#b87c24;
+  --accent-tint:rgba(184,124,36,.12);
+  --zikr-fs:21px;
+}
+[data-theme="dark"]{
+  /* ألوان الكحلي المخملي الملكي (الوضع الليلي) */
+  --desk:#050b17;
+  --desk-2:#081122;
+  --page-1:#0e1c36;
+  --page-2:#0a1529;
+  --page-edge:#182b4d;
+  --ink:#eee7d8;
+  --ink-strong:#fbf6ea;
+  --slate:#a7b4c9;
+  --slate-soft:#7c8da8;
+  --gold:#d1aa5c;
+  --gold-hi:#f6e1ad;
+  --gold-line:rgba(209,170,92,.44);
+  --gold-hair:rgba(209,170,92,.22);
+  --gold-wash:rgba(209,170,92,.12);
+  --nav-bg:rgba(9,18,36,.92);
+  --rule:rgba(209,170,92,.18);
+  --spine-shadow:rgba(0,0,0,.46);
+  --page-shadow:0 28px 70px rgba(0,0,0,.55), 0 6px 18px rgba(0,0,0,.35);
+  --done-wash:rgba(52,211,153,.09);
+  --done-line:rgba(74,222,128,.42);
+  --done-ink:#5eead4;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;
+  color:var(--ink);
+  font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(209,170,92,.10), transparent 40%),
+    radial-gradient(circle at 86% 84%, rgba(209,170,92,.09), transparent 44%),
+    linear-gradient(180deg, var(--desk) 0%, var(--desk-2) 100%);
+  transition:background .3s, color .3s;
+}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:inherit;text-decoration:none}
+.hid{display:none!important}
+
+/* ===== مؤشر الشريط الذهبي أعلى الصفحة ===== */
+.top-gold-ribbon{
+  position:fixed;top:0;left:0;right:0;height:3.5px;z-index:120;
+  background:rgba(194,149,66,.16);
+}
+.top-gold-ribbon i{
+  display:block;height:100%;width:0%;
+  background:linear-gradient(90deg, var(--gold), var(--gold-hi), var(--gold));
+  box-shadow:0 0 12px rgba(209,170,92,.72);
+  transition:width .42s cubic-bezier(.22,1,.36,1);
+}
+
+/* ===== الشريط العلوي الهادي ===== */
+.topbar{
+  position:sticky;top:0;z-index:90;height:60px;padding:0 18px;
+  background:var(--nav-bg);
+  border-bottom:1px solid var(--gold-hair);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  display:flex;align-items:center;
+}
+.top-inner{
+  width:min(1060px,100%);margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand img{
+  width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;
+  border:1.8px solid var(--gold);background:#0d1b33;
+}
+.brand b{display:block;font-size:14px;color:var(--ink-strong);line-height:1.25}
+.brand small{display:block;font-size:10.5px;color:var(--slate-soft)}
+.top-acts{display:flex;align-items:center;gap:6px;flex:none}
+.ib{
+  height:36px;min-width:36px;padding:0 10px;border-radius:10px;
+  border:1px solid var(--gold-hair);background:transparent;color:var(--ink-strong);
+  font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  transition:.18s;
+}
+.ib:hover{border-color:var(--gold);background:var(--gold-wash);color:var(--gold)}
+
+/* ===== هيكل الكُتيّب + فواصل الألسنة الجانبية (Bookmarks) ===== */
+.book-stage{
+  width:min(1040px, calc(100% - 28px));
+  margin:26px auto 74px;
+  display:grid;
+  grid-template-columns:1fr 146px;
+  align-items:start;
+  position:relative;
+}
+
+/* صفحة المخطوط الرئيسية */
+.book-page{
+  position:relative;
+  z-index:2;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(209,170,92,.07), transparent 46%),
+    linear-gradient(180deg, var(--page-1) 0%, var(--page-2) 100%);
+  border:1px solid var(--gold-line);
+  border-radius:6px 18px 18px 6px;
+  padding:42px 46px 40px;
+  /* ظل تجليد الكتاب على اليمين + طبقات ورق خفيفة على اليسار */
+  box-shadow:
+    inset -18px 0 26px -14px var(--spine-shadow),
+    -4px 0 0 -1px var(--page-1),
+    -5px 0 0 -1px var(--gold-hair),
+    -9px 0 0 -2px var(--page-2),
+    -10px 0 0 -2px var(--gold-hair),
+    var(--page-shadow);
+  min-height:76vh;
+  transition:background .3s, border-color .3s;
+}
+
+/* الإطار الهندسي الذهبي الرفيع الداخلي */
+.book-frame{
+  position:absolute;
+  inset:11px;
+  border:1px solid var(--gold-hair);
+  border-radius:4px 12px 12px 4px;
+  pointer-events:none;
+}
+.book-frame::after{
+  content:"";
+  position:absolute;
+  inset:4px;
+  border:0.5px solid var(--gold-hair);
+  border-radius:2px 9px 9px 2px;
+  opacity:.75;
+}
+
+/* زخارف الزوايا الهندسية الإسلامية الأربعة */
+.corner-orn{
+  position:absolute;width:30px;height:30px;color:var(--gold);opacity:.72;pointer-events:none;
+}
+.corner-orn.tr{top:14px;right:14px}
+.corner-orn.tl{top:14px;left:14px;transform:scaleX(-1)}
+.corner-orn.br{bottom:14px;right:14px;transform:scaleY(-1)}
+.corner-orn.bl{bottom:14px;left:14px;transform:scale(-1,-1)}
+
+/* شريط القماش المتدلي (Bookmark Ribbon) أعلى يمين المخطوط */
+.hanging-ribbon{
+  position:absolute;top:-1px;left:42px;width:28px;height:52px;z-index:4;
+  background:linear-gradient(180deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 78%, #000) 100%);
+  clip-path:polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  box-shadow:0 6px 14px rgba(0,0,0,.22);
+  display:flex;align-items:flex-start;justify-content:center;padding-top:10px;
+  color:var(--gold-hi);
+  transition:background .3s ease, height .25s ease;
+  pointer-events:none;
+}
+.hanging-ribbon::before{
+  content:"";position:absolute;inset:0 4px 10px;
+  border-inline:1px dashed rgba(246,225,173,.42);
+}
+
+/* ===== عمود فواصل الألسنة الجانبية (Bookmarks) على اليسار ===== */
+.bookmark-rail{
+  position:sticky;
+  top:88px;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding-top:26px;
+  margin-inline-start:-2px; /* ملاصق تماماً لحافة الكتاب */
+}
+.bm-tab{
+  position:relative;
+  border:0;
+  padding:12px 14px 12px 12px;
+  border-radius:12px 0 0 12px;
+  background:var(--tab-c);
+  color:#fffdf7;
+  text-align:right;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  box-shadow:
+    inset 4px 0 10px rgba(0,0,0,.18),
+    -4px 6px 16px rgba(15,23,42,.16);
+  transform:translateX(12px);
+  opacity:.84;
+  transition:transform .24s cubic-bezier(.22,1,.36,1), opacity .2s, box-shadow .2s;
+  overflow:hidden;
+}
+.bm-tab::before{
+  content:"";position:absolute;inset:4px 0 4px 5px;
+  border:1px solid rgba(246,225,173,.28);border-right:0;border-radius:9px 0 0 9px;
+  pointer-events:none;
+}
+.bm-tab:hover{
+  transform:translateX(3px);
+  opacity:.96;
+}
+.bm-tab.on{
+  transform:translateX(-4px);
+  opacity:1;
+  z-index:3;
+  box-shadow:
+    inset 0 0 0 1px rgba(246,225,173,.55),
+    -8px 10px 24px rgba(15,23,42,.26);
+}
+.bm-top{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.bm-top i,.bm-top svg{color:var(--gold-hi);flex:none}
+.bm-prog{
+  font:700 10.5px Manrope,sans-serif;
+  color:rgba(255,248,230,.84);
+  direction:ltr;
+  display:inline-flex;align-items:center;gap:5px;
+}
+.bm-prog .bm-mini-bar{
+  flex:1;height:3px;border-radius:999px;background:rgba(255,255,255,.22);overflow:hidden;
+}
+.bm-prog .bm-mini-bar u{
+  display:block;height:100%;background:var(--gold-hi);border-radius:999px;transition:width .35s ease;
+}
+
+/* ===== ديباجة الفصل داخل المخطوط ===== */
+.chapter-head{
+  text-align:center;
+  padding-bottom:22px;
+  margin-bottom:22px;
+  border-bottom:1px solid var(--rule);
+  position:relative;
+}
+.chapter-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11.5px;font-weight:700;letter-spacing:.03em;
+  color:var(--accent);
+  padding:4px 14px;border-radius:999px;
+  background:var(--accent-tint);
+  border:1px solid color-mix(in srgb, var(--accent) 36%, transparent);
+  margin-bottom:10px;
+}
+.chapter-head h1{
+  margin:0;
+  font-family:"Amiri","IBM Plex Sans Arabic",serif;
+  font-size:clamp(28px, 4.4vw, 38px);
+  font-weight:700;color:var(--ink-strong);line-height:1.25;
+}
+.filigree{
+  width:min(260px, 70%);height:16px;margin:10px auto 14px;display:block;color:var(--gold);
+}
+.verse-cartouche{
+  max-width:650px;margin:0 auto 14px;
+  padding:13px 20px;border-radius:12px;
+  background:var(--gold-wash);
+  border:1px solid var(--gold-hair);
+  position:relative;
+}
+.verse-txt{
+  margin:0;
+  font-family:"Amiri","IBM Plex Sans Arabic",serif;
+  font-size:clamp(18px, 2.5vw, 22px);font-weight:700;
+  color:var(--ink-strong);line-height:1.85;
+}
+.verse-ref{
+  display:block;margin-top:3px;font-size:11px;font-weight:600;color:var(--slate-soft);
+}
+.chapter-info{
+  max-width:640px;margin:0 auto;font-size:13px;color:var(--slate);line-height:1.75;
+}
+
+/* ===== شريط التقدّم والتصنيفات الفرعية ===== */
+.sub-tabs{
+  display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;
+  margin:18px 0 6px;
+}
+.sub-tab{
+  padding:5px 13px;border-radius:999px;
+  border:1px solid var(--gold-hair);background:transparent;color:var(--slate);
+  font-size:12px;font-weight:700;transition:.16s;
+}
+.sub-tab:hover{border-color:var(--gold);color:var(--ink-strong)}
+.sub-tab.on{
+  background:var(--accent);color:#fffdf7;border-color:var(--accent);
+}
+
+.book-progress{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:12px 16px;margin-bottom:18px;border-radius:12px;
+  background:var(--gold-wash);border:1px solid var(--gold-hair);
+}
+.bp-left{display:flex;align-items:center;gap:12px;flex:1;min-width:210px}
+.bp-txt{font-size:12.5px;color:var(--ink-strong);font-weight:700;white-space:nowrap}
+.bp-txt small{display:block;font-size:11px;font-weight:500;color:var(--slate)}
+.bp-track{flex:1;min-width:90px;height:6px;border-radius:999px;background:var(--rule);overflow:hidden}
+.bp-fill{
+  height:100%;width:0%;border-radius:999px;
+  background:linear-gradient(90deg, var(--accent), var(--gold));
+  transition:width .4s cubic-bezier(.22,1,.36,1);
+}
+.bp-fill.complete{background:linear-gradient(90deg,#1c6b48,#22c55e)}
+.mini-btn{
+  height:30px;padding:0 11px;border-radius:8px;
+  border:1px solid var(--gold-hair);background:var(--page-1);color:var(--slate);
+  font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:5px;transition:.16s;
+}
+.mini-btn:hover{border-color:var(--gold);color:var(--ink-strong)}
+
+.done-banner{
+  background:var(--done-wash);border:1px solid var(--done-line);border-radius:12px;
+  padding:14px 18px;margin-bottom:18px;color:var(--done-ink);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  animation:fadeIn .3s ease;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.done-banner b{display:block;font-size:14px;margin-bottom:2px}
+.done-banner small{font-size:12px;opacity:.9}
+
+/* ===== عناوين الفصول الفرعية ===== */
+.group-sep{
+  display:flex;align-items:center;gap:12px;margin:26px 0 12px;
+  font-family:"Amiri","IBM Plex Sans Arabic",serif;
+  font-size:19px;font-weight:700;color:var(--accent);
+}
+.group-sep:first-child{margin-top:4px}
+.group-sep::before,.group-sep::after{content:"";flex:1;height:1px;background:linear-gradient(90deg, transparent, var(--gold-line), transparent)}
+
+/* ===== مداخل الأذكار المخطوطة ===== */
+.azkar-list{display:flex;flex-direction:column}
+
+.zikr-entry{
+  position:relative;
+  padding:20px 14px;
+  border-bottom:1px solid var(--rule);
+  border-radius:12px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:20px;
+  align-items:center;
+  cursor:pointer;
+  user-select:none;
+  transition:background .22s ease, transform .14s ease, border-color .22s ease;
+}
+.zikr-entry:last-child{border-bottom:0}
+.zikr-entry:hover{background:var(--gold-wash)}
+.zikr-entry:active{transform:scale(.994)}
+.zikr-entry.done{
+  background:var(--done-wash);
+  border-bottom-color:var(--done-line);
+  margin-bottom:6px;
+}
+.zikr-entry.done .zikr-text{opacity:.68}
+
+.zikr-main{min-width:0}
+.zikr-head-meta{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px;
+}
+.zikr-num-pill{
+  font:700 10.5px Manrope,sans-serif;direction:ltr;
+  color:var(--slate-soft);
+  padding:1px 7px;border-radius:6px;
+  border:1px solid var(--gold-hair);
+}
+.zikr-tag{
+  font-size:11px;font-weight:700;color:var(--accent);
+  padding:2px 9px;border-radius:999px;
+  background:var(--accent-tint);
+}
+
+.zikr-text{
+  margin:0;
+  font-family:"Amiri","IBM Plex Sans Arabic",serif;
+  font-size:var(--zikr-fs);
+  line-height:2.1;
+  color:var(--ink-strong);
+  white-space:pre-line;
+}
+.zikr-text.dua-sans{
+  font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;
+  font-size:calc(var(--zikr-fs) - 3px);
+  line-height:2;
+  font-weight:500;
+}
+
+.zikr-foot{
+  margin-top:10px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.zikr-note{
+  font-size:12px;color:var(--slate);line-height:1.65;flex:1;min-width:170px;
+}
+.zikr-note strong{color:var(--ink-strong);font-weight:700}
+
+.zikr-tools{display:inline-flex;align-items:center;gap:5px;flex:none}
+.zt-btn{
+  height:27px;padding:0 9px;border-radius:7px;
+  border:1px solid var(--gold-hair);background:var(--page-1);color:var(--slate);
+  font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:4px;transition:.15s;
+}
+.zt-btn:hover{border-color:var(--gold);color:var(--ink-strong)}
+
+/* ===== ختم العدّاد المثمّن الإسلامي (Rub el Hizb Seal) ===== */
+.seal-counter{
+  position:relative;
+  width:64px;height:64px;flex:none;
+  display:grid;place-items:center;
+}
+.seal-shape{
+  position:absolute;inset:7px;
+  border:1px solid var(--gold-line);
+  background:var(--page-1);
+  border-radius:6px;
+  box-shadow:0 4px 12px rgba(13,27,51,.06);
+  transition:transform .2s ease, border-color .2s, background .2s;
+}
+.seal-shape.rot{transform:rotate(45deg);border-color:var(--gold-hair)}
+.zikr-entry.tapped .seal-shape:not(.rot){transform:scale(1.09)}
+.zikr-entry.tapped .seal-shape.rot{transform:rotate(45deg) scale(1.09)}
+.zikr-entry.done .seal-shape{border-color:var(--done-line);background:var(--done-wash)}
+
+.seal-ring{
+  position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);
+}
+.sr-bg{fill:none;stroke:var(--gold-hair);stroke-width:2.5}
+.sr-fg{
+  fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;
+  transition:stroke-dashoffset .26s ease, stroke .22s;
+}
+.zikr-entry.done .sr-fg{stroke:var(--done-ink)}
+
+.seal-num{
+  position:relative;z-index:2;
+  font:800 16px Manrope,sans-serif;color:var(--ink-strong);direction:ltr;
+  transition:transform .16s ease, color .2s;
+}
+.zikr-entry.tapped .seal-num{transform:scale(1.22)}
+.zikr-entry.done .seal-num{color:var(--done-ink);font-size:18px}
+
+/* ===== ذيل الكُتيّب والانتقال للفصل التالي ===== */
+.chapter-footer{
+  margin-top:28px;padding-top:20px;border-top:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.cf-sign{font-size:12px;color:var(--slate-soft);display:flex;align-items:center;gap:6px}
+.next-chap-btn{
+  height:38px;padding:0 16px;border-radius:10px;
+  border:1px solid var(--gold-line);background:var(--gold-wash);color:var(--ink-strong);
+  font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:7px;transition:.2s;
+}
+.next-chap-btn:hover{background:var(--gold);color:#0d1b33;border-color:var(--gold)}
+
+/* أزرار مساعدة عائمة */
+.to-top{
+  position:fixed;bottom:20px;left:20px;z-index:70;
+  width:42px;height:42px;border-radius:12px;border:1px solid var(--gold);
+  background:#0e1c36;color:var(--gold-hi);display:grid;place-items:center;
+  box-shadow:0 10px 24px rgba(13,27,51,.28);transition:.2s;
+}
+.to-top:hover{transform:translateY(-2px)}
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:110;
+  background:#0e1c36;color:#fbf6ea;border:1px solid var(--gold);
+  padding:9px 18px;border-radius:11px;font-size:12.5px;font-weight:700;
+  box-shadow:0 14px 32px rgba(0,0,0,.32);
+}
+
+/* ===== التجاوب على الموبايل والتابلت الضيق: الألسنة تصطف أعلى المخطوط ===== */
+@media(max-width:860px){
+  .book-stage{
+    grid-template-columns:1fr;
+    margin:14px auto 66px;
+    width:calc(100% - 20px);
+  }
+  .bookmark-rail{
+    order:-1;
+    position:static;
+    flex-direction:row;
+    gap:5px;
+    padding:0 10px;
+    margin:0 0 -1px 0;
+    overflow-x:auto;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .bookmark-rail::-webkit-scrollbar{display:none}
+  .bm-tab{
+    flex:0 0 auto;
+    border-radius:11px 11px 0 0;
+    padding:9px 13px 10px;
+    transform:translateY(4px);
+    box-shadow:inset 0 -4px 8px rgba(0,0,0,.15);
+  }
+  .bm-tab::before{inset:4px 4px 0 4px;border:1px solid rgba(246,225,173,.28);border-bottom:0;border-radius:8px 8px 0 0}
+  .bm-tab:hover{transform:translateY(1px)}
+  .bm-tab.on{transform:translateY(0);box-shadow:0 -4px 14px rgba(15,23,42,.18)}
+  .bm-prog .bm-mini-bar{display:none}
+
+  .book-page{
+    border-radius:14px;
+    padding:28px 18px 26px;
+    box-shadow:
+      inset -10px 0 18px -12px var(--spine-shadow),
+      var(--page-shadow);
+  }
+  .book-frame{inset:7px;border-radius:10px}
+  .corner-orn{width:22px;height:22px}
+  .corner-orn.tr{top:10px;right:10px}
+  .corner-orn.tl{top:10px;left:10px}
+  .corner-orn.br{bottom:10px;right:10px}
+  .corner-orn.bl{bottom:10px;left:10px}
+  .hanging-ribbon{left:20px;width:22px;height:40px;padding-top:7px}
+
+  .zikr-entry{padding:16px 8px;gap:12px}
+  .seal-counter{width:54px;height:54px}
+  .seal-num{font-size:14.5px}
+  .brand small{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="top-gold-ribbon" aria-hidden="true"><i id="topRibbonFill"></i></div>
+
+<header class="topbar">
+  <div class="top-inner">
+    <a href="index.html" class="brand">
+      <img src="logo.jpeg" alt="شعار VetCommitto" onerror="this.style.display='none'">
+      <span><b>كُتيّب أذكار الطالب</b><small>لجنة الطب والجراحة البيطرية · VetCommitto</small></span>
+    </a>
+    <div class="top-acts">
+      <button type="button" class="ib" id="fontDecBtn" title="تصغير الخط" aria-label="تصغير الخط">أ-</button>
+      <button type="button" class="ib" id="fontIncBtn" title="تكبير الخط" aria-label="تكبير الخط">أ+</button>
+      <button type="button" class="ib" id="themeBtn" aria-label="تبديل المظهر"><i data-lucide="moon" width="16"></i></button>
+      <a class="ib" href="index.html" aria-label="العودة للرئيسية" title="العودة للرئيسية"><i data-lucide="arrow-left" width="16"></i></a>
+    </div>
+  </div>
+</header>
+
+<div class="book-stage">
+
+  <!-- ===== صفحة الكُتيّب المخطوط ===== -->
+  <main class="book-page" id="bookPage">
+    <div class="book-frame" aria-hidden="true"></div>
+    <div class="hanging-ribbon" id="hangingRibbon" aria-hidden="true">
+      <i data-lucide="bookmark" width="13"></i>
+    </div>
+
+    <!-- زخارف الزوايا الهندسية الذهبية -->
+    <svg class="corner-orn tr" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M34 2H14C7.4 2 2 7.4 2 14V34" stroke="currentColor" stroke-width="1.3"/><path d="M30 6H16C10.5 6 6 10.5 6 16V30" stroke="currentColor" stroke-width=".9" opacity=".75"/><path d="M25 2L34 11M20 6L26 12" stroke="currentColor" stroke-width="1" opacity=".6"/><circle cx="11" cy="11" r="2.2" fill="currentColor"/></svg>
+    <svg class="corner-orn tl" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M34 2H14C7.4 2 2 7.4 2 14V34" stroke="currentColor" stroke-width="1.3"/><path d="M30 6H16C10.5 6 6 10.5 6 16V30" stroke="currentColor" stroke-width=".9" opacity=".75"/><path d="M25 2L34 11M20 6L26 12" stroke="currentColor" stroke-width="1" opacity=".6"/><circle cx="11" cy="11" r="2.2" fill="currentColor"/></svg>
+    <svg class="corner-orn br" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M34 2H14C7.4 2 2 7.4 2 14V34" stroke="currentColor" stroke-width="1.3"/><path d="M30 6H16C10.5 6 6 10.5 6 16V30" stroke="currentColor" stroke-width=".9" opacity=".75"/><path d="M25 2L34 11M20 6L26 12" stroke="currentColor" stroke-width="1" opacity=".6"/><circle cx="11" cy="11" r="2.2" fill="currentColor"/></svg>
+    <svg class="corner-orn bl" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M34 2H14C7.4 2 2 7.4 2 14V34" stroke="currentColor" stroke-width="1.3"/><path d="M30 6H16C10.5 6 6 10.5 6 16V30" stroke="currentColor" stroke-width=".9" opacity=".75"/><path d="M25 2L34 11M20 6L26 12" stroke="currentColor" stroke-width="1" opacity=".6"/><circle cx="11" cy="11" r="2.2" fill="currentColor"/></svg>
+
+    <!-- ديباجة الفصل -->
+    <header class="chapter-head">
+      <div class="chapter-kicker"><i data-lucide="book-open" width="13"></i><span id="chapterNumLbl">الفصل الأول · كُتيّب الطالب</span></div>
+      <h1 id="chapterTitle">أذكار الصباح</h1>
+
+      <svg class="filigree" viewBox="0 0 260 16" fill="none" aria-hidden="true">
+        <line x1="6" y1="8" x2="108" y2="8" stroke="currentColor" stroke-width="1" opacity=".55"/>
+        <line x1="152" y1="8" x2="254" y2="8" stroke="currentColor" stroke-width="1" opacity=".55"/>
+        <polygon points="130,1 137,8 130,15 123,8" fill="currentColor" opacity=".85"/>
+        <circle cx="114" cy="8" r="2" fill="currentColor" opacity=".7"/>
+        <circle cx="146" cy="8" r="2" fill="currentColor" opacity=".7"/>
+      </svg>
+
+      <div class="verse-cartouche">
+        <p class="verse-txt" id="chapterVerse"></p>
+        <span class="verse-ref" id="chapterVerseRef"></span>
+      </div>
+      <p class="chapter-info" id="infoText"></p>
+
+      <div class="sub-tabs hid" id="subTabs" aria-label="تصنيفات فرعية"></div>
+    </header>
+
+    <!-- شريط التقدّم -->
+    <section class="book-progress" aria-label="تقدّمك في الفصل">
+      <div class="bp-left">
+        <div class="bp-txt">
+          <span id="progCount">0 من 0 ذكراً</span>
+          <small>اضغط على أي ذكر للتسبيح · يُحفظ ليومك تلقائياً</small>
+        </div>
+        <div class="bp-track"><div class="bp-fill" id="progFill"></div></div>
+      </div>
+      <button type="button" class="mini-btn" id="resetCatBtn">
+        <i data-lucide="rotate-ccw" width="12"></i>تصفير الفصل
+      </button>
+    </section>
+
+    <div class="done-banner hid" id="doneBanner">
+      <div>
+        <b>تقبّل الله منك! أتممت جميع أذكار هذا الفصل</b>
+        <small>بارك الله في يومك وعلمك وزادك سكينةً وتوفيقاً.</small>
+      </div>
+      <button type="button" class="mini-btn" id="doneResetBtn"><i data-lucide="rotate-ccw" width="12"></i>إعادة القراءة</button>
+    </div>
+
+    <!-- قائمة الأذكار -->
+    <div class="azkar-list" id="azkarList"></div>
+
+    <!-- ذيل الفصل -->
+    <footer class="chapter-footer">
+      <span class="cf-sign">✦ كُتيّب أذكار الطالب · لجنة الطب والجراحة البيطرية</span>
+      <button type="button" class="next-chap-btn" id="nextChapBtn">
+        <span id="nextChapTxt">الفصل التالي</span>
+        <i data-lucide="arrow-left" width="15"></i>
+      </button>
+    </footer>
+  </main>
+
+  <!-- ===== فواصل الألسنة الجانبية الملونة (Bookmarks) ===== -->
+  <nav class="bookmark-rail" id="bookmarkRail" aria-label="فواصل أقسام الكُتيّب"></nav>
+
+</div>
+
+<button type="button" class="to-top hid" id="toTopBtn" aria-label="العودة للأعلى">
+  <i data-lucide="chevron-up" width="20"></i>
+</button>
+<div class="toast hid" id="toast" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const CIRC = 2 * Math.PI * 28;
+  const CHAPTER_ORDINALS = ["الفصل الأول", "الفصل الثاني", "الفصل الثالث", "الفصل الرابع", "الفصل الخامس"];
+
+
+  const CAT_THEME = {
+    morning: { short: "الصباح",      color: "#b87c24", tint: "rgba(184,124,36,.12)", verse: "﴿ وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ الشَّمْسِ وَقَبْلَ غُرُوبِهَا ﴾", vref: "سورة طه · 130" },
+    evening: { short: "المساء",      color: "#24467a", tint: "rgba(36,70,122,.12)",  verse: "﴿ فَسُبْحَانَ اللَّهِ حِينَ تُمْسُونَ وَحِينَ تُصْبِحُونَ ﴾",                   vref: "سورة الروم · 17" },
+    sleep:   { short: "النوم",       color: "#4b3872", tint: "rgba(75,56,114,.13)",  verse: "﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾",                              vref: "سورة الرعد · 28" },
+    wake:    { short: "الاستيقاظ",   color: "#256353", tint: "rgba(37,99,83,.12)",   verse: "﴿ وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ ﴾", vref: "سورة البقرة · 186" },
+    exams:   { short: "الامتحانات",  color: "#872d3f", tint: "rgba(135,45,63,.12)",  verse: "﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾",                                              vref: "سورة طه · 114" }
+  };
+
+  const CATEGORIES = [
+    {
+      id: "morning",
+      label: "أذكار الصباح",
+      icon: "sun",
+      info: "وقتها من بعد صلاة الفجر إلى طلوع الشمس، ومن فاته ذلك فليقلها إلى الضحى؛ اجعلها أول ما تبدأ به يومك الدراسي.",
+      items: [
+        {
+          id: "m1", count: 1, tag: "آية الكرسي",
+          text: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\n﴿ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴾",
+          src: "البقرة: 255",
+          note: "من قالها حين يصبح أُجير من الجن حتى يمسي."
+        },
+        {
+          id: "m2", count: 3, tag: "سورة الإخلاص",
+          text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n﴿ قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴾",
+          src: "سورة الإخلاص",
+          note: "من قرأ الإخلاص والفلق والناس ثلاث مرات صباحاً ومساءً كفته من كل شيء."
+        },
+        {
+          id: "m3", count: 3, tag: "سورة الفلق",
+          text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n﴿ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴾",
+          src: "سورة الفلق", note: ""
+        },
+        {
+          id: "m4", count: 3, tag: "سورة الناس",
+          text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n﴿ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ ﴾",
+          src: "سورة الناس", note: ""
+        },
+        {
+          id: "m5", count: 1,
+          text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.",
+          src: "أذكار الصباح", note: ""
+        },
+        {
+          id: "m6", count: 1, tag: "سيد الاستغفار",
+          text: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.",
+          src: "سيد الاستغفار",
+          note: "من قالها موقناً بها حين يصبح فمات من يومه دخل الجنة، وكذلك حين يمسي."
+        },
+        {
+          id: "m7", count: 3,
+          text: "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا.",
+          src: "أذكار الصباح",
+          note: "من قالها ثلاث مرات حين يصبح وحين يمسي كان حقاً على الله أن يرضيه يوم القيامة."
+        },
+        {
+          id: "m8", count: 4,
+          text: "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.",
+          src: "أذكار الصباح",
+          note: "ورد أن من قالها أربع مرات أعتقه الله من النار."
+        },
+        {
+          id: "m9", count: 1,
+          text: "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ، فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.",
+          src: "أذكار الصباح",
+          note: "من قالها حين يصبح أدّى شكر يومه."
+        },
+        {
+          id: "m10", count: 7,
+          text: "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.",
+          src: "أذكار الصباح",
+          note: "ورد عن أبي الدرداء أن من قالها سبع مرات صباحاً ومساءً كفاه الله ما أهمّه."
+        },
+        {
+          id: "m11", count: 3,
+          text: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.",
+          src: "أذكار الصباح",
+          note: "من قالها ثلاث مرات صباحاً لم تصبه فجأة بلاء حتى يمسي."
+        },
+        {
+          id: "m12", count: 1,
+          text: "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.",
+          src: "أذكار الصباح", note: ""
+        },
+        {
+          id: "m13", count: 1,
+          text: "أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.",
+          src: "أذكار الصباح", note: ""
+        },
+        {
+          id: "m14", count: 3,
+          text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.",
+          src: "أذكار الصباح", note: ""
+        },
+        {
+          id: "m15", count: 3,
+          text: "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ.",
+          src: "أذكار الصباح", note: ""
+        },
+        {
+          id: "m16", count: 1,
+          text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي، وَعَنْ يَمِينِي وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي.",
+          src: "أذكار الصباح", note: ""
+        },
+        {
+          id: "m17", count: 1,
+          text: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.",
+          src: "أذكار الصباح", note: ""
+        },
+        {
+          id: "m18", count: 1,
+          text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ: فَتْحَهُ، وَنَصْرَهُ، وَنُورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ.",
+          src: "أذكار الصباح", note: ""
+        },
+        {
+          id: "m19", count: 1,
+          text: "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ.",
+          src: "أذكار الصباح", note: ""
+        },
+        {
+          id: "m20", count: 3,
+          text: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.",
+          src: "أذكار الصباح", note: ""
+        },
+        {
+          id: "m21", count: 3,
+          text: "اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ.",
+          src: "أذكار الصباح", note: ""
+        },
+        {
+          id: "m22", count: 1,
+          text: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْجُبْنِ وَالْبُخْلِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ.",
+          src: "أذكار الصباح", note: ""
+        },
+        {
+          id: "m23", count: 3,
+          text: "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ، وَأَتُوبُ إِلَيْهِ.",
+          src: "أذكار الصباح", note: ""
+        },
+        {
+          id: "m24", count: 3,
+          text: "يَا رَبِّ، لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ، وَلِعَظِيمِ سُلْطَانِكَ.",
+          src: "ذكر طيب", note: ""
+        },
+        {
+          id: "m25", count: 1, tag: "دعاء طلب العلم",
+          text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.",
+          src: "أذكار الصباح", note: "يُقال بعد السلام من صلاة الفجر."
+        },
+        {
+          id: "m26", count: 1,
+          text: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْتُ، وَأَنْتَ رَبُّ الْعَرْشِ الْعَظِيمِ، مَا شَاءَ اللَّهُ كَانَ، وَمَا لَمْ يَشَأْ لَمْ يَكُنْ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ، أَعْلَمُ أَنَّ اللَّهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، وَأَنَّ اللَّهَ قَدْ أَحَاطَ بِكُلِّ شَيْءٍ عِلْمًا، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ كُلِّ دَابَّةٍ أَنْتَ آخِذٌ بِنَاصِيَتِهَا، إِنَّ رَبِّي عَلَى صِرَاطٍ مُسْتَقِيمٍ.",
+          src: "أذكار الصباح", note: ""
+        },
+        {
+          id: "m27", count: 10,
+          text: "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ.",
+          src: "الصلاة على النبي ﷺ",
+          note: "ورد في حديثٍ مختلفٍ في ثبوته أن من صلى على النبي ﷺ عشراً صباحاً وعشراً مساءً نال شفاعته يوم القيامة."
+        },
+        {
+          id: "m28", count: 100,
+          text: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
+          src: "أذكار الصباح",
+          note: "من قالها مائة مرة في يوم كانت له عدل عشر رقاب، وكتبت له مئة حسنة، ومحيت عنه مئة سيئة، وكانت له حرزاً من الشيطان يومه ذلك حتى يمسي."
+        },
+        {
+          id: "m29", count: 100,
+          text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.",
+          src: "أذكار الصباح",
+          note: "من قالها مائة مرة في يوم حُطّت خطاياه وإن كانت مثل زبد البحر."
+        },
+        {
+          id: "m30", count: 100,
+          text: "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.",
+          src: "البخاري 6307",
+          note: "كان النبي ﷺ يستغفر الله ويتوب إليه أكثر من سبعين مرة في اليوم."
+        }
+      ]
+    },
+    {
+      id: "evening",
+      label: "أذكار المساء",
+      icon: "sunset",
+      info: "وقتها من بعد صلاة العصر إلى غروب الشمس، ومن فاته ذلك فليقلها بعد المغرب؛ وفيها تتغيّر «أصبحنا» إلى «أمسينا» وتُزاد خواتيم سورة البقرة.",
+      items: [
+        {
+          id: "e1", count: 1, tag: "آية الكرسي",
+          text: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\n﴿ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴾",
+          src: "البقرة: 255",
+          note: "من قالها حين يمسي أُجير من الجن حتى يصبح."
+        },
+        {
+          id: "e2", count: 1, tag: "خواتيم البقرة",
+          text: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\n﴿ آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۝ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ ﴾",
+          src: "البقرة: 285 - 286",
+          note: "من قرأ الآيتين من آخر سورة البقرة في ليلة كفتاه."
+        },
+        {
+          id: "e3", count: 3, tag: "سورة الإخلاص",
+          text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n﴿ قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴾",
+          src: "سورة الإخلاص",
+          note: "من قرأ الإخلاص والفلق والناس ثلاث مرات صباحاً ومساءً كفته من كل شيء."
+        },
+        {
+          id: "e4", count: 3, tag: "سورة الفلق",
+          text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n﴿ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴾",
+          src: "سورة الفلق", note: ""
+        },
+        {
+          id: "e5", count: 3, tag: "سورة الناس",
+          text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n﴿ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ ﴾",
+          src: "سورة الناس", note: ""
+        },
+        {
+          id: "e6", count: 1,
+          text: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.",
+          src: "أذكار المساء", note: ""
+        },
+        {
+          id: "e7", count: 1, tag: "سيد الاستغفار",
+          text: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.",
+          src: "سيد الاستغفار",
+          note: "من قالها موقناً بها حين يمسي ومات من ليلته دخل الجنة."
+        },
+        {
+          id: "e8", count: 3,
+          text: "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا.",
+          src: "أذكار المساء",
+          note: "من قالها ثلاث مرات حين يصبح وحين يمسي كان حقاً على الله أن يرضيه يوم القيامة."
+        },
+        {
+          id: "e9", count: 4,
+          text: "اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.",
+          src: "أذكار المساء",
+          note: "ورد أن من قالها أربع مرات أعتقه الله من النار."
+        },
+        {
+          id: "e10", count: 1,
+          text: "اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ، فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.",
+          src: "أذكار المساء",
+          note: "من قالها حين يمسي أدّى شكر ليلته."
+        },
+        {
+          id: "e11", count: 7,
+          text: "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.",
+          src: "أذكار المساء",
+          note: "ورد عن أبي الدرداء أن من قالها سبع مرات صباحاً ومساءً كفاه الله ما أهمّه."
+        },
+        {
+          id: "e12", count: 3,
+          text: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.",
+          src: "أذكار المساء",
+          note: "من قالها ثلاث مرات مساءً لم تصبه فجأة بلاء حتى يصبح."
+        },
+        {
+          id: "e13", count: 1,
+          text: "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ.",
+          src: "أذكار المساء", note: ""
+        },
+        {
+          id: "e14", count: 1,
+          text: "أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.",
+          src: "أذكار المساء", note: ""
+        },
+        {
+          id: "e15", count: 3,
+          text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.",
+          src: "أذكار المساء", note: ""
+        },
+        {
+          id: "e16", count: 3,
+          text: "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ.",
+          src: "أذكار المساء", note: ""
+        },
+        {
+          id: "e17", count: 1,
+          text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي، وَعَنْ يَمِينِي وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي.",
+          src: "أذكار المساء", note: ""
+        },
+        {
+          id: "e18", count: 1,
+          text: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.",
+          src: "أذكار المساء", note: ""
+        },
+        {
+          id: "e19", count: 1,
+          text: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذِهِ اللَّيْلَةِ: فَتْحَهَا، وَنَصْرَهَا، وَنُورَهَا، وَبَرَكَتَهَا، وَهُدَاهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهَا وَشَرِّ مَا بَعْدَهَا.",
+          src: "أذكار المساء", note: ""
+        },
+        {
+          id: "e20", count: 1,
+          text: "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ.",
+          src: "أذكار المساء", note: ""
+        },
+        {
+          id: "e21", count: 3,
+          text: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.",
+          src: "أذكار المساء", note: ""
+        },
+        {
+          id: "e22", count: 3,
+          text: "اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ.",
+          src: "أذكار المساء", note: ""
+        },
+        {
+          id: "e23", count: 1,
+          text: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْجُبْنِ وَالْبُخْلِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ.",
+          src: "أذكار المساء", note: ""
+        },
+        {
+          id: "e24", count: 3,
+          text: "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ، وَأَتُوبُ إِلَيْهِ.",
+          src: "أذكار المساء", note: ""
+        },
+        {
+          id: "e25", count: 3,
+          text: "يَا رَبِّ، لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ، وَلِعَظِيمِ سُلْطَانِكَ.",
+          src: "ذكر طيب", note: ""
+        },
+        {
+          id: "e26", count: 1,
+          text: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْتُ، وَأَنْتَ رَبُّ الْعَرْشِ الْعَظِيمِ، مَا شَاءَ اللَّهُ كَانَ، وَمَا لَمْ يَشَأْ لَمْ يَكُنْ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ، أَعْلَمُ أَنَّ اللَّهَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، وَأَنَّ اللَّهَ قَدْ أَحَاطَ بِكُلِّ شَيْءٍ عِلْمًا، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ كُلِّ دَابَّةٍ أَنْتَ آخِذٌ بِنَاصِيَتِهَا، إِنَّ رَبِّي عَلَى صِرَاطٍ مُسْتَقِيمٍ.",
+          src: "أذكار المساء", note: ""
+        },
+        {
+          id: "e27", count: 10,
+          text: "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ.",
+          src: "الصلاة على النبي ﷺ",
+          note: "ورد في حديثٍ مختلفٍ في ثبوته أن من صلى على النبي ﷺ عشراً صباحاً وعشراً مساءً نال شفاعته يوم القيامة."
+        },
+        {
+          id: "e28", count: 100,
+          text: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.",
+          src: "أذكار المساء",
+          note: "من قالها مائة مرة حين يصبح وحين يمسي لم يأتِ أحد يوم القيامة بأفضل مما جاء به إلا أحد قال مثل ما قال أو زاد عليه."
+        },
+        {
+          id: "e29", count: 100,
+          text: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
+          src: "أذكار المساء",
+          note: "كانت له عدل عشر رقاب، وكتبت له مئة حسنة، ومحيت عنه مئة سيئة، وكانت له حرزاً من الشيطان."
+        }
+      ]
+    },
+    {
+      id: "sleep",
+      label: "أذكار النوم",
+      icon: "moon",
+      info: "اجعلها آخر ما تقوله قبل أن تنام، فهي حرزٌ لك في ليلتك وراحةٌ لقلبك، وتضمّ أذكار النوم وأذكار القلق والأرق وأذكار الأحلام.",
+      subTabs: [
+        { id: "all", label: "الكل" },
+        { id: "before_sleep", label: "قبل النوم" },
+        { id: "insomnia", label: "عند القلق والأرق" },
+        { id: "dreams", label: "أذكار الأحلام" }
+      ],
+      items: [
+        {
+          id: "s1", sub: "before_sleep", count: 1,
+          text: "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ.",
+          src: "أذكار النوم", note: ""
+        },
+        {
+          id: "s2", sub: "before_sleep", count: 1,
+          text: "اللَّهُمَّ إِنَّكَ خَلَقْتَ نَفْسِي وَأَنْتَ تَوَفَّاهَا، لَكَ مَمَاتُهَا وَمَحْيَاهَا، إِنْ أَحْيَيْتَهَا فَاحْفَظْهَا، وَإِنْ أَمَتَّهَا فَاغْفِرْ لَهَا، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ.",
+          src: "أذكار النوم", note: ""
+        },
+        {
+          id: "s3", sub: "before_sleep", count: 3,
+          text: "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ.",
+          src: "أذكار النوم", note: "يُقال ثلاث مرات عند وضع اليد اليمنى تحت الخد الأيمن."
+        },
+        {
+          id: "s4", sub: "before_sleep", count: 1,
+          text: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.",
+          src: "أذكار النوم", note: ""
+        },
+        {
+          id: "s5", sub: "before_sleep", count: 1,
+          text: "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا، وَكَفَانَا، وَآوَانَا، فَكَمْ مِمَّنْ لَا كَافِيَ لَهُ وَلَا مُؤْوِيَ.",
+          src: "أذكار النوم", note: ""
+        },
+        {
+          id: "s6", sub: "before_sleep", count: 1,
+          text: "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ.",
+          src: "أذكار النوم", note: ""
+        },
+        {
+          id: "s7", sub: "before_sleep", count: 1,
+          text: "اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ.",
+          src: "أذكار النوم", note: ""
+        },
+        {
+          id: "s8", sub: "before_sleep", count: 33, tag: "تسبيح النوم",
+          text: "سُبْحَانَ اللَّهِ.",
+          src: "أذكار النوم", note: "ثلاثاً وثلاثين مرة."
+        },
+        {
+          id: "s9", sub: "before_sleep", count: 33, tag: "تسبيح النوم",
+          text: "الْحَمْدُ لِلَّهِ.",
+          src: "أذكار النوم", note: "ثلاثاً وثلاثين مرة."
+        },
+        {
+          id: "s10", sub: "before_sleep", count: 34, tag: "تسبيح النوم",
+          text: "اللَّهُ أَكْبَرُ.",
+          src: "أذكار النوم", note: "أربعاً وثلاثين مرة."
+        },
+        {
+          id: "s11", sub: "before_sleep", count: 3, tag: "المعوذات والنفث",
+          text: "يَجْمَعُ كَفَّيْهِ ثُمَّ يَنْفُثُ فِيهِمَا وَيَقْرَأُ فِيهِمَا: ﴿ قُلْ هُوَ اللَّهُ أَحَدٌ ﴾ و﴿ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴾ و﴿ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴾، ثُمَّ يَمْسَحُ بِهِمَا مَا اسْتَطَاعَ مِنْ جَسَدِهِ يَبْدَأُ بِهِمَا عَلَى رَأْسِهِ وَوَجْهِهِ وَمَا أَقْبَلَ مِنْ جَسَدِهِ.",
+          src: "سنة النوم", note: "يفعل ذلك ثلاث مرات."
+        },
+        {
+          id: "s12", sub: "before_sleep", count: 1, tag: "خواتيم البقرة",
+          text: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\n﴿ آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۝ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ ﴾",
+          src: "البقرة: 285 - 286",
+          note: "من قرأ آيتين من آخر سورة البقرة في ليلة كفتاه."
+        },
+        {
+          id: "s13", sub: "before_sleep", count: 1, tag: "آية الكرسي",
+          text: "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ\n﴿ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴾",
+          src: "البقرة: 255",
+          note: "من قرأ آية الكرسي عند النوم لا يقربه شيطان حتى يصبح."
+        },
+        {
+          id: "s14", sub: "insomnia", count: 1, tag: "دعاء الأرق والقلق",
+          text: "اللَّهُمَّ رَبَّ السَّمَاوَاتِ السَّبْعِ وَمَا أَظَلَّتْ، وَرَبَّ الْأَرَضِينَ وَمَا أَقَلَّتْ، وَرَبَّ الشَّيَاطِينِ وَمَا أَضَلَّتْ، كُنْ لِي جَارًا مِنْ شَرِّ خَلْقِكَ كُلِّهِمْ جَمِيعًا أَنْ يَفْرُطَ عَلَيَّ أَحَدٌ مِنْهُمْ أَوْ أَنْ يَبْغِيَ عَلَيَّ، عَزَّ جَارُكَ، وَجَلَّ ثَنَاؤُكَ، وَلَا إِلَهَ غَيْرُكَ، وَلَا إِلَهَ إِلَّا أَنْتَ.",
+          src: "أذكار من قلق في فراشه ولم ينم",
+          note: "علّمه النبي ﷺ لخالد بن الوليد رضي الله عنه حين شكا الأرق وعدم النوم."
+        },
+        {
+          id: "s15", sub: "insomnia", count: 1, tag: "دعاء الفزع",
+          text: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ غَضَبِهِ وَشَرِّ عِبَادِهِ، وَمِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَنْ يَحْضُرُونِ.",
+          src: "أذكار الفزع والقلق",
+          note: "كان رسول الله ﷺ يعلّمهم هذه الكلمات من الفزع."
+        },
+        {
+          id: "s16", sub: "dreams", count: 1, tag: "أذكار الأحلام",
+          text: "قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «الرُّؤْيَا الصَّالِحَةُ — وَفِي رِوَايَةٍ الرُّؤْيَا الْحَسَنَةُ — مِنَ اللَّهِ، وَالْحُلُمُ مِنَ الشَّيْطَانِ، فَمَنْ رَأَى شَيْئًا يَكْرَهُهُ فَلْيَنْفُثْ عَنْ شِمَالِهِ ثَلَاثًا، وَلْيَتَعَوَّذْ مِنَ الشَّيْطَانِ، فَإِنَّهَا لَا تَضُرُّهُ».",
+          src: "عن أبي قتادة رضي الله عنه",
+          note: "انفث عن يسارك ثلاثاً واستعذ بالله من الشيطان ولا تحدّث بها أحداً."
+        }
+      ]
+    },
+    {
+      id: "wake",
+      label: "الاستيقاظ وجوامع الدعاء",
+      icon: "sunrise",
+      info: "أذكار الاستيقاظ من النوم لتبدأ يومك بشكر الله، وتليها مختارات من جوامع الدعاء والأدعية النبوية والقرآنية.",
+      subTabs: [
+        { id: "all", label: "الكل" },
+        { id: "wakeup", label: "أذكار الاستيقاظ" },
+        { id: "jawami", label: "جوامع الدعاء والنبوية" }
+      ],
+      items: [
+        {
+          id: "w1", sub: "wakeup", count: 1,
+          text: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ.",
+          src: "أذكار الاستيقاظ من النوم", note: ""
+        },
+        {
+          id: "w2", sub: "wakeup", count: 1,
+          text: "الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي، وَرَدَّ عَلَيَّ رُوحِي، وَأَذِنَ لِي بِذِكْرِهِ.",
+          src: "أذكار الاستيقاظ من النوم", note: ""
+        },
+        {
+          id: "w3", sub: "wakeup", count: 1,
+          text: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ، رَبِّ اغْفِرْ لِي.",
+          src: "أذكار الاستيقاظ من النوم", note: ""
+        },
+        {
+          id: "w4", sub: "jawami", count: 1, tag: "جوامع الدعاء",
+          text: "اللَّهُمَّ رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَى وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَدْخِلْنِي بِرَحْمَتِكَ فِي عِبَادِكَ الصَّالِحِينَ.",
+          src: "جوامع الدعاء", note: ""
+        },
+        {
+          id: "w5", sub: "jawami", count: 1, tag: "جوامع الدعاء",
+          text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى، وَالتُّقَى، وَالْعَفَافَ، وَالْغِنَى.",
+          src: "جوامع الدعاء", note: ""
+        },
+        {
+          id: "w6", sub: "jawami", count: 1, tag: "جوامع الدعاء",
+          text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.",
+          src: "جوامع الدعاء", note: ""
+        },
+        {
+          id: "w7", sub: "jawami", count: 1, tag: "جوامع الدعاء",
+          text: "اللَّهُمَّ اغْفِرْ لِي، وَاهْدِنِي، وَارْزُقْنِي، وَعَافِنِي، أَعُوذُ بِاللَّهِ مِنْ ضِيقِ الْمَقَامِ يَوْمَ الْقِيَامَةِ.",
+          src: "جوامع الدعاء", note: ""
+        },
+        {
+          id: "w8", sub: "jawami", count: 1, tag: "أدعية نبوية",
+          text: "اللَّهُمَّ رَبَّ جَبْرَائِيلَ وَمِيكَائِيلَ وَإِسْرَافِيلَ، فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، أَنْتَ تَحْكُمُ بَيْنَ عِبَادِكَ فِيمَا كَانُوا فِيهِ يَخْتَلِفُونَ، اهْدِنِي لِمَا اخْتُلِفَ فِيهِ مِنَ الْحَقِّ بِإِذْنِكَ، إِنَّكَ تَهْدِي مَنْ تَشَاءُ إِلَى صِرَاطٍ مُسْتَقِيمٍ.",
+          src: "أدعية نبوية", note: ""
+        },
+        {
+          id: "w9", sub: "jawami", count: 1, tag: "أدعية نبوية",
+          text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الثَّبَاتَ فِي الْأَمْرِ، وَالْعَزِيمَةَ عَلَى الرُّشْدِ، وَأَسْأَلُكَ مُوجِبَاتِ رَحْمَتِكَ، وَعَزَائِمَ مَغْفِرَتِكَ، وَأَسْأَلُكَ شُكْرَ نِعْمَتِكَ، وَحُسْنَ عِبَادَتِكَ، وَأَسْأَلُكَ قَلْبًا سَلِيمًا، وَلِسَانًا صَادِقًا، وَأَسْأَلُكَ مِنْ خَيْرِ مَا تَعْلَمُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا تَعْلَمُ، وَأَسْتَغْفِرُكَ لِمَا تَعْلَمُ، إِنَّكَ أَنْتَ عَلَّامُ الْغُيُوبِ.",
+          src: "أدعية نبوية", note: ""
+        },
+        {
+          id: "w10", sub: "jawami", count: 1, tag: "أدعية نبوية",
+          text: "اللَّهُمَّ أَحْسِنْ عَاقِبَتَنَا فِي الْأُمُورِ كُلِّهَا، وَأَجِرْنَا مِنْ خِزْيِ الدُّنْيَا وَعَذَابِ الْآخِرَةِ.",
+          src: "جوامع الدعاء", note: ""
+        },
+        {
+          id: "w11", sub: "jawami", count: 1, tag: "أدعية قرآنية",
+          text: "﴿ رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِي أَمْرِنَا وَثَبِّتْ أَقْدَامَنَا وَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ ﴾",
+          src: "آل عمران: 147", note: ""
+        },
+        {
+          id: "w12", sub: "jawami", count: 1, tag: "أدعية قرآنية",
+          text: "﴿ رَبَّنَا آمَنَّا فَاغْفِرْ لَنَا وَارْحَمْنَا وَأَنتَ خَيْرُ الرَّاحِمِينَ ﴾",
+          src: "المؤمنون: 109", note: ""
+        }
+      ]
+    },
+    {
+      id: "exams",
+      label: "أدعية المذاكرة والامتحانات",
+      icon: "book-open",
+      info: "اجتهد ثم توكّل على الله؛ أدعية مختارة ومصنّفة لرفقتك قبل المذاكرة وأثناء الحفظ وبعد الدراسة وقبل دخول الامتحان وعند النسيان.",
+      subTabs: [
+        { id: "all", label: "الكل" },
+        { id: "before_study", label: "قبل المذاكرة" },
+        { id: "memorize", label: "دعاء الحفظ" },
+        { id: "after_study", label: "بعد المذاكرة" },
+        { id: "before_exam", label: "قبل الامتحان" },
+        { id: "during_exam", label: "دعاء الامتحان" },
+        { id: "forget", label: "عند النسيان" }
+      ],
+      items: [
+        /* --- قبل المذاكرة --- */
+        {
+          id: "x1", sub: "before_study", count: 1, sans: true, tag: "قبل المذاكرة",
+          text: "ربّ إني عبدك وابن عبدك وابن أمتك، ناصيتي بيدك، ماضٍ فيَّ حكمك، عدلٌ فيَّ قضاؤك، أسألك بكل اسمٍ هو لك سميتَ به نفسك، أو أنزلته في كتابك، أو علّمته أحداً من خلقك، أو استأثرت به في علم الغيب عندك، أن تفتح عليّ فتوح العارفين بحكمتك، وأن تنشر عليّ من خزائن رحمتك، وذكّرني من العلم ما نسيت يا فتاح يا عليم.",
+          src: "دعاء قبل المذاكرة", note: ""
+        },
+        {
+          id: "x2", sub: "before_study", count: 1, sans: true, tag: "قبل المذاكرة",
+          text: "اللهم إني توكلت عليك، وفوّضت أمري إليك، ولا منجى ولا ملجأ منك إلا إليك.",
+          src: "دعاء قبل المذاكرة", note: ""
+        },
+        {
+          id: "x3", sub: "before_study", count: 1, sans: true, tag: "قبل المذاكرة",
+          text: "اللهم إني أسألك فهم النبيين، وحفظ المرسلين، والملائكة المقربين، اللهم اجعل ألسنتنا عامرة بذكرك، وقلوبنا بخشيتك، وأسرارنا بطاعتك، إنك على كل شيء قدير.",
+          src: "دعاء قبل المذاكرة", note: ""
+        },
+        {
+          id: "x4", sub: "before_study", count: 1, sans: true, tag: "قبل المذاكرة",
+          text: "يا ذا الجلال والإكرام يا قوي يا كريم يا أرحم الراحمين، اللهم أخرجني من ظلمات الوهم وأكرمني بنور الفهم، وافتح عليّ بمعرفة العلم، وحسّن أخلاقي بالحلم.",
+          src: "دعاء قبل المذاكرة", note: ""
+        },
+        {
+          id: "x5", sub: "before_study", count: 1, sans: true, tag: "قبل المذاكرة",
+          text: "اللهم إني أسألك أن ترزقني علماً نافعاً، وأن تنفعني بما علّمتني وأن تزيدني علماً، وأن تهبني من لدنك عقلاً منيراً.",
+          src: "دعاء قبل المذاكرة", note: "قال تعالى: ﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾ [طه: 114]"
+        },
+
+        /* --- دعاء الحفظ --- */
+        {
+          id: "x6", sub: "memorize", count: 1, sans: true, tag: "دعاء الحفظ",
+          text: "اللهم يا معلّم موسى علّمني، ويا مفهّم سليمان فهّمني، ويا مؤتي لقمان الحكمة وفصل الخطاب آتني الحكمة وفصل الخطاب.",
+          src: "دعاء الحفظ", note: ""
+        },
+        {
+          id: "x7", sub: "memorize", count: 1, sans: true, tag: "دعاء الحفظ",
+          text: "اللهم إني أسألك فهم النّبيين، وحفظ المرسلين، والملائكة المقربين، اللهم اجعل ألسنتنا عامرةً بذكرك، وقلوبنا بخشيتك، وأسرارنا بطاعتك، إنك على كل شيء قدير، وحسبنا الله ونعم الوكيل.",
+          src: "دعاء الحفظ", note: ""
+        },
+        {
+          id: "x8", sub: "memorize", count: 1, sans: true, tag: "دعاء الحفظ",
+          text: "اللهم افتح لي أبواب حكمتك، وانشر عليّ رحمتك، وامنن عليّ بالحفظ والفهم، سبحانك لا علم لنا إلا ما علّمتنا إنك أنت العليم الحكيم.",
+          src: "دعاء الحفظ", note: ""
+        },
+        {
+          id: "x9", sub: "memorize", count: 1, sans: true, tag: "دعاء الحفظ",
+          text: "اللهم افتح عليّ فتوح العارفين بحكمتك، وانشر عليّ رحمتك، وذكّرني ما نسيت يا ذا الجلال والإكرام.",
+          src: "دعاء الحفظ", note: ""
+        },
+        {
+          id: "x10", sub: "memorize", count: 1, sans: true, tag: "دعاء الحفظ",
+          text: "ربّ اشرح لي صدري، ويسّر لي أمري، واحلل عقدةً من لساني يفقهوا قولي، بسم الله، اللهم لا سهل إلا ما جعلته سهلاً، وأنت تجعل الحَزْن إذا شئت سهلاً يا أرحم الراحمين.",
+          src: "دعاء الحفظ", note: ""
+        },
+        {
+          id: "x11", sub: "memorize", count: 1, sans: true, tag: "دعاء الحفظ",
+          text: "لا إله إلا أنت سبحانك إني كنت من الظالمين، يا حيّ يا قيّوم برحمتك أستغيث، ربِّ إني مسّني الضُّر وأنت أرحم الراحمين.",
+          src: "دعاء الحفظ", note: ""
+        },
+        {
+          id: "x12", sub: "memorize", count: 1, sans: true, tag: "دعاء الحفظ",
+          text: "اللهم يا جامع الناس في يومٍ لا ريب فيه اجمع عليّ ضالّتي.",
+          src: "دعاء الحفظ", note: ""
+        },
+        {
+          id: "x13", sub: "memorize", count: 1, sans: true, tag: "دعاء الحفظ",
+          text: "الحمد لله الذي هدانا لهذا وما كنّا لنهتدي لولا أن هدانا الله.",
+          src: "دعاء الحفظ", note: ""
+        },
+
+        /* --- بعد المذاكرة --- */
+        {
+          id: "x14", sub: "after_study", count: 1, sans: true, tag: "بعد المذاكرة",
+          text: "اللهم إني أستودعك ما قرأت، وما حفظت، وما تعلّمت، فردّه إليّ عند حاجتي إليه، وما توفيقي إلا بالله عليه توكلت وإليه أنيب، إنك على كل شيء قدير وحسبنا الله ونعم الوكيل.",
+          src: "دعاء بعد المذاكرة", note: ""
+        },
+        {
+          id: "x15", sub: "after_study", count: 1, sans: true, tag: "بعد المذاكرة",
+          text: "يا بديع السماوات والأرض أدعوك ألّا تردّ دعائي فأنت رجائي، اللهم إني أستودعك ما حفظت وما تعلّمت فردّه لي عند حاجتي له، اللهم يسّر لي أمري يا جواد يا كريم.",
+          src: "دعاء بعد المذاكرة", note: ""
+        },
+        {
+          id: "x16", sub: "after_study", count: 1, sans: true, tag: "بعد المذاكرة",
+          text: "اللهم سهّل لي مطلبي، ويسّر لي مقصدي، وارزقني بتسخيرٍ منك هدفي، واجعل خطواتي مباركة، اللهم إن كان ما أدعو به مستحيلاً فأنت القادر سبحانك لا يعجزك شيء.",
+          src: "دعاء بعد المذاكرة", note: ""
+        },
+        {
+          id: "x17", sub: "after_study", count: 1, sans: true, tag: "بعد المذاكرة",
+          text: "اللهم بشّرني بالخير كما بشّرت يعقوب بيوسف، وبشّرني بالفرح كما بشّرت زكريا بيحيى، اللهم بشّرني بما أنتظره منك وأنت خير المبشّرين.",
+          src: "دعاء بعد المذاكرة", note: ""
+        },
+
+        /* --- قبل الامتحان --- */
+        {
+          id: "x18", sub: "before_exam", count: 1, sans: true, tag: "قبل الامتحان",
+          text: "اللهم إني فوّضت أمري إليك وتوكلت عليك، لا ملجأ ولا منجى إلا إليك.",
+          src: "دعاء قبل الامتحان", note: ""
+        },
+        {
+          id: "x19", sub: "before_exam", count: 1, sans: true, tag: "قبل الامتحان",
+          text: "يا رب أدخلني مدخل صدق وأخرجني مخرج صدق، واجعل لي من لدنك سلطاناً نصيراً.",
+          src: "دعاء قبل الامتحان", note: ""
+        },
+        {
+          id: "x20", sub: "before_exam", count: 1, sans: true, tag: "قبل الامتحان",
+          text: "اللهم ألهمني علماً أعرف به أوامرك وأجتنب به نواهيك، وارزقني بلاغة فهم النبيين، وفصاحة حفظ المرسلين، وسرعة إلهام الملائكة المقربين، وعلّمني أسرار حكمتك يا حي يا قيوم.",
+          src: "دعاء قبل الامتحان", note: ""
+        },
+        {
+          id: "x21", sub: "before_exam", count: 1, sans: true, tag: "قبل الامتحان",
+          text: "اللهم يا عظيم السلطان يا قديم الإحسان يا دائم النعماء، اللهم افتح لي ما تسكّر ويسّر لي ما تعسّر، اللهم إن كان رزقي في السماء فأنزله، وإن كان في الأرض فأخرجه، وإن كان بعيداً عني فقرّبه، وبارك لي فيه يا رب العالمين.",
+          src: "دعاء قبل الامتحان", note: ""
+        },
+        {
+          id: "x22", sub: "before_exam", count: 1, sans: true, tag: "قبل الامتحان",
+          text: "اللهم اجعل ألسنتنا عامرةً بذكرك، وقلوبنا بخشيتك، اللهم إني أستودعك ما قرأت وما حفظت وما تعلّمت، فردّه إليّ عند حاجتي إليه يا عفو يا كريم، إنك على كل شيء قدير.",
+          src: "دعاء قبل الامتحان", note: ""
+        },
+        {
+          id: "x23", sub: "before_exam", count: 1, sans: true, tag: "قبل الامتحان",
+          text: "اللهم إني عبدك وابن عبدك وابن أمتك، ناصيتي بيدك، ماضٍ فيَّ حكمك، عدلٌ فيَّ قضاؤك، أسألك بكل اسم هو لك سميتَ به نفسك أو أنزلته في كتابك أو علّمته أحداً من خلقك أو استأثرت به في علم الغيب عندك أن تفتح عليّ فتوح العارفين.",
+          src: "دعاء قبل الامتحان", note: ""
+        },
+
+        /* --- دعاء الامتحان (دخول القاعة) --- */
+        {
+          id: "x24", sub: "during_exam", count: 1, sans: true, tag: "دعاء الامتحان",
+          text: "اللهم لا سهل إلا ما جعلته سهلاً، وأنت تجعل الصعب إن شئت سهلاً.",
+          src: "دعاء الامتحان", note: ""
+        },
+        {
+          id: "x25", sub: "during_exam", count: 1, sans: true, tag: "دعاء الامتحان",
+          text: "لا إله إلا أنت سبحانك إني كنت من الظالمين، يا حي يا قيوم برحمتك أستغيث، اشرح لي صدري، ويسّر لي أمري، واحلل عقدةً من لساني يفقهوا قولي.",
+          src: "دعاء الامتحان", note: ""
+        },
+        {
+          id: "x26", sub: "during_exam", count: 1, sans: true, tag: "دعاء الامتحان",
+          text: "اللهم قد فوّضت أمري إليك، وتوكلت عليك، أنت حسبي وملجأي يا رب العالمين، اللهم سهّل عليّ كل صعب ووفقني إلى الخيرة من أمري، إنك أنت ذو الفضل العظيم.",
+          src: "دعاء الامتحان", note: ""
+        },
+        {
+          id: "x27", sub: "during_exam", count: 1, sans: true, tag: "دعاء الامتحان",
+          text: "اللهم افتح لي أبواب حكمتك، وانشر عليّ رحمتك، وامنن عليّ بالحفظ والفهم، سبحانك لا علم لنا إلا ما علّمتنا إنك أنت العليم الحكيم.",
+          src: "دعاء الامتحان", note: ""
+        },
+        {
+          id: "x28", sub: "during_exam", count: 1, sans: true, tag: "دعاء الامتحان",
+          text: "اللهم إنه لا حول لي ولا قوة إلا بك، فخذ بيدي يا رب العالمين، ووفقني واهدني، وتولّني يا أكرم الأكرمين.",
+          src: "دعاء الامتحان", note: ""
+        },
+        {
+          id: "x29", sub: "during_exam", count: 1, sans: true, tag: "دعاء الامتحان",
+          text: "اللهم إني أسألك التوفيق والنجاح والعفو والعافية، اللهم سهّل لي ما صعُب عليّ.",
+          src: "دعاء الامتحان", note: ""
+        },
+        {
+          id: "x30", sub: "during_exam", count: 1, sans: true, tag: "دعاء الامتحان",
+          text: "اللهم يسّر لي كل صعب، وسهّل لي كل أمر، ووفقني في كل عسير، وافتح لي أبواب رحمتك يا الله.",
+          src: "دعاء الامتحان", note: ""
+        },
+
+        /* --- عند النسيان --- */
+        {
+          id: "x31", sub: "forget", count: 1, sans: true, tag: "عند النسيان",
+          text: "اللهم إني أستودعك ما علّمتني إياه فردّه إليّ حين حاجتي إليه، ولا تنسِني إياه بفضلك وكرمك يا أرحم الراحمين يا بديع السماوات والأرض.",
+          src: "دعاء النسيان", note: ""
+        },
+        {
+          id: "x32", sub: "forget", count: 1, sans: true, tag: "عند النسيان",
+          text: "ربِّ افتح عليّ فتوح عبادك العارفين، اللهم انقلني من حولي وقوتي واحفظني إلى حولك وقوتك وحفظك، واجعل لي من لدنك سلطاناً نصيراً.",
+          src: "دعاء النسيان", note: ""
+        },
+        {
+          id: "x33", sub: "forget", count: 1, sans: true, tag: "عند النسيان",
+          text: "يا جامع الناس ليومٍ لا ريب فيه اجمع عليّ ضالّتي.",
+          src: "دعاء النسيان", note: ""
+        },
+        {
+          id: "x34", sub: "forget", count: 1, tag: "سورة الضحى",
+          text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n﴿ وَالضُّحَىٰ ۝ وَاللَّيْلِ إِذَا سَجَىٰ ۝ مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ ۝ وَلَلْآخِرَةُ خَيْرٌ لَّكَ مِنَ الْأُولَىٰ ۝ وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ ۝ أَلَمْ يَجِدْكَ يَتِيمًا فَآوَىٰ ۝ وَوَجَدَكَ ضَالًّا فَهَدَىٰ ۝ وَوَجَدَكَ عَائِلًا فَأَغْنَىٰ ۝ فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ ۝ وَأَمَّا السَّائِلَ فَلَا تَنْهَرْ ۝ وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ ﴾",
+          src: "سورة الضحى",
+          note: "تُقرأ للسكينة واستحضار الطمأنينة عند النسيان."
+        }
+      ]
+    }
+  ];
+
+  /* ===== التخزين اليومي المحلي ===== */
+  function todayKey() {
+    const d = new Date();
+    return "vet_azkar_" + d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  const STORE_KEY = todayKey();
+  let counts = {};
+  try { counts = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch { counts = {}; }
+  function saveCounts() { try { localStorage.setItem(STORE_KEY, JSON.stringify(counts)); } catch {} }
+
+  /* ===== المظهر (كريمي مخطوط / كحلي مخملي) + حجم الخط ===== */
+  function applyTheme(dark) {
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    $("themeBtn").innerHTML = dark ? '<i data-lucide="sun" width="16"></i>' : '<i data-lucide="moon" width="16"></i>';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", dark ? "#050b17" : "#0d1b33");
+    if (window.lucide) lucide.createIcons();
+  }
+  applyTheme(localStorage.getItem("vet_theme") === "dark");
+  $("themeBtn").onclick = () => {
+    const next = document.documentElement.getAttribute("data-theme") !== "dark";
+    localStorage.setItem("vet_theme", next ? "dark" : "light");
+    applyTheme(next);
+  };
+
+  let zikrFs = Number(localStorage.getItem("vet_azkar_fs") || 21);
+  function applyFs() {
+    zikrFs = Math.min(28, Math.max(16, zikrFs));
+    document.documentElement.style.setProperty("--zikr-fs", zikrFs + "px");
+    try { localStorage.setItem("vet_azkar_fs", String(zikrFs)); } catch {}
+  }
+  applyFs();
+  $("fontIncBtn").onclick = () => { zikrFs += 1.5; applyFs(); };
+  $("fontDecBtn").onclick = () => { zikrFs -= 1.5; applyFs(); };
+
+  let toastTm = null;
+  function toast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.remove("hid");
+    clearTimeout(toastTm);
+    toastTm = setTimeout(() => el.classList.add("hid"), 2200);
+  }
+
+  function esc(s) {
+    return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  /* ===== الحالة والرسم ===== */
+  let activeCatId = CATEGORIES[0].id;
+  let activeSubId = "all";
+
+  const hash = location.hash.replace("#", "");
+  if (CATEGORIES.some((c) => c.id === hash)) activeCatId = hash;
+
+  function getCatIdx() {
+    const i = CATEGORIES.findIndex((c) => c.id === activeCatId);
+    return i >= 0 ? i : 0;
+  }
+  function getCat() { return CATEGORIES[getCatIdx()]; }
+  function getDoneCount(item) { return Math.min(item.count, Number(counts[item.id] || 0)); }
+  function isItemDone(item) { return getDoneCount(item) >= item.count; }
+
+  function renderBookmarks() {
+    $("bookmarkRail").innerHTML = CATEGORIES.map((c) => {
+      const th = CAT_THEME[c.id] || CAT_THEME.morning;
+      const done = c.items.filter(isItemDone).length;
+      const pct = c.items.length ? Math.round((done / c.items.length) * 100) : 0;
+      return `
+        <button type="button" class="bm-tab ${c.id === activeCatId ? "on" : ""}" data-cat="${c.id}" style="--tab-c:${th.color}">
+          <span class="bm-top"><i data-lucide="${c.icon}" width="14"></i><span>${th.short}</span></span>
+          <span class="bm-prog">
+            <span>${done}/${c.items.length}</span>
+            <span class="bm-mini-bar"><u style="width:${pct}%"></u></span>
+          </span>
+        </button>`;
+    }).join("");
+  }
+
+  function renderSubTabs(cat) {
+    const wrap = $("subTabs");
+    if (!cat.subTabs || !cat.subTabs.length) {
+      wrap.classList.add("hid");
+      wrap.innerHTML = "";
+      return;
+    }
+    wrap.classList.remove("hid");
+    wrap.innerHTML = cat.subTabs.map((st) =>
+      `<button type="button" class="sub-tab ${st.id === activeSubId ? "on" : ""}" data-sub="${st.id}">${st.label}</button>`
+    ).join("");
+  }
+
+  function updateProgress(cat) {
+    const total = cat.items.length;
+    const completed = cat.items.filter(isItemDone).length;
+    const pct = total ? Math.round((completed / total) * 100) : 0;
+    $("progCount").textContent = `${completed} من ${total} ذكراً (${pct}%)`;
+    const fill = $("progFill");
+    fill.style.width = pct + "%";
+    fill.classList.toggle("complete", completed === total && total > 0);
+    $("topRibbonFill").style.width = pct + "%";
+    $("doneBanner").classList.toggle("hid", !(completed === total && total > 0));
+    renderBookmarks();
+    if (window.lucide) lucide.createIcons();
+  }
+
+  function buildEntryHtml(item, idxNum) {
+    const doneNum = getDoneCount(item);
+    const rem = Math.max(0, item.count - doneNum);
+    const done = rem === 0;
+    const prog = item.count ? (doneNum / item.count) : 1;
+    const dashOffset = (CIRC * (1 - prog)).toFixed(2);
+    const metaParts = [];
+    if (item.src) metaParts.push(`<strong>${esc(item.src)}</strong>`);
+    if (item.note) metaParts.push(esc(item.note));
+
+    return `
+      <article class="zikr-entry ${done ? "done" : ""}" data-id="${item.id}" tabindex="0" role="button" aria-label="اضغط للتسبيح — متبقي ${rem}">
+        <div class="zikr-main">
+          <div class="zikr-head-meta">
+            <span class="zikr-num-pill">${String(idxNum).padStart(2, "0")}</span>
+            ${item.tag ? `<span class="zikr-tag">${esc(item.tag)}</span>` : ""}
+          </div>
+          <p class="zikr-text ${item.sans ? "dua-sans" : ""}">${esc(item.text)}</p>
+          <div class="zikr-foot">
+            <div class="zikr-note">${metaParts.join(" · ") || "&nbsp;"}</div>
+            <div class="zikr-tools">
+              ${done ? `<button type="button" class="zt-btn" data-act="resetOne" data-id="${item.id}" title="إعادة العدّ"><i data-lucide="rotate-ccw" width="11"></i>إعادة</button>` : ""}
+              <button type="button" class="zt-btn" data-act="copy" data-id="${item.id}" title="نسخ النص"><i data-lucide="copy" width="11"></i>نسخ</button>
+            </div>
+          </div>
+        </div>
+        <div class="seal-counter" aria-hidden="true">
+          <span class="seal-shape"></span>
+          <span class="seal-shape rot"></span>
+          <svg class="seal-ring" viewBox="0 0 64 64">
+            <circle class="sr-bg" cx="32" cy="32" r="28"></circle>
+            <circle class="sr-fg" cx="32" cy="32" r="28" stroke-dasharray="${CIRC.toFixed(2)}" stroke-dashoffset="${dashOffset}"></circle>
+          </svg>
+          <span class="seal-num">${done ? "✓" : rem}</span>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderCategory() {
+    const idx = getCatIdx();
+    const cat = CATEGORIES[idx];
+    const th = CAT_THEME[cat.id] || CAT_THEME.morning;
+
+    document.documentElement.style.setProperty("--accent", th.color);
+    document.documentElement.style.setProperty("--accent-tint", th.tint);
+
+    $("chapterNumLbl").textContent = `${CHAPTER_ORDINALS[idx] || "فصل"} · كُتيّب الطالب`;
+    $("chapterTitle").textContent = cat.label;
+    $("chapterVerse").textContent = th.verse;
+    $("chapterVerseRef").textContent = th.vref;
+    $("infoText").textContent = cat.info;
+    renderSubTabs(cat);
+
+    const nextCat = CATEGORIES[(idx + 1) % CATEGORIES.length];
+    $("nextChapTxt").textContent = `التالي: ${nextCat.label}`;
+    $("nextChapBtn").dataset.nextCat = nextCat.id;
+
+    const visibleItems = (cat.subTabs && activeSubId !== "all")
+      ? cat.items.filter((x) => x.sub === activeSubId)
+      : cat.items;
+
+    let html = "";
+    let seq = 1;
+    if (cat.subTabs && activeSubId === "all") {
+      cat.subTabs.filter((st) => st.id !== "all").forEach((st) => {
+        const grp = visibleItems.filter((x) => x.sub === st.id);
+        if (!grp.length) return;
+        html += `<div class="group-sep">${esc(st.label)}</div>`;
+        html += grp.map((item) => buildEntryHtml(item, seq++)).join("");
+      });
+    } else {
+      html = visibleItems.map((item) => buildEntryHtml(item, seq++)).join("");
+    }
+
+    $("azkarList").innerHTML = html;
+    updateProgress(cat);
+  }
+
+  function tapItem(id, entryEl) {
+    const cat = getCat();
+    const item = cat.items.find((x) => x.id === id);
+    if (!item) return;
+    const cur = getDoneCount(item);
+    if (cur >= item.count) return;
+
+    counts[id] = cur + 1;
+    saveCounts();
+    try { navigator.vibrate && navigator.vibrate(10); } catch {}
+
+    const rem = Math.max(0, item.count - counts[id]);
+    const done = rem === 0;
+    const prog = counts[id] / item.count;
+
+    if (entryEl) {
+      entryEl.classList.add("tapped");
+      setTimeout(() => entryEl.classList.remove("tapped"), 160);
+      const fg = entryEl.querySelector(".sr-fg");
+      const num = entryEl.querySelector(".seal-num");
+      if (fg) fg.setAttribute("stroke-dashoffset", (CIRC * (1 - prog)).toFixed(2));
+      if (num) num.textContent = done ? "✓" : String(rem);
+      entryEl.setAttribute("aria-label", done ? "مكتمل" : ("اضغط للتسبيح — متبقي " + rem));
+      if (done) {
+        entryEl.classList.add("done");
+        const tools = entryEl.querySelector(".zikr-tools");
+        if (tools && !tools.querySelector('[data-act="resetOne"]')) {
+          tools.insertAdjacentHTML("afterbegin", `<button type="button" class="zt-btn" data-act="resetOne" data-id="${item.id}" title="إعادة العدّ"><i data-lucide="rotate-ccw" width="11"></i>إعادة</button>`);
+        }
+      }
+    }
+    updateProgress(cat);
+  }
+
+  function switchChapter(catId, scrollTop) {
+    activeCatId = catId;
+    activeSubId = "all";
+    history.replaceState(null, "", "#" + activeCatId);
+    renderCategory();
+    if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ===== الأحداث ===== */
+  $("bookmarkRail").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-cat]");
+    if (!b) return;
+    switchChapter(b.dataset.cat, true);
+  });
+
+  $("nextChapBtn").addEventListener("click", () => {
+    const nxt = $("nextChapBtn").dataset.nextCat;
+    if (nxt) switchChapter(nxt, true);
+  });
+
+  $("subTabs").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-sub]");
+    if (!b) return;
+    activeSubId = b.dataset.sub;
+    renderCategory();
+  });
+
+  $("azkarList").addEventListener("click", (e) => {
+    const actBtn = e.target.closest("[data-act]");
+    if (actBtn) {
+      e.stopPropagation();
+      const id = actBtn.dataset.id;
+      const cat = getCat();
+      const item = cat.items.find((x) => x.id === id);
+      if (!item) return;
+
+      if (actBtn.dataset.act === "copy") {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(item.text).then(() => toast("تم نسخ النص ✓"));
+        } else {
+          toast("تعذّر النسخ التلقائي");
+        }
+      } else if (actBtn.dataset.act === "resetOne") {
+        delete counts[id];
+        saveCounts();
+        renderCategory();
+      }
+      return;
+    }
+    const entry = e.target.closest(".zikr-entry");
+    if (entry) tapItem(entry.dataset.id, entry);
+  });
+
+  $("azkarList").addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const entry = e.target.closest(".zikr-entry");
+    if (!entry || e.target.closest("button")) return;
+    e.preventDefault();
+    tapItem(entry.dataset.id, entry);
+  });
+
+  function resetCurrentCategory() {
+    const cat = getCat();
+    cat.items.forEach((x) => { delete counts[x.id]; });
+    saveCounts();
+    renderCategory();
+    toast("تم تصفير عدّاد الفصل");
+  }
+  $("resetCatBtn").onclick = resetCurrentCategory;
+  $("doneResetBtn").onclick = resetCurrentCategory;
+
+  window.addEventListener("scroll", () => {
+    $("toTopBtn").classList.toggle("hid", window.scrollY < 320);
+  });
+  $("toTopBtn").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  renderCategory();
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
