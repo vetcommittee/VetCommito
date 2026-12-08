@@ -1382,9 +1382,97 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
+
+  /* ===== شاشة الدخول السريعة (Splash) لمدة 1.5 ثانية ===== */
+  .vc-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background:
+      radial-gradient(circle at 50% 44%, rgba(209, 170, 92, 0.16) 0%, transparent 46%),
+      radial-gradient(circle at 50% 48%, #183766 0%, #0d203e 54%, #071326 100%);
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.62s cubic-bezier(.22, .8, .25, 1), transform 0.62s cubic-bezier(.22, .8, .25, 1), visibility 0.62s ease;
+    cursor: pointer;
+  }
+  .vc-splash.out {
+    opacity: 0;
+    transform: scale(1.03);
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .vc-splash-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    animation: splashIn 0.72s cubic-bezier(.2, .9, .25, 1) forwards;
+  }
+  @keyframes splashIn {
+    0% { opacity: 0; transform: scale(0.9) translateY(10px); filter: blur(4px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+  }
+  .vc-splash-aura {
+    position: absolute;
+    inset: -34px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(246, 225, 173, 0.22) 0%, rgba(201, 154, 62, 0.08) 42%, transparent 70%);
+    filter: blur(22px);
+    animation: breathe 2.4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .vc-splash-mark {
+    position: relative;
+    width: min(350px, 78vw);
+    line-height: 0;
+  }
+  .vc-splash-mark img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 18px rgba(246, 225, 173, 0.18));
+  }
+  @supports ((mask-image: url("")) or (-webkit-mask-image: url(""))) {
+    .vc-splash-mark::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(112deg, transparent 26%, rgba(255, 248, 224, 0.72) 50%, transparent 74%);
+      background-size: 240% 100%;
+      -webkit-mask-image: url("slogan.png");
+      -webkit-mask-size: 100% 100%;
+      -webkit-mask-repeat: no-repeat;
+      mask-image: url("slogan.png");
+      mask-size: 100% 100%;
+      mask-repeat: no-repeat;
+      pointer-events: none;
+      animation: splashGleam 1.35s ease-in-out 0.2s 1 forwards;
+    }
+  }
+  @keyframes splashGleam {
+    0% { background-position: 180% 0; opacity: 0; }
+    20% { opacity: 0.95; }
+    85% { opacity: 0.85; }
+    100% { background-position: -80% 0; opacity: 0; }
+  }
 </style>
 </head>
 <body data-slide="0">
+
+<div class="vc-splash" id="vcSplash" aria-label="عهدٌ جديد، وفكرةٌ لن تخيب">
+  <div class="vc-splash-inner">
+    <div class="vc-splash-aura" aria-hidden="true"></div>
+    <div class="vc-splash-mark">
+      <img src="slogan.png" alt="عهدٌ جديد، وفكرةٌ لن تخيب" />
+    </div>
+  </div>
+</div>
+
 
 <div class="stage-bg" aria-hidden="true">
   <div class="navy-panel">
@@ -1462,28 +1550,28 @@
   <section class="slide" data-idx="1" id="statsSlide">
     <div class="text-col">
       <span class="eyebrow"><i></i>بثقتكم نكبر</span>
-      <h2>كسرنا حاجز الـ <span class="gold-ink num">1,200</span> مستخدم!</h2>
+      <h2>كسرنا حاجز الـ <span class="gold-ink num">1,000</span> مستخدم!</h2>
       <p>خلال أقل من شهر على الانطلاقة، أصبحت المنصة المرجع اليومي لطلبة كلية الطب البيطري.. أرقام تعكس حجم الثقة والاستفادة، والتطوير مستمر كل أسبوع.</p>
       <div class="feat-chips">
-        <span class="f-chip"><b>+1,200</b> مستخدم نشط</span>
-        <span class="f-chip"><b>+4.9K</b> زيارة</span>
-        <span class="f-chip"><b>+18K</b> تفاعل ومشاركة</span>
+        <span class="f-chip"><b>+1,000</b> مستخدم نشط</span>
+        <span class="f-chip"><b>+3.4K</b> زيارة</span>
+        <span class="f-chip"><b>+13K</b> تفاعل ومشاركة</span>
       </div>
     </div>
     <div class="art-col">
       <div class="stats-scene">
         <div class="shimmer-pill"><span class="gold-glow">✦ خلال أقل من شهر على الانطلاقة ✦</span></div>
         <div class="stat-hero">
-          <b class="cnt gold-glow" data-to="1.2" data-fmt="k2">+0</b>
+          <b class="cnt gold-glow" data-to="1000" data-fmt="int">+0</b>
           <small>مستخدم نشط على المنصة</small>
         </div>
         <div class="stat-row">
           <div class="stat-sub">
-            <b class="cnt" data-to="4.9" data-fmt="k1">+0</b>
+            <b class="cnt" data-to="3.4" data-fmt="k1">+0</b>
             <small>زيارة للمنصة</small>
           </div>
           <div class="stat-sub">
-            <b class="cnt" data-to="18" data-fmt="k0">+0</b>
+            <b class="cnt" data-to="13" data-fmt="k0">+0</b>
             <small>تفاعل ومشاركة</small>
           </div>
         </div>
@@ -1787,6 +1875,19 @@
 
 <script>
 (function () {
+  /* شاشة الدخول السريعة (Splash) لمدة 1.5 ثانية ثم تتلاشى إلى الشريحة 1 */
+  var splashEl = document.getElementById("vcSplash");
+  if (splashEl) {
+    var hideSplash = function () {
+      if (splashEl.classList.contains("out")) return;
+      splashEl.classList.add("out");
+      setTimeout(function () { splashEl.remove(); }, 700);
+    };
+    var splashDur = matchMedia("(prefers-reduced-motion:reduce)").matches ? 450 : 1500;
+    var splashTm = setTimeout(hideSplash, splashDur);
+    splashEl.addEventListener("click", function () { clearTimeout(splashTm); hideSplash(); });
+  }
+
   var scroller = document.getElementById("slides");
   var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
   var dots = Array.prototype.slice.call(document.querySelectorAll("#dots button"));
