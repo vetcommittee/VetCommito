@@ -386,7 +386,11 @@
         <form id="annForm">
           <input type="text" id="aTitle" class="field" placeholder="عنوان الخبر أو الإعلان" required />
           <textarea id="aMsg" class="field" rows="3" placeholder="نص الخبر المختصر..." required></textarea>
-          <button type="submit" class="primary-btn">نشر الخبر الآن</button>
+          <label style="display:flex; align-items:center; gap:9px; padding:10px 12px; margin-bottom:12px; border-radius:10px; background:var(--gold-soft); border:1px solid rgba(209,170,92,0.45); font-size:12.5px; font-weight:700; color:var(--navy); cursor:pointer;">
+            <input type="checkbox" id="aSendPush" checked style="width:17px; height:17px; accent-color:var(--navy); cursor:pointer;" />
+            <span>إرسال إشعار فوري لجميع المشتركين عبر OneSignal 🔔</span>
+          </label>
+          <button type="submit" class="primary-btn" id="annSubmitBtn">نشر الخبر الآن</button>
         </form>
       </div>
       <div class="card">
@@ -438,6 +442,16 @@
 
     <!-- ================= تبويب بيانات النظام ================= -->
     <div id="tab-system" class="tab-content">
+      <div class="card" style="border: 1.5px solid var(--purple);">
+        <h3 class="card-title"><i data-lucide="bell-ring" width="18" style="color:var(--gold)"></i> إعداد رابط وسيط الإشعارات (OneSignal Relay)</h3>
+        <p style="font-size:12px; color:var(--slate); margin:0 0 12px; line-height:1.65;">
+          الصق هنا رابط الويب آب من <strong>Google Apps Script</strong> (الذي يحتوي مفتاح REST API السري بأمان)، وبعد الحفظ سيُرسل أي خبر تنشره كإشعار فوري للطلاب تلقائياً.
+        </p>
+        <form id="pushRelayForm">
+          <input type="url" id="pushRelayUrl" class="field" placeholder="https://script.google.com/macros/s/.../exec" dir="ltr" />
+          <button type="submit" class="primary-btn">حفظ رابط وسيط الإشعارات</button>
+        </form>
+      </div>
       <div class="card" style="border: 1px solid var(--gold);">
         <h3 class="card-title"><i data-lucide="refresh-cw" width="18" style="color:var(--gold)"></i> تحديث كاش المنصة عند الطلاب</h3>
         <p style="font-size:12.5px; color:var(--slate); margin:0 0 14px;">
@@ -631,7 +645,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, setDoc, updateDoc, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, getDoc, getDocs, deleteDoc, doc, setDoc, updateDoc, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBisfCjLqOo-4_XU2XI_Ig5RDfCmJ5nx4Q",
@@ -667,7 +681,7 @@
       closeModal(id) { this.el(id)?.classList.remove("open"); }
     };
 
-    const state = { courses: [], exams: [], anns: [], links: [], currentResources: [], activeResCourseId: "" };
+    const state = { courses: [], exams: [], anns: [], links: [], currentResources: [], activeResCourseId: "", pushRelayUrl: "" };
     const cleanStr = s => String(s || "").replace(/[\s\t\r\n]+/g, " ").trim();
     const makeCategory = y => (y === "elective" || y === "university") ? y : `year-${y || "1"}`;
     const yearLabel = y => {
@@ -758,12 +772,15 @@
     /* ================= جلب البيانات وتحديث الإحصائيات ================= */
     async function loadAll() {
       try {
-        const [cs, ex, an, lk] = await Promise.all([
+        const [cs, ex, an, lk, pushCfg] = await Promise.all([
           getDocs(collection(db, "acad_courses")),
           getDocs(collection(db, "acad_exams")),
           getDocs(collection(db, "acad_announcements")),
-          getDocs(collection(db, "acad_links"))
+          getDocs(collection(db, "acad_links")),
+          getDoc(doc(db, "acad_settings", "push")).catch(() => null)
         ]);
+        state.pushRelayUrl = pushCfg && pushCfg.exists() ? (pushCfg.data().relayUrl || "") : "";
+        if (UI.el("pushRelayUrl")) UI.el("pushRelayUrl").value = state.pushRelayUrl;
         state.courses = cs.docs.map(d => ({ id: d.id, major: "vet", ...d.data() }));
         state.exams = ex.docs.map(d => ({ id: d.id, ...d.data() }));
         state.anns = an.docs
@@ -865,17 +882,66 @@
       loadAll();
     });
 
+    async function sendPushNotification(title, message) {
+      if (!state.pushRelayUrl) return { skipped: true, reason: "لم يتم ضبط رابط وسيط الإشعارات في تبويب بيانات النظام بعد" };
+      try {
+        const idToken = auth.currentUser ? await auth.currentUser.getIdToken() : "";
+        const res = await fetch(state.pushRelayUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            idToken,
+            title,
+            message,
+            url: "https://vetcommittee.github.io/VetCommito/"
+          })
+        });
+        const data = await res.json().catch(() => ({ ok: res.ok }));
+        return data;
+      } catch (err) {
+        console.error("Push relay error:", err);
+        return { ok: false, error: "تعذر الاتصال بوسيط الإشعارات" };
+      }
+    }
+
+    UI.el("pushRelayForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const url = UI.el("pushRelayUrl").value.trim();
+      await setDoc(doc(db, "acad_settings", "push"), { relayUrl: url, updatedAt: serverTimestamp() }, { merge: true });
+      state.pushRelayUrl = url;
+      UI.toast(url ? "تم حفظ رابط وسيط الإشعارات بنجاح" : "تم مسح رابط الوسيط");
+    });
+
     UI.el("annForm").addEventListener("submit", async e => {
       e.preventDefault();
-      await addDoc(collection(db, "acad_announcements"), {
-        title: cleanStr(UI.el("aTitle").value),
-        message: cleanStr(UI.el("aMsg").value),
-        createdAt: serverTimestamp()
-      });
-      await UI.bumpMeta();
-      UI.toast("تم نشر الخبر في الشريط");
-      UI.el("annForm").reset();
-      loadAll();
+      const btn = UI.el("annSubmitBtn");
+      const title = cleanStr(UI.el("aTitle").value);
+      const message = cleanStr(UI.el("aMsg").value);
+      const wantPush = UI.el("aSendPush").checked;
+
+      btn.disabled = true;
+      btn.textContent = wantPush ? "جاري النشر وإرسال الإشعار..." : "جاري النشر...";
+      try {
+        await addDoc(collection(db, "acad_announcements"), {
+          title, message, createdAt: serverTimestamp()
+        });
+        await UI.bumpMeta();
+
+        if (wantPush) {
+          const pushRes = await sendPushNotification(title, message);
+          if (pushRes.ok) UI.toast("تم نشر الخبر وإرسال الإشعار الفوري للطلاب 🔔");
+          else if (pushRes.skipped) UI.toast("تم نشر الخبر (الإشعار لم يُرسل: " + pushRes.reason + ")");
+          else UI.toast("تم نشر الخبر، لكن تعذر إرسال الإشعار: " + (pushRes.error || ""));
+        } else {
+          UI.toast("تم نشر الخبر في الشريط");
+        }
+        UI.el("annForm").reset();
+        UI.el("aSendPush").checked = true;
+        loadAll();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "نشر الخبر الآن";
+      }
     });
 
     UI.el("linkForm").addEventListener("submit", async e => {
@@ -1290,6 +1356,7 @@
             <span class="data-sub" style="font-size:10.5px;">تاريخ النشر: ${UI.esc(dt)}</span>
           </div>
           <div class="data-acts">
+            <button class="act-btn res" type="button" data-act="pushAnn" data-id="${UI.esc(a.id)}" title="إرسال كإشعار فوري"><i data-lucide="bell-ring" width="13"></i></button>
             <button class="act-btn edit" type="button" data-act="editAnn" data-id="${UI.esc(a.id)}"><i data-lucide="edit-2" width="13"></i></button>
             <button class="act-btn del" type="button" data-act="delAnn" data-id="${UI.esc(a.id)}"><i data-lucide="trash" width="13"></i></button>
           </div>
@@ -1303,6 +1370,14 @@
       const { act, id } = btn.dataset;
       if (act === "editAnn") openEditAnn(id);
       else if (act === "delAnn") await delDoc("acad_announcements", id);
+      else if (act === "pushAnn") {
+        const a = state.anns.find(x => x.id === id); if (!a) return;
+        if (!confirm(`إرسال «${a.title}» كإشعار فوري لجميع الطلاب الآن؟`)) return;
+        UI.toast("جاري إرسال الإشعار...");
+        const r = await sendPushNotification(a.title, a.message || "");
+        if (r.ok) UI.toast("تم إرسال الإشعار بنجاح 🔔");
+        else UI.toast(r.reason || r.error || "تعذّر إرسال الإشعار");
+      }
     });
 
     function renderLinks() {
