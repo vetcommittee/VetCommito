@@ -49,6 +49,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
     <style>
       :root {
@@ -369,6 +370,69 @@
         .category-btn { white-space: nowrap; background: var(--card-bg); border: 1px solid var(--line); }
         .category-btn.active { background: var(--purple); color: #fff; }
       }
+
+      /* إشعارات الأخبار (OneSignal + التنبيه الفوري داخل المنصة) */
+      .nav-icon-btn.notif-on { border-color: var(--gold); color: var(--gold); background: rgba(209, 170, 92, 0.12); }
+      .switch.on { background: var(--gold); }
+      .switch.on:after { transform: translateX(-18px); }
+      .vc-push-bar {
+        position: fixed; bottom: 20px; right: 20px; z-index: 190;
+        width: min(390px, calc(100vw - 32px));
+        background: var(--card-bg); border: 1.5px solid var(--gold);
+        border-radius: 18px; padding: 16px 18px;
+        box-shadow: 0 20px 50px rgba(13, 27, 51, 0.24);
+        display: flex; flex-direction: column; gap: 12px;
+        transform: translateY(24px); opacity: 0; visibility: hidden;
+        transition: transform 0.35s cubic-bezier(.2,.9,.2,1), opacity 0.3s, visibility 0.3s;
+      }
+      .vc-push-bar.show { transform: translateY(0); opacity: 1; visibility: visible; }
+      .vc-push-top { display: flex; align-items: flex-start; gap: 12px; }
+      .vc-push-ico {
+        width: 40px; height: 40px; border-radius: 12px; flex: none;
+        background: rgba(209, 170, 92, 0.16); color: var(--gold);
+        display: grid; place-items: center;
+      }
+      .vc-push-txt { flex: 1; min-width: 0; }
+      .vc-push-txt b { display: block; font-size: 13.5px; color: var(--navy); margin-bottom: 3px; }
+      .vc-push-txt p { margin: 0; font-size: 12px; color: var(--slate); line-height: 1.6; }
+      .vc-push-acts { display: flex; gap: 8px; }
+      .vc-push-btn {
+        flex: 1; height: 38px; border-radius: 10px; border: 1px solid var(--line);
+        background: var(--paper); color: var(--slate); font-size: 12.5px; font-weight: 700;
+        transition: 0.2s;
+      }
+      .vc-push-btn:hover { border-color: var(--purple); color: var(--navy); }
+      .vc-push-btn.primary {
+        background: linear-gradient(135deg, #0d1b33, #1e3f70); border-color: var(--gold); color: #fff;
+      }
+      .vc-push-btn.primary:hover { filter: brightness(1.08); color: #fff; }
+      .vc-news-pop {
+        position: fixed; top: 86px; left: 50%; transform: translateX(-50%) translateY(-16px);
+        z-index: 185; width: min(520px, calc(100vw - 28px));
+        background: linear-gradient(145deg, #0d1b33, #173664); color: #fff;
+        border: 1.5px solid var(--gold); border-radius: 18px; padding: 15px 18px;
+        box-shadow: 0 22px 54px rgba(7, 19, 38, 0.42);
+        opacity: 0; visibility: hidden;
+        transition: transform 0.35s cubic-bezier(.2,.9,.2,1), opacity 0.3s, visibility 0.3s;
+      }
+      .vc-news-pop.show { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; }
+      .vc-news-pop-tag {
+        display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700;
+        color: #f6e1ad; margin-bottom: 5px;
+      }
+      .vc-news-pop b { display: block; font-size: 14.5px; margin-bottom: 4px; line-height: 1.45; }
+      .vc-news-pop p { margin: 0 0 12px; font-size: 12.5px; color: #d5e0f2; line-height: 1.65; }
+      .vc-news-pop-acts { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+      .vc-news-ok {
+        padding: 7px 16px; border-radius: 9px; border: 0;
+        background: var(--gold); color: #0d1b33; font-size: 12px; font-weight: 800;
+      }
+      .vc-news-mute {
+        padding: 6px 10px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.2);
+        background: transparent; color: #cbd5e1; font-size: 11.5px; font-weight: 600;
+      }
+      .vc-news-mute:hover { border-color: #f87171; color: #fca5a5; }
+
       @media (max-width: 620px) {
         .wrap { width: calc(100% - 40px); }
         .topbar { height: 68px; }
@@ -430,10 +494,6 @@
                 <span class="dd-ico"><i data-lucide="shield-alert" width="17"></i></span>
                 <span class="dd-txt"><b>نظام الـ 87 ساعة</b><small>ضوابط وشروط الساعات المقطوعة</small></span>
               </a>
-               <a href="azkar.html" class="dd-item">
-                <span class="dd-ico"><i data-lucide="git-branch" width="17"></i></span>
-                <span class="dd-txt"><b>اذكار الطالب</b><small>ادعية واذكار الصباح والمساء</small></span>
-              </a>
             </div>
           </div>
 
@@ -470,6 +530,9 @@
 
         <!-- أزرار اليسار -->
         <div class="nav-actions">
+          <button class="nav-icon-btn" id="desktopNotifToggle" type="button" aria-label="إشعارات الأخبار" title="تفعيل / إيقاف إشعارات الأخبار">
+            <i data-lucide="bell" width="17"></i>
+          </button>
           <button class="nav-icon-btn desktop-only-btn" id="navSearchBtn" type="button" aria-label="البحث عن مساق" title="البحث عن مساق">
             <i data-lucide="search" width="17"></i>
           </button>
@@ -506,7 +569,6 @@
           <a href="doctors.html" class="drawer-item"><i data-lucide="users" width="18"></i>إيميلات الدكاترة</a>
           <a href="honor.html" class="drawer-item"><i data-lucide="trophy" width="18"></i>لوحة الشرف</a>
           <a href="map.html" class="drawer-item"><i data-lucide="database" width="18"></i>حرم الجامعة</a>
-          <a href="azkar.html" class="drawer-item"><i data-lucide="database" width="18"></i>أذكار الطالب</a>
           <a href="guide.html" class="drawer-item"><i data-lucide="help-circle" width="18"></i>كيف تستخدم المنصة</a>
       
         </nav>
@@ -516,6 +578,9 @@
         </div>
       </div>
       <div class="drawer-foot">
+        <button class="drawer-item" id="notifToggle" type="button" aria-label="إشعارات الأخبار">
+          <i data-lucide="bell" width="18"></i>إشعارات الأخبار<span class="switch" id="notifSwitch"></span>
+        </button>
         <button class="drawer-item" id="themeToggle" type="button" aria-label="تبديل المظهر">
           <i data-lucide="moon" width="18"></i>الوضع الداكن<span class="switch"></span>
         </button>
@@ -1097,6 +1162,7 @@
           };
 
           showItem(0, false);
+          if (typeof window.vcCheckNewNews === 'function') window.vcCheckNewNews(list[0]);
 
           if (list.length > 1) {
             controlsEl.hidden = false;
@@ -1591,6 +1657,200 @@
   })();
 </script>
 
+
+
+<!-- تنبيه فوري بالخبر الجديد داخل المنصة (يعمل افتراضياً مع خيار الإيقاف) -->
+<div class="vc-news-pop" id="vcNewsPop" role="status" aria-live="polite">
+  <div class="vc-news-pop-tag">✦ خبر جديد من اللجنة</div>
+  <b id="vcNewsPopTitle"></b>
+  <p id="vcNewsPopMsg"></p>
+  <div class="vc-news-pop-acts">
+    <button type="button" class="vc-news-ok" id="vcNewsPopOk">حسناً</button>
+    <button type="button" class="vc-news-mute" id="vcNewsPopMute">إيقاف تنبيهات الأخبار</button>
+  </div>
+</div>
+
+<!-- بطاقة تفعيل إشعارات المتصفح التلقائية (OneSignal) -->
+<div class="vc-push-bar" id="vcPushBar" role="dialog" aria-label="تفعيل إشعارات الأخبار">
+  <div class="vc-push-top">
+    <span class="vc-push-ico"><i data-lucide="bell-ring" width="20"></i></span>
+    <div class="vc-push-txt">
+      <b>فعّل إشعارات أخبار الكلية</b>
+      <p id="vcPushDesc">تصلك الأخبار المهمة ومواعيد الامتحانات فور نشرها، ويمكنك إيقافها بأي وقت من أيقونة الجرس.</p>
+    </div>
+  </div>
+  <div class="vc-push-acts">
+    <button type="button" class="vc-push-btn primary" id="vcPushAllow">تفعيل الإشعارات</button>
+    <button type="button" class="vc-push-btn" id="vcPushLater">لاحقاً</button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const APP_ID = "82263d2c-9467-4390-a45d-e82ef4680d22";
+    const DISMISS_KEY = "vet_push_dismissed_ts";
+    const MUTE_KEY = "vet_inapp_news_muted";
+    const SEEN_KEY = "vet_last_seen_news_id";
+    const THREE_DAYS = 3 * 24 * 60 * 60 * 1000;
+
+    const pushBar = document.getElementById("vcPushBar");
+    const allowBtn = document.getElementById("vcPushAllow");
+    const laterBtn = document.getElementById("vcPushLater");
+    const pushDesc = document.getElementById("vcPushDesc");
+    const dBell = document.getElementById("desktopNotifToggle");
+    const mToggle = document.getElementById("notifToggle");
+    const mSwitch = document.getElementById("notifSwitch");
+
+    const newsPop = document.getElementById("vcNewsPop");
+    const newsTitle = document.getElementById("vcNewsPopTitle");
+    const newsMsg = document.getElementById("vcNewsPopMsg");
+    const newsOk = document.getElementById("vcNewsPopOk");
+    const newsMute = document.getElementById("vcNewsPopMute");
+
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+
+    let osApi = null;
+    let isOptedIn = false;
+
+    function syncBellUI() {
+      const inAppActive = localStorage.getItem(MUTE_KEY) !== "1";
+      const on = isOptedIn || (isIOS && !isStandalone && inAppActive);
+      if (dBell) {
+        dBell.classList.toggle("notif-on", isOptedIn);
+        dBell.innerHTML = isOptedIn
+          ? '<i data-lucide="bell-ring" width="17"></i>'
+          : '<i data-lucide="bell-off" width="17"></i>';
+        dBell.title = isOptedIn ? "الإشعارات مفعّلة (اضغط للإيقاف)" : "تفعيل إشعارات الأخبار";
+      }
+      if (mSwitch) mSwitch.classList.toggle("on", on);
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    /* التنبيه الفوري داخل المنصة عند وجود خبر جديد (شغّال تلقائياً مع خيار الإيقاف) */
+    window.vcCheckNewNews = function (latest) {
+      if (!latest || !latest.id || !newsPop) return;
+      if (localStorage.getItem(MUTE_KEY) === "1") return;
+      const seenId = localStorage.getItem(SEEN_KEY);
+      if (seenId === latest.id) return;
+
+      newsTitle.textContent = latest.title || "خبر جديد";
+      newsMsg.textContent = latest.message || latest.body || "";
+      setTimeout(() => newsPop.classList.add("show"), 900);
+
+      newsOk.onclick = () => {
+        try { localStorage.setItem(SEEN_KEY, latest.id); } catch {}
+        newsPop.classList.remove("show");
+      };
+      newsMute.onclick = () => {
+        try {
+          localStorage.setItem(MUTE_KEY, "1");
+          localStorage.setItem(SEEN_KEY, latest.id);
+        } catch {}
+        newsPop.classList.remove("show");
+        if (osApi && isOptedIn) osApi.User.PushSubscription.optOut().catch(() => {});
+        syncBellUI();
+        window.UI?.toast?.("تم إيقاف تنبيهات الأخبار — يمكنك إعادة تفعيلها من الجرس بأي وقت");
+      };
+    };
+
+    function maybeShowPrompt() {
+      if (!pushBar || isOptedIn) return;
+      if (Notification && Notification.permission === "denied") return;
+      const lastDismiss = Number(localStorage.getItem(DISMISS_KEY) || 0);
+      if (lastDismiss && Date.now() - lastDismiss < THREE_DAYS) return;
+      if (isIOS && !isStandalone && pushDesc) {
+        pushDesc.textContent = "على الآيفون والآيباد: أضف المنصة للشاشة الرئيسية أولاً (مشاركة ↑ ← إضافة للشاشة الرئيسية) ثم فعّل الإشعارات.";
+        if (allowBtn) allowBtn.textContent = "حسناً، فهمت";
+      }
+      setTimeout(() => {
+        if (!isOptedIn) pushBar.classList.add("show");
+      }, 2200);
+    }
+
+    async function enablePush() {
+      if (isIOS && !isStandalone) {
+        pushBar?.classList.remove("show");
+        try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch {}
+        window.UI?.toast?.("أضف المنصة للشاشة الرئيسية أولاً لتعمل إشعارات الآيفون");
+        return;
+      }
+      if (!osApi) {
+        window.UI?.toast?.("جارٍ تجهيز خدمة الإشعارات، حاول بعد لحظة");
+        return;
+      }
+      try {
+        if (osApi.Notifications.permissionNative === "denied") {
+          window.UI?.toast?.("الإشعارات محظورة في المتصفح — اسمح بها من أيقونة القفل بجانب الرابط");
+          return;
+        }
+        await osApi.Notifications.requestPermission();
+        await osApi.User.PushSubscription.optIn();
+        try { localStorage.removeItem(MUTE_KEY); } catch {}
+        pushBar?.classList.remove("show");
+        isOptedIn = !!osApi.User.PushSubscription.optedIn;
+        syncBellUI();
+        if (isOptedIn) window.UI?.toast?.("تم تفعيل إشعارات أخبار الكلية بنجاح 🔔");
+      } catch (err) {
+        console.error(err);
+        window.UI?.toast?.("تعذّر تفعيل الإشعارات على هذا المتصفح");
+      }
+    }
+
+    async function togglePush() {
+      if (!osApi) {
+        const muted = localStorage.getItem(MUTE_KEY) === "1";
+        localStorage.setItem(MUTE_KEY, muted ? "0" : "1");
+        syncBellUI();
+        window.UI?.toast?.(muted ? "تم تفعيل تنبيهات الأخبار" : "تم إيقاف تنبيهات الأخبار");
+        return;
+      }
+      if (isOptedIn) {
+        await osApi.User.PushSubscription.optOut();
+        try { localStorage.setItem(MUTE_KEY, "1"); } catch {}
+        isOptedIn = false;
+        syncBellUI();
+        window.UI?.toast?.("تم إيقاف إشعارات الأخبار — يمكنك إعادة تفعيلها بأي وقت");
+      } else {
+        await enablePush();
+      }
+    }
+
+    allowBtn?.addEventListener("click", enablePush);
+    laterBtn?.addEventListener("click", () => {
+      pushBar?.classList.remove("show");
+      try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch {}
+    });
+    dBell?.addEventListener("click", togglePush);
+    mToggle?.addEventListener("click", togglePush);
+
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred.push(async function (OneSignal) {
+      try {
+        const isSub = location.pathname.indexOf("/VetCommito/") !== -1;
+        await OneSignal.init({
+          appId: APP_ID,
+          serviceWorkerPath: isSub ? "VetCommito/sw.js" : "sw.js",
+          serviceWorkerParam: { scope: isSub ? "/VetCommito/" : "/" },
+          allowLocalhostAsSecureOrigin: true
+        });
+        osApi = OneSignal;
+        isOptedIn = !!OneSignal.User.PushSubscription.optedIn;
+        syncBellUI();
+        OneSignal.User.PushSubscription.addEventListener("change", function (ev) {
+          isOptedIn = !!ev.current.optedIn;
+          syncBellUI();
+        });
+        if (!isOptedIn) maybeShowPrompt();
+      } catch (e) {
+        console.error("OneSignal init error:", e);
+        syncBellUI();
+      }
+    });
+
+    syncBellUI();
+  })();
+</script>
 
   </body>
 </html>
