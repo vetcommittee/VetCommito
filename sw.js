@@ -1,4 +1,6 @@
-const CACHE_NAME = 'vetcommitto-cache-v5';
+importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
+
+const CACHE_NAME = 'vetcommitto-cache-v6';
 const EXTERNAL_CDNS = [
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
   'https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js'
@@ -31,7 +33,6 @@ const urlsToCache = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => Promise.all([
-      /* ملف مفقود ما بيخرّب التثبيت كله */
       ...urlsToCache.map(u => cache.add(u).catch(() => {})),
       ...EXTERNAL_CDNS.map(u => cache.add(new Request(u, { mode: 'no-cors' })).catch(() => {}))
     ])).then(() => self.skipWaiting())
@@ -46,13 +47,16 @@ self.addEventListener('activate', event => {
   );
 });
 
-/* الشبكة أولاً (عشان التعديلات تظهر فوراً)، وإذا ما في نت نرجع للكاش */
+/* الشبكة أولاً، وإذا ما في نت نرجع للكاش */
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
-  if (req.headers.has('range')) return; /* ترك طلبات الفيديو الجزئية (Safari/iOS) للمتصفح مباشرة */
+  if (req.headers.has('range')) return;
 
-  const sameOrigin = new URL(req.url).origin === self.location.origin;
+  const url = new URL(req.url);
+  if (url.hostname.includes('onesignal.com')) return;
+
+  const sameOrigin = url.origin === self.location.origin;
   const isAllowedCdn = EXTERNAL_CDNS.includes(req.url);
   if (!sameOrigin && !isAllowedCdn) return;
 
