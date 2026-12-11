@@ -52,31 +52,25 @@
     <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
     <style>
-      /* شاشة السبلاش عند كل فتح للتطبيق */
+      /* شاشة السبلاش عند كل فتح للتطبيق (السلوغان فقط بحجم كبير) */
       .vc-splash {
         position: fixed; inset: 0; z-index: 10000;
-        background: radial-gradient(circle at 50% 40%, #152c50 0%, #0d1b33 70%, #081224 100%);
-        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+        background: radial-gradient(circle at 50% 45%, #152c50 0%, #0d1b33 70%, #081224 100%);
+        display: flex; align-items: center; justify-content: center; padding: 24px;
         transition: opacity 0.45s ease, visibility 0.45s ease;
       }
       .vc-splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-      .vc-splash-logo {
-        width: 88px; height: 88px; border-radius: 50%; object-fit: cover;
-        border: 2.5px solid var(--gold);
-        box-shadow: 0 0 36px rgba(209, 170, 92, 0.32);
-        animation: vcSplashPop 0.6s cubic-bezier(.2,.9,.25,1.15) both;
-      }
       .vc-splash-slogan {
-        height: 50px; width: auto; opacity: 0;
-        animation: vcSplashFade 0.55s ease 0.25s forwards;
+        width: min(460px, 84vw);
+        max-height: 45vh;
+        height: auto;
+        object-fit: contain;
+        filter: drop-shadow(0 10px 32px rgba(209, 170, 92, 0.35));
+        animation: vcSplashSloganIn 0.7s cubic-bezier(.2,.9,.25,1.08) both;
       }
-      @keyframes vcSplashPop {
-        from { opacity: 0; transform: scale(0.82); }
-        to { opacity: 1; transform: scale(1); }
-      }
-      @keyframes vcSplashFade {
-        from { opacity: 0; transform: translateY(8px); }
-        to { opacity: 0.96; transform: translateY(0); }
+      @keyframes vcSplashSloganIn {
+        from { opacity: 0; transform: scale(0.86) translateY(8px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
       }
 
       :root {
@@ -480,7 +474,6 @@
   </head>
   <body>
     <div class="vc-splash" id="vcSplash" aria-hidden="true">
-      <img src="logo.jpeg" alt="VetCommitto" class="vc-splash-logo" />
       <img src="slogan.png" alt="عهدٌ جديد، وفكرةٌ لن تخيب" class="vc-splash-slogan" />
     </div>
     <script>
@@ -578,9 +571,6 @@
 
         <!-- أزرار اليسار -->
         <div class="nav-actions">
-          <button class="nav-icon-btn" id="installAppBtn" type="button" hidden aria-label="تثبيت المنصة كتطبيق" title="تثبيت المنصة كتطبيق على جهازك">
-            <i data-lucide="download" width="17"></i>
-          </button>
           <button class="nav-icon-btn" id="desktopNotifToggle" type="button" aria-label="إشعارات الأخبار" title="تفعيل / إيقاف إشعارات الأخبار">
             <i data-lucide="bell" width="17"></i>
           </button>
@@ -1903,36 +1893,6 @@
   })();
 </script>
 
-
-<script>
-  (function () {
-    let deferredPrompt = null;
-    const installBtn = document.getElementById("installAppBtn");
-    if (!installBtn) return;
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      installBtn.hidden = false;
-    });
-
-    installBtn.addEventListener("click", async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      if (outcome === "accepted") {
-        installBtn.hidden = true;
-        window.UI?.toast?.("تم تثبيت VetCommitto كتطبيق بنجاح 💻📱");
-      }
-    });
-
-    window.addEventListener("appinstalled", () => {
-      installBtn.hidden = true;
-      deferredPrompt = null;
-    });
-  })();
-</script>
 
   </body>
 </html>
