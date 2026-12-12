@@ -1,6 +1,6 @@
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 
-const CACHE_NAME = 'vetcommitto-cache-v6';
+const CACHE_NAME = 'vetcommitto-cache-v7';
 const EXTERNAL_CDNS = [
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
   'https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js'
